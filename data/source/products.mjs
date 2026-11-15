@@ -6757,7 +6757,13 @@ const productItems = [
     series: "x",
     releases: {
       kr: {
-        status: "unreleased"
+        no: "BX-00",
+        name: "드랜져 스파이럴 3-80T",
+        sale: "일반 판매",
+        kind: "부스터",
+        releaseDate: "2026-11",
+        price: "",
+        composition: [{ name: "드랜져 스파이럴 3-80T", quantity: "1개", target: "BEY-X-BX-00-DRANZER-SPIRAL-3-80T" }]
       },
       jp: {
         no: "BX-00",
@@ -8214,7 +8220,13 @@ const productItems = [
     series: "x",
     releases: {
       kr: {
-        status: "unreleased"
+        no: "BX-00",
+        name: "드래셀 실드 7-60D",
+        sale: "일반 판매",
+        kind: "부스터",
+        releaseDate: "2026-11",
+        price: "",
+        composition: [{ name: "드래셀 실드 7-60D", quantity: "1개", target: "BEY-X-BX-00-DRACIEL-SHIELD-7-60D" }]
       },
       jp: {
         no: "BX-00",
@@ -9874,7 +9886,13 @@ const productItems = [
     series: "x",
     releases: {
       kr: {
-        status: "unreleased"
+        no: "CX-19",
+        name: "랜덤 부스터 크로코 트레드 셀렉트",
+        sale: "일반 판매",
+        kind: "랜덤부스터",
+        releaseDate: "2026-11",
+        price: "",
+        composition: [{ name: "무작위 베이", quantity: "1개", target: "BEY-X-CX-19-01-CROCO-TREAD-TQ-5-50GN" }]
       },
       jp: {
         no: "CX-19",
@@ -9937,7 +9955,13 @@ const productItems = [
     series: "x",
     releases: {
       kr: {
-        status: "unreleased"
+        no: "BX-56",
+        name: "스트링 런처 L 화이트 X 바이올렛",
+        sale: "일반 판매",
+        kind: "툴",
+        releaseDate: "2026-11",
+        price: "",
+        composition: [{ name: "스트링 런처 L", quantity: "1개", target: "TOOLS-X-STRING-LAUNCHER-L" }]
       },
       jp: {
         no: "BX-56",
@@ -10016,6 +10040,58 @@ const productItems = [
         releaseDate: "2026-11-21",
         price: "6600",
         composition: []
+      }
+    }
+  },
+  {
+    id: "PRODUCT-X-UX-22",
+    series: "x",
+    releases: {
+      kr: {
+        status: "unreleased"
+      },
+      jp: {
+        no: "UX-22",
+        name: "배니시 루시퍼 WW",
+        kind: "스타터",
+        releaseDate: "2026-12-26",
+        price: "2500",
+        composition: [{ name: "배니시 루시퍼 WW", quantity: "1개", target: "BEY-X-UX-22-VANISH-LUCIFER-WW" }, { name: "롱와인더런처", quantity: "1개", target: "TOOLS-X-WINDER-LAUNCHER" }]
+      }
+    }
+  },
+  {
+    id: "PRODUCT-X-BX-55",
+    series: "x",
+    releases: {
+      kr: {
+        status: "unreleased"
+      },
+      jp: {
+        no: "BX-55",
+        name: "랜덤부스터 Vol.12",
+        kind: "랜덤부스터",
+        releaseDate: "2026-12-26",
+        price: "1600",
+        composition: [{ name: "무작위 베이", quantity: "1개", target: "BEY-X-BX-55-01-HORUS-SHATTER-3-85MO" }]
+      }
+    }
+  },
+  {
+    id: "PRODUCT-X-CX-00-BAHAMUT-BLITZ-BK-1-50I-BLACK", addressSlug: "BAHAMUT-BLITZ-BK-1-50I-BLACK",
+    series: "x",
+    releases: {
+      kr: {
+        status: "unreleased"
+      },
+      jp: {
+        no: "CX-00",
+        name: "바하무트 블리츠BK 1-50I 메탈 코트: 블랙",
+        sale: "B4 스토어 한정",
+        kind: "스타터",
+        releaseDate: "2026-12-26",
+        price: "2400",
+        composition: [{ name: "바하무트 블리츠BK 1-50I 메탈 코트: 블랙", quantity: "1개", target: "BEY-X-CX-00-BAHAMUT-BLITZ-BK-1-50I" }, { name: "와인더런처", quantity: "1개", target: "TOOLS-X-WINDER-LAUNCHER" }]
       }
     }
   }

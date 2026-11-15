@@ -3315,6 +3315,30 @@ const xImageUnavailable = [
   {
     "id": "PART-X-RATCHET-M-65",
     "reason": "신규 공식 이미지 자산의 색상·투명도 검수가 아직 완료되지 않았다."
+  },
+  {
+    "id": "BEY-X-UX-22-VANISH-LUCIFER-WW",
+    "reason": "신규 공식 이미지 자산의 색상·투명도 검수가 아직 완료되지 않았다."
+  },
+  {
+    "id": "BEY-X-BX-55-01-HORUS-SHATTER-3-85MO",
+    "reason": "신규 공식 이미지 자산의 색상·투명도 검수가 아직 완료되지 않았다."
+  },
+  {
+    "id": "PART-X-BLADE-VANISH-LUCIFER",
+    "reason": "신규 공식 이미지 자산의 색상·투명도 검수가 아직 완료되지 않았다."
+  },
+  {
+    "id": "PART-X-BLADE-HORUS-SHATTER",
+    "reason": "신규 공식 이미지 자산의 색상·투명도 검수가 아직 완료되지 않았다."
+  },
+  {
+    "id": "PART-X-BIT-MO",
+    "reason": "신규 공식 이미지 자산의 색상·투명도 검수가 아직 완료되지 않았다."
+  },
+  {
+    "id": "BEY-X-CX-00-BAHAMUT-BLITZ-BK-1-50I",
+    "reason": "신규 공식 이미지 자산의 색상·투명도 검수가 아직 완료되지 않았다."
   }
 ];
 

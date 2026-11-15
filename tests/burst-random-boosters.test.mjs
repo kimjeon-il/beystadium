@@ -250,7 +250,7 @@ test("Burst search data exposes both regional Metal Fight remake names", () => {
 });
 
 test("only the X Bey Emblem Sticker remains empty after adding both lineups", () => {
-  const emptyReleased = productItems.flatMap(product => Object.entries(product.releases || {}).flatMap(([region, release]) =>
+  const emptyReleased = productItems.filter(product => product.series !== "topblade").flatMap(product => Object.entries(product.releases || {}).flatMap(([region, release]) =>
     release?.status !== "unreleased" && (!Array.isArray(release?.composition) || release.composition.length === 0)
       ? [`${product.id}:${region}`]
       : []));

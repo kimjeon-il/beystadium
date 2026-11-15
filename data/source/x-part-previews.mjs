@@ -11306,7 +11306,10 @@ const pendingXPartPreviewUnavailable = Object.entries({
   "BEY-X-UX-21-WYVERN-HOVER-8-80B": ["PART-X-BLADE-WYVERN-HOVER", "PART-X-RATCHET-8-80", "PART-X-BIT-B"],
   "BEY-X-BX-54-SIEG-SUPERION-0-70LP": ["PART-X-BLADE-SIEG-SUPERION", "PART-X-RATCHET-0-70", "PART-X-BIT-LP"],
   "BEY-X-CX-00-KID-HUNT-K-4-70TK": ["PART-X-BLADE-LOCK-CHIP-KID", "PART-X-BLADE-MAIN-BLADE-HUNT", "PART-X-BLADE-ASSIST-BLADE-KNUCKLE", "PART-X-RATCHET-4-70", "PART-X-BIT-TK"],
-  "BEY-X-CX-20-PHOENIX-FORCE-WH-M-65MT": ["PART-X-BLADE-LOCK-CHIP-PHOENIX", "PART-X-BLADE-MAIN-BLADE-FORCE", "PART-X-BLADE-OVER-BLADE-WIDE", "PART-X-BLADE-ASSIST-BLADE-HEAVY", "PART-X-RATCHET-M-65", "PART-X-BIT-MT"]
+  "BEY-X-CX-20-PHOENIX-FORCE-WH-M-65MT": ["PART-X-BLADE-LOCK-CHIP-PHOENIX", "PART-X-BLADE-MAIN-BLADE-FORCE", "PART-X-BLADE-OVER-BLADE-WIDE", "PART-X-BLADE-ASSIST-BLADE-HEAVY", "PART-X-RATCHET-M-65", "PART-X-BIT-MT"],
+  "BEY-X-UX-22-VANISH-LUCIFER-WW": ["PART-X-BLADE-VANISH-LUCIFER", "PART-X-BIT-WW"],
+  "BEY-X-BX-55-01-HORUS-SHATTER-3-85MO": ["PART-X-BLADE-HORUS-SHATTER", "PART-X-RATCHET-3-85", "PART-X-BIT-MO"],
+  "BEY-X-CX-00-BAHAMUT-BLITZ-BK-1-50I": ["PART-X-BLADE-LOCK-CHIP-BAHAMUT", "PART-X-BLADE-MAIN-BLADE-BLITZ", "PART-X-BLADE-OVER-BLADE-BRAKE", "PART-X-BLADE-ASSIST-BLADE-KNUCKLE", "PART-X-RATCHET-1-50", "PART-X-BIT-I"]
 }).flatMap(([beyId, partIds]) => partIds.map((partId) => ({
   beyId,
   partId,
@@ -11324,6 +11327,12 @@ const pendingXPartPreviewUnavailable = Object.entries({
           ? "https://beyblade.takaratomy.co.jp/anime/newsList/newsA261026.html"
         : beyId.includes("CX-20")
           ? "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/cx20.html"
+        : beyId.includes("UX-22")
+          ? "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/ux22.html"
+        : beyId.includes("BX-55")
+          ? "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/bx55.html"
+        : beyId.includes("BAHAMUT-BLITZ")
+          ? "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/cx00-bb.html"
           : "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/ux00-gv.html"
 })));
 
