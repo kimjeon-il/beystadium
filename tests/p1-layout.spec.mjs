@@ -38,12 +38,18 @@ test("P1 search exposes every scope and opens an exact character or Bey", async 
   const scopes = page.locator("#searchResultsSearchScope");
   await expect(scopes.getByRole("button", { name: "만화·도서" })).toBeInViewport();
   await expect(scopes.getByRole("button", { name: "방영" })).toBeInViewport();
+  await expect(page.locator("#globalGrid")).toHaveCSS("border-top-width", "0px");
+  await expect(page.locator("#globalGrid .search-result-item").first()).toHaveCSS("border-left-width", "1px");
   await page.locator('#globalGrid [data-character-id="CHARACTER-METAL-FIGHT-KANG-TA"]').click();
   await expect(page.getByRole("dialog", { name: "강타" })).toBeVisible();
   await page.locator("#modalClose").click();
   await expect(page.locator("#searchResultsSearchInput")).toHaveValue("강타");
   await page.goto(`/#anime-character?season=metal-fight&q=${encodeURIComponent("강타")}`);
   const bey = page.getByRole("link", { name: "스톰 페가시스", exact: true });
+  const characterCard = page.locator('[data-anime-character-card="강타"]');
+  await expect(characterCard).toHaveCSS("border-left-width", "1px");
+  await expect(characterCard.locator(".anime-character-beys")).toHaveCSS("border-top-width", "0px");
+  await expect(bey).toHaveCSS("text-decoration-line", "none");
   await bey.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("dialog", { name: "스톰 페가시스 105RF" })).toBeVisible();
@@ -155,7 +161,7 @@ test("P1 media pages share links while preserving the existing content types", a
   await expect(page.locator(".anime-character-card").first()).toBeVisible();
 });
 
-test("P1 mobile release and episode rows use compact rows with a single separator", async ({ page }, testInfo) => {
+test("P1 mobile release and episode rows use compact surfaces without divider lines", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "Mobile list presentation.");
   for (const [route, selector] of [
     ["/#toy-release", ".release-product-row"],
@@ -168,8 +174,8 @@ test("P1 mobile release and episode rows use compact rows with a single separato
     await expect(section).toHaveCSS("border-top-width", "0px");
     await expect(section).toHaveCSS("box-shadow", "none");
     await expect(row).toHaveCSS("border-top-width", "0px");
-    await expect(row).toHaveCSS("border-bottom-width", "1px");
-    await expect(row).toHaveCSS("border-radius", "0px");
+    await expect(row).toHaveCSS("border-bottom-width", "0px");
+    await expect(row.locator("..")).toHaveCSS("row-gap", "3px");
     const height = (await row.boundingBox()).height;
     expect(height).toBeGreaterThanOrEqual(44);
     expect(height).toBeLessThanOrEqual(selector === ".release-product-row" ? 68 : 52);

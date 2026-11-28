@@ -108,7 +108,6 @@
   .overview-series-links {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-block: var(--border-subtle);
   }
   .overview-series-link {
     min-height: 48px;
@@ -177,7 +176,6 @@
       padding: 18px;
       overflow-x: hidden;
       overflow-y: auto;
-      border-left: var(--border-subtle);
       scrollbar-width: thin;
       scrollbar-color: var(--ui-line) transparent;
     }
@@ -190,8 +188,6 @@
       min-width: 0;
       display: grid;
       gap: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--ui-stroke-subtle);
     }
     .catalog-rail-group[hidden] {
       display: none;
@@ -275,17 +271,15 @@
     padding-inline: 0;
   }
   #globalGrid {
-    gap: 0;
-    border-top: var(--border-subtle);
+    gap: 6px;
   }
   #globalGrid > .search-result-item {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "title kind" "snippet kind";
-    padding: 12px 4px;
-    border: 0;
-    border-bottom: var(--border-subtle);
-    border-radius: 0;
-    background: transparent;
+    padding: 12px;
+    border: var(--border-subtle);
+    border-radius: var(--radius-card);
+    background: var(--ui-surface-raised);
     box-shadow: none;
   }
   #globalGrid > .search-result-item strong {
@@ -296,6 +290,11 @@
   #globalGrid > .search-result-item:focus-visible {
     outline: var(--ui-focus-outline);
     outline-offset: -2px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    #globalGrid > .search-result-item:hover {
+      background: var(--ui-control-hover);
+    }
   }
   #globalGrid .search-result-kind {
     grid-area: kind;
@@ -465,16 +464,22 @@
     --catalog-grid-gap: 14px;
     grid-auto-rows: auto;
   }
+  .anime-panel .anime-query-row {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
   .anime-panel .anime-character-card {
     min-height: 0;
-    padding: 14px 0;
+    padding: 14px;
     display: flex;
     flex-direction: column;
     gap: 9px;
-    border: 0;
-    border-top: var(--border-subtle);
-    border-radius: 0;
-    background: transparent;
+    border: var(--border-subtle);
+    border-radius: var(--radius-card);
+    background: var(--ui-surface-raised);
     box-shadow: none;
   }
   .anime-panel .anime-character-card__header {
@@ -495,19 +500,24 @@
   }
   a.anime-character-bey-chip,
   a.anime-character-bey-popover__chip {
-    text-decoration: underline;
-    text-underline-offset: 2px;
+    background: var(--ui-control-hover);
+    text-decoration: none;
   }
   a.anime-character-bey-chip:focus-visible,
   a.anime-character-bey-popover__chip:focus-visible {
     outline: var(--ui-focus-outline);
     outline-offset: -2px;
-    padding-bottom: 13px;
-    border-bottom: 1px solid var(--ui-stroke-subtle);
   }
-  .anime-panel .anime-character-beys {
-    padding-top: 10px;
-    border-top: 1px solid var(--ui-stroke-subtle);
+  @media (hover: hover) and (pointer: fine) {
+    a.anime-character-bey-chip:hover,
+    a.anime-character-bey-popover__chip:hover {
+      border-color: var(--ui-muted);
+    }
+  }
+  .mobile-filter-sheet__header,
+  .mobile-filter-sheet__actions,
+  #detailModal[open] .bey-relation-section + .bey-relation-section {
+    border: 0;
   }
 
   #detailModal[open][data-compact-detail] {
@@ -702,19 +712,17 @@
     }
     .release-table tbody,
     .anime-episode-table tbody {
-      gap: 0;
-      border-top: var(--border-subtle);
+      gap: 3px;
     }
     .release-table tbody .release-product-row,
     .anime-episode-table tbody .anime-episode-row {
-      padding: 10px 4px;
+      padding: 10px 8px;
       grid-template-areas: "leading title";
       align-items: center;
       gap: 0 10px;
       border: 0;
-      border-bottom: var(--border-subtle);
-      border-radius: 0;
-      background: transparent;
+      border-radius: var(--radius-control-sm);
+      background: var(--ui-surface-raised);
       box-shadow: none;
     }
     .release-table tbody .release-product-row {
@@ -775,7 +783,6 @@
       margin-bottom: 14px;
       padding: 0;
       border: 0;
-      border-bottom: var(--border-subtle);
       border-radius: 0;
       background: transparent;
     }

@@ -284,8 +284,8 @@ test("direct anime character route owns its shared layout styles", async ({ brow
   expect(layout.collection.display).toBe("grid");
   expect(layout.section.display).toBe("grid");
   expect(layout.query.display).toBe("grid");
-  expect(layout.query.height).toBeGreaterThanOrEqual(48);
-  expect(layout.query.borderTopStyle).not.toBe("none");
+  expect(layout.query.height).toBeGreaterThan(0);
+  expect(layout.query.borderTopStyle).toBe("none");
   expect(layout.grid.display).toBe("grid");
   expect(layout.grid.columnGap).not.toBe("normal");
   await context.close();

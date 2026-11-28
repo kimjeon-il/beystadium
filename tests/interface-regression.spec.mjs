@@ -99,7 +99,7 @@ test("anime character profile cards keep optional roles and overflow beys readab
         chipText: chipStyle.color
       };
     });
-    expect(colors.cardBackground).toBe("rgba(0, 0, 0, 0)");
+    expect(colors.cardBackground).not.toBe("rgba(0, 0, 0, 0)");
     expect(colors.cardText).not.toBe(colors.cardBackground);
     expect(colors.chipText).not.toBe(colors.chipBackground);
   }

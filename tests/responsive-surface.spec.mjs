@@ -186,7 +186,7 @@ test("mobile table rows use one parent highlight surface", { tag: "@design-flow"
 
       const rest = await highlightState(row);
       if (visual) {
-        expect(rest.rowBackground).toBe("rgba(0, 0, 0, 0)");
+        expect(rest.rowBackground).not.toBe("rgba(0, 0, 0, 0)");
         expect(rest.cellBackgrounds.every(background => background === "rgba(0, 0, 0, 0)")).toBe(true);
       }
 
@@ -214,7 +214,7 @@ test("mobile table rows use one parent highlight surface", { tag: "@design-flow"
             radius: focused.rowRadius,
             outline: Number.parseFloat(focused.rowOutlineWidth) > 0
           };
-        }).toEqual({ highlighted: true, cellsTransparent: true, radius: "0px", outline: true });
+        }).toEqual({ highlighted: true, cellsTransparent: true, radius: rest.rowRadius, outline: true });
       }
     }
   }
