@@ -303,6 +303,9 @@
     max-height: 92%;
     object-fit: contain;
   }
+  .catalog-panel .catalog-card-action {
+    z-index: 4;
+  }
   .catalog-panel .card-name {
     width: 100%;
     min-width: 0;
@@ -316,6 +319,20 @@
   .catalog-panel .catalog-card-badge {
     flex: 0 0 auto;
     min-height: 21px;
+  }
+  .catalog-card-identifiers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 7px;
+    max-width: 100%;
+  }
+  .catalog-card-code {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--ui-muted);
+    font-size: var(--font-sm);
+    font-variant-numeric: tabular-nums;
   }
   .catalog-panel .catalog-card-title {
     flex: 0 0 auto;
@@ -332,6 +349,16 @@
   }
   .catalog-panel .catalog-grid {
     align-items: stretch;
+  }
+  .catalog-panel .catalog-card.catalog-card--text {
+    --catalog-card-min-height: 76px;
+    align-self: start;
+  }
+  .catalog-panel .catalog-card--text .card-name {
+    margin: 0;
+  }
+  .catalog-panel .catalog-card--text .catalog-card-title {
+    display: block;
   }
 
   /* Release/episode tables retain factual columns on desktop. */

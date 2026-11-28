@@ -3,6 +3,7 @@ import { BeystadiumDataStore } from "#app/data-store";
 import { navigateToRoute } from "#app/navigation";
 import { defaultReleaseSeries } from "#app/release-core";
 import { setSortDropdownLabel } from "#app/table-list-view";
+import { catalogBattleTypeQueryValue, catalogSearchQueryTerms } from "./catalog-filter-core.js";
 import { bindScrollAffordances, clearScrollAffordance, clearScrollAffordances, scheduleScrollAffordances } from "#app/scroll-affordance";
 import {
   activeAppPanelName,
@@ -186,10 +187,11 @@ const mobileFilterKnownQueries = () =>
 const syncMobileFilterSheet = () => {
   selectMobileFilterValue("series", "data-mobile-filter-series", catalogSeriesFilter?.dataset.scope || "all");
   selectMobileFilterValue("scope", "data-mobile-filter-scope", catalogSearchScope?.dataset.scope || "all");
-  const terms = new Set(String(catalogSearchInput?.value || "").trim().split(/\s+/).filter(Boolean));
+  const terms = catalogSearchQueryTerms(catalogSearchInput?.value).map(catalogBattleTypeQueryValue);
   ["system", "type", "spin"].forEach(group => {
     const buttons = mobileFilterGroupButtons(group);
-    const target = buttons.find(button => button.dataset.mobileFilterQuery && terms.has(button.dataset.mobileFilterQuery)) || buttons[0];
+    const selectedValue = terms.findLast(term => buttons.some(button => button.dataset.mobileFilterQuery === term));
+    const target = buttons.find(button => button.dataset.mobileFilterQuery === selectedValue) || buttons[0];
     buttons.forEach(button => setMobileFilterButtonActive(button, button === target));
   });
 };
@@ -219,7 +221,8 @@ const applyMobileFilterSheet = () => {
     .map(button => button.dataset.mobileFilterQuery)
     .filter(Boolean);
   const knownQueries = new Set(mobileFilterKnownQueries());
-  const freeTerms = String(catalogSearchInput?.value || "").trim().split(/\s+/).filter(term => term && !knownQueries.has(term));
+  const freeTerms = catalogSearchQueryTerms(catalogSearchInput?.value)
+    .filter(term => !knownQueries.has(catalogBattleTypeQueryValue(term)));
   const query = [...freeTerms, ...selectedQueries].join(" ");
   setMobileFilterSheetOpen(false);
   navigateToRoute({

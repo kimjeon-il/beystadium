@@ -23,7 +23,7 @@ import {
   releaseRegionLabels,
   releaseSeriesOrder
 } from "#app/release-core";
-import { escapeAttributeValue } from "#app/markup-core";
+import { escapeAttributeValue, escapeHtml } from "#app/markup-core";
 import {
   catalogItemSearchFields,
   catalogSearchQuery,
@@ -33,6 +33,7 @@ import {
   toolsSearchFields
 } from "#app/search-engine";
 import { partDisplayTypeLabel } from "#app/catalog-metadata";
+import { catalogBattleTypeForTerm } from "./catalog-filter-core.js";
 
 const catalogSourceOrder = item => {
   if (!item || typeof item !== "object") return Number.MAX_SAFE_INTEGER;
@@ -54,12 +55,20 @@ const cardVisualMarkup = item => item.image
   : "";
 const partCategory = item => item.sub || "";
 const catalogCardTypeLabel = item => partDisplayTypeLabel(item);
-const catalogCardActionMarkup = item => `<button class="ui-card-button catalog-card-action" type="button" aria-label="${escapeAttributeValue(`${item.name || "항목"} 상세 보기`)}"></button>`;
-const catalogCardTitle = (label, title, className = "") => {
+const beyCardCode = item => item.type === "bey" ? item.productNo || item.no || "" : "";
+const catalogCardActionMarkup = item => {
+  const name = [item.name || "항목", beyCardCode(item)].filter(Boolean).join(" · ");
+  return `<button class="ui-card-button catalog-card-action" type="button" aria-label="${escapeAttributeValue(`${name} 상세 보기`)}"></button>`;
+};
+const catalogCardTitle = (label, title, className = "", code = "") => {
   const titleClass = ["card-name", className].filter(Boolean).join(" ");
+  const badge = `<span class="catalog-card-badge">${label}</span>`;
+  const identifiers = code
+    ? `<span class="catalog-card-identifiers">${badge}<span class="catalog-card-code">${escapeHtml(code)}</span></span>`
+    : badge;
   return `
     <h3 class="${titleClass}">
-      <span class="catalog-card-badge">${label}</span>
+      ${identifiers}
       <span class="catalog-card-title">${title}</span>
     </h3>`;
 };
@@ -72,7 +81,7 @@ const cardInfo = item => {
   if (item.type === "bey") {
     const combo = partCategory(item);
     const suffix = combo ? ` ${combo}` : "";
-    return `${catalogCardTitle(catalogCardTypeLabel(item), `${item.name}${suffix}`)}<p class="card-full-en">${item.en}${suffix}</p><p class="card-full-ko">&nbsp;</p>`;
+    return `${catalogCardTitle(catalogCardTypeLabel(item), `${item.name}${suffix}`, "", beyCardCode(item))}<p class="card-full-en">${item.en}${suffix}</p><p class="card-full-ko">&nbsp;</p>`;
   }
   if (namedPartTypes.has(item.type)) {
     return `${catalogCardTitle(catalogCardTypeLabel(item), item.name)}<p class="card-full-en">${item.en}</p><p class="card-full-ko">&nbsp;</p>`;
@@ -94,9 +103,8 @@ const catalogListSearchRecord = item => {
 const catalogListSearchScore = (item, query) => matchSearchRecord(catalogListSearchRecord(item), query).score;
 
 const toolsCard = item => `
-  <article class="category-card catalog-card product-card" data-tools-id="${item.id}">
+  <article class="category-card catalog-card catalog-card--text product-card" data-tools-id="${item.id}">
     ${catalogCardActionMarkup(item)}
-    <div class="catalog-card-visual"></div>
     ${catalogCardTitle(item.category, item.name)}
     <p class="card-full-en">${item.en}</p>
     <p class="card-full-ko">&nbsp;</p>
@@ -319,8 +327,17 @@ const sortCatalogItems = items => items.sort(activeCatalogSortOption().compare);
 const visibleCatalogSubsetItems = ({ bucket, items, includeItem }) =>
   cacheCatalogVisibleItems(catalogVisibleCacheKey(bucket), () => {
     const query = prepareCatalogSearchQuery(catalogSearchQuery());
+    const battleTypes = [];
+    const textTerms = query.terms.filter(term => {
+      const type = catalogBattleTypeForTerm(term.raw);
+      if (type) battleTypes.push(type);
+      return !type;
+    });
+    const textQuery = battleTypes.length ? prepareCatalogSearchQuery(textTerms.map(term => term.raw).join(" ")) : query;
     return sortCatalogItems(items.filter(item =>
-      includeItem(item, query) && (query.isEmpty || catalogListSearchScore(item, query) > 0)
+      includeItem(item, query) &&
+      battleTypes.every(type => item.battleType === type) &&
+      (textQuery.isEmpty || catalogListSearchScore(item, textQuery) > 0)
     ));
   });
 const visibleToolsItems = () => visibleCatalogSubsetItems({

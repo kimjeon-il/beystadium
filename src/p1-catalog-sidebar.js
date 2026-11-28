@@ -1,7 +1,7 @@
 // P1 presentation adapter for the catalog's desktop filter rail.
-// Reuses existing route state and search terms without changing search/filter internals.
 import { appState } from "#app/state";
 import { navigateToRoute } from "#app/navigation";
+import { catalogBattleTypeQueryValue, catalogSearchQueryTerms, classicBattleTypeLabels } from "./catalog-filter-core.js";
 
 const root = document.querySelector(".catalog-filter-rail");
 const catalogQuery = document.querySelector("#catalogSearchInput");
@@ -23,8 +23,7 @@ const entries = [
     ["커스텀라인", "커스텀라인", "x"]
   ] },
   { id: "type", label: "타입", options: [
-    ["", "전체"], ["공격형", "공격형"], ["방어형", "방어형"],
-    ["지구형", "지구형"], ["균형형", "균형형"]
+    ["", "전체"], ...Object.values(classicBattleTypeLabels).map(label => [label, label])
   ] },
   { id: "spin", label: "회전", options: [
     ["", "전체"], ["우회전", "우회전"], ["좌회전", "좌회전"], ["양회전", "양회전"]
@@ -33,11 +32,12 @@ const entries = [
 const keywordGroups = new Map(entries
   .filter(entry => !["series", "scope"].includes(entry.id))
   .map(entry => [entry.id, new Set(entry.options.map(option => option[0]).filter(Boolean))]));
-const queryTerms = () => String(catalogQuery?.value || "").trim().split(/\s+/).filter(Boolean);
+const queryTerms = () => catalogSearchQueryTerms(catalogQuery?.value);
+const queryValueForGroup = (group, term) => group === "type" ? catalogBattleTypeQueryValue(term) : term;
 const currentValue = (group, terms) => {
   if (group === "series") return appState.catalog.series || "all";
   if (group === "scope") return appState.catalog.kind || "all";
-  return terms.find(term => keywordGroups.get(group)?.has(term)) || "";
+  return terms.map(term => queryValueForGroup(group, term)).findLast(value => keywordGroups.get(group)?.has(value)) || "";
 };
 
 const renderRail = () => {
@@ -87,7 +87,7 @@ const updateRouteFromRail = (button) => {
   if (group === "series") route.series = value;
   else if (group === "scope") route.scope = value;
   else {
-    const otherTerms = queryTerms().filter(term => !keywordGroups.get(group)?.has(term));
+    const otherTerms = queryTerms().filter(term => !keywordGroups.get(group)?.has(queryValueForGroup(group, term)));
     route.query = [...otherTerms, value].filter(Boolean).join(" ");
   }
   void navigateToRoute(route, { replace: true, preserveSearch: true, preserveScroll: true })

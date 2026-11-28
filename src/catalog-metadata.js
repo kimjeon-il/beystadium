@@ -1,3 +1,5 @@
+import { classicBattleTypeLabels, modernBattleTypeLabels } from "./catalog-filter-core.js";
+
 const typeLabels = { bey: "베이", parts: "부품", tools: "장비", face: "페이스", wheel: "휠", clearwheel: "클리어휠", lightwheel: "라이트휠", metalwheel: "메탈휠", "4dclearwheel": "4D클리어휠", "4dmetalwheel": "4D메탈휠", track: "트랙", bottom: "버텀", "4dbottom": "4D버텀", stoneface: "스톤페이스", chromewheel: "크롬휠", crystalwheel: "크리스탈휠", bitchip: "비트칩", attackring: "어택링", weightdisk: "웨이트디스크", bladebase: "블레이드베이스", gear: "기어", layer: "레이어", duallayer: "듀얼레이어", godlayer: "갓레이어", chozlayer: "초제트레이어", gachichip: "진검칩", gachiweight: "웨이트", gachibase: "베이스", gachilayer: "진검레이어", gachiupgrade: "강화파츠", superkingchip: "슈퍼킹칩", superkingring: "링", superkingchassis: "섀시", superkingupgrade: "강화파츠", dblayer: "DB레이어", dbcore: "DB코어", dbblade: "블레이드", dbarmor: "아머", evolutiongear: "진화기어", disk: "디스크", coredisk: "코어디스크", frame: "프레임", dbdisk: "DB디스크", driver: "드라이버", driverupgrade: "강화파츠", blade: "블레이드", ratchet: "래칫", bit: "비트" };
 const xLineLabels = {
   basic: "베이직라인",
@@ -254,10 +256,9 @@ const partTypeTagDescriptions = {
   ratchet: "블레이드 아래에서 공격을 보조하며, 베이의 높이를 결정한다.",
   bit: "래칫 아래의 회전축으로 베이의 움직임과 고정력을 결정한다."
 };
-const modernBattleTypeLabels = { attack: "어택형", defense: "디펜스형", stamina: "스태미나형", balance: "밸런스형" };
 const battleTypeLabels = {
-  classic: { attack: "공격형", defense: "방어형", stamina: "지구형", balance: "균형형" },
-  zeroG: { attack: "공격형", defense: "방어형", stamina: "지구형", balance: "균형형" },
+  classic: classicBattleTypeLabels,
+  zeroG: classicBattleTypeLabels,
   modern: modernBattleTypeLabels,
   burst: modernBattleTypeLabels,
   x: modernBattleTypeLabels

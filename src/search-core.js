@@ -1,3 +1,5 @@
+import { catalogSearchQueryTerms } from "./catalog-filter-core.js";
+
 const compactSearchSpacing = value => String(value || "").replace(/[\s·,.;:!?()[\]{}"“”'‘’/\\-]+/g, "");
 const lowerSearchText = value => String(value || "").toLocaleLowerCase("ko");
 const HANGUL_SYLLABLE_START = 0xac00;
@@ -52,7 +54,6 @@ const searchCharPrefixMatches = (textChar, termChar) => {
 const searchCharMatches = (textChar, termChar, { allowPrefix = false } = {}) =>
   allowPrefix ? searchCharPrefixMatches(textChar, termChar) : searchCharExactMatches(textChar, termChar);
 const searchQueryTerms = query => String(query || "").split(",").map(term => term.trim()).filter(Boolean);
-const catalogSearchQueryTerms = query => String(query || "").split(/[\s,]+/).map(term => term.trim()).filter(Boolean);
 const createHangulInitialWordStartSet = text => {
   const starts = new Set();
   String(text || "")

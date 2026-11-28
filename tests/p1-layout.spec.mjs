@@ -51,6 +51,55 @@ test("P1 mobile catalog keeps its two-column grid and existing filter sheet", as
   await expect(page.locator("#mobileCatalogFilters")).toBeHidden();
 });
 
+test("catalog battle type filters match X types and preserve the name search", async ({ page }, testInfo) => {
+  const mobile = testInfo.project.name === "mobile";
+  await page.goto("/#toy-catalog?scope=bey&series=x");
+  const grid = page.locator("#catalogGrid");
+  const input = page.locator("#catalogSearchInput");
+  const controls = page.locator(mobile ? "#mobileCatalogFilters" : ".catalog-filter-rail");
+  const group = controls.locator(mobile ? '[data-mobile-filter-group="type"]' : '[data-rail-group="type"]');
+  const applyType = async name => {
+    if (mobile) await page.locator("#mobileCatalogFilterOpen").click();
+    await group.getByRole("button", { name, exact: true }).click();
+    if (mobile) await controls.locator("[data-mobile-filter-apply]").click();
+  };
+
+  await applyType("공격형");
+  await expect(input).toHaveValue("공격형");
+  await expect(grid.locator('[data-id="BEY-X-BX-53-AERO-PEGASUS-3-70A"]')).toBeVisible();
+  await expect(grid.locator('[data-id="BEY-X-BX-53-KNIGHT-SHIELD-VERSION-2-0-3-80N"]')).toHaveCount(0);
+  await expect(grid.getByText("크로코 트레드 TQ 5-50GN", { exact: true })).toHaveCount(0);
+
+  await input.fill("크로코 트레드 디펜스형");
+  await expect(grid.getByText("크로코 트레드 TQ 5-50GN", { exact: true })).toHaveCount(3);
+  if (mobile) await page.locator("#mobileCatalogFilterOpen").click();
+  await expect(group.getByRole("button", { name: "방어형", exact: true })).toHaveAttribute("aria-pressed", "true");
+  if (mobile) await controls.locator(".mobile-filter-sheet__close").click();
+
+  await applyType("공격형");
+  await expect(input).toHaveValue("크로코 트레드 공격형");
+  await expect(page.locator("#catalogCount")).toHaveText("0");
+  await applyType("전체");
+  await expect(input).toHaveValue("크로코 트레드");
+  await expect(grid.getByText("크로코 트레드 TQ 5-50GN", { exact: true })).toHaveCount(3);
+});
+
+test("catalog keeps imageless cards compact and identifies same-name editions", async ({ page }) => {
+  await page.goto("/#toy-catalog?scope=bey&series=x");
+  const grid = page.locator("#catalogGrid");
+  const picturedCard = grid.locator(".catalog-card").filter({ has: page.locator("img") }).first();
+  const imagelessCard = grid.locator(".catalog-card").first();
+  await expect(picturedCard).toBeVisible();
+  await expect(imagelessCard.locator("img")).toHaveCount(0);
+  expect((await imagelessCard.boundingBox()).height).toBeLessThan((await picturedCard.boundingBox()).height * 0.65);
+
+  for (const code of ["CX-19-01", "CX-19-02", "CX-19-03"]) {
+    const card = grid.locator(`[data-id="BEY-X-${code}-CROCO-TREAD-TQ-5-50GN"]`);
+    await expect(card.getByText(code, { exact: true })).toBeVisible();
+    await expect(card.getByRole("button", { name: `크로코 트레드 TQ 5-50GN · ${code} 상세 보기` })).toBeVisible();
+  }
+});
+
 test("P1 media pages share links while preserving the existing content types", async ({ page }, testInfo) => {
   await page.goto("/#anime-character");
   const characters = page.locator(".anime-panel .media-section-tabs");
