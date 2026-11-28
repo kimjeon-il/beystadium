@@ -180,7 +180,10 @@ function positionAnimeCharacterBeyPopover() {
     return;
   }
   const buttonRect = activeAnimeCharacterBeyButton.getBoundingClientRect();
-  const popoverRect = animeCharacterBeyPopover.getBoundingClientRect();
+  const popoverRect = {
+    width: animeCharacterBeyPopover.offsetWidth,
+    height: animeCharacterBeyPopover.offsetHeight
+  };
   const { left, top } = anchoredLayerPosition(buttonRect, popoverRect);
   animeCharacterBeyPopover.style.left = `${left}px`;
   animeCharacterBeyPopover.style.top = `${top}px`;

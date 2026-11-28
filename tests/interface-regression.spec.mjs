@@ -723,7 +723,7 @@ test("secondary control text and modal colors use accessible semantic tokens", {
       return state;
     });
     if (visual) {
-      expect(modalColors.overlay).toBe(testInfo.project.name === "mobile" ? modalColors.surface : modalColors.scrim);
+      expect(modalColors.overlay).toBe(modalColors.scrim);
       expect(modalColors.statFill).toBe(modalColors.accent);
     }
   }
