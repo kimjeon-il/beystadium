@@ -44,7 +44,6 @@ const renderRail = () => {
   if (!root) return;
   root.innerHTML = `<div class="catalog-rail-heading">
     <h3>도감 필터</h3>
-    <p>시리즈와 조건으로 범위를 좁혀보세요.</p>
   </div>${entries.map(entry => `<section class="catalog-rail-group" data-rail-group="${entry.id}" aria-label="${entry.label}">
     <h4>${entry.label}</h4>
     <div class="catalog-rail-options">${entry.options.map(([value, label, series]) =>
@@ -84,7 +83,13 @@ const updateRouteFromRail = (button) => {
     page: 1,
     query: String(catalogQuery?.value || "").trim()
   };
-  if (group === "series") route.series = value;
+  if (group === "series") {
+    route.series = value;
+    const incompatible = new Set(entries.find(entry => entry.id === "system").options
+      .filter(([, , series]) => series && value !== "all" && series !== value)
+      .map(([term]) => term));
+    route.query = queryTerms().filter(term => !incompatible.has(term)).join(" ");
+  }
   else if (group === "scope") route.scope = value;
   else {
     const otherTerms = queryTerms().filter(term => !keywordGroups.get(group)?.has(queryValueForGroup(group, term)));

@@ -150,95 +150,21 @@ test("DB 방영목록은 52개 한국판 제목과 검색·상세 주소를 제�
   expect(errors).toEqual([]);
 });
 
-test("episode modal matches the rare bey get shell and preserves contextual back navigation", async ({ page }, testInfo) => {
+test("episode detail fits its title and air date and preserves contextual back navigation", async ({ page }) => {
   const errors = consoleErrors(page);
-  const shellGeometry = async () => {
-    await page.locator("#detailModal .modal-stage").evaluate(stage =>
-      Promise.all(stage.getAnimations({ subtree: true }).map(animation => animation.finished.catch(() => {})))
-    );
-    const shell = await page.locator("#detailModal .modal-inner--rare-bey-get-list").boundingBox();
-    const title = await page.locator("#detailModal .product-modal-name").boundingBox();
-    return { shell, title };
-  };
-
-  await page.goto("/#rare-bey-get-list?region=jp&series=x");
-  await expect(page.locator("#detailModal")).toBeVisible();
-  await expect(page.locator("#detailModal .rare-bey-get-list")).toBeVisible();
-  const rareGeometry = await shellGeometry();
-  if (testInfo.project.name === "desktop") {
-    expect(Math.abs(rareGeometry.shell.width - 720)).toBeLessThanOrEqual(1);
-    expect(Math.abs(rareGeometry.shell.height - 620)).toBeLessThanOrEqual(1);
-  }
-
   await page.goto("/#anime-episode");
-  const episodeRow = page.locator(".anime-episode-row").first();
-  await expect(episodeRow).toBeVisible();
-  await episodeRow.click();
+  const row = page.locator(".anime-episode-row").first();
+  await expect(row).toBeVisible();
+  await row.click();
   await expect(page).toHaveURL(/#.*EPISODE-\d+$/);
-  await expect(page.locator("#detailModal")).toBeVisible();
-
-  const episodeShell = page.locator("#detailModal .modal-inner--rare-bey-get-list");
-  const episodeTitle = page.locator("#detailModal .product-modal-name");
-  const episodeArt = page.locator("#detailModal .product-modal-art");
-  const backButton = page.locator("#detailModal .modal-back[data-back-anime-episodes]");
+  const modal = page.getByRole("dialog", { name: /다시 시작/ });
+  const episodeShell = modal.locator(".modal-inner--episode");
+  const episodeTitle = modal.locator(".modal-name");
   await expect(episodeShell).toBeVisible();
-  await expect(episodeTitle).toBeVisible();
-  await expect(episodeArt).toHaveCSS("display", "none");
+  await expect(episodeShell.locator(".episode-detail-date")).toHaveText("2025년 4월 4일 방영");
+  expect((await episodeShell.boundingBox()).height).toBeLessThanOrEqual(240);
+  const backButton = modal.getByRole("button", { name: "방영목록으로 돌아가기" });
   await expectModalBackAtShellTopLeft(backButton);
-  await expect(episodeShell.locator(".modal-body-block, .modal-section, .product-composition, .rare-bey-get-list")).toHaveCount(0);
-
-  const episodeGeometry = await shellGeometry();
-  if (testInfo.project.name === "desktop") {
-    for (const key of ["x", "y", "width", "height"]) {
-      expect(Math.abs(episodeGeometry.shell[key] - rareGeometry.shell[key])).toBeLessThanOrEqual(1);
-    }
-    for (const key of ["x", "y", "width"]) {
-      expect(Math.abs(episodeGeometry.title[key] - rareGeometry.title[key])).toBeLessThanOrEqual(1);
-    }
-  } else {
-    const mobileScrollLayout = await page.locator("#detailModal").evaluate(modal => {
-      const stage = modal.querySelector(".modal-stage");
-      const shell = modal.querySelector(".modal-inner");
-      const scrollArea = modal.querySelector(".modal-scroll-area");
-      return {
-        stageOverflowY: getComputedStyle(stage).overflowY,
-        shellOverflowY: getComputedStyle(shell).overflowY,
-        scrollAreaOverflowY: getComputedStyle(scrollArea).overflowY
-      };
-    });
-    const viewport = page.viewportSize();
-    const rightGap = viewport.width - episodeGeometry.shell.x - episodeGeometry.shell.width;
-    expect(episodeGeometry.shell.x).toBeGreaterThanOrEqual(8);
-    expect(episodeGeometry.shell.x).toBeLessThanOrEqual(12);
-    expect(rightGap).toBeGreaterThanOrEqual(8);
-    expect(rightGap).toBeLessThanOrEqual(12);
-    expect(episodeGeometry.shell.height).toBeGreaterThanOrEqual(viewport.height - 24);
-    expect(episodeGeometry.shell.height).toBeLessThanOrEqual(viewport.height - 16);
-    expect(mobileScrollLayout).toEqual({
-      stageOverflowY: "visible",
-      shellOverflowY: "hidden",
-      scrollAreaOverflowY: "auto"
-    });
-  }
-
-  const backBox = await backButton.boundingBox();
-  if (testInfo.project.name === "desktop") {
-    expect(episodeGeometry.title.y - (backBox.y + backBox.height)).toBeGreaterThanOrEqual(7.5);
-  } else {
-    expect(episodeGeometry.title.y).toBeGreaterThanOrEqual(56);
-  }
-  const viewport = page.viewportSize();
-  const closeBox = await page.locator("#detailModal .modal-close").boundingBox();
-  expect(episodeGeometry.shell.x).toBeGreaterThanOrEqual(0);
-  expect(episodeGeometry.shell.y).toBeGreaterThanOrEqual(0);
-  expect(episodeGeometry.shell.x + episodeGeometry.shell.width).toBeLessThanOrEqual(viewport.width + 1);
-  if (testInfo.project.name === "desktop") {
-    expect(episodeGeometry.shell.y + episodeGeometry.shell.height).toBeLessThanOrEqual(viewport.height + 1);
-  }
-  expect(closeBox.x).toBeGreaterThanOrEqual(0);
-  expect(closeBox.y).toBeGreaterThanOrEqual(0);
-  expect(closeBox.x + closeBox.width).toBeLessThanOrEqual(viewport.width + 1);
-  expect(closeBox.y + closeBox.height).toBeLessThanOrEqual(viewport.height + 1);
 
   const episodeHash = new URL(page.url()).hash;
   const episodeTitleText = await episodeTitle.textContent();

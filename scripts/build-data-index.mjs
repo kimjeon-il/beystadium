@@ -6,6 +6,7 @@ import { beyItems, partItems } from "../data/source/catalog.mjs";
 import { productItems } from "../data/source/products.mjs";
 import { rareBeyGetItems } from "../data/source/rare-bey-get.mjs";
 import { bookItems, gameItems, toolsItems } from "../data/source/secondary.mjs";
+import { characterUsageGroups } from "../src/character-usage.js";
 
 const VERSION = "20261103-topblade-kr-products";
 const SERIES_SLUGS = {
@@ -195,7 +196,7 @@ function buildManifest(chunks) {
       anime: `./data/runtime/search/anime.json?v=${VERSION}`
     },
     registryChunk: `./data/runtime/registry.json?v=${VERSION}`,
-    animeChunk: `./data/runtime/anime.json?v=${VERSION}`,
+    animeChunk: `./data/runtime/anime.json?v=${VERSION}-character-links`,
     availableReleaseSeries: Object.fromEntries(["kr", "jp"].map(region => [
       region,
       SERIES_ORDER.filter(series => chunks[series].productItems.some(item => released(item.releases?.[region])))
@@ -205,8 +206,15 @@ function buildManifest(chunks) {
 
 export function buildRuntimeData(data = sourceData) {
   const chunks = buildSeriesChunks(data);
+  const usedBeyIds = new Set(data.animeInfo.characters.flatMap(character =>
+    characterUsageGroups(character).flatMap(group => group.beyIds || [])));
   return {
-    anime: data.animeInfo,
+    anime: {
+      ...data.animeInfo,
+      beyNamesById: Object.fromEntries(data.beyItems
+        .filter(item => usedBeyIds.has(item.id))
+        .map(item => [item.id, item.name]))
+    },
     chunks,
     manifest: buildManifest(chunks),
     registry: buildRegistry(chunks, data),

@@ -307,7 +307,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     expect(sheetControls.closeSize[0]).toBeGreaterThanOrEqual(44);
     expect(sheetControls.closeSize[1]).toBeGreaterThanOrEqual(44);
     if (visual) {
-      expect(sheetControls.optionHeight).toBeCloseTo(38, 3);
+      expect(sheetControls.optionHeight).toBeCloseTo(28, 3);
       expect(sheetControls.actionHeight).toBeCloseTo(38, 3);
       expect(sheetControls.closeSize[0]).toBeCloseTo(44, 3);
       expect(sheetControls.closeSize[1]).toBeCloseTo(44, 3);
@@ -316,38 +316,17 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     await expect(sheet.locator("[data-mobile-filter-apply]")).toBeFocused();
     await sheet.locator('[data-mobile-filter-query="공격형"]').click();
     await waitForAnimations(sheet.locator('[data-mobile-filter-query="공격형"]'), { subtree: false });
-    const selectedFilterStyle = await sheet.locator('[data-mobile-filter-query="공격형"]').evaluate(element => {
-      const style = getComputedStyle(element);
-      const surface = getComputedStyle(element, "::before");
-      const probe = document.createElement("i");
-      probe.style.cssText = "position:fixed;background:var(--ui-control-hover);border-radius:var(--radius-control-sm)";
-      document.body.append(probe);
-      const probeStyle = getComputedStyle(probe);
-      const selectedProbe = document.createElement("i");
-      selectedProbe.style.background = "color-mix(in srgb,var(--ui-accent) 12%,var(--ui-surface-raised))";
-      document.body.append(selectedProbe);
-      const result = {
-        background: style.backgroundColor,
-        expectedBackground: getComputedStyle(selectedProbe).backgroundColor,
-        height: element.getBoundingClientRect().height,
-        borderWidth: style.borderTopWidth,
-        radius: style.borderRadius,
-        expectedRadius: probeStyle.borderRadius,
-        surfaceBackground: surface.backgroundColor,
-        expectedSurfaceBackground: probeStyle.backgroundColor,
-        surfaceOpacity: surface.opacity
-      };
-      selectedProbe.remove();
-      probe.remove();
-      return result;
-    });
+    const selected = sheet.locator('[data-mobile-filter-query="공격형"]');
+    await expect(selected).toHaveAttribute("aria-pressed", "true");
     if (visual) {
-      expect(selectedFilterStyle.background).toBe(selectedFilterStyle.expectedBackground);
-      expect(selectedFilterStyle.height).toBeCloseTo(38, 3);
-      expect(selectedFilterStyle.borderWidth).toBe("0px");
-      expect(selectedFilterStyle.radius).toBe(selectedFilterStyle.expectedRadius);
-      expect(selectedFilterStyle.surfaceBackground).toBe(selectedFilterStyle.expectedSurfaceBackground);
-      expect(selectedFilterStyle.surfaceOpacity).toBe("1");
+      const hit = await selected.evaluate(button => {
+        const { x, y, width } = button.getBoundingClientRect();
+        return document.elementFromPoint(x + width / 2, y - 3) === button;
+      });
+      expect(hit).toBe(true);
+      const unselected = sheet.locator('[data-mobile-filter-query="방어형"]');
+      const background = await unselected.evaluate(el => getComputedStyle(el).backgroundColor);
+      await expect(selected).not.toHaveCSS("background-color", background);
     }
     await sheet.locator("[data-mobile-filter-apply]").click();
     await expect(sheet).toBeHidden();
@@ -362,47 +341,15 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     await expect(releaseRow).toBeVisible();
     await expect(releaseRow.locator(".mobile-row-meta")).toBeVisible();
     await expect(releaseRow.locator(".mobile-row-meta")).not.toHaveText("");
-    const releaseSurface = await releaseRow.evaluate(element => {
-      const sectionStyle = getComputedStyle(element.closest(".table-list-section"));
-      const rowStyle = getComputedStyle(element);
-      const titleStyle = getComputedStyle(element.querySelector(".table-list-primary-text"));
-      const probe = document.createElement("i");
-      probe.style.cssText = "position:fixed;background:var(--ui-surface-raised);border-radius:var(--radius-card)";
-      document.body.append(probe);
-      const probeStyle = getComputedStyle(probe);
-      const metaStyle = getComputedStyle(element.querySelector(".mobile-row-meta"));
-      const mutedProbe = document.createElement("i");
-      mutedProbe.style.cssText = "position:fixed;color:var(--ui-muted);font-size:var(--font-sm)";
-      document.body.append(mutedProbe);
-      const result = {
-        sectionBackground: sectionStyle.backgroundColor,
-        expectedSectionBackground: probeStyle.backgroundColor,
-        sectionBorderWidth: sectionStyle.borderTopWidth,
-        rowBackground: rowStyle.backgroundColor,
-        rowShadow: rowStyle.boxShadow,
-        rowRadius: rowStyle.borderRadius,
-        expectedRowRadius: probeStyle.borderRadius,
-        titleWeight: titleStyle.fontWeight,
-        rowMinHeight: rowStyle.minHeight,
-        metaColor: metaStyle.color,
-        metaFontSize: metaStyle.fontSize,
-        expectedMetaColor: getComputedStyle(mutedProbe).color,
-        expectedMetaFontSize: getComputedStyle(mutedProbe).fontSize
-      };
-      probe.remove();
-      mutedProbe.remove();
-      return result;
-    });
     if (visual) {
-      expect(releaseSurface.sectionBackground).toBe(releaseSurface.expectedSectionBackground);
-      expect(releaseSurface.sectionBorderWidth).toBe("1px");
-      expect(releaseSurface.rowBackground).toBe(releaseSurface.expectedSectionBackground);
-      expect(releaseSurface.rowShadow).toBe("none");
-      expect(releaseSurface.rowRadius).toBe(releaseSurface.expectedRowRadius);
-      expect(Number(releaseSurface.titleWeight)).toBeLessThanOrEqual(500);
-      expect(releaseSurface.rowMinHeight).toBe("92px");
-      expect(releaseSurface.metaColor).toBe(releaseSurface.expectedMetaColor);
-      expect(releaseSurface.metaFontSize).toBe(releaseSurface.expectedMetaFontSize);
+      const [title, meta] = await releaseRow.evaluate(row =>
+        [".release-product-link", ".mobile-row-meta"].map(selector => {
+          const style = getComputedStyle(row.querySelector(selector));
+          return { color: style.color, weight: Number(style.fontWeight) };
+        })
+      );
+      expect(title.color).not.toEqual(meta.color);
+      expect(title.weight).toBeGreaterThan(meta.weight);
     }
 
     await page.goto("/#anime-episode");

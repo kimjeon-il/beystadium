@@ -285,15 +285,15 @@ const searchResultAttributes = entry => {
   if (entry.kind === "product") return `data-product-id="${escapeAttributeValue(entry.item.id)}"`;
   if (entry.kind === "book") return `data-book-id="${escapeAttributeValue(entry.item.id)}"`;
   if (entry.kind === "game") return `data-game-id="${escapeAttributeValue(entry.item.id)}"`;
-  if (entry.kind === "character") return `data-anime-character-query="${escapeAttributeValue(entry.item.name || entry.item.title || "")}"`;
+  if (entry.kind === "character") return `data-anime-character-query="${escapeAttributeValue(entry.item.name || entry.item.title || "")}" data-character-id="${escapeAttributeValue(entry.item.id || "")}"`;
   if (entry.kind === "anime") return `data-anime-episode-id="${escapeAttributeValue(episodeHashId(entry.index))}"`;
   return `data-id="${escapeAttributeValue(entry.item.id)}"`;
 };
 const searchResultButton = entry => {
   const attr = searchResultAttributes(entry);
   return `<button class="search-result-item" type="button" ${attr}>
-    <span class="search-result-kind">${escapeHtml(searchResultType(entry))}</span>
     <strong>${escapeHtml(searchResultTitle(entry))}</strong>
+    <span class="search-result-kind">${escapeHtml(searchResultType(entry))}</span>
     <span class="search-result-snippet">${escapeHtml(searchResultSnippet(entry))}</span>
   </button>`;
 };
@@ -344,7 +344,9 @@ const bindSearchResultControls = gridRoot => {
     const characterButton = event.target.closest("[data-anime-character-query]");
     if (characterButton && gridRoot.contains(characterButton)) {
       event.preventDefault();
-      navigateToRoute({ type: "category-anime", season: "all", query: characterButton.dataset.animeCharacterQuery || "" });
+      navigateToRoute(characterButton.dataset.characterId
+        ? { type: "detail", id: characterButton.dataset.characterId }
+        : { type: "category-anime", season: "all", query: characterButton.dataset.animeCharacterQuery || "" });
       return;
     }
     const pageButton = event.target.closest("[data-search-results-page]");
@@ -483,7 +485,9 @@ class SearchPreviewController {
     this.syncToGlobal();
     closeAllSearchPreviews();
     if (button.dataset.animeCharacterQuery !== undefined) {
-      navigateToRoute({ type: "category-anime", season: "all", query: button.dataset.animeCharacterQuery || "" });
+      navigateToRoute(button.dataset.characterId
+        ? { type: "detail", id: button.dataset.characterId }
+        : { type: "category-anime", season: "all", query: button.dataset.animeCharacterQuery || "" });
     } else {
       openCatalogCard(button);
     }

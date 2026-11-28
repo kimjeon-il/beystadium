@@ -224,7 +224,7 @@ test("every mounted and bundled badge matches its part detail title while Bey ti
     const partIds = await modal.locator(".mounted-link").evaluateAll(links => links.map(link => link.dataset.partId));
     for (const id of partIds) {
       const badge = modal.locator(`.mounted-link[data-part-id="${id}"]`);
-      const badgeTitle = await badge.innerText();
+      const badgeTitle = (await badge.innerText()).split(" · ")[0];
       await badge.click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
       await expect(modal.locator(".modal-name")).toHaveText(badgeTitle);

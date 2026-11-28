@@ -10,6 +10,7 @@ import {
   battleTypeDescription,
   battleTypeLabel,
   partClassificationDescriptors,
+  partDetailTypeLabel,
   spinDescription,
   spinLabel,
   structureLabels,
@@ -225,12 +226,15 @@ const beyPartPreviewAttribute = (bey, part) => {
   return source ? ` data-image-preview-src="${escapeAttributeValue(source)}"` : "";
 };
 const beyPartSection = (title, bey, partIds, region, className = "") => {
-  const links = (partIds || []).map(partId => {
-    const part = catalogCoreItemsById.get(partId);
-    if (!part) return "";
+  const parts = (partIds || []).map(id => catalogCoreItemsById.get(id)).filter(Boolean);
+  const names = parts.map(part => partDetailDisplayName(part, region));
+  const links = parts.map((part, index) => {
     const previewAttribute = beyPartPreviewAttribute(bey, part);
-    return `<a class="bey-relation-badge mounted-link" href="#${escapeAttributeValue(part.id)}" data-part-id="${escapeAttributeValue(part.id)}"${previewAttribute}>${escapeHtml(partDetailDisplayName(part, region))}</a>`;
-  }).filter(Boolean).join("");
+    const name = names[index];
+    const type = partDetailTypeLabel(part);
+    const label = type && names.indexOf(name) !== names.lastIndexOf(name) ? `${name} · ${type}` : name;
+    return `<a class="bey-relation-badge mounted-link" href="#${escapeAttributeValue(part.id)}" data-part-id="${escapeAttributeValue(part.id)}"${previewAttribute}>${escapeHtml(label)}</a>`;
+  }).join("");
   if (!links) return "";
   return beyRelationSection(title, links, `mounted-parts ${className}`);
 };

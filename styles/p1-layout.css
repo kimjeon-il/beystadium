@@ -36,14 +36,11 @@
   .overview-hero h1 {
     max-width: 100%;
     font-size: clamp(2.15rem, 4.5vw, 3.7rem);
+    margin: 0 0 18px;
     white-space: normal;
     line-height: 1.12;
-  }
-  .overview-intro {
-    margin: 10px 0 24px;
-    color: var(--ui-muted);
-    font-weight: var(--font-weight-medium);
-    text-align: left;
+    background: none;
+    -webkit-text-fill-color: currentColor;
   }
   .overview-search {
     width: min(100%, 720px);
@@ -60,12 +57,11 @@
   .overview-quick-links > button {
     appearance: none;
     min-width: 0;
-    min-height: 100px;
+    min-height: 72px;
     padding: 16px;
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
+    align-items: center;
+    justify-content: flex-start;
     gap: 12px;
     border: var(--border-subtle);
     border-radius: var(--radius-card);
@@ -83,8 +79,7 @@
     display: grid;
     place-items: center;
     border-radius: var(--radius-control-sm);
-    background: var(--ui-control);
-    color: var(--ui-accent);
+    color: var(--ui-muted);
   }
   .overview-quick-links__icon svg {
     width: 22px;
@@ -113,38 +108,25 @@
   .overview-series-links {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+    border-block: var(--border-subtle);
   }
   .overview-series-link {
-    min-height: 68px;
+    min-height: 48px;
     min-width: 0;
-    padding: 16px 18px;
+    padding: 8px 12px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    border: var(--border-subtle);
-    border-radius: var(--radius-card);
-    background: var(--ui-surface-raised);
     color: var(--ui-text);
     font-size: var(--font-md);
-    font-weight: var(--font-weight-strong);
-    text-decoration: none;
-    white-space: normal;
-    transition: var(--transition-surface);
-  }
-  .overview-series-link::after {
-    content: "↗";
-    flex: 0 0 auto;
-    color: var(--ui-muted);
+    font-weight: var(--font-weight-medium);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--ui-line);
   }
   @media (hover: hover) and (pointer: fine) {
     .overview-quick-links > button:hover,
     .overview-series-link:hover {
-      border-color: color-mix(in srgb, var(--ui-accent) 36%, var(--ui-stroke-subtle));
-      background: color-mix(in srgb, var(--ui-accent) 5%, var(--ui-surface-raised));
-      box-shadow: var(--shadow-hover);
-      transform: none;
+      background: var(--ui-control-hover);
     }
   }
 
@@ -171,25 +153,16 @@
       max-width: none;
     }
     .catalog-panel > .catalog-filter-rail {
-      grid-row: 2 / span 2;
+      grid-row: 2;
       grid-column: 1;
     }
-    .catalog-panel > .catalog-control-bar {
+    .catalog-panel > .catalog-main {
       grid-row: 2;
       grid-column: 2;
-      max-width: none;
-      min-width: 0;
-      padding-top: 0;
-      margin: 0 0 14px;
-    }
-    .catalog-panel > .catalog-combined {
-      grid-row: 3;
-      grid-column: 2;
-      max-width: none;
-      min-width: 0;
     }
     .catalog-panel .catalog-toolbar {
       --catalog-toolbar-columns: minmax(0, 1fr);
+      grid-template-areas: "search";
       width: 100%;
     }
     .catalog-panel .catalog-toolbar > .catalog-series-dropdown {
@@ -204,9 +177,7 @@
       padding: 18px;
       overflow-x: hidden;
       overflow-y: auto;
-      border: var(--border-subtle);
-      border-radius: var(--radius-section);
-      background: var(--ui-surface-raised);
+      border-left: var(--border-subtle);
       scrollbar-width: thin;
       scrollbar-color: var(--ui-line) transparent;
     }
@@ -214,12 +185,6 @@
       margin: 0 0 5px;
       font-size: var(--font-xl);
       font-weight: var(--font-weight-strong);
-    }
-    .catalog-rail-heading p {
-      margin: 0;
-      color: var(--ui-muted);
-      font-size: var(--font-xs);
-      line-height: 1.45;
     }
     .catalog-rail-group {
       min-width: 0;
@@ -243,27 +208,6 @@
       gap: 6px;
       min-width: 0;
     }
-    .catalog-rail-option {
-      min-height: var(--touch-target-min);
-      min-width: 0;
-      padding: 9px 11px;
-      border: var(--border-subtle);
-      border-radius: 9px;
-      background: var(--ui-surface);
-      color: var(--ui-text);
-      font-size: var(--font-sm);
-      line-height: 1.2;
-      text-align: left;
-      white-space: normal;
-      word-break: keep-all;
-      transition: var(--transition-control);
-    }
-    .catalog-rail-option.active,
-    .catalog-rail-option[aria-pressed="true"] {
-      border-color: color-mix(in srgb, var(--ui-accent) 43%, var(--ui-stroke-subtle));
-      background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface-raised));
-      color: var(--ui-accent);
-    }
     .catalog-rail-option[hidden] {
       display: none;
     }
@@ -281,7 +225,90 @@
     }
   }
 
-  /* Cards: consistent image area followed by a two-line title and badge. */
+  .catalog-main {
+    width: 100%;
+    min-width: 0;
+  }
+  .catalog-main .catalog-control-bar {
+    padding-top: 0;
+    margin-bottom: 6px;
+  }
+  .catalog-main .catalog-query-row {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .catalog-main .catalog-query-row .catalog-filter-chips {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .catalog-main .catalog-query-actions {
+    margin-right: 0;
+  }
+  @media (max-width: 39.999rem) {
+    .catalog-main .catalog-query-row:has(.catalog-filter-chips:not(.is-empty)) {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .catalog-main .catalog-query-row:has(.catalog-filter-chips:not(.is-empty)) > .catalog-query-actions {
+      grid-column: 2;
+    }
+  }
+  @media (max-width: 22rem) {
+    .catalog-main .catalog-query-row:has(.catalog-filter-chips:not(.is-empty)) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .catalog-main .catalog-query-row:has(.catalog-filter-chips:not(.is-empty)) > .catalog-query-actions {
+      grid-column: 1;
+    }
+  }
+  .mobile-filter-options button[hidden],
+  .mobile-filter-group[hidden] {
+    display: none;
+  }
+
+  .search-category-nav {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  #globalGrid {
+    gap: 0;
+    border-top: var(--border-subtle);
+  }
+  #globalGrid > .search-result-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title kind" "snippet kind";
+    padding: 12px 4px;
+    border: 0;
+    border-bottom: var(--border-subtle);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  #globalGrid > .search-result-item strong {
+    grid-area: title;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #globalGrid > .search-result-item:focus-visible {
+    outline: var(--ui-focus-outline);
+    outline-offset: -2px;
+  }
+  #globalGrid .search-result-kind {
+    grid-area: kind;
+    align-self: start;
+    padding-inline: 0;
+    color: var(--ui-muted);
+    background: transparent;
+  }
+  #globalGrid .search-result-snippet {
+    grid-area: snippet;
+  }
+
+  /* Keep a consistent photo area across the list. */
   .catalog-panel .catalog-card {
     --catalog-card-min-height: 206px;
     --catalog-card-padding: 12px;
@@ -344,11 +371,50 @@
     white-space: normal;
     text-overflow: ellipsis;
     line-height: 1.25;
+    font-weight: var(--font-weight-strong);
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
   .catalog-panel .catalog-grid {
     align-items: stretch;
+  }
+
+  .catalog-rail-option,
+  .mobile-filter-options .ui-dropdown-item {
+    position: relative;
+    min-height: 1.75rem;
+    min-width: 1.75rem;
+    padding: 2px 9px;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--radius-control-sm);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    font-size: var(--font-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .catalog-rail-option[aria-pressed="true"],
+  .mobile-filter-options .ui-dropdown-item[aria-pressed="true"] {
+    border-color: var(--ui-text);
+    background: var(--ui-text);
+    color: var(--ui-surface);
+    font-weight: var(--font-weight-strong);
+  }
+  .mobile-filter-options .ui-dropdown-item::before {
+    content: none;
+  }
+  @media (pointer: coarse) {
+    .catalog-rail-options,
+    .mobile-filter-options {
+      row-gap: 8px;
+    }
+    .catalog-rail-option::after,
+    .mobile-filter-options .ui-dropdown-item::after {
+      content: "";
+      position: absolute;
+      inset: -4px 0;
+    }
   }
 
   /* Release/episode tables retain factual columns on desktop. */
@@ -397,21 +463,101 @@
   .anime-panel .anime-character-grid {
     --catalog-grid-columns: repeat(3, minmax(0, 1fr));
     --catalog-grid-gap: 14px;
+    grid-auto-rows: auto;
   }
   .anime-panel .anime-character-card {
-    min-height: 242px;
-    padding: 20px;
-    gap: 14px;
-    border-radius: var(--radius-card);
+    min-height: 0;
+    padding: 14px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    border: 0;
+    border-top: var(--border-subtle);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
   .anime-panel .anime-character-card__header {
-    min-height: 54px;
+    min-height: 0;
+    flex-flow: row wrap;
+    align-items: baseline;
+    padding: 0;
+    border: 0;
+  }
+  .anime-character-bey-list:has(.anime-character-bey-chip:first-child + button) {
+    height: var(--anime-character-bey-chip-height);
+  }
+  .anime-character-bey-list.is-empty {
+    height: auto;
+  }
+  .anime-character-bey-popover {
+    pointer-events: auto;
+  }
+  a.anime-character-bey-chip,
+  a.anime-character-bey-popover__chip {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  a.anime-character-bey-chip:focus-visible,
+  a.anime-character-bey-popover__chip:focus-visible {
+    outline: var(--ui-focus-outline);
+    outline-offset: -2px;
     padding-bottom: 13px;
     border-bottom: 1px solid var(--ui-stroke-subtle);
   }
   .anime-panel .anime-character-beys {
     padding-top: 10px;
     border-top: 1px solid var(--ui-stroke-subtle);
+  }
+
+  #detailModal[open][data-compact-detail] {
+    --modal-w: min(620px, calc(var(--modal-vw) - var(--modal-edge-gap)));
+    --modal-h: min(380px, calc(var(--modal-vh) - var(--modal-edge-gap)));
+  }
+  #detailModal[open][data-compact-detail]:has(.modal-inner--episode) {
+    --modal-h: min(240px, calc(var(--modal-vh) - var(--modal-edge-gap)));
+  }
+  #detailModal[open][data-modal-layout="content"] :is(.modal-inner--compact, .modal-inner--product, .modal-inner--bey) .modal-scroll-area {
+    display: block;
+    height: calc(100% - var(--modal-scroll-start) - 28px);
+  }
+  #detailModal[open][data-modal-layout="content"] :is(.modal-inner--compact, .modal-inner--product, .modal-inner--bey) .modal-body-block {
+    margin: 14px 0 0;
+    width: 100%;
+    max-width: min(100%, 720px);
+  }
+  .bey-detail-visual {
+    margin: 14px 0;
+  }
+  .bey-detail-visual img {
+    display: block;
+    width: min(100%, 170px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+  .episode-detail-date {
+    color: var(--ui-muted);
+    margin: 0;
+  }
+  #detailModal[open][data-modal-layout="content"] :is(.modal-inner--product, .modal-inner--episode) .modal-name {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0 0 10px;
+  }
+  #detailModal[open] .modal-inner--product .product-empty-info-slot {
+    display: none;
+  }
+  @media (max-width: 39.999rem) {
+    #detailModal[open][data-compact-detail] .modal-overlay {
+      background: var(--ui-scrim);
+    }
+    #detailModal[open][data-compact-detail][data-modal-layout="content"] .modal-inner {
+      border: var(--border-subtle);
+      border-radius: var(--radius-modal);
+      box-shadow: var(--shadow-floating);
+    }
   }
 
   /* Detail: products already have artwork/information columns.
@@ -493,11 +639,6 @@
       font-size: clamp(2rem, 8vw, 2.8rem);
       text-align: left;
     }
-    .overview-intro {
-      margin: 8px 0 16px;
-      font-size: var(--font-sm);
-      text-align: left;
-    }
     .overview-search {
       --primary-search-height: 54px;
       margin: 0;
@@ -508,7 +649,7 @@
       margin-top: 20px;
     }
     .overview-quick-links > button {
-      min-height: 84px;
+      min-height: 54px;
       padding: 12px;
       display: grid;
       grid-template-columns: 30px minmax(0, 1fr);
@@ -528,7 +669,7 @@
       gap: 8px;
     }
     .overview-series-link {
-      min-height: 62px;
+      min-height: 44px;
       padding: 12px;
       font-size: var(--font-sm);
     }
@@ -537,7 +678,10 @@
       --catalog-card-padding: 11px;
     }
     .catalog-panel .catalog-card-visual {
-      inset: 10px 10px 70px;
+      inset: 10px 10px 88px;
+    }
+    .catalog-panel .catalog-card-title {
+      -webkit-line-clamp: 3;
     }
     .catalog-panel .catalog-card-visual .bey-image {
       max-width: 94%;
@@ -547,75 +691,106 @@
       gap: 5px;
     }
 
-    /* Mobile release: product number at left; name, release and price at right. */
-    .release-table tbody {
-      gap: 8px;
+    .release-page-shell .table-list-section,
+    .anime-episodes-page-shell .table-list-section,
+    .release-page-shell .release-mobile-sort-row {
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .release-table tbody,
+    .anime-episode-table tbody {
+      gap: 0;
+      border-top: var(--border-subtle);
+    }
+    .release-table tbody .release-product-row,
+    .anime-episode-table tbody .anime-episode-row {
+      padding: 10px 4px;
+      grid-template-areas: "leading title";
+      align-items: center;
+      gap: 0 10px;
+      border: 0;
+      border-bottom: var(--border-subtle);
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
     }
     .release-table tbody .release-product-row {
-      min-height: 92px;
-      padding: 13px;
+      min-height: 60px;
       grid-template-columns: 58px minmax(0, 1fr);
-      gap: 6px 10px;
-      align-items: start;
-      border: var(--border-subtle);
-      border-radius: var(--radius-card);
-      background: var(--ui-surface-raised);
     }
-    .release-table tbody .release-product-row td:first-child {
-      padding: 4px 0 0;
-      color: var(--ui-accent);
-      font-weight: var(--font-weight-strong);
-      font-variant-numeric: tabular-nums;
+    .release-table .release-product-row td:first-child,
+    .anime-episode-table .anime-episode-row td:first-child {
+      padding: 0;
+      color: var(--ui-muted);
+      font-size: var(--font-sm);
+      font-weight: var(--font-weight-regular);
+      text-align: left;
+      overflow-wrap: anywhere;
     }
-    .release-table .release-product-cell > .mobile-row-meta {
+    .release-table .release-product-cell > .mobile-row-meta,
+    .anime-episode-table .mobile-row-meta {
+      margin: 0;
       justify-content: flex-start;
       color: var(--ui-muted);
       font-size: var(--font-sm);
+      font-variant-numeric: tabular-nums;
+    }
+    .release-product-cell {
+      row-gap: 3px;
     }
     .release-table .release-product-heading {
       gap: 6px;
     }
-    .release-table .release-product-link {
+    .release-table .release-product-link,
+    .anime-episode-table .anime-episode-title {
+      color: var(--ui-text);
+      font-weight: var(--font-weight-strong);
       line-height: 1.4;
+      overflow-wrap: anywhere;
     }
     .anime-panel .anime-character-grid {
       --catalog-grid-columns: minmax(0, 1fr);
     }
-    .anime-panel .anime-character-card {
-      min-height: 214px;
-      padding: 16px;
-      gap: 12px;
-    }
-    .anime-panel .anime-character-card__header {
-      min-height: 42px;
-    }
-    .anime-episode-table tbody {
-      gap: 8px;
-    }
     .anime-episode-table tbody .anime-episode-row {
-      min-height: 72px;
-      padding: 13px;
-      grid-template-columns: 42px minmax(0, 1fr);
-      gap: 4px 12px;
-      border: var(--border-subtle);
-      border-radius: var(--radius-card);
-      background: var(--ui-surface-raised);
+      min-height: 48px;
+      grid-template-columns: 3em minmax(0, 1fr);
     }
-    .anime-episode-table tbody .anime-episode-row td:first-child {
-      color: var(--ui-accent);
-      font-weight: var(--font-weight-strong);
+    .anime-episode-table .anime-episode-row td:nth-child(2) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .anime-episode-table .mobile-row-meta {
+      grid-area: auto;
+      justify-content: flex-end;
     }
     .media-section-tabs {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       width: 100%;
       margin-bottom: 14px;
+      padding: 0;
+      border: 0;
+      border-bottom: var(--border-subtle);
+      border-radius: 0;
+      background: transparent;
     }
     .media-section-tabs a {
       min-width: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+    }
+    .media-section-tabs a[aria-current="page"] {
+      border-bottom-color: currentColor;
+      background: transparent;
+      color: var(--ui-text);
     }
   }
-  /* The mobile card surface still indicates hover and keyboard focus. */
+  /* Highlight the whole row on hover and keyboard focus. */
   @media (max-width: 39.999rem) and (hover: hover) and (pointer: fine) {
     .release-table tbody .release-product-row:hover,
     .anime-episode-table tbody .anime-episode-row:hover {

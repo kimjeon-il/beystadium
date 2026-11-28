@@ -1,5 +1,6 @@
 import { appState } from "#app/state";
 import {
+  animeDisplayRegion,
   animeEpisodeTitle,
   episodeHashId,
   episodeIndexFromHash,
@@ -8,6 +9,7 @@ import {
 import { animeInfo } from "#app/data-store";
 import { rememberModalContext } from "#app/modal-context";
 import { escapeHtml } from "#app/markup-core";
+import { animeAirDateLabel } from "#app/release-core";
 import { appServices } from "#app/services";
 
 const rememberAnimeModalContext = () => rememberModalContext("category-anime-episodes", "anime-episode", {
@@ -30,13 +32,13 @@ function openAnimeEpisodeDetail(indexOrId, options = {}) {
   const backButton = options.fromAnimeList
     ? appServices.modalBackButtonMarkup({ label: "방영목록으로 돌아가기", animeEpisodes: true })
     : "";
-  const content = appServices.setModalContent(`<div class="modal-inner modal-inner--rare-bey-get-list">
+  const airDate = animeAirDateLabel(episode.airDates?.[animeDisplayRegion] || "");
+  const content = appServices.setModalContent(`<div class="modal-inner modal-inner--content modal-inner--compact modal-inner--episode">
     ${backButton}
-    <div class="modal-art product-modal-art"></div>
     <div class="modal-info product-modal-info">
       <div class="modal-scroll-area">
         <h3 class="modal-name product-modal-name">${escapeHtml(animeEpisodeTitle(episode))}</h3>
-        <div class="product-empty-info-slot" aria-hidden="true"></div>
+        ${airDate ? `<p class="episode-detail-date">${escapeHtml(airDate)} 방영</p>` : ""}
       </div>
     </div>
   </div>`);

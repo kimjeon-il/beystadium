@@ -1,4 +1,4 @@
-import { characterBeyNames, characterForSeason } from "#app/character-usage";
+import { characterBeyNames, characterForSeason, characterUsageGroups } from "#app/character-usage";
 import { appState } from "#app/state";
 import {
   animeCharacterAllSeason,
@@ -197,28 +197,31 @@ const scheduleAnimeCharacterPopoverPosition = () => {
 function openAnimeCharacterBeyPopover(button) {
   const list = button.closest("[data-anime-character-bey-list]");
   if (!list) return;
-  let beys = [];
-  try {
-    beys = JSON.parse(list.dataset.animeCharacterBeys || "[]");
-  } catch {
-    beys = [];
-  }
-  if (!Array.isArray(beys) || !beys.length) return;
+  const chips = [...list.querySelectorAll("[data-anime-character-bey-chip]")];
+  if (!chips.length) return;
   const name = list.dataset.animeCharacterName || "등장인물";
   closeAnimeCharacterBeyPopover();
   animeCharacterBeyPopover = document.createElement("div");
   animeCharacterBeyPopover.id = ANIME_CHARACTER_BEY_POPOVER_ID;
   animeCharacterBeyPopover.className = "anime-character-bey-popover";
-  animeCharacterBeyPopover.setAttribute("role", "tooltip");
-  animeCharacterBeyPopover.innerHTML = `<strong>${escapeHtml(name)}의 사용 베이</strong>
-    <div class="anime-character-bey-popover__list">${beys.map(bey =>
-    `<span class="anime-character-bey-popover__chip">${escapeHtml(bey)}</span>`).join("")}</div>`;
+  animeCharacterBeyPopover.setAttribute("role", "group");
+  animeCharacterBeyPopover.setAttribute("aria-label", `${name}의 사용 베이`);
+  animeCharacterBeyPopover.innerHTML = `<strong>${escapeHtml(name)}의 사용 베이</strong><div class="anime-character-bey-popover__list"></div>`;
+  const popoverList = animeCharacterBeyPopover.lastElementChild;
+  for (const chip of chips) {
+    const copy = chip.cloneNode(true);
+    copy.hidden = false;
+    copy.removeAttribute("data-anime-character-bey-chip");
+    copy.className = "anime-character-bey-popover__chip";
+    popoverList.append(copy);
+  }
   document.body.appendChild(animeCharacterBeyPopover);
   activeAnimeCharacterBeyButton = button;
   button.setAttribute("aria-expanded", "true");
   button.setAttribute("aria-controls", ANIME_CHARACTER_BEY_POPOVER_ID);
   button.setAttribute("aria-describedby", ANIME_CHARACTER_BEY_POPOVER_ID);
   positionAnimeCharacterBeyPopover();
+  popoverList.querySelector("a")?.focus({ preventScroll: true });
 }
 
 function fitAnimeCharacterBeyList(list) {
@@ -282,15 +285,19 @@ function initializeAnimeCharacterCards() {
     openAnimeCharacterBeyPopover(button);
   });
   document.addEventListener("pointerdown", event => {
-    if (!activeAnimeCharacterBeyButton || activeAnimeCharacterBeyButton.contains(event.target)) return;
+    if (!activeAnimeCharacterBeyButton || activeAnimeCharacterBeyButton.contains(event.target) || animeCharacterBeyPopover?.contains(event.target)) return;
     closeAnimeCharacterBeyPopover();
   });
   document.addEventListener("focusin", event => {
-    if (!activeAnimeCharacterBeyButton || event.target === activeAnimeCharacterBeyButton) return;
+    if (!activeAnimeCharacterBeyButton || event.target === activeAnimeCharacterBeyButton || animeCharacterBeyPopover?.contains(event.target)) return;
     closeAnimeCharacterBeyPopover();
   });
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && animeCharacterBeyPopover) closeAnimeCharacterBeyPopover();
+    if (event.key === "Escape" && animeCharacterBeyPopover) {
+      const button = activeAnimeCharacterBeyButton;
+      closeAnimeCharacterBeyPopover();
+      button?.focus();
+    }
   });
   window.addEventListener("hashchange", closeAnimeCharacterBeyPopover);
   window.addEventListener("resize", scheduleAnimeCharacterBeyLayout, { passive: true });
@@ -309,14 +316,26 @@ const animeCharacterCardMarkup = character => {
   const role = String(character?.role || "").trim();
   const description = String(character?.desc || "").trim();
   const beys = characterBeyNames(character);
-  const beyChips = beys.map(bey =>
-    `<span class="anime-character-bey-chip" data-anime-character-bey-chip>${escapeHtml(bey)}</span>`).join("");
+  const linkedBeys = new Map();
+  for (const id of new Set(characterUsageGroups(character).flatMap(group => group.beyIds || []))) {
+    const name = animeInfo.beyNamesById[id];
+    if (!name) continue;
+    const [label] = characterBeyNames({ beys: [name] });
+    if (label) linkedBeys.set(label, linkedBeys.has(label) ? null : id);
+  }
+  const beyChips = beys.map(bey => {
+    const id = linkedBeys.get(bey);
+    const label = escapeHtml(bey);
+    const attrs = 'class="anime-character-bey-chip" data-anime-character-bey-chip';
+    return id
+      ? `<a ${attrs} href="#${escapeAttributeValue(id)}">${label}</a>`
+      : `<span ${attrs}>${label}</span>`;
+  }).join("");
   return `<article class="category-card anime-character-card" data-anime-character-card="${escapeAttributeValue(name)}">
     <header class="anime-character-card__header">
       <h3>${escapeHtml(name)}</h3>
       ${role ? `<span class="anime-character-role">${escapeHtml(role)}</span>` : ""}
     </header>
-    ${description ? `<p class="anime-character-summary">${escapeHtml(description)}</p>` : ""}
     <div class="anime-character-beys">
       <span class="anime-character-beys__label">사용 베이</span>
       <div class="anime-character-bey-list${beys.length ? "" : " is-empty"}"
@@ -330,6 +349,7 @@ const animeCharacterCardMarkup = character => {
           hidden></button>
       </div>
     </div>
+    ${description ? `<p class="anime-character-summary">${escapeHtml(description)}</p>` : ""}
   </article>`;
 };
 const animeCharacterSearchFields = character => [

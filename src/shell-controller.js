@@ -195,24 +195,43 @@ const syncMobileFilterSheet = () => {
     buttons.forEach(button => setMobileFilterButtonActive(button, button === target));
   });
 };
+const filterSheetMediaQuery = window.matchMedia("(max-width: 63.999rem)");
+const syncFilterSheetSystems = () => {
+  const series = mobileCatalogFilters?.querySelector("[data-mobile-filter-series].active")?.dataset.mobileFilterSeries;
+  const buttons = mobileFilterGroupButtons("system");
+  for (const button of buttons) {
+    const systemSeries = button.dataset.filterSystemSeries;
+    button.hidden = Boolean(systemSeries && series !== "all" && series !== systemSeries);
+  }
+  const group = buttons[0]?.closest("fieldset");
+  if (group) group.hidden = buttons.slice(1).every(button => button.hidden);
+  if (buttons.some(button => button.hidden && button.classList.contains("active"))) {
+    selectMobileFilterValue("system", "data-mobile-filter-query", "");
+  }
+};
 const setMobileFilterSheetOpen = open => {
   if (!mobileCatalogFilters) return;
-  const nextOpen = Boolean(open && compactMobileMediaQuery.matches);
+  const nextOpen = Boolean(open && filterSheetMediaQuery.matches);
   mobileCatalogFilters.hidden = !nextOpen;
   document.body.classList.toggle("mobile-filters-open", nextOpen);
   if (nextOpen) {
     mobileFilterTrigger = document.activeElement;
     syncMobileFilterSheet();
+    syncFilterSheetSystems();
     requestAnimationFrame(() => mobileCatalogFilters.querySelector(".mobile-filter-sheet__close")?.focus());
   } else if (mobileFilterTrigger?.isConnected) {
     mobileFilterTrigger.focus();
     mobileFilterTrigger = null;
   }
 };
+filterSheetMediaQuery.addEventListener("change", event => {
+  if (!event.matches && mobileCatalogFilters && !mobileCatalogFilters.hidden) setMobileFilterSheetOpen(false);
+});
 const resetMobileFilterSheet = () => {
   selectMobileFilterValue("series", "data-mobile-filter-series", "all");
   selectMobileFilterValue("scope", "data-mobile-filter-scope", "all");
   ["system", "type", "spin"].forEach(group => selectMobileFilterValue(group, "data-mobile-filter-query", ""));
+  syncFilterSheetSystems();
 };
 const applyMobileFilterSheet = () => {
   const series = mobileCatalogFilters?.querySelector("[data-mobile-filter-series].active")?.dataset.mobileFilterSeries || "all";
@@ -419,6 +438,7 @@ mobileCatalogFilters?.addEventListener("click", event => {
   if (option && mobileCatalogFilters.contains(option)) {
     event.preventDefault();
     selectMobileFilterButton(option);
+    if (option.hasAttribute("data-mobile-filter-series")) syncFilterSheetSystems();
   }
 });
 menuButton?.addEventListener("click", event => {

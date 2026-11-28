@@ -62,14 +62,14 @@ const catalogCardActionMarkup = item => {
 };
 const catalogCardTitle = (label, title, className = "", code = "") => {
   const titleClass = ["card-name", className].filter(Boolean).join(" ");
-  const badge = `<span class="catalog-card-badge">${label}</span>`;
+  const badge = label === "베이" ? "" : `<span class="catalog-card-badge">${label}</span>`;
   const identifiers = code
     ? `<span class="catalog-card-identifiers">${badge}<span class="catalog-card-code">${escapeHtml(code)}</span></span>`
     : badge;
   return `
     <h3 class="${titleClass}">
-      ${identifiers}
       <span class="catalog-card-title">${title}</span>
+      ${identifiers}
     </h3>`;
 };
 const namedPartTypes = new Set(["face", "stoneface", "wheel", "clearwheel", "4dclearwheel", "lightwheel", "metalwheel", "4dmetalwheel", "chromewheel", "crystalwheel"]);

@@ -6,9 +6,47 @@ test("P1 home shows task shortcuts and series links that open the requested cata
   await expect(page.locator(".overview-quick-links > button").first()).toBeVisible();
   const links = page.locator(".overview-series-link");
   await expect(links).toHaveCount(4);
+  await page.getByRole("link", { name: "탑블레이드 국내 발매" }).click();
+  await expect(page.locator(".release-product-row")).toHaveCount(68);
+  await expect(page.locator(".release-product-row").first()).toHaveAttribute("data-release-region", "kr");
+  await page.goto("/");
   await links.last().click();
   await expect(page).toHaveURL(/#toy-catalog\?scope=bey&series=x/);
   await expect(page.locator("#catalogSeriesFilter")).toHaveAttribute("data-scope", "x");
+});
+
+test("P1 tablet filter hides incompatible lines and applies removable filters", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Test the tablet toolbar with a resized viewport.");
+  await page.setViewportSize({ width: 768, height: 850 });
+  await page.goto("/#toy-catalog?scope=bey&series=x");
+  await page.locator("#mobileCatalogFilterOpen").click();
+  const sheet = page.getByRole("dialog", { name: "완구 도감 필터" });
+  await expect(sheet.getByRole("button", { name: "4D", exact: true })).toBeHidden();
+  await expect(sheet.getByRole("button", { name: "베이직라인", exact: true })).toBeVisible();
+  await sheet.getByRole("button", { name: "공격형", exact: true }).click();
+  await sheet.getByRole("button", { name: "필터 적용" }).click();
+  await expect(page.locator("#catalogCount")).toHaveText("67");
+  await page.getByRole("button", { name: "검색어 “공격형” 제거" }).click();
+  await expect(page.locator("#catalogSearchInput")).toHaveValue("");
+  await page.locator('[data-query-chip-key="catalog-series"]').click();
+  await expect(page.locator("#catalogSeriesFilter")).toHaveAttribute("data-scope", "all");
+});
+
+test("P1 search exposes every scope and opens an exact character or Bey", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 750 });
+  await page.goto(`/#search?q=${encodeURIComponent("강타")}&scope=character`);
+  const scopes = page.locator("#searchResultsSearchScope");
+  await expect(scopes.getByRole("button", { name: "만화·도서" })).toBeInViewport();
+  await expect(scopes.getByRole("button", { name: "방영" })).toBeInViewport();
+  await page.locator('#globalGrid [data-character-id="CHARACTER-METAL-FIGHT-KANG-TA"]').click();
+  await expect(page.getByRole("dialog", { name: "강타" })).toBeVisible();
+  await page.locator("#modalClose").click();
+  await expect(page.locator("#searchResultsSearchInput")).toHaveValue("강타");
+  await page.goto(`/#anime-character?season=metal-fight&q=${encodeURIComponent("강타")}`);
+  const bey = page.getByRole("link", { name: "스톰 페가시스", exact: true });
+  await bey.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog", { name: "스톰 페가시스 105RF" })).toBeVisible();
 });
 
 test("P1 desktop catalog sidebar updates the existing route and query without changing the engine", async ({ page }, testInfo) => {
@@ -117,7 +155,7 @@ test("P1 media pages share links while preserving the existing content types", a
   await expect(page.locator(".anime-character-card").first()).toBeVisible();
 });
 
-test("P1 mobile release and episode rows use independent readable information cards", async ({ page }, testInfo) => {
+test("P1 mobile release and episode rows use compact rows with a single separator", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "Mobile list presentation.");
   for (const [route, selector] of [
     ["/#toy-release", ".release-product-row"],
@@ -126,26 +164,30 @@ test("P1 mobile release and episode rows use independent readable information ca
     await page.goto(route);
     const row = page.locator(selector).first();
     await expect(row).toBeVisible();
-    const geometry = await row.evaluate(el => {
-      const cs = getComputedStyle(el), rect = el.getBoundingClientRect();
-      return { background: cs.backgroundColor, borderWidth: cs.borderTopWidth, width: rect.width };
-    });
-    expect(geometry.background).not.toBe("rgba(0, 0, 0, 0)");
-    expect(geometry.borderWidth).not.toBe("0px");
-    expect(geometry.width).toBeLessThanOrEqual(393);
+    const section = page.locator(".table-list-section").filter({ has: page.locator(selector) });
+    await expect(section).toHaveCSS("border-top-width", "0px");
+    await expect(section).toHaveCSS("box-shadow", "none");
+    await expect(row).toHaveCSS("border-top-width", "0px");
+    await expect(row).toHaveCSS("border-bottom-width", "1px");
+    await expect(row).toHaveCSS("border-radius", "0px");
+    const height = (await row.boundingBox()).height;
+    expect(height).toBeGreaterThanOrEqual(44);
+    expect(height).toBeLessThanOrEqual(selector === ".release-product-row" ? 68 : 52);
   }
 });
 
-test("P1 content-only detail uses two columns on desktop but one scrollable column on mobile", async ({ page }, testInfo) => {
+test("P1 Bey detail shows available art before related parts on both viewport sizes", async ({ page }, testInfo) => {
   if (testInfo.project.name === "desktop") await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/#BEY-METAL-FIGHT-BB-28-STORM-PEGASIS-105RF");
+  await page.goto("/#BEY-X-BX-04-KNIGHT-SHIELD-3-80N");
   const modal = page.locator("#detailModal");
   await expect(modal).toBeVisible();
   const scroll = modal.locator(".modal-inner--content .modal-scroll-area");
   await expect(scroll).toBeVisible();
-  const columns = await scroll.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
-  if (testInfo.project.name === "desktop") expect(columns).toBe(2);
-  else expect(columns).toBeLessThanOrEqual(1);
+  const image = scroll.locator(".bey-detail-visual img");
+  await expect(image).toBeVisible();
+  await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  const parts = scroll.locator(".mounted-parts").first();
+  expect((await image.boundingBox()).y).toBeLessThan((await parts.boundingBox()).y);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 

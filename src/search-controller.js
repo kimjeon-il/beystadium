@@ -21,10 +21,7 @@ import {
   mobileDrawerSearchScope,
   overviewSearch,
   overviewSearchScope,
-  searchResultsSearch,
-  searchResultsSearchScope,
-  searchResultsSearchScopeValue,
-  setSearchResultsSearchScope
+  searchResultsSearch
 } from "#app/ui-elements";
 
 let initialized = false;
@@ -33,8 +30,6 @@ let searchRenderTimer = 0;
 let searchRenderFrame = 0;
 let focusResultsSearchOnOpen = false;
 
-// Presentation-only shortcuts: all search scopes still use the existing dropdown,
-// shared search state, index and hash route.
 const searchCategoryNav = document.querySelector(".search-category-nav");
 const searchCategoryOptions = [
   ["all", "전체"], ["bey", "베이"], ["parts", "부품"], ["tools", "장비"],
@@ -89,17 +84,6 @@ const scheduleGlobalSearchResultsRefresh = () => {
     });
   }, SEARCH_RENDER_DELAY);
 };
-const ensureSearchResultsScopeOptions = () => {
-  const menu = searchResultsSearchScope?.querySelector(".catalog-dropdown-menu");
-  if (!menu || menu.children.length) return;
-  globalSearchScope?.querySelectorAll("[data-global-search-scope]").forEach(source => {
-    const option = source.cloneNode(true);
-    option.removeAttribute("data-global-search-scope");
-    option.setAttribute("data-search-results-search-scope", source.dataset.globalSearchScope || "all");
-    menu.append(option);
-  });
-  setSearchResultsSearchScope(searchResultsSearchScopeValue());
-};
 const openSearchResults = ({ replace = false, updateHash = true, focusSearch = false } = {}) => {
   if (focusSearch) focusResultsSearchOnOpen = true;
   if (updateHash && !appState.routing.applying) {
@@ -146,7 +130,6 @@ const bindGlobalSearchInput = (input, container, { preview = true } = {}) => {
 const initializeSearchFeature = () => {
   if (initialized) return;
   initialized = true;
-  ensureSearchResultsScopeOptions();
   prepareSearchCategoryTabs();
   searchCategoryNav?.addEventListener("click", event => {
     const button = event.target.closest("[data-search-results-scope-tab]");
@@ -164,7 +147,6 @@ const initializeSearchFeature = () => {
   bindSearchScopeControl(globalSearchScope, "data-global-search-scope", globalSearch);
   bindSearchScopeControl(overviewSearchScope, "data-overview-search-scope", overviewSearch);
   bindSearchScopeControl(mobileDrawerSearchScope, "data-mobile-drawer-search-scope", mobileDrawerSearch);
-  bindSearchScopeControl(searchResultsSearchScope, "data-search-results-search-scope", searchResultsSearch, { preview: false });
   [globalSearch, overviewSearch, mobileDrawerSearch].forEach(input => {
     if (input?.matches(":focus") && input.value.trim()) refreshSearchPreview(input, { resetActive: true });
   });

@@ -6,9 +6,9 @@ const rareBeyGetItems = [];
 const toolsItems = [];
 const bookItems = [];
 const gameItems = [];
-const animeInfo = { title: "", overview: [], characters: [], episodes: [] };
+const animeInfo = { title: "", overview: [], characters: [], episodes: [], beyNamesById: {} };
 const searchIndexItems = [];
-const DATA_CACHE_VERSION = "20261103-topblade-kr-products";
+const DATA_CACHE_VERSION = "20261129-character-links";
 const X_ASSET_CACHE_VERSION = "20260827-burst-b36-official-front";
 
 const versionAssetUrl = source => {
@@ -264,6 +264,7 @@ const BeystadiumDataStore = (() => {
           animeInfo.overview = Array.isArray(payload.overview) ? payload.overview : [];
           animeInfo.characters = Array.isArray(payload.characters) ? payload.characters : [];
           animeInfo.episodes = Array.isArray(payload.episodes) ? payload.episodes : [];
+          animeInfo.beyNamesById = payload.beyNamesById || {};
           loadedChunks.add(key);
           window.dispatchEvent(new CustomEvent("beystadium:data-loaded", { detail: { kind: "anime", key } }));
         } else {

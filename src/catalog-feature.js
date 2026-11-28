@@ -10,7 +10,7 @@ import { renderCatalogItems, scrollCatalogGridIntoView } from "#app/catalog-view
 import { navigateToRoute } from "#app/navigation";
 import { defaultCatalogSort, normalizeCatalogRouteSort, normalizeRoute } from "#app/route-parser";
 import {
-  normalizeCatalogSeries
+  normalizeCatalogSeries, releaseSeriesLabels
 } from "#app/release-core";
 import { sortDropdownMarkup } from "#app/table-list-view";
 import {
@@ -39,7 +39,7 @@ import {
   setSearchInputValue
 } from "#app/ui-elements";
 import { queryChipMarkup } from "#app/ui-markup";
-import { initializeP1CatalogSidebar } from "./p1-catalog-sidebar.js?v=20261128-catalog";
+import { initializeP1CatalogSidebar } from "./p1-catalog-sidebar.js?v=20261129-interface";
 
 const SEARCH_RENDER_DELAY = 100;
 let initialized = false;
@@ -131,7 +131,10 @@ const catalogSortDropdownMarkup = () => sortDropdownMarkup({
 const renderCatalogFilterChips = () => {
   const root = document.querySelector('[data-catalog-filter-chips="catalog"]');
   if (root) {
-    const markup = queryChipMarkup(catalogQueryChips(catalogSearchQuery()));
+    const series = appState.catalog.series;
+    const chips = catalogQueryChips(catalogSearchQuery());
+    if (releaseSeriesLabels[series]) chips.unshift({ key: "catalog-series", label: releaseSeriesLabels[series] });
+    const markup = queryChipMarkup(chips);
     root.innerHTML = markup;
     root.hidden = !markup;
     root.classList.toggle("is-empty", !markup);
@@ -193,6 +196,13 @@ const initializeCatalogFeature = () => {
   queryChips?.addEventListener("click", event => {
     const chip = event.target.closest("[data-query-chip-key]");
     if (!chip) return;
+    if (chip.dataset.queryChipKey === "catalog-series") {
+      navigateToRoute(catalogRouteFromState({ series: "all", page: 1 }), {
+        replace: true, preserveSearch: true, preserveScroll: true
+      });
+      catalogSearch?.focus();
+      return;
+    }
     setSearchInputValue(catalogSearch, removeCatalogQueryChip(catalogSearchQuery(), chip.dataset.queryChipKey));
     appState.catalog.page = 1;
     refreshCatalogState();

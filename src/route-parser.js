@@ -106,7 +106,22 @@ const routeCodecs = {
   "category-release": {
     hashId: "toy-release",
     normalize: route => ({ type: "category-release", options: { ...(route.options || {}) } }),
-    serialize: () => "#toy-release"
+    parse: params => ({
+      options: {
+        ...(params.size ? { fromLink: true } : {}),
+        ...(releaseRegions.has(params.get("region")) ? { region: params.get("region") } : {}),
+        ...(releaseSeries.has(params.get("series")) ? { series: params.get("series") } : {}),
+        ...(params.has("q") ? { releaseQuery: params.get("q") } : {})
+      }
+    }),
+    serialize: ({ options }) => {
+      if (!options.fromLink) return "#toy-release";
+      const params = new URLSearchParams();
+      if (releaseRegions.has(options.region)) params.set("region", options.region);
+      if (releaseSeries.has(options.series)) params.set("series", options.series);
+      if (typeof options.releaseQuery === "string") params.set("q", options.releaseQuery);
+      return params.size ? `#toy-release?${params}` : "#toy-release";
+    }
   },
   "category-anime": {
     hashId: "anime-character",

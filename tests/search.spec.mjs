@@ -15,8 +15,7 @@ test("empty global search shows an idle prompt instead of result items", async (
     await expect(page.locator("#globalGrid .search-result-item, #globalGrid [data-search-results-page]")).toHaveCount(0);
   }
 
-  await page.locator("#searchResultsSearchScope > summary").click();
-  await page.locator('[data-search-results-search-scope="product"]').click();
+  await page.locator('[data-search-results-scope-tab="product"]').click();
   await expect(page.locator("#searchResultsSearchScope")).toHaveAttribute("data-scope", "product");
   await expect(page.locator("#globalGrid [data-search-idle]")).toHaveText("검색어를 입력해주세요.");
 

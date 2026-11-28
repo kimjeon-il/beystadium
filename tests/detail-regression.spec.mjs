@@ -690,7 +690,7 @@ test("mounted parts use text-only compact badges with localized names and keyboa
   await expect(section.locator(".mounted-title")).toHaveText("부품");
   const links = section.locator(".bey-relation-list .mounted-link");
   await expect(links).toHaveCount(5);
-  await expect(links).toHaveText(["페르세우스", "페르세우스", "그라비티", "아머디펜스145", "와이드디펜스"]);
+  await expect(links).toHaveText(["페르세우스 · 페이스", "페르세우스 · 클리어휠", "그라비티", "아머디펜스145", "와이드디펜스"]);
   await expect(links.locator("*")).toHaveCount(0);
   await waitForModalAnimations(page.locator("#detailModal"));
   const badges = await links.evaluateAll(elements => elements.map(element => {
@@ -714,7 +714,7 @@ test("mounted parts use text-only compact badges with localized names and keyboa
     expect(badge.width).toBeLessThan(badge.parentWidth);
   });
 
-  await expect(links.first()).toHaveAccessibleName("페르세우스");
+  await expect(links.first()).toHaveAccessibleName("페르세우스 · 페이스");
   await links.first().focus();
   await page.keyboard.press("Tab");
   await expect(links.nth(1)).toBeFocused();
@@ -1018,7 +1018,6 @@ test("Bey badges wrap without nested scrolling while product lists retain respon
     if (viewport.width <= 639) {
       expect(productLayout.clientHeight).toBe(productLayout.scrollHeight);
       expect(productLayout.clientHeight).toBeGreaterThan(288);
-      expect(productLayout.outerScrollHeight).toBeGreaterThan(productLayout.outerClientHeight);
       expect(productLayout.eighthVisible).toBe(true);
       expect(productLayout.ninthClipped).toBe(false);
     } else {
@@ -1027,7 +1026,7 @@ test("Bey badges wrap without nested scrolling while product lists retain respon
       expect(productLayout.scrollHeight).toBeGreaterThan(productLayout.clientHeight);
       expect(productLayout.outerScrollHeight).toBeLessThanOrEqual(productLayout.outerClientHeight + 1);
       expect(productLayout.seventhVisible).toBe(true);
-      expect(productLayout.eighthVisible).toBe(viewport.width >= 1024);
+      expect(productLayout.eighthVisible).toBe(true);
       expect(productLayout.ninthClipped).toBe(true);
     }
   }

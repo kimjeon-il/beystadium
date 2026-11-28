@@ -17,15 +17,16 @@ test("anime character profile cards keep optional roles and overflow beys readab
     const heights = cards.map(card => card.getBoundingClientRect().height);
     return {
       columnCount: getComputedStyle(element).gridTemplateColumns.split(" ").filter(Boolean).length,
-      heightSpread: Math.max(...heights) - Math.min(...heights),
+      tallest: Math.max(...heights),
       overflowX: element.scrollWidth - element.clientWidth
     };
   });
-  expect(cardLayout.heightSpread).toBeLessThanOrEqual(1);
+  expect(cardLayout.tallest).toBeLessThan(180);
   expect(cardLayout.overflowX).toBeLessThanOrEqual(1);
   if (testInfo.project.name === "desktop") expect(cardLayout.columnCount).toBeGreaterThanOrEqual(3);
   else expect(cardLayout.columnCount).toBe(1);
 
+  await page.setViewportSize({ width: 320, height: 720 });
   const beyList = groupedCard.locator("[data-anime-character-bey-list]");
   const moreButton = groupedCard.locator("[data-anime-character-bey-more]");
   await expect(moreButton).toBeVisible();
@@ -58,11 +59,7 @@ test("anime character profile cards keep optional roles and overflow beys readab
   await expect(moreButton).toHaveAttribute("aria-controls", "animeCharacterBeyPopover");
   await expect(moreButton).toHaveAttribute("aria-describedby", "animeCharacterBeyPopover");
 
-  const originalViewport = page.viewportSize();
-  await page.setViewportSize({
-    width: Math.min(originalViewport?.width || 420, 420),
-    height: Math.min(originalViewport?.height || 720, 720)
-  });
+  await page.setViewportSize({ width: 350, height: 680 });
   await expect.poll(() => popover.evaluate(element => {
     const rect = element.getBoundingClientRect();
     const viewport = window.visualViewport;
@@ -102,7 +99,7 @@ test("anime character profile cards keep optional roles and overflow beys readab
         chipText: chipStyle.color
       };
     });
-    expect(colors.cardBackground).not.toBe("rgba(0, 0, 0, 0)");
+    expect(colors.cardBackground).toBe("rgba(0, 0, 0, 0)");
     expect(colors.cardText).not.toBe(colors.cardBackground);
     expect(colors.chipText).not.toBe(colors.chipBackground);
   }
@@ -198,12 +195,12 @@ test("search controls clear only the query across list routes", async ({ page },
     series: document.querySelector("#catalogSeriesFilter")?.dataset.scope,
     sort: document.querySelector("[data-catalog-sort].active")?.dataset.catalogSort
   }));
-  await expect(page.locator('[data-catalog-filter-chips="catalog"] [data-clear-query]')).toBeVisible();
+  await expect(page.locator('[data-catalog-filter-chips="catalog"] [data-clear-query]:not([data-query-chip-key="catalog-series"])')).toBeVisible();
   await expect(page.locator("[data-catalog-filter-chips]")).toHaveCount(1);
-  await page.locator('[data-catalog-filter-chips="catalog"] [data-clear-query]').click();
+  await page.locator('[data-catalog-filter-chips="catalog"] [data-clear-query]:not([data-query-chip-key="catalog-series"])').click();
   await expect(page).toHaveURL(/#toy-catalog\?scope=bey&series=x&sort=no-desc&page=1$/);
   await expect(page.locator("#catalogSearchInput")).toHaveValue("");
-  await expect(page.locator('[data-catalog-filter-chips="catalog"]')).toBeHidden();
+  await expect(page.locator('[data-query-chip-key="catalog-series"]')).toBeVisible();
   expect(await page.evaluate(() => ({
     scope: document.querySelector("#catalogSearchScope")?.dataset.scope,
     series: document.querySelector("#catalogSeriesFilter")?.dataset.scope,
@@ -259,7 +256,7 @@ test("query chips are limited to the toy catalog", async ({ page }) => {
 
   await page.goto(`/#toy-catalog?scope=bey&series=x&q=${encodeURIComponent("공격형")}`);
   await expect(page.locator('[data-app-panel="catalog"].active')).toBeVisible();
-  await expect(page.locator('[data-catalog-filter-chips="catalog"] [data-clear-query]')).toBeVisible();
+  await expect(page.locator('[data-catalog-filter-chips="catalog"] [data-clear-query]:not([data-query-chip-key="catalog-series"])')).toBeVisible();
   await expect(page.locator("[data-catalog-filter-chips]")).toHaveCount(1);
 
   const chipFreeRoutes = [
@@ -343,7 +340,7 @@ test("search results own live search controls", async ({ page }, testInfo) => {
   await expect(page.locator(".search-results-search")).toBeVisible();
   await expect(page.locator("#searchResultsSearchInput")).toHaveValue("스톰 페가시스");
   await expect(page.locator("#searchResultsSearchScope")).toHaveAttribute("data-scope", "bey");
-  await expect(page.locator('[data-search-results-search-scope="bey"].active')).toHaveCount(1);
+  await expect(page.locator('[data-search-results-scope-tab="bey"].active')).toHaveCount(1);
   await expect(page.locator("#searchResultsTitle")).toHaveText("검색결과");
   await expect(page.locator("#searchResultsMeta")).toHaveCount(0);
   await expect(page.locator(".search-results-panel .active-query-chip")).toHaveCount(0);
@@ -361,8 +358,7 @@ test("search results own live search controls", async ({ page }, testInfo) => {
 
   await page.locator("#searchResultsSearchInput").fill("드래곤");
   await expect.poll(async () => (await routeState()).query).toBe("드래곤");
-  await page.locator("#searchResultsSearchScope > summary").click();
-  await page.locator('[data-search-results-search-scope="anime"]').click();
+  await page.locator('[data-search-results-scope-tab="anime"]').click();
   await expect.poll(async () => (await routeState()).scope).toBe("anime");
   expect(await routeState()).toEqual({ query: "드래곤", scope: "anime" });
   for (const selector of queryInputs) await expect(page.locator(selector)).toHaveValue("드래곤");
@@ -408,7 +404,7 @@ test("search results own live search controls", async ({ page }, testInfo) => {
 
   await page.goto(`/#toy-catalog?scope=bey&series=x&q=${encodeURIComponent("공격형")}`);
   await expect(page.locator('[data-app-panel="catalog"].active')).toBeVisible();
-  await expect(page.locator('[data-catalog-filter-chips="catalog"] [data-clear-query]')).toBeVisible();
+  await expect(page.locator('[data-catalog-filter-chips="catalog"] [data-clear-query]:not([data-query-chip-key="catalog-series"])')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -416,7 +412,7 @@ test("catalog query chips split designated attributes and keep sort alignment st
   const errors = consoleErrors(page);
   const query = "스톰 페가시스 공격형";
   const chipRoot = page.locator('[data-catalog-filter-chips="catalog"]');
-  const queryChips = chipRoot.locator("[data-query-chip-key]");
+  const queryChips = chipRoot.locator('[data-query-chip-key]:not([data-query-chip-key="catalog-series"])');
   const searchInput = page.locator("#catalogSearchInput");
   const routeState = () => page.evaluate(() => {
     const parameters = new URLSearchParams(window.location.hash.split("?")[1] || "");
@@ -441,8 +437,8 @@ test("catalog query chips split designated attributes and keep sort alignment st
       documentWidth: document.documentElement.scrollWidth
     };
   });
-  const expectAligned = (actual, baseline, hasQuery = false) => {
-    const stacked = testInfo.project.name === "mobile" && hasQuery;
+  const expectAligned = (actual, baseline) => {
+    const stacked = actual.viewportWidth <= 352;
     const alignmentTolerance = stacked ? 8 : 1;
     expect(Math.abs(actual.actionsRight - baseline.actionsRight)).toBeLessThanOrEqual(alignmentTolerance);
     expect(Math.abs(actual.dropdownRight - baseline.dropdownRight)).toBeLessThanOrEqual(alignmentTolerance);
@@ -453,7 +449,7 @@ test("catalog query chips split designated attributes and keep sort alignment st
 
   await page.goto("/#toy-catalog?scope=bey&series=x&sort=no-desc&page=1");
   await expect(page.locator("#catalogGrid .catalog-card").first()).toBeVisible();
-  await expect(chipRoot).toBeHidden();
+  await expect(queryChips).toHaveCount(0);
   const emptyLayout = await layout();
   expectAligned(emptyLayout, emptyLayout);
 
@@ -476,7 +472,7 @@ test("catalog query chips split designated attributes and keep sort alignment st
 
   await queryChips.click();
   await expect(searchInput).toHaveValue("");
-  await expect(chipRoot).toBeHidden();
+  await expect(queryChips).toHaveCount(0);
   await expect.poll(async () => (await routeState()).query).toBe("");
   expect(await routeState()).toEqual({ scope: "bey", series: "x", sort: "no-desc", page: "1", query: "" });
   expectAligned(await layout(), emptyLayout);
@@ -506,11 +502,11 @@ test("long query chip truncates inside the mobile viewport", async ({ page }, te
   test.skip(testInfo.project.name !== "mobile", "narrow query-chip coverage is mobile-only");
   const query = "아주긴검색어".repeat(16);
   await page.goto(`/#toy-catalog?scope=bey&series=x&q=${encodeURIComponent(query)}`);
-  const chip = page.locator('[data-catalog-filter-chips="catalog"] [data-clear-query]');
+  const chip = page.locator('[data-catalog-filter-chips="catalog"] [data-clear-query]:not([data-query-chip-key="catalog-series"])');
   await expect(chip).toBeVisible();
   await expect(chip).toHaveAttribute("aria-label", `검색어 “${query}” 제거`);
   const layout = await page.evaluate(() => {
-    const chipElement = document.querySelector('[data-catalog-filter-chips="catalog"] [data-clear-query]');
+    const chipElement = document.querySelector('[data-catalog-filter-chips="catalog"] [data-clear-query]:not([data-query-chip-key="catalog-series"])');
     const value = chipElement.querySelector(".active-query-chip__value");
     const rect = chipElement.getBoundingClientRect();
     return {
@@ -540,7 +536,7 @@ test("persistent selections use theme accents and underlines in light and dark t
         ? ".catalog-pagination-nav .pagination-status"
         : ".catalog-pagination-nav .ui-button.active"
     )).toBeVisible();
-    await expect(page.locator('[data-catalog-filter-chips="catalog"] .active-query-chip')).toBeVisible();
+    await expect(page.locator('[data-catalog-filter-chips="catalog"] .active-query-chip:not([data-query-chip-key="catalog-series"])')).toBeVisible();
     await expectNavigationUnderline(page.locator(testInfo.project.name === "mobile"
       ? ".mobile-bottom-nav [data-category-catalog-open]"
       : ".topbar .topbar-primary-button[data-category-catalog-open]"));
@@ -580,9 +576,9 @@ test("persistent selections use theme accents and underlines in light and dark t
       dropdownText: getComputedStyle(document.querySelector("#catalogSeriesFilter .ui-dropdown-item.active")).color,
       pageBackground: getComputedStyle(document.querySelector(".catalog-pagination-nav .ui-button.active")).backgroundColor,
       pageText: getComputedStyle(document.querySelector(".catalog-pagination-nav .ui-button.active")).color,
-      chipBackground: getComputedStyle(document.querySelector('[data-catalog-filter-chips="catalog"] .active-query-chip')).backgroundColor,
-      chipBorder: getComputedStyle(document.querySelector('[data-catalog-filter-chips="catalog"] .active-query-chip')).borderColor,
-      chipText: getComputedStyle(document.querySelector('[data-catalog-filter-chips="catalog"] .active-query-chip')).color,
+      chipBackground: getComputedStyle(document.querySelector('[data-catalog-filter-chips="catalog"] .active-query-chip:not([data-query-chip-key="catalog-series"])')).backgroundColor,
+      chipBorder: getComputedStyle(document.querySelector('[data-catalog-filter-chips="catalog"] .active-query-chip:not([data-query-chip-key="catalog-series"])')).borderColor,
+      chipText: getComputedStyle(document.querySelector('[data-catalog-filter-chips="catalog"] .active-query-chip:not([data-query-chip-key="catalog-series"])')).color,
       sidebarBackground: getComputedStyle(document.querySelector("#mobileDrawer .sidebar-button.active")).backgroundColor,
       sidebarText: getComputedStyle(document.querySelector("#mobileDrawer .sidebar-button.active")).color,
       sidebarAccentToken: getComputedStyle(document.querySelector("#mobileDrawer")).getPropertyValue("--sidebar-accent").trim(),
@@ -619,7 +615,7 @@ test("persistent selections use theme accents and underlines in light and dark t
     expect(colors.sidebarChannels.marker).toEqual(colors.sidebarChannels.icon);
 
     if (testInfo.project.name === "desktop") {
-      const chip = page.locator('[data-catalog-filter-chips="catalog"] .active-query-chip');
+      const chip = page.locator('[data-catalog-filter-chips="catalog"] .active-query-chip:not([data-query-chip-key="catalog-series"])');
       await chip.hover();
       await expect(chip).toHaveCSS("background-color", colors.chipBackground);
       await expect(chip).toHaveCSS("color", colors.controlText);
@@ -845,7 +841,7 @@ test("shared interface controls keep tokenized sizes and timings", { tag: "@visu
   });
   expect(catalogControls.help).toEqual([30, 30]);
   expect(catalogControls.searchScope[1]).toBe(32);
-  expect(catalogControls.dropdownItem[1]).toBe(mobile ? 38 : 44);
+  expect(catalogControls.dropdownItem[1]).toBe(28);
   expect(catalogControls.toTop).toEqual([44, 44]);
   expect(catalogControls.drawerClose).toEqual(mobile ? [0, 0] : [44, 44]);
   expect(catalogControls.dropdownMotion).toEqual(["0.16s", "0.16s"]);

@@ -246,8 +246,11 @@ class ModalController {
     bindScrollAffordances(root);
     const { transition, origin } = takeModalTransition();
     const modalInner = root.querySelector(".modal-inner");
+    const title = modalInner?.querySelector(".modal-name");
+    if (title) title.id = "detailModalTitle";
     if (this.modal) {
       this.modal.dataset.modalTransition = transition;
+      this.modal.toggleAttribute("data-compact-detail", Boolean(modalInner?.classList.contains("modal-inner--compact")));
       if (modalInner?.classList.contains("modal-inner--content")) this.modal.dataset.modalLayout = "content";
       else this.modal.removeAttribute("data-modal-layout");
     }
