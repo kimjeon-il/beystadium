@@ -191,6 +191,17 @@ test("P1 Bey detail shows available art before related parts on both viewport si
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
+test("P1 short part and equipment details fit a shorter dialog", async ({ page }) => {
+  for (const id of ["PART-METAL-FIGHT-FACE-PEGASIS", "TOOLS-X-WINDER-LAUNCHER"]) {
+    await page.goto("/#" + id);
+    const dialog = page.locator(`#detailModal[open][data-detail-id="${id}"]`);
+    const shell = dialog.locator(".modal-inner");
+    await expect(shell).toBeVisible();
+    await expect(shell).toHaveCSS("height", "380px");
+    await expect(dialog.getByRole("button", { name: "상세 닫기" })).toBeVisible();
+  }
+});
+
 test("P1 catalog rail reflects hash-only query restoration with unchanged series and scope", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "Desktop filter rail state.");
   await page.setViewportSize({ width: 1440, height: 900 });
