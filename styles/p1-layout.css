@@ -350,16 +350,6 @@
   .catalog-panel .catalog-grid {
     align-items: stretch;
   }
-  .catalog-panel .catalog-card.catalog-card--text {
-    --catalog-card-min-height: 76px;
-    align-self: start;
-  }
-  .catalog-panel .catalog-card--text .card-name {
-    margin: 0;
-  }
-  .catalog-panel .catalog-card--text .catalog-card-title {
-    display: block;
-  }
 
   /* Release/episode tables retain factual columns on desktop. */
   .release-panel,

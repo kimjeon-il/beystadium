@@ -84,14 +84,14 @@ test("catalog battle type filters match X types and preserve the name search", a
   await expect(grid.getByText("크로코 트레드 TQ 5-50GN", { exact: true })).toHaveCount(3);
 });
 
-test("catalog keeps imageless cards compact and identifies same-name editions", async ({ page }) => {
+test("catalog keeps card heights consistent and identifies same-name editions", async ({ page }) => {
   await page.goto("/#toy-catalog?scope=bey&series=x");
   const grid = page.locator("#catalogGrid");
   const picturedCard = grid.locator(".catalog-card").filter({ has: page.locator("img") }).first();
   const imagelessCard = grid.locator(".catalog-card").first();
   await expect(picturedCard).toBeVisible();
   await expect(imagelessCard.locator("img")).toHaveCount(0);
-  expect((await imagelessCard.boundingBox()).height).toBeLessThan((await picturedCard.boundingBox()).height * 0.65);
+  expect((await imagelessCard.boundingBox()).height).toBeCloseTo((await picturedCard.boundingBox()).height, 1);
 
   for (const code of ["CX-19-01", "CX-19-02", "CX-19-03"]) {
     const card = grid.locator(`[data-id="BEY-X-${code}-CROCO-TREAD-TQ-5-50GN"]`);

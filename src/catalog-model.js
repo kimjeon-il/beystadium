@@ -103,7 +103,7 @@ const catalogListSearchRecord = item => {
 const catalogListSearchScore = (item, query) => matchSearchRecord(catalogListSearchRecord(item), query).score;
 
 const toolsCard = item => `
-  <article class="category-card catalog-card catalog-card--text product-card" data-tools-id="${item.id}">
+  <article class="category-card catalog-card product-card" data-tools-id="${item.id}">
     ${catalogCardActionMarkup(item)}
     ${catalogCardTitle(item.category, item.name)}
     <p class="card-full-en">${item.en}</p>

@@ -39,7 +39,7 @@ const updateCatalogCount = visibleItems => {
   count.textContent = Array.isArray(visibleItems) ? visibleItems.length : visibleCatalogItems().length;
 };
 const catalogItemCard = item => `
-    <article class="category-card catalog-card${item.type === "bey" ? " bey-card" : ""}${item.image ? "" : " catalog-card--text"}" data-id="${item.id}">
+    <article class="category-card catalog-card${item.type === "bey" ? " bey-card" : ""}" data-id="${item.id}">
       ${catalogCardActionMarkup(item)}
       ${item.image ? `<div class="catalog-card-visual">${cardVisualMarkup(item)}</div>` : ""}
       ${cardInfo(item)}
