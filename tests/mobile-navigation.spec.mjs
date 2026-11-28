@@ -610,7 +610,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     for (const width of [639, 640, 768, 1023, 1024]) {
       const height = 900;
       await page.setViewportSize({ width, height });
-      await page.goto("/#PART-METAL-FIGHT-FACE-PEGASIS");
+      await page.goto("/#BEY-X-BX-04-KNIGHT-SHIELD-3-80N");
 
       const dialog = page.locator("#detailModal");
       await expect(dialog).toBeVisible();
@@ -797,7 +797,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
 
   test("mobile modal backdrop shares the card surface across widths and themes", async ({ page }) => {
     const openAppearanceSample = async () => {
-      const response = await page.goto("/#PART-METAL-FIGHT-FACE-PEGASIS");
+      const response = await page.goto("/#BEY-X-BX-04-KNIGHT-SHIELD-3-80N");
       // A hash-only navigation can retain the previous sample's pending route work.
       if (!response) await page.reload();
       await expect(page.locator("#detailModal")).toBeVisible();
