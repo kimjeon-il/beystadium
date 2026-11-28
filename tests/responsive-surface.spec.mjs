@@ -186,7 +186,7 @@ test("mobile table rows use one parent highlight surface", { tag: "@design-flow"
 
       const rest = await highlightState(row);
       if (visual) {
-        expect(rest.rowBackground).not.toBe("rgba(0, 0, 0, 0)");
+        expect(rest.rowBackground).toBe("rgba(0, 0, 0, 0)");
         expect(rest.cellBackgrounds.every(background => background === "rgba(0, 0, 0, 0)")).toBe(true);
       }
 

@@ -271,15 +271,19 @@
     padding-inline: 0;
   }
   #globalGrid {
-    gap: 6px;
+    gap: 2px;
+    padding: 6px;
+    border: var(--border-subtle);
+    border-radius: var(--radius-section);
+    background: var(--ui-surface-raised);
   }
   #globalGrid > .search-result-item {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "title kind" "snippet kind";
-    padding: 12px;
-    border: var(--border-subtle);
-    border-radius: var(--radius-card);
-    background: var(--ui-surface-raised);
+    padding: 10px 8px;
+    border: 0;
+    border-radius: var(--radius-control-sm);
+    background: transparent;
     box-shadow: none;
   }
   #globalGrid > .search-result-item strong {
@@ -702,7 +706,10 @@
     }
 
     .release-page-shell .table-list-section,
-    .anime-episodes-page-shell .table-list-section,
+    .anime-episodes-page-shell .table-list-section {
+      padding: 4px 6px;
+      box-shadow: none;
+    }
     .release-page-shell .release-mobile-sort-row {
       padding: 0;
       border: 0;
@@ -712,7 +719,7 @@
     }
     .release-table tbody,
     .anime-episode-table tbody {
-      gap: 3px;
+      gap: 0;
     }
     .release-table tbody .release-product-row,
     .anime-episode-table tbody .anime-episode-row {
@@ -722,7 +729,7 @@
       gap: 0 10px;
       border: 0;
       border-radius: var(--radius-control-sm);
-      background: var(--ui-surface-raised);
+      background: transparent;
       box-shadow: none;
     }
     .release-table tbody .release-product-row {
