@@ -30,7 +30,7 @@ test("anime character profile cards keep optional roles and overflow beys readab
   const beyList = groupedCard.locator("[data-anime-character-bey-list]");
   const moreButton = groupedCard.locator("[data-anime-character-bey-more]");
   await expect(moreButton).toBeVisible();
-  const beyLayout = await beyList.evaluate(element => {
+  const readBeyLayout = () => beyList.evaluate(element => {
     const chips = [...element.querySelectorAll("[data-anime-character-bey-chip]")];
     const visibleChips = chips.filter(chip => !chip.hidden);
     const rowTops = [...new Set(visibleChips.map(chip => Math.round(chip.offsetTop)))];
@@ -44,8 +44,9 @@ test("anime character profile cards keep optional roles and overflow beys readab
       rows: rowTops.length
     };
   });
+  await expect.poll(async () => (await readBeyLayout()).rows).toBeLessThanOrEqual(2);
+  const beyLayout = await readBeyLayout();
   expect(beyLayout.total).toBe(8);
-  expect(beyLayout.rows).toBeLessThanOrEqual(2);
   expect(beyLayout.hidden).toBeGreaterThan(0);
   expect(beyLayout.hiddenCount).toBe(beyLayout.hidden);
   expect(beyLayout.visible + beyLayout.hidden).toBe(beyLayout.total);

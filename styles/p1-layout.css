@@ -10,6 +10,15 @@
     min-height: calc(100svh - var(--topbar-height));
     padding: clamp(32px, 8vh, 72px) var(--page-gutter) 24px;
   }
+  .overview-heading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   .overview-search {
     width: 100%;
     max-width: 100%;
