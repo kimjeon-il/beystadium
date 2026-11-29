@@ -105,6 +105,15 @@ for (const record of report.derivations) {
   masks.set(record.materialMask, record.materialMaskSha256);
 
   if (record.sourceKind === "material-derived") {
+    const [, edition] = /^SR-PRD-(\d+-\d+)$/.exec(record.seriesAssetId) || [];
+    assert.ok(edition && record.targetAssetId.endsWith(`-PRD-${edition}`), `${context}: reference edition changed`);
+    const sourceUrl = new URL(record.targetUrl);
+    const allowedPaths = ["app", "site"].map(size => `/images/${size}/${record.targetCategory}/${record.targetAssetId}.png`);
+    assert.equal(sourceUrl.origin, "https://beyblade.phstudy.org", `${context}: unexpected color reference origin`);
+    assert.ok(allowedPaths.includes(sourceUrl.pathname), `${context}: unexpected color reference path`);
+    assert.match(record.targetSha256, /^[0-9a-f]{64}$/);
+    assert.ok(Array.isArray(record.targetSize) && record.targetSize.length === 2
+      && record.targetSize.every(size => Number.isInteger(size) && size >= 128), `${context}: invalid reference size`);
     assert.equal(record.alphaPreserved, true, `${context}: alpha preservation flag missing`);
     assert.equal(
       record.outsideMaskRgbPreserved,

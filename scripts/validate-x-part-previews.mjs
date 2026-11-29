@@ -182,6 +182,8 @@ for (const entry of xPartPreviewMappings) {
     );
     assert.ok(derivation, `${contextKey(entry.beyId, entry.partId)} lacks derivation provenance`);
     assert.equal(derivation.outputImage, entry.image);
+    assert.equal(derivation.targetAssetId, entry.targetAssetId);
+    assert.equal(derivation.targetUrl, entry.colorEvidence);
     assert.equal(derivation.targetSha256, entry.colorEvidenceSha256);
     assert.equal(derivation.outputSha256, entry.outputSha256);
     assert.equal(derivation.materialMask, entry.materialMask);

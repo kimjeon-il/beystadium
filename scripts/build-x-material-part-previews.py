@@ -5,9 +5,10 @@ import hashlib
 import json
 import urllib.request
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -89,105 +90,147 @@ def lab_to_srgb(lab: np.ndarray) -> np.ndarray:
     return np.clip(np.round(srgb * 255), 0, 255).astype(np.uint8)
 
 
-def recanvas_official(target: np.ndarray) -> np.ndarray:
-    left, top, right, bottom = alpha_bbox(target[..., 3])
-    crop = Image.fromarray(target, "RGBA").crop((left, top, right, bottom))
-    scale = min(436 / crop.width, 436 / crop.height)
-    size = (max(1, round(crop.width * scale)), max(1, round(crop.height * scale)))
-    if size != crop.size:
-        crop = crop.resize(size, Image.Resampling.LANCZOS)
-    result = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
-    result.alpha_composite(crop, ((CANVAS - crop.width) // 2, (CANVAS - crop.height) // 2))
-    return np.asarray(result, dtype=np.uint8)
+def reference_rotation(source_alpha: Image.Image, reference_alpha: Image.Image) -> int:
+    sample_size = (100, 100)
+    source = np.asarray(source_alpha.resize(sample_size, Image.Resampling.BILINEAR), dtype=np.float32)
+    reference_alpha = reference_alpha.copy()
+    reference_alpha.thumbnail((160, 160), Image.Resampling.BILINEAR)
+    best_score, best_angle = -1.0, 0
+    for angle in range(0, 360, 15):
+        rotated = reference_alpha.rotate(angle, Image.Resampling.BICUBIC, expand=True)
+        bounds = rotated.point(lambda value: 255 if value >= 42 else 0).getbbox()
+        sample = np.asarray(rotated.crop(bounds).resize(sample_size, Image.Resampling.BILINEAR), dtype=np.float32)
+        overlap = np.minimum(source, sample).sum() / np.maximum(source, sample).sum()
+        score = overlap - 0.008 * min(angle, 360 - angle) / 180
+        if score > best_score:
+            best_score, best_angle = score, angle
+    return best_angle
 
 
-def align_target(source: np.ndarray, target: np.ndarray) -> np.ndarray:
-    source_left, source_top, source_right, source_bottom = alpha_bbox(source[..., 3])
-    target_left, target_top, target_right, target_bottom = alpha_bbox(target[..., 3])
-    crop = Image.fromarray(target, "RGBA").crop(
-        (target_left, target_top, target_right, target_bottom)
-    )
-    crop = crop.resize(
-        (source_right - source_left, source_bottom - source_top),
-        Image.Resampling.LANCZOS,
-    )
-    aligned = Image.new("RGBA", (CANVAS, CANVAS), (0, 0, 0, 0))
-    aligned.alpha_composite(crop, (source_left, source_top))
-    return np.asarray(aligned, dtype=np.uint8)
+def align_reference(source: np.ndarray, target: np.ndarray, category: str) -> np.ndarray:
+    # Pose adjustments are applied exclusively to the color reference.
+    left, top, right, bottom = alpha_bbox(source[..., 3])
+    reference = Image.fromarray(target, "RGBA").crop(alpha_bbox(target[..., 3]))
+    if category != "Ratchet":
+        source_alpha = Image.fromarray(source[top:bottom, left:right, 3])
+        angle = reference_rotation(source_alpha, reference.getchannel("A"))
+        reference = reference.rotate(angle, Image.Resampling.BICUBIC, expand=True)
+        reference = reference.crop(alpha_bbox(np.asarray(reference)[..., 3]))
+    reference = reference.resize((right - left, bottom - top), Image.Resampling.LANCZOS)
+    aligned = Image.new("RGBA", (CANVAS, CANVAS))
+    aligned.paste(reference, (left, top))
+    return np.asarray(aligned)
 
 
-def prepare_target(target: np.ndarray) -> np.ndarray:
-    if max(target.shape[:2]) <= 512:
-        return target
-    result = target.copy()
-    result[..., 3][result[..., 3] <= 250] = 0
-    return result
+def palette(samples: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    lightness = samples[:, 0]
+    levels = np.quantile(lightness, [0.10, 0.32, 0.50, 0.68, 0.90])
+    middle = np.median(samples[(lightness >= levels[1]) & (lightness <= levels[3])], axis=0)
+    middle[0] = levels[2]
+    dark = np.median(samples[lightness <= levels[1]], axis=0)
+    bright = np.median(samples[lightness >= levels[3]], axis=0)
+    return levels, middle, dark, bright
+
+
+def material_samples(reference_lab, reference_visible, selection, radial, category, label, accent_color):
+    eroded = Image.fromarray(selection.astype(np.uint8) * 255).filter(ImageFilter.MinFilter(7))
+    interior = np.asarray(eroded) > 0
+    sample = (interior if interior.sum() >= 80 else selection) & reference_visible
+    if category == "LockChip":
+        focused = sample & (radial > 0.34) if label == 1 else reference_visible & (radial < 0.41)
+        if label in (1, 5) and focused.sum() > 200:
+            sample = focused
+    elif category == "Ratchet":
+        # Ratchet inserts and outer rings remain distinct across camera angles.
+        focused = sample & (radial < 0.30 if label == 1 else radial > 0.34)
+        if focused.sum() > 160:
+            sample = focused
+    if sample.sum() < 80:
+        sample = selection & reference_visible
+    if sample.sum() < 80:
+        sample = reference_visible
+    colors = reference_lab[sample]
+    if label in (3, 5):
+        accent = (np.linalg.norm(colors[:, 1:], axis=1) > 13) & (colors[:, 0] < 95)
+        min_fraction = 0.065 if category == "LockChip" else 0.15
+        if accent.sum() >= 64 and accent.mean() >= min_fraction:
+            colors = colors[accent]
+    if label == 5 and accent_color == "magenta":
+        # The pink paint occupies a small, differently positioned face in these references.
+        candidates = reference_lab[reference_visible]
+        vivid = (candidates[:, 1] > 28) & (np.linalg.norm(candidates[:, 1:], axis=1) > 32)
+        if vivid.sum() >= 64:
+            colors = candidates[vivid]
+    return colors
+
+
+def transfer_material(values, reference, category, label):
+    source_levels, source_mid, _, _ = palette(values)
+    target_levels, target_mid, target_dark, target_bright = palette(reference)
+    lightness = values[:, 0]
+    shadow_range = max(source_mid[0] - source_levels[0], 3)
+    highlight_range = max(source_levels[4] - source_mid[0], 3)
+    target_shadow = np.clip(target_mid[0] - target_levels[0], 0.62 * shadow_range, 1.28 * shadow_range)
+    target_highlight = np.clip(target_levels[4] - target_mid[0], 0.70 * highlight_range, 1.35 * highlight_range)
+    source_curve = [0, max(0, source_mid[0] - shadow_range), source_mid[0], min(100, source_mid[0] + highlight_range), 100]
+    target_curve = [0, max(0, target_mid[0] - target_shadow), target_mid[0], min(100, target_mid[0] + target_highlight), 100]
+
+    output = np.empty_like(values)
+    output[:, 0] = np.interp(lightness, source_curve, target_curve)
+    shadows = np.clip((source_mid[0] - lightness) / (shadow_range * 1.6), 0, 1)[:, None]
+    highlights = np.clip((lightness - source_mid[0]) / (highlight_range * 1.6), 0, 1)[:, None]
+    chroma = target_mid[1:] + shadows * (target_dark[1:] - target_mid[1:]) + highlights * (target_bright[1:] - target_mid[1:])
+    residual = values[:, 1:] - source_mid[1:]
+    source_chroma = np.linalg.norm(source_mid[1:])
+    target_chroma = np.linalg.norm(target_mid[1:])
+    if source_chroma > 8 and target_chroma > 8:
+        angle = np.arctan2(target_mid[2], target_mid[1]) - np.arctan2(source_mid[2], source_mid[1])
+        cos, sin = np.cos(angle), np.sin(angle)
+        residual = residual @ np.array([[cos, sin], [-sin, cos]])
+    detail = {1: 0.37, 2: 0.40, 3: 0.32, 4: 0.48, 5: 0.53}[label]
+    detail *= 0.15 + 0.85 * min(target_chroma / 12, 1)
+    output[:, 1:] = chroma + detail * residual
+
+    if category == "LockChip" and label == 5:
+        # Preserve the neutral ink and the original printed edges.
+        saturation = np.linalg.norm(values[:, 1:], axis=1)
+        colored_ink = np.clip((saturation - 7) / 18, 0, 1)[:, None]
+        output = values + 0.96 * colored_ink * (output - values)
+    if category == "MainBlade" and label == 4:
+        specular = np.clip((lightness - 65) / 30, 0, 1)
+        output[:, 0] += 0.42 * specular * (lightness - output[:, 0])
+        output[:, 1:] *= 1 - 0.52 * specular[:, None]
+    return lab_to_srgb(output)
 
 
 def derive_material_variant(
     source: np.ndarray,
     target: np.ndarray,
     labels: np.ndarray,
+    category: str,
+    accent_color: str = "",
 ) -> tuple[np.ndarray, np.ndarray]:
-    high_detail_target = max(target.shape[:2]) > 512
-    target = prepare_target(target)
-    aligned = align_target(source, target)
+    aligned = align_reference(source, target, category)
     source_lab = srgb_to_lab(source[..., :3])
     target_lab = srgb_to_lab(aligned[..., :3])
     result = source.copy()
     changed = np.zeros(labels.shape, dtype=bool)
-    material_settings = {
-        1: (0.84, 0.05),
-        2: (0.82, 0.04),
-        3: (0.86, 0.05),
-        4: (0.92, 0.02),
-        5: (0.82, 0.04),
-    }
-    target_opaque = aligned[..., 3] > 48
-    target_maximum = aligned[..., :3].max(axis=2)
-    target_minimum = aligned[..., :3].min(axis=2)
-    target_saturation = np.divide(
-        target_maximum - target_minimum,
-        target_maximum,
-        out=np.zeros_like(target_maximum, dtype=float),
-        where=target_maximum > 0,
+    target_visible = aligned[..., 3] >= 150
+    left, top, right, bottom = alpha_bbox(source[..., 3])
+    y, x = np.ogrid[:CANVAS, :CANVAS]
+    radial = np.hypot(
+        (x - (left + right) / 2) / (right - left),
+        (y - (top + bottom) / 2) / (bottom - top),
     )
-    for label, (lightness_scale, chroma_detail) in material_settings.items():
-        selection = (
-            (labels == label)
-            & (source[..., 3] > 12)
-        )
+    for label in range(1, 6):
+        selection = (labels == label) & (source[..., 3] > 12)
         if not np.any(selection):
             continue
-        target_selection = (labels == label) & target_opaque
-        if label == 3 and not high_detail_target:
-            target_selection &= target_saturation > 0.15
-        elif label == 4:
-            target_selection &= target_saturation < 0.20
-        elif label == 5:
-            target_selection &= target_saturation > 0.24
-        if np.count_nonzero(target_selection) < 64:
-            if label in {3, 5}:
-                continue
-            target_selection = target_opaque
-        source_center = np.median(source_lab[selection], axis=0)
-        target_center = np.median(target_lab[target_selection], axis=0)
-        transformed = source_lab.copy()
-        transformed[..., 0] = target_center[0] + (
-            source_lab[..., 0] - source_center[0]
-        ) * lightness_scale
-        transformed[..., 1] = target_center[1] + (
-            source_lab[..., 1] - source_center[1]
-        ) * chroma_detail
-        transformed[..., 2] = target_center[2] + (
-            source_lab[..., 2] - source_center[2]
-        ) * chroma_detail
-        recolored = lab_to_srgb(transformed)
-        result[..., :3][selection] = recolored[selection]
+        samples = material_samples(target_lab, target_visible, selection, radial, category, label, accent_color)
+        result[..., :3][selection] = transfer_material(source_lab[selection], samples, category, label)
         changed |= selection
     if not np.any(changed):
         raise ValueError("empty material mask")
-    result[..., 3] = source[..., 3]
     if not np.array_equal(source[..., :3][~changed], result[..., :3][~changed]):
         raise ValueError("pixels outside material mask changed")
     return result, changed
@@ -195,16 +238,17 @@ def derive_material_variant(
 
 def fetch_target(record: dict) -> Path:
     target = TARGET_CACHE / f"{record['targetSha256']}.png"
-    if not target.exists():
-        target.parent.mkdir(parents=True, exist_ok=True)
-        request = urllib.request.Request(
-            record["targetUrl"],
-            headers={"User-Agent": "Mozilla/5.0"},
-        )
-        with urllib.request.urlopen(request, timeout=60) as response:
-            target.write_bytes(response.read())
-    if sha256(target) != record["targetSha256"]:
+    if target.exists() and sha256(target) == record["targetSha256"]:
+        return target
+    request = urllib.request.Request(record["targetUrl"], headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        data = response.read()
+    if hashlib.sha256(data).hexdigest() != record["targetSha256"]:
         raise ValueError(f"{record['targetAssetId']}: target asset hash changed")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=target.parent, delete=False) as stream:
+        stream.write(data)
+    Path(stream.name).replace(target)
     return target
 
 
@@ -230,6 +274,11 @@ def main() -> None:
     arguments = parser.parse_args()
     report = json.loads(MANIFEST.read_text(encoding="utf-8"))
     for index, record in enumerate(report["derivations"], start=1):
+        output = ROOT / record["outputImage"]
+        if record["sourceKind"] == "official-direct":
+            if sha256(output) != record["outputSha256"]:
+                raise ValueError(f"{record['outputImage']}: direct image hash changed")
+            continue
         source_path = ROOT / record["shapeImage"]
         mask_path = ROOT / record["materialMask"]
         if sha256(source_path) != record["shapeImageSha256"]:
@@ -242,14 +291,11 @@ def main() -> None:
             Image.open(mask_path).convert("L"),
             dtype=np.uint8,
         )
-        if record["sourceKind"] == "official-direct":
-            result = recanvas_official(target)
-        else:
-            result, _ = derive_material_variant(source, target, labels)
-            if not np.array_equal(source[..., 3], result[..., 3]):
-                raise ValueError(f"{record['beyId']} {record['partId']}: alpha changed")
-
-        output = ROOT / record["outputImage"]
+        if [target.shape[1], target.shape[0]] != record["targetSize"]:
+            raise ValueError(f"{record['targetAssetId']}: reference size changed")
+        result, _ = derive_material_variant(source, target, labels, record["targetCategory"], record.get("accentColor", ""))
+        if not np.array_equal(source[..., 3], result[..., 3]):
+            raise ValueError(f"{record['beyId']} {record['partId']}: alpha changed")
         if arguments.check:
             committed = load_rgba(output)
             if not np.array_equal(committed, result):

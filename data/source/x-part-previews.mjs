@@ -219,12 +219,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "018017d1afc55c61f7672b7c521c1600f1e484b48f4fdb4ef4f9b149213c00b9",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX31_09@1.png",
     "shapeSourceSha256": "018017d1afc55c61f7672b7c521c1600f1e484b48f4fdb4ef4f9b149213c00b9",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-953678-00.png",
-    "colorEvidenceSha256": "e7c80825e797765c36df4b3686afe6bd0d557ab14902cd897f560b6c7a166add",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-953678-00.png",
+    "colorEvidenceSha256": "4cce1e3fed8833850931f166fe0d82fc01bfa46c256c96ba2f79ca299b5c802b",
     "targetAssetId": "BT-PRD-953678-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-q.png",
     "materialMaskSha256": "7698c66f3c62b56d4b6980cc056cd7edacf6e9b18ecd10ba8a43e175c35a3a00",
-    "outputSha256": "7a044f3882b6dd51e520dc8fce480c68192c891e3d10edee4f8b93a6a1059263"
+    "outputSha256": "1d3787b572f833bdadc3d04774a0ef0226227d0f8615994ccf6c081a4f059cc7"
   },
   {
     "beyId": "BEY-X-BX-00-CROCO-CRUNCH-2-60Q",
@@ -236,12 +236,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "93c620732e2498b96e52511d03e4d853281722ed213b3bd61a4699e74ebc917d",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX34_03@1.png",
     "shapeSourceSha256": "93c620732e2498b96e52511d03e4d853281722ed213b3bd61a4699e74ebc917d",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-953678-00.png",
-    "colorEvidenceSha256": "2c5b5565ea644cb3856db55041c5f8672a9d013aab1c367fb9b1256021daa406",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-953678-00.png",
+    "colorEvidenceSha256": "40573a9b545ad387ab51c723cad995643f5cb9dc9a4bdbe706c8e7c57a77a323",
     "targetAssetId": "RC-PRD-953678-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-2-60.png",
     "materialMaskSha256": "84d0bcb5de62463f2de70c4b069338aed1a75ba593f36c0b7dbea46007cdf846",
-    "outputSha256": "ed3b6fbc3fdc5fea3191d66a346d88af631a585c72bae6c80021976366ada568"
+    "outputSha256": "302607519c9a88a5ea4e2f6edf6cd423e7aa4a38f682761c7bd3b93af7eb5720"
   },
   {
     "beyId": "BEY-X-BX-00-DARTH-VADER-4-60P",
@@ -295,12 +295,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dd298d1efe9568d980ff716ad8ab1c28e3649eb3ab76939a7c77892a6792297f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX35_09@1.png",
     "shapeSourceSha256": "dd298d1efe9568d980ff716ad8ab1c28e3649eb3ab76939a7c77892a6792297f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-945567-00.png",
-    "colorEvidenceSha256": "3797e1f82b5984b016bb58b89a3e60ec6445678ebb6551fa74632f1daaa43db7",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-945567-00.png",
+    "colorEvidenceSha256": "58074fa193264f7ee92eb5c1dbe5dc35ba2526ed757e481886a2e65aa3c43e73",
     "targetAssetId": "BT-PRD-945567-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-d.png",
     "materialMaskSha256": "e261acc0b3014feecc49938c73081ee53bc41a68edd3a0d4c6ba33aa0112aba8",
-    "outputSha256": "224204ebd9f966bdcb71ccb1f4a1301c02858e4ed6cc114a24f60384d79f2985"
+    "outputSha256": "efd2b9c853daab5dfcb9298a2de3096b1cd99f00237ed4c774e2db8f57d68dbc"
   },
   {
     "beyId": "BEY-X-BX-00-DRACIEL-SHIELD-7-60D",
@@ -327,12 +327,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "8208aa7c61281ec51968af85f527e1dadd316f7581a5cca87cb42435f5e5919e",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX06_03@1.png",
     "shapeSourceSha256": "8208aa7c61281ec51968af85f527e1dadd316f7581a5cca87cb42435f5e5919e",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-945567-00.png",
-    "colorEvidenceSha256": "e52e4bed5badd36f1203b8af614f186576c090ae2f2b28aff140fa276e73544f",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-945567-00.png",
+    "colorEvidenceSha256": "65b99f726693332e1708421e03d2dd5a53c0053b9116e347a7504d6855a9b6b8",
     "targetAssetId": "RC-PRD-945567-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-7-60.png",
     "materialMaskSha256": "c601f388e5a4827f447ea1b34b64ad2c8a592201ff8818c13768621723882e91",
-    "outputSha256": "80c9cd3b769a559586ade090afe3c5f03955ddb948069939f64df4e43d21711c"
+    "outputSha256": "91188943847bc3dfc2b52185f2238311efa0af1e853d069bf888adc3b9b57ce2"
   },
   {
     "beyId": "BEY-X-BX-00-DRAGOON-STORM-4-60RA",
@@ -344,12 +344,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dbaa07583f16b18c7f3c74158e87e36c39990428d490e136912590a61bf952cd",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG22_04@1.png",
     "shapeSourceSha256": "dbaa07583f16b18c7f3c74158e87e36c39990428d490e136912590a61bf952cd",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-946816-01.png",
-    "colorEvidenceSha256": "6e12b970d013011a33b4ef4dc6140d0f2cbb5d482333524fe1d4e47f4624a16c",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-946816-01.png",
+    "colorEvidenceSha256": "1917624e2dee7fb6ea763a73f4d8475dc1aa08ae4aef9bb065812e4a02e69b9e",
     "targetAssetId": "BT-PRD-946816-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-ra.png",
     "materialMaskSha256": "feee6f8086564dd0681d509d84a3d9eb8578f7fc60613ac1e1b65a9a12dd3204",
-    "outputSha256": "9179936ab6f1dfb83dbceeb73f6c84f93fa6cf00c3aa6c93a1c2ab090a4906a2"
+    "outputSha256": "de38a8d67c75f66bbf55966c8595f1a312e1b5e5fdba61be1c8aa872c8190c97"
   },
   {
     "beyId": "BEY-X-BX-00-DRAGOON-STORM-4-60RA",
@@ -375,12 +375,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dfabdeea7c386938195fe7345d2208ddc884930f5334a2a020a3dc7dfd5c0908",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX02_03@1.png",
     "shapeSourceSha256": "dfabdeea7c386938195fe7345d2208ddc884930f5334a2a020a3dc7dfd5c0908",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-946816-01.png",
-    "colorEvidenceSha256": "3b101c4381b9022857b4589f4613da3ffd739257943e525b949852ead3e90f01",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-946816-01.png",
+    "colorEvidenceSha256": "47410e2a4486b552da0120406d97ebfde16cc556c588d43ff606a866931f5278",
     "targetAssetId": "RC-PRD-946816-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-60.png",
     "materialMaskSha256": "12ab3a4ba0bea618b60f628fe64d0a27ba85d48f8a824924953b4dc2ca601a66",
-    "outputSha256": "77e5c41b0d70f5cb774e2108a153b4bcb70dbe886d351f909b688ed6c375ad44"
+    "outputSha256": "4b9dcb47e26ca827cd2455a744ae9bf3df8cdcf35f33fcb4607db5c931c3d513"
   },
   {
     "beyId": "BEY-X-BX-00-DRAN-DAGGER-2-80GP",
@@ -392,12 +392,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "39c6d834bd3bee02f3e0e693a92603e115ad2d707eac1aabf09e1478fcb99a7b",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX39_07@1.png",
     "shapeSourceSha256": "39c6d834bd3bee02f3e0e693a92603e115ad2d707eac1aabf09e1478fcb99a7b",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-946830-00.png",
-    "colorEvidenceSha256": "44314fda7800e5364649b76edf466c1e3c4aad49cecfc7b4381ea5700b0b19e6",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-946830-00.png",
+    "colorEvidenceSha256": "caf6140ff94de6382b81b94d0837c16cb034f71aa1f87546ca6e3362960edfda",
     "targetAssetId": "BT-PRD-946830-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-gp.png",
     "materialMaskSha256": "0e3086693276a7567279780728f88ce31d10e922a264897d36bb83bed1b2134c",
-    "outputSha256": "face043b077e430d6a5eb47aded7e231baa0acee060ed76dcb961e75de77ae10"
+    "outputSha256": "d2d29d077d37b7e61b99895e5794d3517d3ca00b9a1d2bc5ba64589fdc028e9a"
   },
   {
     "beyId": "BEY-X-BX-00-DRAN-DAGGER-2-80GP",
@@ -423,12 +423,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "34fc8838826b93519e9d6e0c6ea17bb37102cfa96373790e3b6832c109606883",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG32_03@1.png",
     "shapeSourceSha256": "34fc8838826b93519e9d6e0c6ea17bb37102cfa96373790e3b6832c109606883",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-946830-00.png",
-    "colorEvidenceSha256": "88d783c1852202c076fc6425cd4c4fd70e051d3049793982797b6007ceab34ac",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-946830-00.png",
+    "colorEvidenceSha256": "ad0819d29ca45f1123609e2c4c960538153dedbcd1e02a26cabecd9f8758a53d",
     "targetAssetId": "RC-PRD-946830-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-2-80.png",
     "materialMaskSha256": "5c9099e4f4eed2fb0d2b5d20dda51f405e8ac89590a846a4b27ee98be7645dfe",
-    "outputSha256": "04a94378a8b5a373c25b542e9c751564cb7d696dfb13a18c841102bbb5fd7e9d"
+    "outputSha256": "3e43059dd29cb5b89475728795ed3003c1c615235eb5b54576e3aaba768768e7"
   },
   {
     "beyId": "BEY-X-BX-00-DRAN-SWORD-1-60V",
@@ -482,12 +482,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_04@1.png",
     "shapeSourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-946816-04.png",
-    "colorEvidenceSha256": "afe7c15c80c5e0bf2455f3913427501e61f99f51dd3ad77e5c925853b7ac5c47",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-946816-04.png",
+    "colorEvidenceSha256": "8bb42a7814ed0ecb6a08739fef1ad9b5b981df37d9a6832e9fa06a186daec8c1",
     "targetAssetId": "BT-PRD-946816-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-f.png",
     "materialMaskSha256": "1f677f3e1aa08b8b43c5d209b37103aa7f5e4bb1d38cb379102b75e5113459ea",
-    "outputSha256": "ce5b34164ae5ff61e17334a8c78d24873945d8158e31f77fea254737d0c05020"
+    "outputSha256": "1528017da35d3711f3311a76ef3db6b4969ec520116f3941a3cc4ca18aa89007"
   },
   {
     "beyId": "BEY-X-BX-00-DRAN-SWORD-3-60F",
@@ -513,12 +513,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_03@1.png",
     "shapeSourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-946816-04.png",
-    "colorEvidenceSha256": "18688653492d8ef3c4eb47fa292e06f8d581982a95cc9603a489d2acf4520b00",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-946816-04.png",
+    "colorEvidenceSha256": "31effec51eb774119c6fbc862b5d5433adf9bac61ccf4c4353e12b2e5f9027d4",
     "targetAssetId": "RC-PRD-946816-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-60.png",
     "materialMaskSha256": "6ff8e60cdc92b0fcad041c57c0e4fb195726f6690d99db33e122658a3e99102d",
-    "outputSha256": "40972929bc3a5a0bed47e15a75c93c0fb18c8444ba0797eaff066e6f47e2b030"
+    "outputSha256": "40ec4b12ca058f5f1ecd493f446ab01533e44769baa9684178f767267d8bf4c1"
   },
   {
     "beyId": "BEY-X-BX-00-DRANZER-SPIRAL-3-80T",
@@ -530,12 +530,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "e162ad27a3128c4b3a32fba57b2da9f920e71d9976624fa8c3e0507be4c58210",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX02_04@1.png",
     "shapeSourceSha256": "e162ad27a3128c4b3a32fba57b2da9f920e71d9976624fa8c3e0507be4c58210",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-947110-00.png",
-    "colorEvidenceSha256": "a0ea07c710d882caf5c7cdff317cbd5bcbb206b2b232176e1ecbb845c7c8c9a9",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-947110-00.png",
+    "colorEvidenceSha256": "e6246ddba50aa22999ceb1767fc708d1a217bcfb3cea73309776b4b216aba12d",
     "targetAssetId": "BT-PRD-947110-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-t.png",
     "materialMaskSha256": "c12f4b8434378b92be6305ce4f6621e54fb4bc367dd81ec781cbd0c185310c94",
-    "outputSha256": "90d51c233cfc41ea1cfc92a05639b03a84baeaf636bf1642ffed372fd87659d9"
+    "outputSha256": "74336e5fa5a869aebf0ad46ca1e688b86bf32511d32c18b1874d5b3719665cbd"
   },
   {
     "beyId": "BEY-X-BX-00-DRANZER-SPIRAL-3-80T",
@@ -561,12 +561,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "afc219298b22151f4e15d7ae1096dfe9a510a99d8ac9523777bda9896e83637b",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX04_03@1.png",
     "shapeSourceSha256": "afc219298b22151f4e15d7ae1096dfe9a510a99d8ac9523777bda9896e83637b",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-947110-00.png",
-    "colorEvidenceSha256": "e79b8e946ee7f90e85420558c49c4a8b4d5251ce80eeb581e4b8084c573791eb",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-947110-00.png",
+    "colorEvidenceSha256": "89597ee6eb30738c864e1c6c4fb7e42693b3d05ac23190293c4d1952f3ae9561",
     "targetAssetId": "RC-PRD-947110-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-80.png",
     "materialMaskSha256": "307a21bd734cfb98df8fa735a038fd5c7246420be5bec23a63c9c1d7d120a540",
-    "outputSha256": "e8d46dffcf011f8f2d80554255742b1e794f668f99ce273a55446ae975e98e8e"
+    "outputSha256": "c4047d98dc645e6a76239fd73a8ef3156e32f3b612857f2dc176020e565f03ac"
   },
   {
     "beyId": "BEY-X-BX-00-DRIGER-SLASH-4-80P",
@@ -662,12 +662,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_04@1.png",
     "shapeSourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-932970-00.png",
-    "colorEvidenceSha256": "fe79048281795c1cb6aea90229f16983d2eb2da1bb8e061145bde0bd8d465bce",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-932970-00.png",
+    "colorEvidenceSha256": "3b93dc72067038866ae48cb9d6e183816c3990933079a8f7804f66360de41d8a",
     "targetAssetId": "BT-PRD-932970-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-f.png",
     "materialMaskSha256": "1f677f3e1aa08b8b43c5d209b37103aa7f5e4bb1d38cb379102b75e5113459ea",
-    "outputSha256": "844749fdaf8160c5936c87bdc2de6189328fcea6d16b3ceb4b6c35271f6b9df7"
+    "outputSha256": "6915f5bfdd4776c1f5f3ccd2c12c405f0725ae533e2f16917d4527dbbc38de85"
   },
   {
     "beyId": "BEY-X-BX-00-HELLS-SCYTHE-3-80F",
@@ -696,12 +696,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "afc219298b22151f4e15d7ae1096dfe9a510a99d8ac9523777bda9896e83637b",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX04_03@1.png",
     "shapeSourceSha256": "afc219298b22151f4e15d7ae1096dfe9a510a99d8ac9523777bda9896e83637b",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-932970-00.png",
-    "colorEvidenceSha256": "ea3b86285a0eab984fa730c2217c78bcbd5ce629179d4c173b17650b6bf3a1a5",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-932970-00.png",
+    "colorEvidenceSha256": "dbb5f28a2104cfa96a31e537e964d29dab49a1cb3267a86ce4dd6fb7e668239a",
     "targetAssetId": "RC-PRD-932970-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-80.png",
     "materialMaskSha256": "307a21bd734cfb98df8fa735a038fd5c7246420be5bec23a63c9c1d7d120a540",
-    "outputSha256": "d59cab6a5415c2023d917c4a8007982470402e9e3afe1bdb58d6ce3c588ed31c"
+    "outputSha256": "c4abfa4ff20fde066573e4fb819a8a4306d5a659ca165befe7ec4d54a06edf1c"
   },
   {
     "beyId": "BEY-X-BX-00-HELLS-SCYTHE-4-60T",
@@ -1175,12 +1175,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "4c935d62698e18365abaef8fcf0a55660c4973b773e84f83bae6c0916172fb84",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX03_04@1.png",
     "shapeSourceSha256": "4c935d62698e18365abaef8fcf0a55660c4973b773e84f83bae6c0916172fb84",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-953654-00.png",
-    "colorEvidenceSha256": "4c567574fd7de7eaa68278303959d42d0ac690cfee2fc7f6c110199feb053c5e",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-953654-00.png",
+    "colorEvidenceSha256": "ddf4b1197416f6b69ba107c62b594a1f5bb8494a5b130aa09643d8ec9450142d",
     "targetAssetId": "BT-PRD-953654-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-db.png",
     "materialMaskSha256": "d234b709314b45dd85bcfc45f00c85ffa39221955fcd4c453c7b57fdf8d441d3",
-    "outputSha256": "fcc5b4dfe80cd81ad83aad0587e0bfac7e14afdc1a5b18bb2175ee9b3df59131"
+    "outputSha256": "653bd44e953b3951d9a3a62913acc841402d066c3731af2b004833c17767ad5c"
   },
   {
     "beyId": "BEY-X-BX-00-PHOENIX-SOAR-9-80DB",
@@ -1209,12 +1209,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "3500676a318cbe74fdbb2d525d598e1219e80de4783ffb2bbcd193751e38b9bd",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX12_06@1.png",
     "shapeSourceSha256": "3500676a318cbe74fdbb2d525d598e1219e80de4783ffb2bbcd193751e38b9bd",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-953654-00.png",
-    "colorEvidenceSha256": "99746054f12eb004d7f38a9983e1e5c8fd9fa63e30d92d73ebc185eaae7b9a7d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-953654-00.png",
+    "colorEvidenceSha256": "46a27968f4d87d39aced36d4cbd5b61ab9ae5c574a84f9373af25ea6d4483a8d",
     "targetAssetId": "RC-PRD-953654-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-9-80.png",
     "materialMaskSha256": "b82c5f9b4a90fdec33f4fe8d74a0e64f73a430889331d87fab28de8a9b7033c3",
-    "outputSha256": "d9321016db1d7fc2d87a048070cbba757377316ba9e0929330d641554c9313fa"
+    "outputSha256": "9093643bbfc69ab3f9bda6a749dfee0e8137c7bd117ec1d07fb41181810194b6"
   },
   {
     "beyId": "BEY-X-BX-00-QUETZALCOATLUS-4-55D",
@@ -1478,12 +1478,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dbaa07583f16b18c7f3c74158e87e36c39990428d490e136912590a61bf952cd",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG22_04@1.png",
     "shapeSourceSha256": "dbaa07583f16b18c7f3c74158e87e36c39990428d490e136912590a61bf952cd",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-946816-02.png",
-    "colorEvidenceSha256": "e8ab6f5a3faac5fd6706d43ad6df5915fac1d16907742ba1466dd3d5f9c5f441",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-946816-02.png",
+    "colorEvidenceSha256": "2eab31c63ecf41a20e5e8040bae6e5363c0e6a66a56ddd5362c78ced989da5e6",
     "targetAssetId": "BT-PRD-946816-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-ra.png",
     "materialMaskSha256": "feee6f8086564dd0681d509d84a3d9eb8578f7fc60613ac1e1b65a9a12dd3204",
-    "outputSha256": "4603ce67384f5faa187f85bdd520b54fa26e375f20f93342d8886cf922233dde"
+    "outputSha256": "009c23a364f71374dfde1024a9b54261c9ad1e1016fa8d6c4e17439a8f6526c0"
   },
   {
     "beyId": "BEY-X-BX-00-STORM-PEGASIS-3-70RA",
@@ -1509,12 +1509,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "b4904b464b77221410e7e56127a51f05a7a4bebe78120ae985e38698b8c6a053",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX02_03@1.png",
     "shapeSourceSha256": "b4904b464b77221410e7e56127a51f05a7a4bebe78120ae985e38698b8c6a053",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-946816-02.png",
-    "colorEvidenceSha256": "5c8aabbdccaed88dc2c78bcc6859bb5d56befa55979f62472715b6da167ae0a5",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-946816-02.png",
+    "colorEvidenceSha256": "8f68c7cf15fd415a7e6df74ae3bd8d913cc5a63f1bc2d199941d26653d844d3c",
     "targetAssetId": "RC-PRD-946816-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-70.png",
     "materialMaskSha256": "ae22bc0a41814b94cc06a97906e654b2c980f77f937a4a4f9a073481b85bbb67",
-    "outputSha256": "91a1ae7dcbf77fe647b71eed94c28f3162e86e06e821e0d34656262aa8f398c3"
+    "outputSha256": "f8d37e273461bafbf0780c4ab9f1f580d4679631efbf708eb5803d582dcd0b7c"
   },
   {
     "beyId": "BEY-X-BX-00-STORM-SPRIGGAN-2-70M",
@@ -1736,12 +1736,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dbaa07583f16b18c7f3c74158e87e36c39990428d490e136912590a61bf952cd",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG22_04@1.png",
     "shapeSourceSha256": "dbaa07583f16b18c7f3c74158e87e36c39990428d490e136912590a61bf952cd",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-946816-03.png",
-    "colorEvidenceSha256": "5403baac6420cf463ab37a85fabaf97f78d12fd96f4c45d39bbd44a26bd7e355",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-946816-03.png",
+    "colorEvidenceSha256": "2c1d746f2cb08a53e8cedab274dae909ff33b665cbf95d64e041dba887b52d9b",
     "targetAssetId": "BT-PRD-946816-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-ra.png",
     "materialMaskSha256": "feee6f8086564dd0681d509d84a3d9eb8578f7fc60613ac1e1b65a9a12dd3204",
-    "outputSha256": "97570b797471ae9f0a2415bef16dc302a87fc3104724418c2ba71f45484c410a"
+    "outputSha256": "b2202e4c6be41336967f2e9e0cdda3f13b6bee2363ee013c8bc93f0341b9d6ae"
   },
   {
     "beyId": "BEY-X-BX-00-VICTORY-VALKYRIE-2-60RA",
@@ -1767,12 +1767,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "93c620732e2498b96e52511d03e4d853281722ed213b3bd61a4699e74ebc917d",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX34_03@1.png",
     "shapeSourceSha256": "93c620732e2498b96e52511d03e4d853281722ed213b3bd61a4699e74ebc917d",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-946816-03.png",
-    "colorEvidenceSha256": "7b7485e023bc76aae7cf1f487cfce7a2fa47d59aee519a425ae36d8226b4d57e",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-946816-03.png",
+    "colorEvidenceSha256": "f9b851dc5596c9e64b23a3eadc892ec3a8afa637d5c46146964377bde04b75ee",
     "targetAssetId": "RC-PRD-946816-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-2-60.png",
     "materialMaskSha256": "84d0bcb5de62463f2de70c4b069338aed1a75ba593f36c0b7dbea46007cdf846",
-    "outputSha256": "72a20f99e5e418c88ce7b375823ac01fdec70acee4e23b0def76344896ea1e3e"
+    "outputSha256": "cd93f9dd0b9b60f55c3bc864832178564beb9fe41b640351e27b363ac7a35f7e"
   },
   {
     "beyId": "BEY-X-BX-00-XENO-XCALIBUR-3-60GF",
@@ -2330,12 +2330,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a6f3b8aba2631a278f6bbabd4d59c6ada59b81367fecdbf87a99ee71b9848179",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX04_04@1.png",
     "shapeSourceSha256": "a6f3b8aba2631a278f6bbabd4d59c6ada59b81367fecdbf87a99ee71b9848179",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-912965-02.png",
-    "colorEvidenceSha256": "6512368398e263f640523367ffbedee67fe1b64365f757e6daeef529ee7fa145",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-912965-02.png",
+    "colorEvidenceSha256": "2e689d5abceddc6aee3fb315f9fac39f472d5c8f0ab486257b6c4b0f17573c43",
     "targetAssetId": "BT-PRD-912965-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-n.png",
     "materialMaskSha256": "ced732de2d7beee7f32e77f8b3390b367b51226d929d0d1eb1dc3f3e0e9d55a7",
-    "outputSha256": "42bd5527679f87c2d8ac087cbc73e3277392d1dfe7f9aacf39a7c815f9643ed3"
+    "outputSha256": "d0a7e64694cc8004ebf7205f43866b3b7106a0048e2a963262bfb6e79ff36f1f"
   },
   {
     "beyId": "BEY-X-BX-14-02-SHARK-EDGE-4-80N",
@@ -2361,12 +2361,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "718ec59d0cf8d59580a980155d602453d5b4012554a0e6ce08017ee43dafe136",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX03_03@1.png",
     "shapeSourceSha256": "718ec59d0cf8d59580a980155d602453d5b4012554a0e6ce08017ee43dafe136",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-912965-02.png",
-    "colorEvidenceSha256": "1a5c72e556a761bf5edceaae713da74076a9d6e700155768e0077f8a7e22a13d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-912965-02.png",
+    "colorEvidenceSha256": "827c179760d1deebacb78641068c7dff87b69f1568e13655b77bfb53ea747ff0",
     "targetAssetId": "RC-PRD-912965-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-80.png",
     "materialMaskSha256": "8be9de21bb3afbbf95388504cbdfa251a285c2aae98f2ac1390fe469b8522692",
-    "outputSha256": "bd729f405858518173c260c90787c4aa976381809bd1dff7ab85b7a7bc4782e7"
+    "outputSha256": "86719ed243c9b9bac5c07d33e8a2e2059cf70b40ccb93c89ed88707685e4e43e"
   },
   {
     "beyId": "BEY-X-BX-14-03-DRAN-SWORD-3-80B",
@@ -2378,12 +2378,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "97d9cd677fdfcd860a42f1eb819654b50ffc4141934ce2514c87e7c2f335abbe",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX03_04@1.png",
     "shapeSourceSha256": "97d9cd677fdfcd860a42f1eb819654b50ffc4141934ce2514c87e7c2f335abbe",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-912965-03.png",
-    "colorEvidenceSha256": "0ff4e101627519ddb21e5ea655c4b2c26c03c6b8360133fcaa2ff941c5dc83fc",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-912965-03.png",
+    "colorEvidenceSha256": "49773f06d6f7f72428616b5b9e66358253014697c98051d2a11190e4176a49f9",
     "targetAssetId": "BT-PRD-912965-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-b.png",
     "materialMaskSha256": "8ce36f79ea9753791e71da0adad46d9bb1ebea103b7d37470bc4781eb1fbc8a0",
-    "outputSha256": "0afdb6fd471a7a983f840c72627555c5acdea22784c67894c6fefb35e8ca25ab"
+    "outputSha256": "b7c9fb38ae6b936da318e7cf77d8378c9336c255e600849b628475b003d055d9"
   },
   {
     "beyId": "BEY-X-BX-14-03-DRAN-SWORD-3-80B",
@@ -2409,12 +2409,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "afc219298b22151f4e15d7ae1096dfe9a510a99d8ac9523777bda9896e83637b",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX04_03@1.png",
     "shapeSourceSha256": "afc219298b22151f4e15d7ae1096dfe9a510a99d8ac9523777bda9896e83637b",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-912965-03.png",
-    "colorEvidenceSha256": "f1e823b4d8458c2d55ca74318b91271b4e64324efe6944890ec7c3e21fa870cb",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-912965-03.png",
+    "colorEvidenceSha256": "823489537839d04c3ff8bb07d4907fc8b2e7c4ecd01568c2cb3b08d8bb205f83",
     "targetAssetId": "RC-PRD-912965-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-80.png",
     "materialMaskSha256": "307a21bd734cfb98df8fa735a038fd5c7246420be5bec23a63c9c1d7d120a540",
-    "outputSha256": "49e56f61028b9226759cf4d0e4a541687991210aaeb4a47699c04346b04b9049"
+    "outputSha256": "9021dc285322ab1ae05555a8b81efb2d5ba4b12222293887c013688d5b82a241"
   },
   {
     "beyId": "BEY-X-BX-14-04-HELLS-SCYTHE-4-80LF",
@@ -2426,12 +2426,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "79ad17a950928cb74b45ce8c10ece38dd2eabd2f5b40e3cf15b6811fe3a1c801",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX20_03@1.png",
     "shapeSourceSha256": "79ad17a950928cb74b45ce8c10ece38dd2eabd2f5b40e3cf15b6811fe3a1c801",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-912965-04.png",
-    "colorEvidenceSha256": "f528b98e3cc4fb0a16b7bf1e73f069ba1a6d2125934d8b1d4f05311eed4966cc",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-912965-04.png",
+    "colorEvidenceSha256": "45ca04417b29065b3e7eb5196a572028cd98043367562ec4a72f07bd3b4b1212",
     "targetAssetId": "BT-PRD-912965-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-lf.png",
     "materialMaskSha256": "1befdf64aba513b45cd6265c27325a15c9e1ec949b3435c5c824b1dbe53717a7",
-    "outputSha256": "bbd2938198c2004f75734fe2b4938f77e220b9eaac5b58c0c47356d5eb6bf462"
+    "outputSha256": "9d52f4e46d446cfc1d6bfd7fa098c786d83ecdd3d95e44b58831bff395dfcf4f"
   },
   {
     "beyId": "BEY-X-BX-14-04-HELLS-SCYTHE-4-80LF",
@@ -2457,12 +2457,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "718ec59d0cf8d59580a980155d602453d5b4012554a0e6ce08017ee43dafe136",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX03_03@1.png",
     "shapeSourceSha256": "718ec59d0cf8d59580a980155d602453d5b4012554a0e6ce08017ee43dafe136",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-912965-04.png",
-    "colorEvidenceSha256": "87887f4fbcd8b0358d0f664170225cb493ca75c17d75540285363016be5b37df",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-912965-04.png",
+    "colorEvidenceSha256": "d76f876dbd2f3103051f6f7f07d52e6ec5e0a492c9ff138cd7de825cbbcd4a26",
     "targetAssetId": "RC-PRD-912965-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-80.png",
     "materialMaskSha256": "8be9de21bb3afbbf95388504cbdfa251a285c2aae98f2ac1390fe469b8522692",
-    "outputSha256": "3341ca67800865013c4713eb4d763a206850e37eb8559024e0487b96733ab691"
+    "outputSha256": "318ce892dc21574f6e605d96c3765c430505798a20b0740da9d98463e03ce962"
   },
   {
     "beyId": "BEY-X-BX-14-05-KNIGHT-SHIELD-4-60LF",
@@ -2474,12 +2474,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "79ad17a950928cb74b45ce8c10ece38dd2eabd2f5b40e3cf15b6811fe3a1c801",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX20_03@1.png",
     "shapeSourceSha256": "79ad17a950928cb74b45ce8c10ece38dd2eabd2f5b40e3cf15b6811fe3a1c801",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-912965-05.png",
-    "colorEvidenceSha256": "1a8b9f3b5a27b63d53ccdaf455ef989520578dcac99e3fb272081cdf2df244fd",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-912965-05.png",
+    "colorEvidenceSha256": "895fce13095d60ca17929246d31e26a542e4a99ff1542cd2d3436a4fe2ae4e60",
     "targetAssetId": "BT-PRD-912965-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-lf.png",
     "materialMaskSha256": "1befdf64aba513b45cd6265c27325a15c9e1ec949b3435c5c824b1dbe53717a7",
-    "outputSha256": "d99d3ca67f6376d2670953967d1e48d71e9b08b2e9cd41d156c5c11ee5ca2b9e"
+    "outputSha256": "6444789b2d25668966e22be4c647611ad38fc0ab7869bed98009c9a5b20e256a"
   },
   {
     "beyId": "BEY-X-BX-14-05-KNIGHT-SHIELD-4-60LF",
@@ -2505,12 +2505,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dfabdeea7c386938195fe7345d2208ddc884930f5334a2a020a3dc7dfd5c0908",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX02_03@1.png",
     "shapeSourceSha256": "dfabdeea7c386938195fe7345d2208ddc884930f5334a2a020a3dc7dfd5c0908",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-912965-05.png",
-    "colorEvidenceSha256": "27c032a7d7e411a1659447495157868a6a1318bfc32c25718c048b496fe4339a",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-912965-05.png",
+    "colorEvidenceSha256": "11a308d9435c0cfe598046f040a481a9333631770ebe6993ab3d014b598863de",
     "targetAssetId": "RC-PRD-912965-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-60.png",
     "materialMaskSha256": "12ab3a4ba0bea618b60f628fe64d0a27ba85d48f8a824924953b4dc2ca601a66",
-    "outputSha256": "932282f3591e8a162417e361305669a63b3e0ee56f4796fa588568652af1f468"
+    "outputSha256": "3e88798aa2e607da5d17540f713aecce5142b4f709a2abe1a1429c4895c201ef"
   },
   {
     "beyId": "BEY-X-BX-14-06-WIZARD-ARROW-3-60T",
@@ -2522,12 +2522,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "e162ad27a3128c4b3a32fba57b2da9f920e71d9976624fa8c3e0507be4c58210",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX02_04@1.png",
     "shapeSourceSha256": "e162ad27a3128c4b3a32fba57b2da9f920e71d9976624fa8c3e0507be4c58210",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-912965-06.png",
-    "colorEvidenceSha256": "0c2ba638134c74e644f79b8a65c21202cb17147ee9ba112a34869b51aa675289",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-912965-06.png",
+    "colorEvidenceSha256": "62df64feaa046dbcd173c73b0994c1ba8c3e18915dd569a773a0c5792b85a185",
     "targetAssetId": "BT-PRD-912965-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-t.png",
     "materialMaskSha256": "c12f4b8434378b92be6305ce4f6621e54fb4bc367dd81ec781cbd0c185310c94",
-    "outputSha256": "7ca9d0471a07dcf6adf1fbd146e8d675d530de51d9a228b1dbe62f4a6922538d"
+    "outputSha256": "bb8966c738681bb8fc5e72decd8d7ed0c4181b5c18aca8c6f7764e20d55a8a86"
   },
   {
     "beyId": "BEY-X-BX-14-06-WIZARD-ARROW-3-60T",
@@ -2553,12 +2553,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_03@1.png",
     "shapeSourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-912965-06.png",
-    "colorEvidenceSha256": "f3d449f7896048f57f30dbf73b9d5b353d506151bed5366d6c41f374cb1b8a41",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-912965-06.png",
+    "colorEvidenceSha256": "5cf9d4ff42939c00d07366e42bc139ce2a24557f14516214b1b12c609622cb23",
     "targetAssetId": "RC-PRD-912965-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-60.png",
     "materialMaskSha256": "6ff8e60cdc92b0fcad041c57c0e4fb195726f6690d99db33e122658a3e99102d",
-    "outputSha256": "7a4be5afc929f50af76c6052b8ca48c4a8664fb5ffa075c910c0aa10bfab6b11"
+    "outputSha256": "e5c970da7b556ab3a74387cc700d800073446b2ddec1ef919428065d25a84800"
   },
   {
     "beyId": "BEY-X-BX-15-LEON-CLAW-5-60P",
@@ -2654,12 +2654,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_04@1.png",
     "shapeSourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-912972-02.png",
-    "colorEvidenceSha256": "069afc9ae4d1d5ada6f58b358cc8b4c6c46e5e14fb5eb4ed7391475b3e01fe12",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-912972-02.png",
+    "colorEvidenceSha256": "0f4186cc18e1a7d4840282467b7917a0c9362f6d3391091d8b014d6a4262483d",
     "targetAssetId": "BT-PRD-912972-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-f.png",
     "materialMaskSha256": "1f677f3e1aa08b8b43c5d209b37103aa7f5e4bb1d38cb379102b75e5113459ea",
-    "outputSha256": "322cad96077f7d2829bc5d4a2e9a0d4f72738fd7954d1be1f8f8ec2601cefee5"
+    "outputSha256": "29b47a1e284a98e57a45e12873817d1d5ea121ee775bbd5287cf40f84db0fb69"
   },
   {
     "beyId": "BEY-X-BX-16-02-VIPER-TAIL-4-60F",
@@ -2685,12 +2685,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dfabdeea7c386938195fe7345d2208ddc884930f5334a2a020a3dc7dfd5c0908",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX02_03@1.png",
     "shapeSourceSha256": "dfabdeea7c386938195fe7345d2208ddc884930f5334a2a020a3dc7dfd5c0908",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-912972-02.png",
-    "colorEvidenceSha256": "c6745ba8c943e860ea1dbd7028e60d572b99e3e94b1a873de0e49e9e6f861a59",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-912972-02.png",
+    "colorEvidenceSha256": "7dafeaee75c687decbe6c759dfa0e09a1e6d228a1e3f3bfdb0fcb3072f6cec8b",
     "targetAssetId": "RC-PRD-912972-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-60.png",
     "materialMaskSha256": "12ab3a4ba0bea618b60f628fe64d0a27ba85d48f8a824924953b4dc2ca601a66",
-    "outputSha256": "cfe046b92558b4cabc9e2c756f3095d276cd34bca9b4a6787559cc99b361db15"
+    "outputSha256": "95ce88b9d776c2a523f48326f1e24768277961e1de1471c25e7b44272838e2f1"
   },
   {
     "beyId": "BEY-X-BX-16-03-VIPER-TAIL-3-80HN",
@@ -2702,12 +2702,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f951b7388333cee87e8cada178829288a5a9921801d34b8ffbed6cf1a94e3e00",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX13_04@1.png",
     "shapeSourceSha256": "f951b7388333cee87e8cada178829288a5a9921801d34b8ffbed6cf1a94e3e00",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-912972-03.png",
-    "colorEvidenceSha256": "6c0501fe8bcdfa2ff3f2b6e84957fe5fedaea30a2818d84f9bce3cf7b029c54c",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-912972-03.png",
+    "colorEvidenceSha256": "37c9a4493909c57c85c8d289a29db96ee0bcb5a64cd30d4846437b2129a0f27f",
     "targetAssetId": "BT-PRD-912972-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-hn.png",
     "materialMaskSha256": "eed532a5fef807a46ef9880b682fcb1fef5457fac9aa47282e84f35f6f15d6c4",
-    "outputSha256": "a4eba4e55f44cd3e0fc73c289e9b4ee43b049078328a9e17f51fad8d08ea976f"
+    "outputSha256": "a25cf3da41377fe1a01d3dcd252431b073bb54f94c1960009dfeaa765374e5bd"
   },
   {
     "beyId": "BEY-X-BX-16-03-VIPER-TAIL-3-80HN",
@@ -2733,12 +2733,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "afc219298b22151f4e15d7ae1096dfe9a510a99d8ac9523777bda9896e83637b",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX04_03@1.png",
     "shapeSourceSha256": "afc219298b22151f4e15d7ae1096dfe9a510a99d8ac9523777bda9896e83637b",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-912972-03.png",
-    "colorEvidenceSha256": "7ee1cbc5b3eda560d185f9cde81541f798d2b0441560c17cfa4b2c8f886c42ce",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-912972-03.png",
+    "colorEvidenceSha256": "f44817b45939fff8a0acd1a470c5ae69bc3a6f70663c7e8cabef42adabec3635",
     "targetAssetId": "RC-PRD-912972-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-80.png",
     "materialMaskSha256": "307a21bd734cfb98df8fa735a038fd5c7246420be5bec23a63c9c1d7d120a540",
-    "outputSha256": "9a234c4aec76cdd29cc461a0000fb3d11a25a0128565e262378c1ed58d47b59d"
+    "outputSha256": "8570153b787db17e8e663e9b3ea55709d17d2669cccf9db0e0d3e1d3dfa595b1"
   },
   {
     "beyId": "BEY-X-BX-17-DRAN-SWORD-3-60F",
@@ -2750,12 +2750,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_04@1.png",
     "shapeSourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-913047-01.png",
-    "colorEvidenceSha256": "a2ac9c1a6e70e57de1a867a5bae7b5bd0f2688521b0ac42a0015d89b8f07bcf8",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-913047-01.png",
+    "colorEvidenceSha256": "a0a0aab751836535cc7114848d31fed906cc130d4d7aa4f5023302dfe7d6ceee",
     "targetAssetId": "BT-PRD-913047-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-f.png",
     "materialMaskSha256": "1f677f3e1aa08b8b43c5d209b37103aa7f5e4bb1d38cb379102b75e5113459ea",
-    "outputSha256": "2681e0d5521adc9b20b0421321cee400242059190d6e6b650bb3188431aafc3f"
+    "outputSha256": "4f66aec0ad453ba0a327f199d332558a2a8d36e4319edc199d920cabf62fdda3"
   },
   {
     "beyId": "BEY-X-BX-17-DRAN-SWORD-3-60F",
@@ -2781,12 +2781,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_03@1.png",
     "shapeSourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-913047-01.png",
-    "colorEvidenceSha256": "4ecfa61d57e151d367e0596203feb29c742c63c3dc2938372ff2074ea1d0e005",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-913047-01.png",
+    "colorEvidenceSha256": "9177b74c1ec3567319810ab8bb5d3de629be7066935999826a9870c24aea4366",
     "targetAssetId": "RC-PRD-913047-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-60.png",
     "materialMaskSha256": "6ff8e60cdc92b0fcad041c57c0e4fb195726f6690d99db33e122658a3e99102d",
-    "outputSha256": "5ccbc7d2ee259d1edb60f5571397f6aa5a0cdda2351259d83b88ec797e076da9"
+    "outputSha256": "1941ffe7c322103e03e7b2d2d37a1ca5aace2ee4cef209e32c57ba5c6497fef8"
   },
   {
     "beyId": "BEY-X-BX-17-WIZARD-ARROW-4-80B",
@@ -2798,12 +2798,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "97d9cd677fdfcd860a42f1eb819654b50ffc4141934ce2514c87e7c2f335abbe",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX03_04@1.png",
     "shapeSourceSha256": "97d9cd677fdfcd860a42f1eb819654b50ffc4141934ce2514c87e7c2f335abbe",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-913047-02.png",
-    "colorEvidenceSha256": "97cf865c89dc442aa78e942cad9e612c3611b43a8479e003b60b4eca9851e895",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-913047-02.png",
+    "colorEvidenceSha256": "7b286a89a210644d5a886c1c195b08ab0795557dc0a95a750cc1980dbf6fd614",
     "targetAssetId": "BT-PRD-913047-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-b.png",
     "materialMaskSha256": "8ce36f79ea9753791e71da0adad46d9bb1ebea103b7d37470bc4781eb1fbc8a0",
-    "outputSha256": "64129532ddfb8f2f1f2c3de861bdc9c692f2ca0f44c62b9a8c55ddcf31e4ecfe"
+    "outputSha256": "ae5881e5783ff96ca9242aa6067c67dd22b38f6eeaa0f3d698a43566375d5e8c"
   },
   {
     "beyId": "BEY-X-BX-17-WIZARD-ARROW-4-80B",
@@ -2829,12 +2829,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "718ec59d0cf8d59580a980155d602453d5b4012554a0e6ce08017ee43dafe136",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX03_03@1.png",
     "shapeSourceSha256": "718ec59d0cf8d59580a980155d602453d5b4012554a0e6ce08017ee43dafe136",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-913047-02.png",
-    "colorEvidenceSha256": "4285a68eb9d99ab90805b98ae24cf9e0e9d0543db8954fb608628eb1181facbb",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-913047-02.png",
+    "colorEvidenceSha256": "d76955c4f29366dae0051e8e82a3f1c5b95025e7f278f88c627ab381306dca32",
     "targetAssetId": "RC-PRD-913047-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-80.png",
     "materialMaskSha256": "8be9de21bb3afbbf95388504cbdfa251a285c2aae98f2ac1390fe469b8522692",
-    "outputSha256": "a82b2987f0530cb99fdde66b5e3be8f8f9a0d1e547ab4563e5f95fd530d3e92e"
+    "outputSha256": "411dae70895066bfc3ecff638176ab310cda97a0c91050838952c3e41869f0ee"
   },
   {
     "beyId": "BEY-X-BX-19-RHINO-HORN-3-80S",
@@ -3252,12 +3252,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "2f1e70ef5aa22172092fd89f2a9840467768933a47b24ba267261b85eb4a0fc8",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX16_06@1.png",
     "shapeSourceSha256": "2f1e70ef5aa22172092fd89f2a9840467768933a47b24ba267261b85eb4a0fc8",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-913108-01.png",
-    "colorEvidenceSha256": "fe5063305e72a0849f2f45a8f3cfba04e5f1acec40199d3114a9b56dcd7663d6",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-913108-01.png",
+    "colorEvidenceSha256": "db63283e164a3810e8c896c185d6848ccad16351d7daaa15b570d87146397150",
     "targetAssetId": "RC-PRD-913108-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-5-80.png",
     "materialMaskSha256": "1c55522f979ad948ca94c13a32649b1c5328c24d405a240d8dcaf9d779571dd4",
-    "outputSha256": "36bfa80af048d2fd058ea6d928877f547e2ec7e5a60230273bd9bf9d8496b09e"
+    "outputSha256": "b1c10bb251c92788dff60db0361104ce4a626c00bc33a85684502cafaed45d95"
   },
   {
     "beyId": "BEY-X-BX-24-02-WYVERN-GALE-3-60T",
@@ -3269,12 +3269,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "e162ad27a3128c4b3a32fba57b2da9f920e71d9976624fa8c3e0507be4c58210",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX02_04@1.png",
     "shapeSourceSha256": "e162ad27a3128c4b3a32fba57b2da9f920e71d9976624fa8c3e0507be4c58210",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-913108-02.png",
-    "colorEvidenceSha256": "5b905e4467a9a42f717be6533d1831096989bcb9d4956e1538f15963627fa677",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-913108-02.png",
+    "colorEvidenceSha256": "672c40cba991a8f64bca5db6a57349403e7235566d73bc646db140bf14b0b0ca",
     "targetAssetId": "BT-PRD-913108-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-t.png",
     "materialMaskSha256": "c12f4b8434378b92be6305ce4f6621e54fb4bc367dd81ec781cbd0c185310c94",
-    "outputSha256": "41704241b047e4a2f5e49ab87628f3a80bea56d9bed25f43c2b226e9a329740c"
+    "outputSha256": "f012c06431d27cb3b60a8468692652a4ec2b310a20f5d79a734273cae9d14be7"
   },
   {
     "beyId": "BEY-X-BX-24-02-WYVERN-GALE-3-60T",
@@ -3300,12 +3300,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_03@1.png",
     "shapeSourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-913108-02.png",
-    "colorEvidenceSha256": "1da1dd9907ff209f9093b05d49e5e000ff05b4d4c4f3ad7f405f0f94158722b7",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-913108-02.png",
+    "colorEvidenceSha256": "8f637a87352fb1bb436a5e4e28adcc6b17598d01965157325c90c82d8497905d",
     "targetAssetId": "RC-PRD-913108-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-60.png",
     "materialMaskSha256": "6ff8e60cdc92b0fcad041c57c0e4fb195726f6690d99db33e122658a3e99102d",
-    "outputSha256": "b747001a61a87720c1013033dc403c0cb778ee618d5ff2c7e760d31c25779f78"
+    "outputSha256": "169178ea6da318b62ba534fc939bcab9722db872635ff40c803439daac3f8f5e"
   },
   {
     "beyId": "BEY-X-BX-24-03-KNIGHT-LANCE-4-60GB",
@@ -3317,12 +3317,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "93724fbe9d35fae931b835d116824e021f29e0040e1fc844f50e6ddd103b115f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX24_08@1.png",
     "shapeSourceSha256": "93724fbe9d35fae931b835d116824e021f29e0040e1fc844f50e6ddd103b115f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-913108-03.png",
-    "colorEvidenceSha256": "e1baa659f277e03de1d2bddc3acf5efbac74bcdb4cc77e7a7da21661db105ce5",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-913108-03.png",
+    "colorEvidenceSha256": "ec709b8bcdd4987b76bed1103e30c630c82a53c8e163d79179ca0ec569f2d0ee",
     "targetAssetId": "BT-PRD-913108-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-gb.png",
     "materialMaskSha256": "08eef09bd14067762eebfd9084a18bbe5c12f2ad2bb32ef17daa949c94180d53",
-    "outputSha256": "8bf5f0838c6098d7bc63eaaf7faa8a7ae13c85c153210920eab22c4e0bf54302"
+    "outputSha256": "4593a60a819559e652dfb31d756a17f8234fff2e2190b2abd5cba9e77b8d4afa"
   },
   {
     "beyId": "BEY-X-BX-24-03-KNIGHT-LANCE-4-60GB",
@@ -3348,12 +3348,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dfabdeea7c386938195fe7345d2208ddc884930f5334a2a020a3dc7dfd5c0908",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX02_03@1.png",
     "shapeSourceSha256": "dfabdeea7c386938195fe7345d2208ddc884930f5334a2a020a3dc7dfd5c0908",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-913108-03.png",
-    "colorEvidenceSha256": "5f71c45222fc000fc421efa71ce396293782321d3f9493e6d363377e7d5f6b00",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-913108-03.png",
+    "colorEvidenceSha256": "c7fef3cbd8bcdaf5b5a0a27455b4f2f3fa215ce16503f3bb65617eb59c8c8425",
     "targetAssetId": "RC-PRD-913108-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-60.png",
     "materialMaskSha256": "12ab3a4ba0bea618b60f628fe64d0a27ba85d48f8a824924953b4dc2ca601a66",
-    "outputSha256": "b898f5fd030d66a9f4558de668c29a12832eaed5a80bcc82dc72190e7fb4f76a"
+    "outputSha256": "35c38aee831dad6af74955e16b3f480bdc1fd5845f573dbfc4bac3da6d78f48d"
   },
   {
     "beyId": "BEY-X-BX-24-04-VIPER-TAIL-5-60F",
@@ -3365,12 +3365,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_04@1.png",
     "shapeSourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-913108-04.png",
-    "colorEvidenceSha256": "348289794cc4475c47744533ca75d292e24a33f3b7ba53e1c94b8e2cb160b305",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-913108-04.png",
+    "colorEvidenceSha256": "3a32d73a715d9769298194042120fcd3cc09cee2a1a5fc1b6a419d17ef6a8517",
     "targetAssetId": "BT-PRD-913108-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-f.png",
     "materialMaskSha256": "1f677f3e1aa08b8b43c5d209b37103aa7f5e4bb1d38cb379102b75e5113459ea",
-    "outputSha256": "f16ef5a857b02cc0bb330705da0f735d577625704300b1fcb75b41d803e4a27b"
+    "outputSha256": "1e8544a33521460f0899ac38cb6cc14031037317df70ce9f2fa026b3205187b4"
   },
   {
     "beyId": "BEY-X-BX-24-04-VIPER-TAIL-5-60F",
@@ -3396,12 +3396,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "09ad94bcdf6dc5ccedfff63983899b96e55bf625ecafbd102e79f967fee1dceb",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX15_03@1.png",
     "shapeSourceSha256": "09ad94bcdf6dc5ccedfff63983899b96e55bf625ecafbd102e79f967fee1dceb",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-913108-04.png",
-    "colorEvidenceSha256": "f736d15c337aa69b4f4c386d502e3730c6b83d318050236bc780d76e3d4a71c0",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-913108-04.png",
+    "colorEvidenceSha256": "bd8b7b330a2c2e9f51af0b97be836374ef5fb9b3ae4c1755251e45ec6a56c045",
     "targetAssetId": "RC-PRD-913108-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-5-60.png",
     "materialMaskSha256": "76f8ecb2680547108761281194c7042c5f324874a8c929b04e295119421240eb",
-    "outputSha256": "43da4cbc3a7543aee1b5f450d481af98822ef8e4f146779c3c829c2ecdef5424"
+    "outputSha256": "f79c567e05433246535af3ca8fd56285bc7bfa19ecca68a1c64a25dcaa833efa"
   },
   {
     "beyId": "BEY-X-BX-24-05-LEON-CLAW-3-80HN",
@@ -3413,12 +3413,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f951b7388333cee87e8cada178829288a5a9921801d34b8ffbed6cf1a94e3e00",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX13_04@1.png",
     "shapeSourceSha256": "f951b7388333cee87e8cada178829288a5a9921801d34b8ffbed6cf1a94e3e00",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-913108-05.png",
-    "colorEvidenceSha256": "1e38b417e00d3577f3bd68af9dfd52b695ab614025c5510f6d970bd74b980f25",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-913108-05.png",
+    "colorEvidenceSha256": "ca3b1ffae1c51cf1a1490597f651aa19953072593cac08e2fc54170e74e29336",
     "targetAssetId": "BT-PRD-913108-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-hn.png",
     "materialMaskSha256": "eed532a5fef807a46ef9880b682fcb1fef5457fac9aa47282e84f35f6f15d6c4",
-    "outputSha256": "61d8333f576e58a5b47127720c0a784f1a86cd7468b2a5bc421185865e78cf2f"
+    "outputSha256": "91583bac503c86c13bb47f214af3afb9155f2266c05f98f888253ca10d52ee2d"
   },
   {
     "beyId": "BEY-X-BX-24-05-LEON-CLAW-3-80HN",
@@ -3444,12 +3444,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "afc219298b22151f4e15d7ae1096dfe9a510a99d8ac9523777bda9896e83637b",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX04_03@1.png",
     "shapeSourceSha256": "afc219298b22151f4e15d7ae1096dfe9a510a99d8ac9523777bda9896e83637b",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-913108-05.png",
-    "colorEvidenceSha256": "98d85220bbd5f98dfd241959a64d9c8b54e5b1122b64f95426521ee3ab6b9891",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-913108-05.png",
+    "colorEvidenceSha256": "1af9b7ad0fd9cecf7a4d17fc7048188e95c1703ab045bc44e412756d922b34bb",
     "targetAssetId": "RC-PRD-913108-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-80.png",
     "materialMaskSha256": "307a21bd734cfb98df8fa735a038fd5c7246420be5bec23a63c9c1d7d120a540",
-    "outputSha256": "4755933167db41d41cf26c2a6b2410a41340e83f75dcfc123b51edc2fb97b724"
+    "outputSha256": "282c60a45c79cc20fb43156cae0f623ff1168444eaab2280d9efb9f07754ce34"
   },
   {
     "beyId": "BEY-X-BX-24-06-WIZARD-ARROW-4-80GB",
@@ -3461,12 +3461,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "93724fbe9d35fae931b835d116824e021f29e0040e1fc844f50e6ddd103b115f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX24_08@1.png",
     "shapeSourceSha256": "93724fbe9d35fae931b835d116824e021f29e0040e1fc844f50e6ddd103b115f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-913108-06.png",
-    "colorEvidenceSha256": "d2ae3bf6224d2b7e34274858873cb50daf640825b5454798ebc8997c76e583b6",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-913108-06.png",
+    "colorEvidenceSha256": "7c3a117648f24309d900fc97008b6e4aa397126b47560162d93e8f697c13171c",
     "targetAssetId": "BT-PRD-913108-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-gb.png",
     "materialMaskSha256": "08eef09bd14067762eebfd9084a18bbe5c12f2ad2bb32ef17daa949c94180d53",
-    "outputSha256": "8f73558f6d1a53e0b2bf12582be7d4ed8a2dddd1e2d68b7e9e1a1eb520cc2bf3"
+    "outputSha256": "2dc572483bcc61270a70ac8bdd1ea0f58ea60db869c13949bfe14fbe39896d82"
   },
   {
     "beyId": "BEY-X-BX-24-06-WIZARD-ARROW-4-80GB",
@@ -3492,12 +3492,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "718ec59d0cf8d59580a980155d602453d5b4012554a0e6ce08017ee43dafe136",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX03_03@1.png",
     "shapeSourceSha256": "718ec59d0cf8d59580a980155d602453d5b4012554a0e6ce08017ee43dafe136",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-913108-06.png",
-    "colorEvidenceSha256": "9f625504988eb76ef2948b87ce537e255257ed4a7269f33964b679233cc1cd51",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-913108-06.png",
+    "colorEvidenceSha256": "e7ae49f61afe71c3fed94db4225b99b119a456102fc2fd06faddd3648394328b",
     "targetAssetId": "RC-PRD-913108-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-80.png",
     "materialMaskSha256": "8be9de21bb3afbbf95388504cbdfa251a285c2aae98f2ac1390fe469b8522692",
-    "outputSha256": "8844b4ed2e4d75c64ca3bce0710b988b785f56ce5b02f17d9c114121502f8e1c"
+    "outputSha256": "385b032e80ec62b74037bfeb930e2e82d7cadb5ccbeb7cb8e780422cd8be08fc"
   },
   {
     "beyId": "BEY-X-BX-26-UNICORN-STING-5-60GF",
@@ -3593,12 +3593,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "6bc836c3a64dd3fa3c634e71a708fa50dd2ad43e42df401bdef2f238326ad9ad",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG08_04@1.png",
     "shapeSourceSha256": "6bc836c3a64dd3fa3c634e71a708fa50dd2ad43e42df401bdef2f238326ad9ad",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-913115-02.png",
-    "colorEvidenceSha256": "ef22b006ea86cc330811f0d174d660e17eaee64837bd0ed30c4ace16508a0f59",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-913115-02.png",
+    "colorEvidenceSha256": "543632da8cb853c9415536afb0637e318c3d9e6c24edaf29b90fa708f97c87b7",
     "targetAssetId": "BT-PRD-913115-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-ht.png",
     "materialMaskSha256": "3cb3bbf9af1fc92dd3465cd13bebab02baf449bdaafe5e7b0a9205d4700ab3bc",
-    "outputSha256": "ce8350311fcebfcc8c3df5be6b9046fdc2235ce5c41f09046e6e7df13349ac34"
+    "outputSha256": "70d7fefa4c53c4ac74f20b26201d8ae82e9e1d933a0363a1278c81e556e833d5"
   },
   {
     "beyId": "BEY-X-BX-27-02-SPHINX-COWL-4-80HT",
@@ -3624,12 +3624,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "718ec59d0cf8d59580a980155d602453d5b4012554a0e6ce08017ee43dafe136",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX03_03@1.png",
     "shapeSourceSha256": "718ec59d0cf8d59580a980155d602453d5b4012554a0e6ce08017ee43dafe136",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-913115-02.png",
-    "colorEvidenceSha256": "87a4fa7be50e6ea8d86b256f9efe270eeb033683e578198e2479c01e6359973c",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-913115-02.png",
+    "colorEvidenceSha256": "96ef0d3772444217b863cf93dc8c64ac54c9a98dadae9d3c8760db1778b0632f",
     "targetAssetId": "RC-PRD-913115-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-80.png",
     "materialMaskSha256": "8be9de21bb3afbbf95388504cbdfa251a285c2aae98f2ac1390fe469b8522692",
-    "outputSha256": "2cd4b4bab4b261d9bde7cecaeeaead2c0a5b8889423061d208638a0646d33ffb"
+    "outputSha256": "5438568fa6ecb9349a557330fee54a406cc3fac0adedbccc56c6c6c36269873a"
   },
   {
     "beyId": "BEY-X-BX-27-03-SPHINX-COWL-5-60O",
@@ -3641,12 +3641,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "08be21683ec673539b13387cbbb63703cba9b50b4f0bb635915b68ff95a650d7",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX16_07@1.png",
     "shapeSourceSha256": "08be21683ec673539b13387cbbb63703cba9b50b4f0bb635915b68ff95a650d7",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-913115-03.png",
-    "colorEvidenceSha256": "a7b163e9a679c3da82bea23e36e7a57fce36c96ae05aefad7115a1b9db3dde14",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-913115-03.png",
+    "colorEvidenceSha256": "d87b1c9522bfab1e4750b9710577c1e04a9c511055eff68516db356feafc06ee",
     "targetAssetId": "BT-PRD-913115-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-o.png",
     "materialMaskSha256": "74bab27f74a63c686b171d8f7c40e1fb53d490acc2b0f4a68ed1bd1b848efb61",
-    "outputSha256": "13908d3f1c3c9cf6fc5de4c49264b3000fa5571cc965c45426bc80e076bc7d7b"
+    "outputSha256": "95d2c40ef8428c9cb96b1b552d85d7c572cbf2556133953465a9eff6b69747df"
   },
   {
     "beyId": "BEY-X-BX-27-03-SPHINX-COWL-5-60O",
@@ -3672,12 +3672,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "09ad94bcdf6dc5ccedfff63983899b96e55bf625ecafbd102e79f967fee1dceb",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX15_03@1.png",
     "shapeSourceSha256": "09ad94bcdf6dc5ccedfff63983899b96e55bf625ecafbd102e79f967fee1dceb",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-913115-03.png",
-    "colorEvidenceSha256": "7fc98f29f44dadf4bdd4a7ae2f65c81af9e5154bacca9e734b4f7dfa476e4a88",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-913115-03.png",
+    "colorEvidenceSha256": "66abdeafb984979f74c56924d0a2018b73eb9b163789c9d4bfa7690a13a2e144",
     "targetAssetId": "RC-PRD-913115-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-5-60.png",
     "materialMaskSha256": "76f8ecb2680547108761281194c7042c5f324874a8c929b04e295119421240eb",
-    "outputSha256": "d51d2de4552d1aee50b45542c6eb7644722f87a78f5b49f32c13e7e65cd6204b"
+    "outputSha256": "1ce42673be77d0b26d483e47e9848bda200c2711b24aea0a9514cbba8dc05b34"
   },
   {
     "beyId": "BEY-X-BX-31-01-TYRANNO-BEAT-4-70Q",
@@ -3731,12 +3731,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "6f2d552ea715ddcabda71988a6bd6015fd7e8f5a27ddf2ce05f179720c172f59",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX19_04@1.png",
     "shapeSourceSha256": "6f2d552ea715ddcabda71988a6bd6015fd7e8f5a27ddf2ce05f179720c172f59",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914532-02.png",
-    "colorEvidenceSha256": "1dbc499589df58f7e0a5f27fbdb86afc05f7d3f1e4a6dab0e09adb09f9d366ec",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914532-02.png",
+    "colorEvidenceSha256": "fc58e6aab4f3cad0a2b6a3339b2722454939b93b86706a7c16218c2ed9c55d1f",
     "targetAssetId": "BT-PRD-914532-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-s.png",
     "materialMaskSha256": "9cfc60bf3208e8062e5bdb6e7ebc1f21502f7a9490f89e3363cd700aa04502dd",
-    "outputSha256": "2d45520e44d357e951740273c0cfcfbaadef3ba0714c10a7d2963596eb289c1f"
+    "outputSha256": "9c56d8cdaabdcf34a58574df3e1862ae25c9eb9b89deb50196eff0c43ebb7f11"
   },
   {
     "beyId": "BEY-X-BX-31-02-TYRANNO-BEAT-3-60S",
@@ -3762,12 +3762,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_03@1.png",
     "shapeSourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914532-02.png",
-    "colorEvidenceSha256": "5472e93bf9bcb12ef0b09a851d145c2420510a027cd049733eb17b3f50f4d5aa",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914532-02.png",
+    "colorEvidenceSha256": "11c872c76b086c1159a72b6e8bbaecd1ce27a787395ad4faba3bf9c4464bd066",
     "targetAssetId": "RC-PRD-914532-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-60.png",
     "materialMaskSha256": "6ff8e60cdc92b0fcad041c57c0e4fb195726f6690d99db33e122658a3e99102d",
-    "outputSha256": "be4d7111f0232968dc02838bbd1e646d5fe5bf2a115c2236b48cb9dcb2d8d94e"
+    "outputSha256": "084dd63770c3ce979f64bf43c7cf1fa9e3419a4ac40ded3473e8dfd7fcedce04"
   },
   {
     "beyId": "BEY-X-BX-31-03-HELLS-CHAIN-9-80O",
@@ -3779,12 +3779,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "08be21683ec673539b13387cbbb63703cba9b50b4f0bb635915b68ff95a650d7",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX16_07@1.png",
     "shapeSourceSha256": "08be21683ec673539b13387cbbb63703cba9b50b4f0bb635915b68ff95a650d7",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914532-03.png",
-    "colorEvidenceSha256": "d0759db20379d9b3f709d1b7b8176fc6682ef1ac5766ac60dcbeac1be5d55dad",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914532-03.png",
+    "colorEvidenceSha256": "552d720965304bc84fb95500c0deae37228dd6d40eb5e9c6a818573836471409",
     "targetAssetId": "BT-PRD-914532-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-o.png",
     "materialMaskSha256": "74bab27f74a63c686b171d8f7c40e1fb53d490acc2b0f4a68ed1bd1b848efb61",
-    "outputSha256": "c87bb404e4a76aa5ed48b9344a5e8fe181156e60c2b91204e200061609d70cd8"
+    "outputSha256": "8d04cd2f7aa8e733f3e71d861be6617cbf0ae6af7dde319da5d8a25e77fa8557"
   },
   {
     "beyId": "BEY-X-BX-31-03-HELLS-CHAIN-9-80O",
@@ -3810,12 +3810,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "3500676a318cbe74fdbb2d525d598e1219e80de4783ffb2bbcd193751e38b9bd",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX12_06@1.png",
     "shapeSourceSha256": "3500676a318cbe74fdbb2d525d598e1219e80de4783ffb2bbcd193751e38b9bd",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914532-03.png",
-    "colorEvidenceSha256": "5fa1114d9140f8604223e43761227f9004d300e15fb125fdced9256b4215fda1",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914532-03.png",
+    "colorEvidenceSha256": "c4b02c4c16135d35da3380be713c1103f21cf01b7afd32f6706fd1bc63340ace",
     "targetAssetId": "RC-PRD-914532-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-9-80.png",
     "materialMaskSha256": "b82c5f9b4a90fdec33f4fe8d74a0e64f73a430889331d87fab28de8a9b7033c3",
-    "outputSha256": "a46383ad44d6851c473d50ea2020b5563a2214cd351c461fe6d34b529341ec6f"
+    "outputSha256": "c6c17cdf45ee2eb781297338c1e4f565687b278336e6fb856f12f9f873df29fa"
   },
   {
     "beyId": "BEY-X-BX-31-04-DRAN-DAGGER-4-70P",
@@ -3827,12 +3827,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "11208578fcba814e0e617f43554b7eb332d20bc4379f20f4d0431e586f37a7cf",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX15_04@1.png",
     "shapeSourceSha256": "11208578fcba814e0e617f43554b7eb332d20bc4379f20f4d0431e586f37a7cf",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914532-04.png",
-    "colorEvidenceSha256": "2888513b742d699717c4359a1adf3a2c2962d4d1e9a4d2796eb6fb51b9f53f78",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914532-04.png",
+    "colorEvidenceSha256": "eecd32e53711131b843d1616d67b4f5b6690cee226e97b68574525cc1f5cde93",
     "targetAssetId": "BT-PRD-914532-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-p.png",
     "materialMaskSha256": "20385eab842ebb06da3f4c737680fee351e2681448fb74a902a7e0c2a8aa589f",
-    "outputSha256": "64aeb3d28c2436a9edb6336d2c25c61ea9a9c3a376a865aa4c7cba6ea6b07a72"
+    "outputSha256": "32689246a76d2741751fa57f9cb0290c9d1eba7dc82a9f1a10790efcc10391fa"
   },
   {
     "beyId": "BEY-X-BX-31-04-DRAN-DAGGER-4-70P",
@@ -3858,12 +3858,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a28a7ba73992e7b58c7a62d1b7d762dea97cb577ecb273eeb65f839998d5dcf2",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX38_03@1.png",
     "shapeSourceSha256": "a28a7ba73992e7b58c7a62d1b7d762dea97cb577ecb273eeb65f839998d5dcf2",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914532-04.png",
-    "colorEvidenceSha256": "56115186a433ceea368fa62801fb13341edf57cca626c0387488b067ba98a7df",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914532-04.png",
+    "colorEvidenceSha256": "585775b021b199a0ee6fcd686894f916f025ee039d9a4302cdec656b15ce25e1",
     "targetAssetId": "RC-PRD-914532-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-70.png",
     "materialMaskSha256": "cfe103f1c92ffb4bebda1643b463fa51340ff6f950ce182359742485bad1cf95",
-    "outputSha256": "a5566b47a0984cb3ea89d2751f0b499b30a0b09dc4cf50cbf5c58cd6368d53fd"
+    "outputSha256": "b575a07bb47171cfb66c5c718c0a7d740c3743a5fca01b3167a0abe4a0a3641c"
   },
   {
     "beyId": "BEY-X-BX-31-05-SHARK-EDGE-1-60Q",
@@ -3875,12 +3875,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "018017d1afc55c61f7672b7c521c1600f1e484b48f4fdb4ef4f9b149213c00b9",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX31_09@1.png",
     "shapeSourceSha256": "018017d1afc55c61f7672b7c521c1600f1e484b48f4fdb4ef4f9b149213c00b9",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914532-05.png",
-    "colorEvidenceSha256": "60fb18bc8022cb7005fd5492b15c8b3caa3140b4363e16acdd62b2d4c48fb0d7",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914532-05.png",
+    "colorEvidenceSha256": "e7b0305be98bd1489438c451a2a9983d339a38abc74e5e36350bc1e4893ce6a3",
     "targetAssetId": "BT-PRD-914532-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-q.png",
     "materialMaskSha256": "7698c66f3c62b56d4b6980cc056cd7edacf6e9b18ecd10ba8a43e175c35a3a00",
-    "outputSha256": "16461d6cc23abfbbe4ae517d077a11f4e858b826cbb7dbd466e215a9ccb13b8d"
+    "outputSha256": "d1c3773750a11187a576b5abfc14e67deba066bb390b7574b620bb8287dd5ae7"
   },
   {
     "beyId": "BEY-X-BX-31-05-SHARK-EDGE-1-60Q",
@@ -3906,12 +3906,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "c114eb3027062fd69de03dc76410489c4f3c35a630e25741913ee65f95da112f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX01_03@1.png",
     "shapeSourceSha256": "c114eb3027062fd69de03dc76410489c4f3c35a630e25741913ee65f95da112f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914532-05.png",
-    "colorEvidenceSha256": "8caff157b4bebb5f73cec7b5d35129482de5ddde754fe93780cf6df2b12c9f71",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914532-05.png",
+    "colorEvidenceSha256": "fc31c4efeaec569e4f6eb699f287c9f3b1bdd882e05fde71cd1cfb28d0ca2437",
     "targetAssetId": "RC-PRD-914532-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-1-60.png",
     "materialMaskSha256": "6bc958cf1c99c5ea780abd1623b19b9fd0d625a77c363b880e12ba903bf01526",
-    "outputSha256": "d3f30687cc7f476c407849c1a3dd67b59cd597ef83de1fa72659cddfc3753617"
+    "outputSha256": "dff05fefb488384e378d996c12bc31611e3200e1315c8b4b6360583faef38231"
   },
   {
     "beyId": "BEY-X-BX-31-06-RHINO-HORN-5-80Q",
@@ -3923,12 +3923,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "018017d1afc55c61f7672b7c521c1600f1e484b48f4fdb4ef4f9b149213c00b9",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX31_09@1.png",
     "shapeSourceSha256": "018017d1afc55c61f7672b7c521c1600f1e484b48f4fdb4ef4f9b149213c00b9",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914532-06.png",
-    "colorEvidenceSha256": "af554434df14e1d2b73bffea45494d60cc9fd19c6ebb713e35f752dcb14d2bde",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914532-06.png",
+    "colorEvidenceSha256": "f754850a2220a4e9477cc7cd721927690029621e667789f6640372bb08f2631c",
     "targetAssetId": "BT-PRD-914532-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-q.png",
     "materialMaskSha256": "7698c66f3c62b56d4b6980cc056cd7edacf6e9b18ecd10ba8a43e175c35a3a00",
-    "outputSha256": "af333f665d4bbfff6d34d3d2ca8d7280e22eeb8bb3b724714c293f1ef0dc6bce"
+    "outputSha256": "f7e2730559c512c630cfd980bad6afa0b69c60ea54ac89c7c150c29e24ca0d5e"
   },
   {
     "beyId": "BEY-X-BX-31-06-RHINO-HORN-5-80Q",
@@ -3954,12 +3954,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "2f1e70ef5aa22172092fd89f2a9840467768933a47b24ba267261b85eb4a0fc8",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX16_06@1.png",
     "shapeSourceSha256": "2f1e70ef5aa22172092fd89f2a9840467768933a47b24ba267261b85eb4a0fc8",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914532-06.png",
-    "colorEvidenceSha256": "c607b7adeef72f108442eb2c24b0782d50d22bfa10d5be5e3d13838301176d8d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914532-06.png",
+    "colorEvidenceSha256": "75febef92db1bf87ebf52b0c8b8041abc1bf053c72db98bb4a48ec316a5e2213",
     "targetAssetId": "RC-PRD-914532-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-5-80.png",
     "materialMaskSha256": "1c55522f979ad948ca94c13a32649b1c5328c24d405a240d8dcaf9d779571dd4",
-    "outputSha256": "7736178ccd1c0fe7a7e4d187046107f7c2c65b5aeb66590849f8fb08cc7efd57"
+    "outputSha256": "d10a4604ea03ed5656b7243396ddb5ce29cf6c78587329d5a6a5d309a38ff342"
   },
   {
     "beyId": "BEY-X-BX-33-PEARL-TIGER-3-60U",
@@ -4083,12 +4083,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dfabdeea7c386938195fe7345d2208ddc884930f5334a2a020a3dc7dfd5c0908",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX02_03@1.png",
     "shapeSourceSha256": "dfabdeea7c386938195fe7345d2208ddc884930f5334a2a020a3dc7dfd5c0908",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914570-01.png",
-    "colorEvidenceSha256": "51aca6daf8dd27e9b28b12046e9655d71aebc0b696e39898d4af3e60e0c07ac5",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914570-01.png",
+    "colorEvidenceSha256": "e21b0cbe91e075ed3e3571a8db1034e6f38ca74f3b6ce0793270b52cdfa4dc7a",
     "targetAssetId": "RC-PRD-914570-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-60.png",
     "materialMaskSha256": "12ab3a4ba0bea618b60f628fe64d0a27ba85d48f8a824924953b4dc2ca601a66",
-    "outputSha256": "633d6b9524fb7b84366059829104b991bd3195bf746ff0880eb2a8618bf62e63"
+    "outputSha256": "3557c37c68d5696b5b810584766ea2a141f9606e355fa401db7e32fd2911542a"
   },
   {
     "beyId": "BEY-X-BX-35-02-BLACK-TURTLE-9-80B",
@@ -4100,12 +4100,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "97d9cd677fdfcd860a42f1eb819654b50ffc4141934ce2514c87e7c2f335abbe",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX03_04@1.png",
     "shapeSourceSha256": "97d9cd677fdfcd860a42f1eb819654b50ffc4141934ce2514c87e7c2f335abbe",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914570-02.png",
-    "colorEvidenceSha256": "b7bbfc12b33f641c53adee60e1c08ec0072fc893ded625bef350a20e288c1d8b",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914570-02.png",
+    "colorEvidenceSha256": "bc2efce8e862c8b05bde529bc9b4b623362076f294a35dba74d7ebc2bc872ee4",
     "targetAssetId": "BT-PRD-914570-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-b.png",
     "materialMaskSha256": "8ce36f79ea9753791e71da0adad46d9bb1ebea103b7d37470bc4781eb1fbc8a0",
-    "outputSha256": "ca39eff7d50526d01465d80f70d2e1ffd1b5a4a5d3a8fd0519bff5b52dd24661"
+    "outputSha256": "679125686da211004abc5e1ce30767e0845988240e63e278ca728cb836309055"
   },
   {
     "beyId": "BEY-X-BX-35-02-BLACK-TURTLE-9-80B",
@@ -4131,12 +4131,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "3500676a318cbe74fdbb2d525d598e1219e80de4783ffb2bbcd193751e38b9bd",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX12_06@1.png",
     "shapeSourceSha256": "3500676a318cbe74fdbb2d525d598e1219e80de4783ffb2bbcd193751e38b9bd",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914570-02.png",
-    "colorEvidenceSha256": "9fae9e120d347dd170775febdc31b2c9ce80ac13fef935d842c6f9f545dfc61e",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914570-02.png",
+    "colorEvidenceSha256": "b86bb26d843025c8b3e6e94fbd457b1680977ff7f4e6733b751f28c79558637f",
     "targetAssetId": "RC-PRD-914570-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-9-80.png",
     "materialMaskSha256": "b82c5f9b4a90fdec33f4fe8d74a0e64f73a430889331d87fab28de8a9b7033c3",
-    "outputSha256": "03367597f2aff5249f2761b7e118cc2544422135a25f636e1d0cc51a19b1cc10"
+    "outputSha256": "e40ce45c5c7d3729239170ca6b95c32a25c7fd514396daf458506cee951321b0"
   },
   {
     "beyId": "BEY-X-BX-35-03-UNICORN-STING-3-70D",
@@ -4148,12 +4148,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dd298d1efe9568d980ff716ad8ab1c28e3649eb3ab76939a7c77892a6792297f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX35_09@1.png",
     "shapeSourceSha256": "dd298d1efe9568d980ff716ad8ab1c28e3649eb3ab76939a7c77892a6792297f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914570-03.png",
-    "colorEvidenceSha256": "777a015105872fbba34fc424bb70a8478bc9cc2b9692aaaf55e637209c85fe97",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914570-03.png",
+    "colorEvidenceSha256": "c653fdbdc8d5b8421df236d483315f59354ba565a684ba8611cf1e3a565fb56f",
     "targetAssetId": "BT-PRD-914570-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-d.png",
     "materialMaskSha256": "e261acc0b3014feecc49938c73081ee53bc41a68edd3a0d4c6ba33aa0112aba8",
-    "outputSha256": "62b2e0bdce946c8539c37cc0a2e458c6ff26da57c005828864a3bbebdc564f41"
+    "outputSha256": "e378e20fd724c0f92e55d5c042720ae7956c1b258a432ce666770ddbeb5fb752"
   },
   {
     "beyId": "BEY-X-BX-35-03-UNICORN-STING-3-70D",
@@ -4179,12 +4179,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "b4904b464b77221410e7e56127a51f05a7a4bebe78120ae985e38698b8c6a053",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX02_03@1.png",
     "shapeSourceSha256": "b4904b464b77221410e7e56127a51f05a7a4bebe78120ae985e38698b8c6a053",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914570-03.png",
-    "colorEvidenceSha256": "be3920b59649014b6f48d8a2a6dc40318f5cb148b98cbe50418f2fef973045e0",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914570-03.png",
+    "colorEvidenceSha256": "e5056010719cc0512a0bb5e51717ac8f4e45aebe7b0a3dea64f32c2fc3ca59ae",
     "targetAssetId": "RC-PRD-914570-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-70.png",
     "materialMaskSha256": "ae22bc0a41814b94cc06a97906e654b2c980f77f937a4a4f9a073481b85bbb67",
-    "outputSha256": "6b08ae241266336eee4a20fcfb8c181138534fd7b2096d0d67f08af5f89673de"
+    "outputSha256": "55531ec442e9c4e5d37b4912b410843fb1326079bb3dc9a2d7cc7d54470decd5"
   },
   {
     "beyId": "BEY-X-BX-35-04-WIZARD-ROD-1-60R",
@@ -4196,12 +4196,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "02f11fb53392a94cad283752ac90cc15ac83f8c79f7d8efb4059bde9fb289c47",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX20_b_04@1.png",
     "shapeSourceSha256": "02f11fb53392a94cad283752ac90cc15ac83f8c79f7d8efb4059bde9fb289c47",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914570-04.png",
-    "colorEvidenceSha256": "90145e8448f07ad7491c92eafc2d6265cc6acd527c124da18caae320d26e00ab",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914570-04.png",
+    "colorEvidenceSha256": "c8a375184bb2cd244e1a9b14bdd4423c7d08e92d2206967a1e5f584852c6e278",
     "targetAssetId": "BT-PRD-914570-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-r.png",
     "materialMaskSha256": "24f2b0e123a812532814c4217055012b2d511bc6774bbcf720aee72a1ea6968e",
-    "outputSha256": "e3778f17457721da3c5c76ffea035061ae557651144233e1a2c5c799dc4f49e7"
+    "outputSha256": "30651ea64cb18bb9552492da9dc6b555c4574fadd794557992eaf06c1028dba6"
   },
   {
     "beyId": "BEY-X-BX-35-04-WIZARD-ROD-1-60R",
@@ -4227,12 +4227,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "c114eb3027062fd69de03dc76410489c4f3c35a630e25741913ee65f95da112f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX01_03@1.png",
     "shapeSourceSha256": "c114eb3027062fd69de03dc76410489c4f3c35a630e25741913ee65f95da112f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914570-04.png",
-    "colorEvidenceSha256": "b3eebc4562bf164a84c341e6a2f5230c116f41ee494e75ade73608cc06500a42",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914570-04.png",
+    "colorEvidenceSha256": "83bd40b980f991b81b95b28f12f27fd1a6c28b30c580a8071abcb2c5a3eede50",
     "targetAssetId": "RC-PRD-914570-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-1-60.png",
     "materialMaskSha256": "6bc958cf1c99c5ea780abd1623b19b9fd0d625a77c363b880e12ba903bf01526",
-    "outputSha256": "3cd07ef62343214e4edf902addc0103d528395cf462661101bd9f040f9fd5414"
+    "outputSha256": "f968ba273ed322afce2fed03d1a9cc52d5106ae7b0157ed6bf90a6094bc8003d"
   },
   {
     "beyId": "BEY-X-BX-35-05-PHOENIX-SOAR-5-80H",
@@ -4244,12 +4244,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "16103c0f0ad490ca98e6927e7bdbf535efab6f67121f9b545f85cd153e531c0c",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX02_04@1.png",
     "shapeSourceSha256": "16103c0f0ad490ca98e6927e7bdbf535efab6f67121f9b545f85cd153e531c0c",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914570-05.png",
-    "colorEvidenceSha256": "eb3ab1fee8636cfd3107f05b18834f6de36e773e93d2f9c41ab033f76b337577",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914570-05.png",
+    "colorEvidenceSha256": "de9a7b4f9dd86e7e6cc5e05c1ae23165190ed8f8efbdc938f6ec36472ca7ada9",
     "targetAssetId": "BT-PRD-914570-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-h.png",
     "materialMaskSha256": "00c3fa87395890a1d19e7d0f0bbc2b5fe42a46afd95e14ecb429e05503163406",
-    "outputSha256": "b06b38cc4c827f05af1a7e7090cc322bb9a4bd1da33fe877292402da97d39d54"
+    "outputSha256": "7d1ed4ef781e8900c61d0f817d0c5de17f67ac69ca83c5f30b1e6fa3081e6ad8"
   },
   {
     "beyId": "BEY-X-BX-35-05-PHOENIX-SOAR-5-80H",
@@ -4275,12 +4275,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "2f1e70ef5aa22172092fd89f2a9840467768933a47b24ba267261b85eb4a0fc8",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX16_06@1.png",
     "shapeSourceSha256": "2f1e70ef5aa22172092fd89f2a9840467768933a47b24ba267261b85eb4a0fc8",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914570-05.png",
-    "colorEvidenceSha256": "53f213b5b2dd48098f0875066968e93a6e996058ebf812653f4d2a6aad1786d4",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914570-05.png",
+    "colorEvidenceSha256": "cf7153d25b778ef477b91cd838548a8d91767df13d4a11dd43a45e00c6070b5b",
     "targetAssetId": "RC-PRD-914570-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-5-80.png",
     "materialMaskSha256": "1c55522f979ad948ca94c13a32649b1c5328c24d405a240d8dcaf9d779571dd4",
-    "outputSha256": "f49dff3de1923d1336e4e8ceb64faa489740723e225518dfd03258fbf3512458"
+    "outputSha256": "1c1a7ffe7764cf44ed124f2ea2cfe441c133fef42435f8609b9b0cd8993397c7"
   },
   {
     "beyId": "BEY-X-BX-35-06-VIPER-TAIL-5-70D",
@@ -4292,12 +4292,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dd298d1efe9568d980ff716ad8ab1c28e3649eb3ab76939a7c77892a6792297f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX35_09@1.png",
     "shapeSourceSha256": "dd298d1efe9568d980ff716ad8ab1c28e3649eb3ab76939a7c77892a6792297f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914570-06.png",
-    "colorEvidenceSha256": "576f7d6d371655a1fac20f508c04d4d572ceb194541f39e468fd1bab5c76d59e",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914570-06.png",
+    "colorEvidenceSha256": "585729f9db5df9c3c40d65c5ca9e28f3381cad7078c57664349b3705681c8cf2",
     "targetAssetId": "BT-PRD-914570-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-d.png",
     "materialMaskSha256": "e261acc0b3014feecc49938c73081ee53bc41a68edd3a0d4c6ba33aa0112aba8",
-    "outputSha256": "46479f38e8f8b91e09017897ad70783d2609b73dd7bc1535762288416c64e7f9"
+    "outputSha256": "ae5099698cbfaf0af3b98bd0856189470337d484cfc85da2c048ff86a8667b93"
   },
   {
     "beyId": "BEY-X-BX-35-06-VIPER-TAIL-5-70D",
@@ -4323,12 +4323,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "13b1f4c8e2f826ae718d80525ed86f9ab21188d9462d0aa74629917aad54258f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX03_03@1.png",
     "shapeSourceSha256": "13b1f4c8e2f826ae718d80525ed86f9ab21188d9462d0aa74629917aad54258f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914570-06.png",
-    "colorEvidenceSha256": "dee2bcb08446bd05f169a57a711fff652fd0dbbde1eb584c37d2e5ef1de366e8",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914570-06.png",
+    "colorEvidenceSha256": "76bf517fedeb2479984dd32850267df9a3fcfba7f53588ea5cf40f0d22a182ef",
     "targetAssetId": "RC-PRD-914570-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-5-70.png",
     "materialMaskSha256": "a52977e8523c2f943bf00631a8b26b6000ea5d5d83e03be490ab9e1df33a9d55",
-    "outputSha256": "01e157e6f89ca62b302deb15b543070785dcceeb7c07f49c8d6e3b6dd937ebfe"
+    "outputSha256": "ba9ac259e0bea2724b0c76c4d39844b85c122aaf6fba78e883ae1cbc0b63aad6"
   },
   {
     "beyId": "BEY-X-BX-36-01-WHALE-WAVE-5-80E",
@@ -4382,12 +4382,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f951b7388333cee87e8cada178829288a5a9921801d34b8ffbed6cf1a94e3e00",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX13_04@1.png",
     "shapeSourceSha256": "f951b7388333cee87e8cada178829288a5a9921801d34b8ffbed6cf1a94e3e00",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914617-02.png",
-    "colorEvidenceSha256": "eae69b26302d00a2476bff5d52ed03337be239d1c0e83292608f6f7ff3376bb1",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914617-02.png",
+    "colorEvidenceSha256": "b4b23018e9925246ac9b2c909f38f831f827adf5058f1da4fc95784bf20ed8af",
     "targetAssetId": "BT-PRD-914617-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-hn.png",
     "materialMaskSha256": "eed532a5fef807a46ef9880b682fcb1fef5457fac9aa47282e84f35f6f15d6c4",
-    "outputSha256": "c5b9e181fa38d91c25d318f73d8d178d98cbebced4c11c7ca2121b76639eff18"
+    "outputSha256": "cf61ce738827dd889c39ae84e85e8cce4b4fb279f519fe7abca1f2839b8e0b02"
   },
   {
     "beyId": "BEY-X-BX-36-02-WHALE-WAVE-4-70HN",
@@ -4413,12 +4413,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a28a7ba73992e7b58c7a62d1b7d762dea97cb577ecb273eeb65f839998d5dcf2",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX38_03@1.png",
     "shapeSourceSha256": "a28a7ba73992e7b58c7a62d1b7d762dea97cb577ecb273eeb65f839998d5dcf2",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914617-02.png",
-    "colorEvidenceSha256": "2144390d29fd869e68b8b18b19ec009d55aeac7ceae508d02218f65163719e1d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914617-02.png",
+    "colorEvidenceSha256": "cc027848636bb23d2165e70280d017453868d1d50a3d4ecff09523b123506332",
     "targetAssetId": "RC-PRD-914617-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-70.png",
     "materialMaskSha256": "cfe103f1c92ffb4bebda1643b463fa51340ff6f950ce182359742485bad1cf95",
-    "outputSha256": "6dec0da611546ce3bef92c7e79c5fb84b80a9ac6d38f3f9e092ec3c522dd566c"
+    "outputSha256": "71a3bbd2c61c3ec60d189ecd81872cf18b15ed38d1ef659224ff77a595055753"
   },
   {
     "beyId": "BEY-X-BX-36-03-WHALE-WAVE-3-80GB",
@@ -4430,12 +4430,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "93724fbe9d35fae931b835d116824e021f29e0040e1fc844f50e6ddd103b115f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX24_08@1.png",
     "shapeSourceSha256": "93724fbe9d35fae931b835d116824e021f29e0040e1fc844f50e6ddd103b115f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914617-03.png",
-    "colorEvidenceSha256": "f672b5ed046cefe1126b68ff37407f3940e1141db8a39bca7198972c0b2c8b63",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914617-03.png",
+    "colorEvidenceSha256": "aa5c6c5199ea915478697f90c0b55c2253b48cd491547b98b0ff5209beb3398f",
     "targetAssetId": "BT-PRD-914617-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-gb.png",
     "materialMaskSha256": "08eef09bd14067762eebfd9084a18bbe5c12f2ad2bb32ef17daa949c94180d53",
-    "outputSha256": "dcdde322fb89441bd43a8f3bcfbcf772331934538dec94004d175d88b6ad53ac"
+    "outputSha256": "c6ee75a643b73171ff239f791bbd3f29eb5e5c074ecf65c68d3b2a2598b807ff"
   },
   {
     "beyId": "BEY-X-BX-36-03-WHALE-WAVE-3-80GB",
@@ -4461,12 +4461,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "afc219298b22151f4e15d7ae1096dfe9a510a99d8ac9523777bda9896e83637b",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX04_03@1.png",
     "shapeSourceSha256": "afc219298b22151f4e15d7ae1096dfe9a510a99d8ac9523777bda9896e83637b",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914617-03.png",
-    "colorEvidenceSha256": "e8a73abb89095560390c81dbd75142d0eb80026fc0051583cf21c1812c333ac6",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914617-03.png",
+    "colorEvidenceSha256": "9790f6153f2ce1fda917eea9791ae804bde808ef4f578897b71395725c2e8076",
     "targetAssetId": "RC-PRD-914617-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-80.png",
     "materialMaskSha256": "307a21bd734cfb98df8fa735a038fd5c7246420be5bec23a63c9c1d7d120a540",
-    "outputSha256": "2c568d7440d23fa70553e287d1aae9d81c9c9c44ab8acf2d9d3ee4627b7720ff"
+    "outputSha256": "07a0bc46ecab2ffab41ce34847aae5b3ea601cc80ac8f41c19ccf1f129e93911"
   },
   {
     "beyId": "BEY-X-BX-37-BEAR-SCRATCH-5-60F",
@@ -4604,12 +4604,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "08be21683ec673539b13387cbbb63703cba9b50b4f0bb635915b68ff95a650d7",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX16_07@1.png",
     "shapeSourceSha256": "08be21683ec673539b13387cbbb63703cba9b50b4f0bb635915b68ff95a650d7",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-939511-02.png",
-    "colorEvidenceSha256": "779d06a51011e5e97cc1d8919b44b327e0282607a5aa015aaeb8f8c504d5b57d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-939511-02.png",
+    "colorEvidenceSha256": "27f24a14c1cfc5a9dc9652c3a8bd336c6d7425c64499156d3eb0e1c8917205cb",
     "targetAssetId": "BT-PRD-939511-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-o.png",
     "materialMaskSha256": "74bab27f74a63c686b171d8f7c40e1fb53d490acc2b0f4a68ed1bd1b848efb61",
-    "outputSha256": "6a65cfc6a9190686a9e6709c084e398aac6da50dc8ba3b301db36cdb4911ca37"
+    "outputSha256": "f9700f62b3b7f798cc3bc32ec7f16b83684a90b48e9c6d664d1ea5cec80c154a"
   },
   {
     "beyId": "BEY-X-BX-39-02-SHELTER-DRAKE-5-70O",
@@ -4635,12 +4635,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "13b1f4c8e2f826ae718d80525ed86f9ab21188d9462d0aa74629917aad54258f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX03_03@1.png",
     "shapeSourceSha256": "13b1f4c8e2f826ae718d80525ed86f9ab21188d9462d0aa74629917aad54258f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-939511-02.png",
-    "colorEvidenceSha256": "81d72683d656a27371d170e6a8dcea09bad8068f074f376529d32d55d611ae87",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-939511-02.png",
+    "colorEvidenceSha256": "f8cfd38927d5c35ec0870894a47030b55d82ed04b2bb32020492f6a6a38823dd",
     "targetAssetId": "RC-PRD-939511-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-5-70.png",
     "materialMaskSha256": "a52977e8523c2f943bf00631a8b26b6000ea5d5d83e03be490ab9e1df33a9d55",
-    "outputSha256": "f9e9724feeff104b109baba62ac947f6956e53b8e0b1590c5d6e04520a396180"
+    "outputSha256": "4131c31876d81c3d136647d731ac855ca9ab6b8388eaf5902b1300c11371aa45"
   },
   {
     "beyId": "BEY-X-BX-39-03-SHELTER-DRAKE-3-60D",
@@ -4652,12 +4652,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dd298d1efe9568d980ff716ad8ab1c28e3649eb3ab76939a7c77892a6792297f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX35_09@1.png",
     "shapeSourceSha256": "dd298d1efe9568d980ff716ad8ab1c28e3649eb3ab76939a7c77892a6792297f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-939511-03.png",
-    "colorEvidenceSha256": "1d1217d27c5ccafca2df121c6d695a1f432e718f4d67d02607c74e27dd04956d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-939511-03.png",
+    "colorEvidenceSha256": "f365f70b60f4958db84f588dd501de815820bb60d5809d48a63a4bd3857d1f87",
     "targetAssetId": "BT-PRD-939511-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-d.png",
     "materialMaskSha256": "e261acc0b3014feecc49938c73081ee53bc41a68edd3a0d4c6ba33aa0112aba8",
-    "outputSha256": "8f2729c0515d7d4a7cd9d6608d58c3b9828a1e8e2a8d0f71213ddabcdca03eec"
+    "outputSha256": "11d993d2ad4318f2e6715445a1c307ec9d95f9bbffd1ed278900b89a656c1b79"
   },
   {
     "beyId": "BEY-X-BX-39-03-SHELTER-DRAKE-3-60D",
@@ -4683,12 +4683,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_03@1.png",
     "shapeSourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-939511-03.png",
-    "colorEvidenceSha256": "40c10623b971011144b79c9e365d039ae8954eb1fb24261f68da55e3dd62f69d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-939511-03.png",
+    "colorEvidenceSha256": "d310704b303f8a888d4a94ea1ac0528ee2cdbaa9c63a6bf21f3e728241d650ce",
     "targetAssetId": "RC-PRD-939511-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-60.png",
     "materialMaskSha256": "6ff8e60cdc92b0fcad041c57c0e4fb195726f6690d99db33e122658a3e99102d",
-    "outputSha256": "f71f51e8e08be99a8b1e3bfa57448071584f7553163b70d4f5c15a412da28f9e"
+    "outputSha256": "29711499d72eee31515beff18f9428e2ae7edfe0237a1a55ed15c0b1bb7cb950"
   },
   {
     "beyId": "BEY-X-BX-44-TRICERA-PRESS-M-85BS",
@@ -4868,12 +4868,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_04@1.png",
     "shapeSourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-096092-01.png",
-    "colorEvidenceSha256": "4c66d9ad0d6535548c97ba45dfbf6c49d65ffe54f1e981ab919602722d846172",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-096092-01.png",
+    "colorEvidenceSha256": "812da48d62f0882d51f8359ca8d5b62d71ba222800b22c2dc6d440e96d2573f2",
     "targetAssetId": "BT-PRD-096092-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-f.png",
     "materialMaskSha256": "1f677f3e1aa08b8b43c5d209b37103aa7f5e4bb1d38cb379102b75e5113459ea",
-    "outputSha256": "385865f499d4a169b214f60f70d0130d1d9f064366c9674cd808c19b8f6037b5"
+    "outputSha256": "b133d020c92b37fc86f0e25e3274f825f3832733dbd99bbd9fea8159dad91e8a"
   },
   {
     "beyId": "BEY-X-BX-48-01-COBALT-DRAGOON-9-80F",
@@ -4899,12 +4899,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "3500676a318cbe74fdbb2d525d598e1219e80de4783ffb2bbcd193751e38b9bd",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX12_06@1.png",
     "shapeSourceSha256": "3500676a318cbe74fdbb2d525d598e1219e80de4783ffb2bbcd193751e38b9bd",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-096092-01.png",
-    "colorEvidenceSha256": "ca2d18d3479f88f393c8d2e0b882ac5eb77cb28f9d535149979799ae0b33566d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-096092-01.png",
+    "colorEvidenceSha256": "35f2565b2801da34ef0024880edcee0a74a444a48ebf77be3e42401c25c9ddc7",
     "targetAssetId": "RC-PRD-096092-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-9-80.png",
     "materialMaskSha256": "b82c5f9b4a90fdec33f4fe8d74a0e64f73a430889331d87fab28de8a9b7033c3",
-    "outputSha256": "15f78e00bea7302081e49cfa2d1f007ea2b661e0222ed2699cd075180bc88fec"
+    "outputSha256": "9793be9f49e2a5f9f718a1786ea5bc52df5d2aee1ffd845b0e88d61f1fa4c708"
   },
   {
     "beyId": "BEY-X-BX-48-02-SHARK-EDGE-4-70E",
@@ -4916,12 +4916,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "5d0ed6deea41bc8268f68fcb5ce9ac7557bbc99e6fbfa47c8733d2e28d6be719",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG32_04@1.png",
     "shapeSourceSha256": "5d0ed6deea41bc8268f68fcb5ce9ac7557bbc99e6fbfa47c8733d2e28d6be719",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-096092-02.png",
-    "colorEvidenceSha256": "7b2b90f48f5847b3b522b9c674d37974e4b7d23fe0c0a9099dd6937fd59c2fa6",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-096092-02.png",
+    "colorEvidenceSha256": "0df11eea86344411cec1e875f9ee370a46e5d858269b6dd4b1b25fe7d3c80dc1",
     "targetAssetId": "BT-PRD-096092-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-e.png",
     "materialMaskSha256": "7bd46a6ea2971b5e5dfe33ff3b721415b62ac2bc6bec50bdac045fa584b9828a",
-    "outputSha256": "09c6b7bbf8178c946e71fd33f745d1790efec60bff5e5bf02ae21d37fcbc2895"
+    "outputSha256": "89a50eb1ec74e20ee23bb535c3947a09575ebf1e32064153efaa1e2b79e830a1"
   },
   {
     "beyId": "BEY-X-BX-48-02-SHARK-EDGE-4-70E",
@@ -4947,12 +4947,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a28a7ba73992e7b58c7a62d1b7d762dea97cb577ecb273eeb65f839998d5dcf2",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX38_03@1.png",
     "shapeSourceSha256": "a28a7ba73992e7b58c7a62d1b7d762dea97cb577ecb273eeb65f839998d5dcf2",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-096092-02.png",
-    "colorEvidenceSha256": "c887f82e99c2fb76e70cdcbcda65154e8658519dd3ff4e2cf2a3a27825f843e8",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-096092-02.png",
+    "colorEvidenceSha256": "74f5f7e32e40d15dc486454e01adfbad757b04fd0b00e38386d8db700b21f801",
     "targetAssetId": "RC-PRD-096092-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-70.png",
     "materialMaskSha256": "cfe103f1c92ffb4bebda1643b463fa51340ff6f950ce182359742485bad1cf95",
-    "outputSha256": "64d5bb709812915397123e2e360bf3de9362ce8b7feff7de2f163373416f4137"
+    "outputSha256": "00870cd633ae5b90fff5c7ccf5950c73498560a4c0ad6ce50dd4844dca3fa57f"
   },
   {
     "beyId": "BEY-X-BX-48-03-MAMMOTH-TUSK-7-60S",
@@ -4964,12 +4964,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "6f2d552ea715ddcabda71988a6bd6015fd7e8f5a27ddf2ce05f179720c172f59",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX19_04@1.png",
     "shapeSourceSha256": "6f2d552ea715ddcabda71988a6bd6015fd7e8f5a27ddf2ce05f179720c172f59",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-096092-03.png",
-    "colorEvidenceSha256": "71d860263eec91601a3e8b53bf74f4c72a8a160bc0da60fb3b17623f1bd32cf7",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-096092-03.png",
+    "colorEvidenceSha256": "b461cf3ebbf0ef06d08936231bb87bb483023c0f397befed6d4ddc57364ead22",
     "targetAssetId": "BT-PRD-096092-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-s.png",
     "materialMaskSha256": "9cfc60bf3208e8062e5bdb6e7ebc1f21502f7a9490f89e3363cd700aa04502dd",
-    "outputSha256": "28aa64e1c5dadc64c6f8f9114a6ff5e17531c908d0faaac8fca4f9822c66fcb8"
+    "outputSha256": "adba4cd2c1c13d0274b0cbba2c6b6abaeefe889512cf3ef5ac4fc48e72cc6620"
   },
   {
     "beyId": "BEY-X-BX-48-03-MAMMOTH-TUSK-7-60S",
@@ -4995,12 +4995,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "8208aa7c61281ec51968af85f527e1dadd316f7581a5cca87cb42435f5e5919e",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX06_03@1.png",
     "shapeSourceSha256": "8208aa7c61281ec51968af85f527e1dadd316f7581a5cca87cb42435f5e5919e",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-096092-03.png",
-    "colorEvidenceSha256": "b2b2c770c4350000c44fc4a5f73beda2f824de9170396bfde76cef60d3a7104c",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-096092-03.png",
+    "colorEvidenceSha256": "91dd95e15f94a8e36acc84f3063d038a1add185366a299e6df1c8030583d6d60",
     "targetAssetId": "RC-PRD-096092-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-7-60.png",
     "materialMaskSha256": "c601f388e5a4827f447ea1b34b64ad2c8a592201ff8818c13768621723882e91",
-    "outputSha256": "cd139c5ca45bd046b9b7a5f49fb3af92b2867edb7710d8f91154caed39d23693"
+    "outputSha256": "a82e25b2d5dc985bc62db56e074c2d28ff176b5d72fe1dd9024c29c6ef51d518"
   },
   {
     "beyId": "BEY-X-BX-48-04-HELLS-SCYTHE-3-85GB",
@@ -5012,12 +5012,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "93724fbe9d35fae931b835d116824e021f29e0040e1fc844f50e6ddd103b115f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX24_08@1.png",
     "shapeSourceSha256": "93724fbe9d35fae931b835d116824e021f29e0040e1fc844f50e6ddd103b115f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-096092-04.png",
-    "colorEvidenceSha256": "7bcda9c26f279a5961f3bdf852d6cb6392c56c27d60f530bd00b658b885f55ad",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-096092-04.png",
+    "colorEvidenceSha256": "d6287b943bac784b02d81d2c6d91bceae80f7f67f5a1da990001574e9bca3cd7",
     "targetAssetId": "BT-PRD-096092-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-gb.png",
     "materialMaskSha256": "08eef09bd14067762eebfd9084a18bbe5c12f2ad2bb32ef17daa949c94180d53",
-    "outputSha256": "d10f64766aaf599d6c5e8a043bc4c8e59b291c9f5c8cf8a8c6b154f8290fa854"
+    "outputSha256": "d65dc429247c75ba367fcac4d7acb5e24b54af7cbcab86b5d980055a58717f49"
   },
   {
     "beyId": "BEY-X-BX-48-04-HELLS-SCYTHE-3-85GB",
@@ -5043,12 +5043,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f77b013e65abc1cd50b763185ffaadb109fb77e893f0132b818c06831e14eea7",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX10_04@1.png",
     "shapeSourceSha256": "f77b013e65abc1cd50b763185ffaadb109fb77e893f0132b818c06831e14eea7",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-096092-04.png",
-    "colorEvidenceSha256": "0d5f40cda82caf2841249eca10701aeb6efd9a0e6203af377528141ee6cf29b3",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-096092-04.png",
+    "colorEvidenceSha256": "f6533a5f7a73fdc33afec90d9fe5c9debccbec2a4027edcaf38ac709d9f46b8a",
     "targetAssetId": "RC-PRD-096092-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-85.png",
     "materialMaskSha256": "44a091276f206235b3c9b9d5dfc63cb64a08b962e147692104e9fc34190bc8f2",
-    "outputSha256": "99405035582bd70642dbeb0f341267696a4cde6bcfc21bffe8a319a73091ae48"
+    "outputSha256": "0e498da2142763ff45a5a57c3a54cf3b406bd25d8e0eea1b700f533495e80781"
   },
   {
     "beyId": "BEY-X-BX-48-05-DRAN-BUSTER-2-80Q",
@@ -5060,12 +5060,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "018017d1afc55c61f7672b7c521c1600f1e484b48f4fdb4ef4f9b149213c00b9",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX31_09@1.png",
     "shapeSourceSha256": "018017d1afc55c61f7672b7c521c1600f1e484b48f4fdb4ef4f9b149213c00b9",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-096092-05.png",
-    "colorEvidenceSha256": "8a77c73c4f7f539ada94428c48c0e9fab2d5365dc3ca4faee09fab89e1a5a35a",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-096092-05.png",
+    "colorEvidenceSha256": "c6f9c8f25c1b47c7fe2f93f362bbbef0065cf2845a4f945cb6a0d1b08b1f1a02",
     "targetAssetId": "BT-PRD-096092-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-q.png",
     "materialMaskSha256": "7698c66f3c62b56d4b6980cc056cd7edacf6e9b18ecd10ba8a43e175c35a3a00",
-    "outputSha256": "46425dfd34580b18f11427596705e01221eda391c0677927398d45dc28b7287d"
+    "outputSha256": "ee947f469364aef048faea1ad0405a4395097c3563cd46a0d318f4bb19d69ad8"
   },
   {
     "beyId": "BEY-X-BX-48-05-DRAN-BUSTER-2-80Q",
@@ -5091,12 +5091,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "34fc8838826b93519e9d6e0c6ea17bb37102cfa96373790e3b6832c109606883",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG32_03@1.png",
     "shapeSourceSha256": "34fc8838826b93519e9d6e0c6ea17bb37102cfa96373790e3b6832c109606883",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-096092-05.png",
-    "colorEvidenceSha256": "a469a915bd0a61a3eb39fbc6f4d4577b4f498b1451583a94968d1eeb10d6d6d7",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-096092-05.png",
+    "colorEvidenceSha256": "4e0a9e39d04d0c3c71fa336dc54200421d45d540bda7ac159634549bb681e1e3",
     "targetAssetId": "RC-PRD-096092-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-2-80.png",
     "materialMaskSha256": "5c9099e4f4eed2fb0d2b5d20dda51f405e8ac89590a846a4b27ee98be7645dfe",
-    "outputSha256": "de227719f9e109d3999a6256ea08eea3be0266314da24ca42b3f6ccf838c08d8"
+    "outputSha256": "baeacc0e6aac80720c7cc8e67ef969ce3a5c33833e3891be054a8e52593a5eef"
   },
   {
     "beyId": "BEY-X-BX-49-DRAN-STRIKE-4-50FF",
@@ -5192,12 +5192,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "65029a383e69948cde9b8463d465a6b5e2ad2144170b8e7a28712f699b26595a",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX38_04@1.png",
     "shapeSourceSha256": "65029a383e69948cde9b8463d465a6b5e2ad2144170b8e7a28712f699b26595a",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-084174-02.png",
-    "colorEvidenceSha256": "92824ddee7cf378a38c748f99fd9c6878f6ef41fa6a86f439c1ecf4a753949e6",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-084174-02.png",
+    "colorEvidenceSha256": "ce1a5dc17c998e410c838e90df1aace630fb373663a5b83d416ec25af101f7f6",
     "targetAssetId": "BT-PRD-084174-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-tp.png",
     "materialMaskSha256": "456eded41572b71f4ae91be9e1b18ca1bb5337d5e48a7bac42c82aa91c62559f",
-    "outputSha256": "d8b6fbc71fa0767653ce4a5cd3ffed05f11c0efc3379bda536893b42b3ef3ff0"
+    "outputSha256": "1041f56fb60bddb4a21f96ff3ab820bb9dbf343561e1ca9bee28346808b3503f"
   },
   {
     "beyId": "BEY-X-BX-50-02-HEAVENS-RING-6-60TP",
@@ -5223,12 +5223,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "5ba947f523554a46f03fb001157b74c20004cc9ed7b5b05353326198797d8adb",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX01_06@1.png",
     "shapeSourceSha256": "5ba947f523554a46f03fb001157b74c20004cc9ed7b5b05353326198797d8adb",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-084174-02.png",
-    "colorEvidenceSha256": "a598898a28532471a78b5da04cc93933f2c6719c9b35ec91431c8e754c153ca3",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-084174-02.png",
+    "colorEvidenceSha256": "cf1e4de29094fdb3e488d170d28278163168ed994864f0dc27119463edecba4b",
     "targetAssetId": "RC-PRD-084174-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-6-60.png",
     "materialMaskSha256": "d596d71a99ea1c9dc87ce906d56069201173b372295bed5184a48b4302e00b51",
-    "outputSha256": "a00474326ef9310ae3d2e0291e767ab09b4c6fd634914f133ddeaef03ec4e9c4"
+    "outputSha256": "d436198b10a04c7fdb71a56f64784258dd8b2ca47aa5470e5114925b9b7b254b"
   },
   {
     "beyId": "BEY-X-BX-50-03-IMPACT-DRAKE-7-55FB",
@@ -5240,12 +5240,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "3164a533fb9676574bca998365253913a8295d3f447008de870aac6d33f5935f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX08_04@1.png",
     "shapeSourceSha256": "3164a533fb9676574bca998365253913a8295d3f447008de870aac6d33f5935f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-084174-03.png",
-    "colorEvidenceSha256": "c732d174a9ff6e0647e71440b1f2dc84a526e9ca44406612364f9afcbcaf942a",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-084174-03.png",
+    "colorEvidenceSha256": "812c6980e7d452f292cb899a6581284df9864d0ad6b075f2ae2454e707311482",
     "targetAssetId": "BT-PRD-084174-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-fb.png",
     "materialMaskSha256": "4549f921d2e872283829067420dc8d8524385fed9042845614786885de3fc4a8",
-    "outputSha256": "0611e04d1a2cdb909cbedf34a7d5708d4c67f748ac2f0263c07525a97c96a6e5"
+    "outputSha256": "08721a188ee56109ef889fd6bd618932358193f9a751233fed33fffc5d7a0428"
   },
   {
     "beyId": "BEY-X-BX-50-03-IMPACT-DRAKE-7-55FB",
@@ -5271,12 +5271,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "16c326561e4c5a4766a12bd1284aa6f90f94ba292b462df0af27a7bcb8a35c7d",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX18_09@1.png",
     "shapeSourceSha256": "16c326561e4c5a4766a12bd1284aa6f90f94ba292b462df0af27a7bcb8a35c7d",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-084174-03.png",
-    "colorEvidenceSha256": "b01ae2d6b94ef4e31f3a675468431f715a6cf5efdff46295e2d70dbb6aa23b8b",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-084174-03.png",
+    "colorEvidenceSha256": "a13793a2a6cce391af3b46ce905baf565f8e63c76f63c2fa60d6297fc095bebe",
     "targetAssetId": "RC-PRD-084174-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-7-55.png",
     "materialMaskSha256": "390b8dbbfea37a1bcc20936ce4cc2dc0a68dda1a8a4d619dc8c56adcf7988263",
-    "outputSha256": "5628366c704efcd90cdc4b067c5d01702ed2da2c134fbbf0ec0fb2f917bca317"
+    "outputSha256": "0fc3608c2704db8e1752349e164b0b3d11421f58b04890f01015460282dd64ed"
   },
   {
     "beyId": "BEY-X-BX-50-04-GHOST-CIRCLE-M-85DS",
@@ -5288,12 +5288,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "afaa1dbbf805115fb177f08f6f222e0116d6f0c535ea9c419372d4d7ebca9f8f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX50_10@1.png",
     "shapeSourceSha256": "afaa1dbbf805115fb177f08f6f222e0116d6f0c535ea9c419372d4d7ebca9f8f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-084174-04.png",
-    "colorEvidenceSha256": "a9a32038ce5104fba92935082568005ddf2f0ee9a9ab0e74f012b33708bf7aa3",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-084174-04.png",
+    "colorEvidenceSha256": "93825e1756c159dfe34fa9c8522304d6e289a70fc8a8e963e5f3fa8aa94bedde",
     "targetAssetId": "BT-PRD-084174-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-ds.png",
     "materialMaskSha256": "38dcb64a37fb0b9df6c7a35846f901f2f97d8a3e3a4253e66c711a149c62b5ba",
-    "outputSha256": "2646a3560af42d8003a4a81be368363fc2204042ddd3a95087b5e3bf9aa58e5c"
+    "outputSha256": "51a3ca32e6ce596c62116321753e473844a22a0abc24f9fc557b1cff95d19838"
   },
   {
     "beyId": "BEY-X-BX-50-04-GHOST-CIRCLE-M-85DS",
@@ -5319,12 +5319,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "5354b2ae22ad50d091e725d67b30905ccbc8b977408fab0ee70ed40469bd8756",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX44_03@1.png",
     "shapeSourceSha256": "5354b2ae22ad50d091e725d67b30905ccbc8b977408fab0ee70ed40469bd8756",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-084174-04.png",
-    "colorEvidenceSha256": "1ed3071bb18861497cc2f9e0c3a4fbd084674f13c5a11e541a5bc7de8af67c58",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-084174-04.png",
+    "colorEvidenceSha256": "b0cfac3d6fe05d1d1f496e1e89699fee97e9b043616a06297e350456fd7147c4",
     "targetAssetId": "RC-PRD-084174-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-m-85.png",
     "materialMaskSha256": "3cca50278278c08557db253b30c2e13e7c41559f95c241e204f3fecc610ce84d",
-    "outputSha256": "5f7c14e896d50677a456b47292072aa06094c25dd9d98eccfd692a3119f67325"
+    "outputSha256": "b9e6c58846f172309e383e7c2bfbb6db41fc057a33d0102f826e46337d45dd42"
   },
   {
     "beyId": "BEY-X-BX-50-05-WOLF-FLAME-D-9-65L",
@@ -5336,12 +5336,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "be478ba51b9fc9d9c762aef40802ede47aef221f6f40c4258e789e4dabf0c5e6",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX09_04@1.png",
     "shapeSourceSha256": "be478ba51b9fc9d9c762aef40802ede47aef221f6f40c4258e789e4dabf0c5e6",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-084174-05.png",
-    "colorEvidenceSha256": "cce304f8900c381c3f4102c54a2b79ad7b118ec2efec419936883ae9b35192a3",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-084174-05.png",
+    "colorEvidenceSha256": "62606134004fe9ae9c893cfa98caaec51b7d5d905391d469491cde5abd8f5fe4",
     "targetAssetId": "BT-PRD-084174-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-l.png",
     "materialMaskSha256": "f213322fe77d73346b5989c40230d356367f4a89c23b0606f2050d58024a4e04",
-    "outputSha256": "89971b71b627f6ae4a9185520fd97207c0304354b210e3b8333c2b501195f3f9"
+    "outputSha256": "99590ebc61076acae1490aba6afa48c1e1fd9a650efa9f464bc13d15e45889c8"
   },
   {
     "beyId": "BEY-X-BX-50-05-WOLF-FLAME-D-9-65L",
@@ -5353,12 +5353,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "c1ffaa3b560f57ba1ece25fac7626c50b76c697179fccbd248b5dc30a9665000",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX09_08@1.png",
     "shapeSourceSha256": "c1ffaa3b560f57ba1ece25fac7626c50b76c697179fccbd248b5dc30a9665000",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-084174-05.png",
-    "colorEvidenceSha256": "1dc5cc51040449c96e4e31ce6e5884d97f1d1d83525c8b8d9b8658481b79e3e4",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/AssistBlade/AB-PRD-084174-05.png",
+    "colorEvidenceSha256": "0bb51eeede50d6622fecab6abeeb3abce23c8b8da7842a71ed656dd1e3271e36",
     "targetAssetId": "AB-PRD-084174-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-dual.png",
     "materialMaskSha256": "0495ba4ef4498489926d946914c2f040516c40b2d4e4072375a8eacd94324d7e",
-    "outputSha256": "93b7a8a30743db915140e2ef9939022aed0942f91e13d90361a5d4f2e1adcee3"
+    "outputSha256": "481226475bbef0fee0bada2ccc19c883c6a757f90d73a5d80ef0467804007142"
   },
   {
     "beyId": "BEY-X-BX-50-05-WOLF-FLAME-D-9-65L",
@@ -5370,12 +5370,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "d7844ae1b68d4db3a55f3400fe8fc108cde9199e952a2cdc7d379d9407f88b24",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX10_03@1.png",
     "shapeSourceSha256": "d7844ae1b68d4db3a55f3400fe8fc108cde9199e952a2cdc7d379d9407f88b24",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/LockChip/LC-PRD-084174-05.png",
-    "colorEvidenceSha256": "21a5d1fc943c1d0f90a33b660b8597ea7a41562131f38d2ca7f0a878454afa41",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/LockChip/LC-PRD-084174-05.png",
+    "colorEvidenceSha256": "b041d1b6f280415f1249ec474d7adccc7db8901f0e24db9a5dd9a7a07565ba25",
     "targetAssetId": "LC-PRD-084174-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-lock-chip-wolf.png",
     "materialMaskSha256": "5e8f3c122f7fe7e4e96cab30781672bb90d9a92d30a448838c76a80a6d38fc4e",
-    "outputSha256": "4084640b1c4f9934f827a35f12e70cfdfcda3a0dca21469d322959a17b97e21a"
+    "outputSha256": "91ced1d15d15c529e36335bab67e4fe809433b23d5c92d0f5375a0a15d1ce2d5"
   },
   {
     "beyId": "BEY-X-BX-50-05-WOLF-FLAME-D-9-65L",
@@ -5387,12 +5387,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "d5aa653e8ffce0805bbfeae40777406acc42a7984f5fadca28328e749a6b3af3",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX08_10@1.png",
     "shapeSourceSha256": "d5aa653e8ffce0805bbfeae40777406acc42a7984f5fadca28328e749a6b3af3",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-084174-05.png",
-    "colorEvidenceSha256": "fa81eddbb8c4bc8c7578449f919cb977c4fc32fe479726611269f86252f609c9",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-084174-05.png",
+    "colorEvidenceSha256": "4fccc99f272cc805cb1f8dfe86d870414b3d625538fdde8e35feb8115d2a49ea",
     "targetAssetId": "MB-PRD-084174-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-flame.png",
     "materialMaskSha256": "e17ed08eeefc20ca071de0c2d38abc0bf0a2d0720ee42ad34190289280ab3efd",
-    "outputSha256": "daef414dbc55aa544a09fc6f44a24777a0181ea1623b0b92f104d1b606ba511d"
+    "outputSha256": "ed3efbb15362a81da590ad6e37cced1f8af8ba6160e59ca2087a0424b92e21f4"
   },
   {
     "beyId": "BEY-X-BX-50-05-WOLF-FLAME-D-9-65L",
@@ -5404,12 +5404,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "6178fc8b5bb427c6de67f79aa3f1a6b43cb455c7b50c7c97df1a2e74b7f0ed30",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX16_06@1.png",
     "shapeSourceSha256": "6178fc8b5bb427c6de67f79aa3f1a6b43cb455c7b50c7c97df1a2e74b7f0ed30",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-084174-05.png",
-    "colorEvidenceSha256": "66fbd41aa9d2bad514d57515d1853477bffefdf868d21459d31884e90f7aec88",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-084174-05.png",
+    "colorEvidenceSha256": "7a3143365c91a1fd2d1d3e6e7ba610d8771931f3cbe1ae5517f40f58b2eb9500",
     "targetAssetId": "RC-PRD-084174-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-9-65.png",
     "materialMaskSha256": "2731bace64cdde700d41fe7f717b0794fb34b210ee6fd70c136b8dd7bf6530f8",
-    "outputSha256": "7a92b4387ffe49ced6d24a15e714b508e0369b4c6bae36786c3aee0a48c62309"
+    "outputSha256": "4bb9728bc358a0255d21b33360275a08e16f2bd801efca34494a8d6628e7c6e4"
   },
   {
     "beyId": "BEY-X-BX-50-06-KERBEROS-REAPER-B-0-80WB",
@@ -5421,12 +5421,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "e9bb6133aa4140bf939d84997b1846a6b87c5bc6a62c5e0dceec7663d4f8dca5",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX08_12@1.png",
     "shapeSourceSha256": "e9bb6133aa4140bf939d84997b1846a6b87c5bc6a62c5e0dceec7663d4f8dca5",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-084174-06.png",
-    "colorEvidenceSha256": "bae1af19a16a9062782f2c5e47494d4fb961faae4f41133a39a4b67f463d4379",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-084174-06.png",
+    "colorEvidenceSha256": "85aef746180ed0f76a97177bdb957a97b79ed24c4760e3bdb1d42026aa064082",
     "targetAssetId": "BT-PRD-084174-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-wb.png",
     "materialMaskSha256": "049afea697bd58b8d1c198a10ffe372733ca5c2b22c03c9adb171f4436930e4e",
-    "outputSha256": "3bf80becadb31c8745527d3ad65c7be1846f85b3ed5b36237789d823fabddafc"
+    "outputSha256": "497c51d1ed3bd1350f68290810a9ebd699a5621d5afef4a7653e7e018d25807f"
   },
   {
     "beyId": "BEY-X-BX-50-06-KERBEROS-REAPER-B-0-80WB",
@@ -5438,12 +5438,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "d1e199163572bc224b65cda441ba6e6851027231b5514677ca9c7305b6fac372",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX03_05@1.png",
     "shapeSourceSha256": "d1e199163572bc224b65cda441ba6e6851027231b5514677ca9c7305b6fac372",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-084174-06.png",
-    "colorEvidenceSha256": "346cd13cc97b4627bdcefb9fd9911abe255c85e66b03c455e4d808afa0144516",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/AssistBlade/AB-PRD-084174-06.png",
+    "colorEvidenceSha256": "761173d92a1f6d3cdfce58f25f602e336f3e4054342b17b38af22379d7c50d0a",
     "targetAssetId": "AB-PRD-084174-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-bumper.png",
     "materialMaskSha256": "6e5dea0ad66150c18eb54f2d745f8cc0734832abb0d641be16a4b649928b88fe",
-    "outputSha256": "24d915add6e847cb62a1a4ae423a17f46aa6210220cd1dba3ef27982a15e8deb"
+    "outputSha256": "107e2b5b93b24d199234dba1bcc5fc41a7acad43aca6a19b9818dadac3cef7f8"
   },
   {
     "beyId": "BEY-X-BX-50-06-KERBEROS-REAPER-B-0-80WB",
@@ -5455,12 +5455,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "0c1f8c3392b2d05f4a371358c97cec0ab54982e0eef32af0ddc3319ec3503849",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX08_09@1.png",
     "shapeSourceSha256": "0c1f8c3392b2d05f4a371358c97cec0ab54982e0eef32af0ddc3319ec3503849",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/LockChip/LC-PRD-084174-06.png",
-    "colorEvidenceSha256": "2769190429e601b73696b1eaf8fb1850db1f10f249dbbfd1fd325a6296bb74d4",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/LockChip/LC-PRD-084174-06.png",
+    "colorEvidenceSha256": "382d4c0918ab1da9b32d29e21bb1e717b7d9d88af3a54c6a7e7097545296866b",
     "targetAssetId": "LC-PRD-084174-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-lock-chip-kerberos.png",
     "materialMaskSha256": "50d785d1de9da81f31355703fd6f3969f19cf5a1d7d80cb4940a1da4223ca290",
-    "outputSha256": "977c0c9104a73e8e36e2fdc1762f1c8d260ec51ed5852172092f98597f22b393"
+    "outputSha256": "86a03a6a75a9e9ef4185c610d03e4b2607b42560f604c15ad43adc533957efc6"
   },
   {
     "beyId": "BEY-X-BX-50-06-KERBEROS-REAPER-B-0-80WB",
@@ -5472,12 +5472,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "cc747602dc7879647dd61000e02f6c021c461319368725bd04cbb5ab44353de0",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX05_10@1.png",
     "shapeSourceSha256": "cc747602dc7879647dd61000e02f6c021c461319368725bd04cbb5ab44353de0",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-084174-06.png",
-    "colorEvidenceSha256": "10bae2bed3761525168fb2827fb5c8a96be5cdcef1dc4a7b3c02f9a9b9c5caf9",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-084174-06.png",
+    "colorEvidenceSha256": "3df92ec30bae1e4f6ab49ac036b473e28b4e6595a7901be4e008d513150e1800",
     "targetAssetId": "MB-PRD-084174-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-reaper.png",
     "materialMaskSha256": "7bfb8b8d6e905c05dd223a36fff712a240a6dadb7464ff39ab28a3df82d14a3d",
-    "outputSha256": "16a483bd568829a570db59f74ff00c16d9c9817c48a871fe649e01de47120bff"
+    "outputSha256": "21894ab5a1bc55470c6d96e54b198092e0f040d322fab2e779e6db0286a4a7a7"
   },
   {
     "beyId": "BEY-X-BX-50-06-KERBEROS-REAPER-B-0-80WB",
@@ -5489,12 +5489,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "8f97f99a37e4dab0accae3cde58ff3ae8eccd773e5a7c076ec4f8ce32c5ab6ee",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX12_09@1.png",
     "shapeSourceSha256": "8f97f99a37e4dab0accae3cde58ff3ae8eccd773e5a7c076ec4f8ce32c5ab6ee",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-084174-06.png",
-    "colorEvidenceSha256": "e3b0d115e11d0d3454e9dc5e32019963940f49ebedd61f3eccc4181d0fcb691e",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-084174-06.png",
+    "colorEvidenceSha256": "969180baee478b8df83cca8f50da1325759034888ee90696c93297433d474fd0",
     "targetAssetId": "RC-PRD-084174-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-0-80.png",
     "materialMaskSha256": "ac6c5a332fd71740e0f6ce2878679aec5ecc0b454c6f3242ccc6f2cb6386c5f1",
-    "outputSha256": "0c57823923b8c83cb13cfc87b2156ed573f579a63b1e135e80f9f598c4b20031"
+    "outputSha256": "6e27228882b67203362f8aa5070d2ba6955835b26b15238f76d7e06b7a6ef973"
   },
   {
     "beyId": "BEY-X-CX-00-BUGS-ANTLERS-B-2-60D",
@@ -5506,12 +5506,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dd298d1efe9568d980ff716ad8ab1c28e3649eb3ab76939a7c77892a6792297f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX35_09@1.png",
     "shapeSourceSha256": "dd298d1efe9568d980ff716ad8ab1c28e3649eb3ab76939a7c77892a6792297f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-077367-00.png",
-    "colorEvidenceSha256": "1665b5d50ac9ad7415dff9432776131920792dbdd679c8569360aebed6f1bd20",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-077367-00.png",
+    "colorEvidenceSha256": "13b5b6a45a06c0668dc1444b77ab6e920d05e7e8b07b11ec057a5c3101aad757",
     "targetAssetId": "BT-PRD-077367-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-d.png",
     "materialMaskSha256": "e261acc0b3014feecc49938c73081ee53bc41a68edd3a0d4c6ba33aa0112aba8",
-    "outputSha256": "8c42c2aea01925b9abe4a5562daffe84e6b83d056ef5181edc0f1d3cc5161849"
+    "outputSha256": "2558caffcadb9a113bb7dce1297f10cfe6531963155a79db1a3de7903a428cd3"
   },
   {
     "beyId": "BEY-X-CX-00-BUGS-ANTLERS-B-2-60D",
@@ -5523,12 +5523,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "d1e199163572bc224b65cda441ba6e6851027231b5514677ca9c7305b6fac372",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX03_05@1.png",
     "shapeSourceSha256": "d1e199163572bc224b65cda441ba6e6851027231b5514677ca9c7305b6fac372",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-077367-00.png",
-    "colorEvidenceSha256": "1ea5379c3d791adf9d30b06b7ff5ecf4320358e7f78da55b0a266a1b485a3345",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/AssistBlade/AB-PRD-077367-00.png",
+    "colorEvidenceSha256": "44ab24ffb007ec8d14187cd98933b5d580f4397c6b0d305dcd3aa92b54f23046",
     "targetAssetId": "AB-PRD-077367-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-bumper.png",
     "materialMaskSha256": "6e5dea0ad66150c18eb54f2d745f8cc0734832abb0d641be16a4b649928b88fe",
-    "outputSha256": "b7d72edd5cf47590ae44ba3bb2ab6d190c0b7c99b8cb65a3fcee344066240d55"
+    "outputSha256": "c839128de3b96f2e9c0c87e4324acb1c188c52db8e6d34bcb4e9c5f1971d0707"
   },
   {
     "beyId": "BEY-X-CX-00-BUGS-ANTLERS-B-2-60D",
@@ -5540,12 +5540,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "93c620732e2498b96e52511d03e4d853281722ed213b3bd61a4699e74ebc917d",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX34_03@1.png",
     "shapeSourceSha256": "93c620732e2498b96e52511d03e4d853281722ed213b3bd61a4699e74ebc917d",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-077367-00.png",
-    "colorEvidenceSha256": "77e356311ac35d622620c90e2fab26ca3f5c774ed4006190ada39493c09eaa5f",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-077367-00.png",
+    "colorEvidenceSha256": "c8a4fc2f2061e03469b8266274457c05e125fce04a98f36554ba9fc71f72b0b9",
     "targetAssetId": "RC-PRD-077367-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-2-60.png",
     "materialMaskSha256": "84d0bcb5de62463f2de70c4b069338aed1a75ba593f36c0b7dbea46007cdf846",
-    "outputSha256": "738777f25a4e5c74fdae5c604cc4696b6f005b33018cfedef8788ac128409db4"
+    "outputSha256": "b3065f4f1cd88e7657daf4e72840974ebdc59227c4a9c855f296167d56c79afb"
   },
   {
     "beyId": "BEY-X-CX-00-DRAKE-BRAVE-G-4-70I",
@@ -5557,12 +5557,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "510cfc3cbee3b2085df0d3f466d8556924784576f5dee5dd21ffc11805e875c5",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX13_08@1.png",
     "shapeSourceSha256": "510cfc3cbee3b2085df0d3f466d8556924784576f5dee5dd21ffc11805e875c5",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-077398-00.png",
-    "colorEvidenceSha256": "c3242168c5973948a92fed287cfaea0565dedfc86b821fc67f7cb00bba01a9e3",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-077398-00.png",
+    "colorEvidenceSha256": "23a10539f18d966c6c288155f53d5079f88d7272434bd372e545ecf8bb325a81",
     "targetAssetId": "BT-PRD-077398-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-i.png",
     "materialMaskSha256": "9521e38dda3ed472b978fc2fccb7f920327dd82683c5073d917d5801ee55ae40",
-    "outputSha256": "f8d5a127b3cfb6075a0fc811dba3d4efc00d5415b91ffd28237c0a5a5e4947ac"
+    "outputSha256": "100d246f43b7fc293b71a2782489976abbf94014b7204eb2f0645a6e912e9c32"
   },
   {
     "beyId": "BEY-X-CX-00-DRAKE-BRAVE-G-4-70I",
@@ -5574,12 +5574,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "c6f10c033e90ee622231979250ffc361668b9a7855a2836c5f152e769295f7db",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX01_04@1.png",
     "shapeSourceSha256": "c6f10c033e90ee622231979250ffc361668b9a7855a2836c5f152e769295f7db",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-077398-00.png",
-    "colorEvidenceSha256": "e2142408a891fbf038a3db9c960032779280c978da346391565fd85235082b96",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-077398-00.png",
+    "colorEvidenceSha256": "d42b37221459c46b2411c25cf23ed88a49458374899fad1a5bc66d2a61f8077a",
     "targetAssetId": "MB-PRD-077398-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-brave.png",
     "materialMaskSha256": "89f595439cb36582ab1ab3a76dde05ed72a994fd72056a522c43643b40413894",
-    "outputSha256": "471025a3fc03dba9f59e7cec6d6f72679c3ad80256a1df410fe1713ea0d4c633"
+    "outputSha256": "b827f7696bc209d1f0c3a956b6184b07d643b0087e24744f1c350b0819dad36d"
   },
   {
     "beyId": "BEY-X-CX-00-DRAKE-BRAVE-G-4-70I",
@@ -5591,12 +5591,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a28a7ba73992e7b58c7a62d1b7d762dea97cb577ecb273eeb65f839998d5dcf2",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX38_03@1.png",
     "shapeSourceSha256": "a28a7ba73992e7b58c7a62d1b7d762dea97cb577ecb273eeb65f839998d5dcf2",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-077398-00.png",
-    "colorEvidenceSha256": "47b9a4f877cbf93ae43256d9e157a8070552eccb5a6bd59e634b5a39a31bad9c",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-077398-00.png",
+    "colorEvidenceSha256": "bb60c6d3c6106da4c422c18bc5e77ec1c8f70028cbcce02f0170f973fb426d71",
     "targetAssetId": "RC-PRD-077398-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-70.png",
     "materialMaskSha256": "cfe103f1c92ffb4bebda1643b463fa51340ff6f950ce182359742485bad1cf95",
-    "outputSha256": "5fd287a59eec5dabf9d445e87d7c9e0801711b1848ef3dc8c394538e155d8562"
+    "outputSha256": "ff7f8112dcdb4567a712190fe3578b2cbcc623e43c8efd3f39ad65be78d2b6cb"
   },
   {
     "beyId": "BEY-X-CX-00-DRAN-BRAVE-S-6-60V",
@@ -5608,12 +5608,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "4c202ff0215dcac84cf35811b3973d18d0cf49d7b6dd22f4d367893d1e0a28f6",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX01_07@1.png",
     "shapeSourceSha256": "4c202ff0215dcac84cf35811b3973d18d0cf49d7b6dd22f4d367893d1e0a28f6",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-080572-00.png",
-    "colorEvidenceSha256": "a74be248eff6e3d144d255c3f257927d59ee49b295782373973a808e06418901",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-080572-00.png",
+    "colorEvidenceSha256": "0d7abf2120a98cd958cbd6cbd945a32901148c70084b23e3de3e5a9aa3dafb72",
     "targetAssetId": "BT-PRD-080572-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-v.png",
     "materialMaskSha256": "ea4726f349f120a35c451c4564423c223b8a2503cac1c27e4ef1289a69a31845",
-    "outputSha256": "98feb03a209fd4106543d87f5a5fe237fce5c290ed11c4966c1d8b7ae235c04e"
+    "outputSha256": "3d9a19ca006fa07bdb23da5e03ed72464548603d8f532bdd5df71a72c1df76e0"
   },
   {
     "beyId": "BEY-X-CX-00-DRAN-BRAVE-S-6-60V",
@@ -5625,12 +5625,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "4692e0bccddfa6c512eaa36a80682a111b2b6429e23763551a31f393cf71074c",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX01_05@1.png",
     "shapeSourceSha256": "4692e0bccddfa6c512eaa36a80682a111b2b6429e23763551a31f393cf71074c",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-080572-00.png",
-    "colorEvidenceSha256": "3c719cc132f573199919bbb8a2cbe7bf938af905fcd6356c60099a732f8607b0",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/AssistBlade/AB-PRD-080572-00.png",
+    "colorEvidenceSha256": "78260c8ea16b20b10b41cef09b2034ed5f684836d56884b7062830ba879366ce",
     "targetAssetId": "AB-PRD-080572-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-slash.png",
     "materialMaskSha256": "add45611619e5d75383e6f2f1db2fa50553b21e57e8a1b0d7259612202523261",
-    "outputSha256": "72af081e14690e3f410bedd520bd2d957c4370e5137625ede1a1709c3b21cca2"
+    "outputSha256": "4331a761bd988bc7a293d0641e5286df68e8fc9489c919030c42e100839bc2d7"
   },
   {
     "beyId": "BEY-X-CX-00-DRAN-BRAVE-S-6-60V",
@@ -5642,12 +5642,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "1eb971110705b4a45b1661f15e9f9ed5b6e3192fcb7e883844173946b9a1f313",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX01_03@1.png",
     "shapeSourceSha256": "1eb971110705b4a45b1661f15e9f9ed5b6e3192fcb7e883844173946b9a1f313",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/LockChip/LC-PRD-080572-00.png",
-    "colorEvidenceSha256": "34633a5b129b2e4026a693f646d1a4782ba96caa2f0c597038da3104a8d1f498",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/LockChip/LC-PRD-080572-00.png",
+    "colorEvidenceSha256": "b237b58a9923ea60396401d3acdaf963ce749d0c44dcbc0ef9c3f64475dd1b09",
     "targetAssetId": "LC-PRD-080572-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-lock-chip-dran.png",
     "materialMaskSha256": "8ce8bc7a28c39be0562179a5c394b5174f94dcb7721d0c7c4162520515e51e5e",
-    "outputSha256": "9111d1c78f2d35b6d71ada01fd2c5009517991205e154c8f158247b9f02b8364"
+    "outputSha256": "ee1f59fa984c42fe59e4c14449813e4c7406fc68358795b7ea7097a25803f3ac"
   },
   {
     "beyId": "BEY-X-CX-00-DRAN-BRAVE-S-6-60V",
@@ -5659,12 +5659,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "c6f10c033e90ee622231979250ffc361668b9a7855a2836c5f152e769295f7db",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX01_04@1.png",
     "shapeSourceSha256": "c6f10c033e90ee622231979250ffc361668b9a7855a2836c5f152e769295f7db",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-080572-00.png",
-    "colorEvidenceSha256": "e20e9fdcaeb8ece36641342a89e2ede86aafd57d1ac8e680cd3351a06b44d0bf",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-080572-00.png",
+    "colorEvidenceSha256": "34162a51e9a245d60d03c3d5c211571914bef794ddf9a2769b2fe59346b8884b",
     "targetAssetId": "MB-PRD-080572-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-brave.png",
     "materialMaskSha256": "89f595439cb36582ab1ab3a76dde05ed72a994fd72056a522c43643b40413894",
-    "outputSha256": "4c8440f7fd69339dc7a5f124a44b208dac6d55a97df36fcb9c954b983e424c74"
+    "outputSha256": "34137974c876c2c960c360784ecf623cc6bfe2c68617e27072af08c0776b50d5"
   },
   {
     "beyId": "BEY-X-CX-00-DRAN-BRAVE-S-6-60V",
@@ -5676,12 +5676,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "5ba947f523554a46f03fb001157b74c20004cc9ed7b5b05353326198797d8adb",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX01_06@1.png",
     "shapeSourceSha256": "5ba947f523554a46f03fb001157b74c20004cc9ed7b5b05353326198797d8adb",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-080572-00.png",
-    "colorEvidenceSha256": "c920185f3d147aed4b38b5ce4f25b6f024bc72aedd21735745b83558f23633c6",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-080572-00.png",
+    "colorEvidenceSha256": "b6dac65b0fac77e572144fbc93c4bb7c960cd0b07a037210ec8813aa5f4ddc0b",
     "targetAssetId": "RC-PRD-080572-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-6-60.png",
     "materialMaskSha256": "d596d71a99ea1c9dc87ce906d56069201173b372295bed5184a48b4302e00b51",
-    "outputSha256": "f28793bc84253aa0a361661daba87fccc5d4691582c7de2443cbf019295373b3"
+    "outputSha256": "fcece6308c39bf1a7c96591d7699a29a55b3ae72a67d31c30e3fedd95266bf8e"
   },
   {
     "beyId": "BEY-X-CX-00-EVA-ARC-B-0-70E",
@@ -5903,12 +5903,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "e162ad27a3128c4b3a32fba57b2da9f920e71d9976624fa8c3e0507be4c58210",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX02_04@1.png",
     "shapeSourceSha256": "e162ad27a3128c4b3a32fba57b2da9f920e71d9976624fa8c3e0507be4c58210",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-077305-00.png",
-    "colorEvidenceSha256": "d59a999e1cfbfd35c1077edd2e7b5303797bab2af1f51346aa6710a6b290c95c",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-077305-00.png",
+    "colorEvidenceSha256": "a2d70ae7ae80606a855f62f5a354e353db9e2078b32a2d13ae64c2ee318ee9e5",
     "targetAssetId": "BT-PRD-077305-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-t.png",
     "materialMaskSha256": "c12f4b8434378b92be6305ce4f6621e54fb4bc367dd81ec781cbd0c185310c94",
-    "outputSha256": "20c2a3ba33368b953a2ca42bbff5a4d3b38a3df767222ff024a768e0018af5dd"
+    "outputSha256": "18c279f0d499860814b2b829647d717b242670785bb17d81feaafd0531ef0751"
   },
   {
     "beyId": "BEY-X-CX-00-HORNET-PORT-R-7-60T",
@@ -5920,12 +5920,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "2c97d31096f45445341f2d52cdc4e34ed55b4facb713d1c4c95bca38481969f8",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX02_05@1.png",
     "shapeSourceSha256": "2c97d31096f45445341f2d52cdc4e34ed55b4facb713d1c4c95bca38481969f8",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-077305-00.png",
-    "colorEvidenceSha256": "a6ab7fe52333c03dd57b50747468dd632ad1816c5943ad69857134e461ea11cf",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/AssistBlade/AB-PRD-077305-00.png",
+    "colorEvidenceSha256": "9be74644f02c476fcccd32fd33ad25461470c1bb957b2775b77d5ce39663cf9b",
     "targetAssetId": "AB-PRD-077305-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-round.png",
     "materialMaskSha256": "d93a077e898868153646d4ed144263e88c1388f9c7bc9be77b7dfb6792b525e0",
-    "outputSha256": "27dda065a2490ce24e9d6f7e88e65002dfecf86e146874ede7d6f86fcb71029c"
+    "outputSha256": "1344e648cfad8e47903b1d5faf7e85123210d0a08624cedaffc9bc94d27f1bf8"
   },
   {
     "beyId": "BEY-X-CX-00-HORNET-PORT-R-7-60T",
@@ -5937,12 +5937,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "8208aa7c61281ec51968af85f527e1dadd316f7581a5cca87cb42435f5e5919e",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX06_03@1.png",
     "shapeSourceSha256": "8208aa7c61281ec51968af85f527e1dadd316f7581a5cca87cb42435f5e5919e",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-077305-00.png",
-    "colorEvidenceSha256": "4a101b0a2cbd8de7b20e050bc8208ca5ab2e614f6565a338beea3443c944e110",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-077305-00.png",
+    "colorEvidenceSha256": "6810ab08ad8dc0938892238564d732fda358f38cf4fcf391fa33355ba69f0025",
     "targetAssetId": "RC-PRD-077305-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-7-60.png",
     "materialMaskSha256": "c601f388e5a4827f447ea1b34b64ad2c8a592201ff8818c13768621723882e91",
-    "outputSha256": "0eafd9e26796ede057b4c90a7c016a903902099f39996e49bc0cf247c0f5dc12"
+    "outputSha256": "f588759be29115aa413d85c3f17a91c47b89defd5259958574c659cec8b6369b"
   },
   {
     "beyId": "BEY-X-CX-00-KRAKEN-RIGGLE-S-3-70O",
@@ -5954,12 +5954,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "08be21683ec673539b13387cbbb63703cba9b50b4f0bb635915b68ff95a650d7",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX16_07@1.png",
     "shapeSourceSha256": "08be21683ec673539b13387cbbb63703cba9b50b4f0bb635915b68ff95a650d7",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-077336-00.png",
-    "colorEvidenceSha256": "25dff3edfe30b8e10daa884391cd208805e448da570aff867cc9d43aaf8ccb8b",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-077336-00.png",
+    "colorEvidenceSha256": "ce3ead0d01dc717dac9445bb7987d8d631037406f8b6bb58bbb2b2cfcf865a92",
     "targetAssetId": "BT-PRD-077336-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-o.png",
     "materialMaskSha256": "74bab27f74a63c686b171d8f7c40e1fb53d490acc2b0f4a68ed1bd1b848efb61",
-    "outputSha256": "1d7f23382951983167f4423c9a2d07c5bd246a63863c510db3dda217c269262f"
+    "outputSha256": "20f0c202fb6710ae29f3ae8306e695fbfa203ee7a3e8fcbc7e977fffa22a7538"
   },
   {
     "beyId": "BEY-X-CX-00-KRAKEN-RIGGLE-S-3-70O",
@@ -5971,12 +5971,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "4692e0bccddfa6c512eaa36a80682a111b2b6429e23763551a31f393cf71074c",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX01_05@1.png",
     "shapeSourceSha256": "4692e0bccddfa6c512eaa36a80682a111b2b6429e23763551a31f393cf71074c",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-077336-00.png",
-    "colorEvidenceSha256": "cb225df995412990695aeb254941339ccf4c038ade88f10e79ad9842edee5763",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/AssistBlade/AB-PRD-077336-00.png",
+    "colorEvidenceSha256": "5fbdecf43f918e966b0a09ae31883f8faf4287f7fee1f32fe6486d747cca4955",
     "targetAssetId": "AB-PRD-077336-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-slash.png",
     "materialMaskSha256": "add45611619e5d75383e6f2f1db2fa50553b21e57e8a1b0d7259612202523261",
-    "outputSha256": "5188dd7e8ebb0a43f5102c9e5dd65495fd3f63a93d3591fd20cce1f52d59c30b"
+    "outputSha256": "3bd79eb6a635baeacc5cc4544a63b1bf492dd1f01a55964e078abb21c7e11ed0"
   },
   {
     "beyId": "BEY-X-CX-00-KRAKEN-RIGGLE-S-3-70O",
@@ -5988,12 +5988,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "b4904b464b77221410e7e56127a51f05a7a4bebe78120ae985e38698b8c6a053",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX02_03@1.png",
     "shapeSourceSha256": "b4904b464b77221410e7e56127a51f05a7a4bebe78120ae985e38698b8c6a053",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-077336-00.png",
-    "colorEvidenceSha256": "fbaa9721e9b22b0fb1b1048da175d31ae1e29a74d162a95677a9f334bdf0ff1a",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-077336-00.png",
+    "colorEvidenceSha256": "92ffda2f86fff9ee5d83e82569c95f7cd7eceb274cdddf82a0273de6b32e49e0",
     "targetAssetId": "RC-PRD-077336-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-70.png",
     "materialMaskSha256": "ae22bc0a41814b94cc06a97906e654b2c980f77f937a4a4f9a073481b85bbb67",
-    "outputSha256": "8e06a0c549cce65021ba9d28c6bd201b7108539f9e0edbfd1d9220af21252062"
+    "outputSha256": "5b60e7d39af9244a17b9b236851db7ec58bfaaf62ebbbba338e38c7af67208b0"
   },
   {
     "beyId": "BEY-X-CX-00-PEGASUS-BLAST-A-TR",
@@ -6411,12 +6411,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "4c202ff0215dcac84cf35811b3973d18d0cf49d7b6dd22f4d367893d1e0a28f6",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX01_07@1.png",
     "shapeSourceSha256": "4c202ff0215dcac84cf35811b3973d18d0cf49d7b6dd22f4d367893d1e0a28f6",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-939634-01.png",
-    "colorEvidenceSha256": "e1796e099243509bbec4b652fe66632c85695ad377655ec34808418611310f24",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-939634-01.png",
+    "colorEvidenceSha256": "8ab001d0ba8afe3404cf3af8c0ecafcfaf2b9e428eab91d78a8840741fcc6427",
     "targetAssetId": "BT-PRD-939634-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-v.png",
     "materialMaskSha256": "ea4726f349f120a35c451c4564423c223b8a2503cac1c27e4ef1289a69a31845",
-    "outputSha256": "59b767c7317d8ecd12aed0638e2d85377e41ff70d7dbfca57eb52fe4544f4594"
+    "outputSha256": "7a25643bfe226e395a2c65565a417c8242abcf52180919727c97697094956785"
   },
   {
     "beyId": "BEY-X-CX-04-DRAN-BRAVE-S-6-60V",
@@ -6428,12 +6428,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "4692e0bccddfa6c512eaa36a80682a111b2b6429e23763551a31f393cf71074c",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX01_05@1.png",
     "shapeSourceSha256": "4692e0bccddfa6c512eaa36a80682a111b2b6429e23763551a31f393cf71074c",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-939634-01.png",
-    "colorEvidenceSha256": "943f22ce23b6a18c4fd4712451bdc30d5b923c3f393575fef4c4ee4b1a7790e9",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/AssistBlade/AB-PRD-939634-01.png",
+    "colorEvidenceSha256": "09891ca15c699db7e0f4b5f03bc1bcfa389606d95c1f2c6f47745a71dfa8d169",
     "targetAssetId": "AB-PRD-939634-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-slash.png",
     "materialMaskSha256": "add45611619e5d75383e6f2f1db2fa50553b21e57e8a1b0d7259612202523261",
-    "outputSha256": "968deef3a9f85e55c0a88af1138cdbf4efed71bfce5d8e4d775158abef00dce2"
+    "outputSha256": "ac1368e6b60d3b7f267aedddd822fbf1a7b6edab16c2abcb820742bd756aeb32"
   },
   {
     "beyId": "BEY-X-CX-04-DRAN-BRAVE-S-6-60V",
@@ -6445,12 +6445,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "1eb971110705b4a45b1661f15e9f9ed5b6e3192fcb7e883844173946b9a1f313",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX01_03@1.png",
     "shapeSourceSha256": "1eb971110705b4a45b1661f15e9f9ed5b6e3192fcb7e883844173946b9a1f313",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/LockChip/LC-PRD-939634-01.png",
-    "colorEvidenceSha256": "cd4fa2f793c33f1d44ba20447973acdd12c526ebcdd2b1f9d816fb7ccaeb4e9d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/LockChip/LC-PRD-939634-01.png",
+    "colorEvidenceSha256": "19dc0d186709a4d30d73178b74257b0f4807e1a9b2a1348a006f13388022e340",
     "targetAssetId": "LC-PRD-939634-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-lock-chip-dran.png",
     "materialMaskSha256": "8ce8bc7a28c39be0562179a5c394b5174f94dcb7721d0c7c4162520515e51e5e",
-    "outputSha256": "eb7c59bcd62cba61f1d572ec27697f480602963aaf3dd2436ecf01e270a27149"
+    "outputSha256": "1e31df42aea3d8bb0b38d536d8d5b1820cec3e633011192f600a806be21bcc1d"
   },
   {
     "beyId": "BEY-X-CX-04-DRAN-BRAVE-S-6-60V",
@@ -6462,12 +6462,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "c6f10c033e90ee622231979250ffc361668b9a7855a2836c5f152e769295f7db",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX01_04@1.png",
     "shapeSourceSha256": "c6f10c033e90ee622231979250ffc361668b9a7855a2836c5f152e769295f7db",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-939634-01.png",
-    "colorEvidenceSha256": "c67cc95a83f60800b533d508bfd34edd718dce50f78d042ad86406c13a433d36",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-939634-01.png",
+    "colorEvidenceSha256": "baad6c0157bea49ca9900a4bdc0e7479e4c50a777cf276230be6b1459080a282",
     "targetAssetId": "MB-PRD-939634-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-brave.png",
     "materialMaskSha256": "89f595439cb36582ab1ab3a76dde05ed72a994fd72056a522c43643b40413894",
-    "outputSha256": "299a89ed3552148e4ecedc2c6618bdf0837269e8c7f41d3bb3e2ef769c4d61ee"
+    "outputSha256": "5a4a9aeb4ebc35ec5f5e73f0c5ea0dddc5ea93b73a3c19b370482635263224d4"
   },
   {
     "beyId": "BEY-X-CX-04-DRAN-BRAVE-S-6-60V",
@@ -6479,12 +6479,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "5ba947f523554a46f03fb001157b74c20004cc9ed7b5b05353326198797d8adb",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX01_06@1.png",
     "shapeSourceSha256": "5ba947f523554a46f03fb001157b74c20004cc9ed7b5b05353326198797d8adb",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-939634-01.png",
-    "colorEvidenceSha256": "b53af664927c9fd02d162fc657ab48926287e38ebd86f5100e1b6390135678ea",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-939634-01.png",
+    "colorEvidenceSha256": "2dbd296574b78ba3324e427a96709141e1272ff3abdf97491dae1ba73e68eb2a",
     "targetAssetId": "RC-PRD-939634-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-6-60.png",
     "materialMaskSha256": "d596d71a99ea1c9dc87ce906d56069201173b372295bed5184a48b4302e00b51",
-    "outputSha256": "8f27b308448a3f7a8a7ea4ac0c0bc243e2518c22dec750d2499dca255e5577c9"
+    "outputSha256": "c1e579d202eeae5b85f8d63fa8745a2996ba9b1263122e832284c424677d5b82"
   },
   {
     "beyId": "BEY-X-CX-04-PERSEUS-DARK-B-6-80W",
@@ -6496,12 +6496,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "50a783f8d8f36b8c66ab12e499bfe73d120bb285a6b26cb293184e827bb2c01c",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX03_07@1.png",
     "shapeSourceSha256": "50a783f8d8f36b8c66ab12e499bfe73d120bb285a6b26cb293184e827bb2c01c",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-939634-02.png",
-    "colorEvidenceSha256": "d83f3a69455810897e10ca589238e0d10722ea3e621e434d71f401f86c4637c7",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-939634-02.png",
+    "colorEvidenceSha256": "5ad30564059fb3050b28e9b1a719a25cb1ce2e8f182a20e1f447ddfe546839a9",
     "targetAssetId": "BT-PRD-939634-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-w.png",
     "materialMaskSha256": "6dd541d08d69923402219b8a208d34eeebef80bb416de1afa9e066cdc63e0d0e",
-    "outputSha256": "a21b576e7e440df55d3d90672d47d680ef3cfe4104afbb28ee95c8e1d3dbf752"
+    "outputSha256": "0930287ea2b973c53139fab9ac6cf03aa19affd2d160b9953a44e369e92bc1a6"
   },
   {
     "beyId": "BEY-X-CX-04-PERSEUS-DARK-B-6-80W",
@@ -6513,12 +6513,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "d1e199163572bc224b65cda441ba6e6851027231b5514677ca9c7305b6fac372",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX03_05@1.png",
     "shapeSourceSha256": "d1e199163572bc224b65cda441ba6e6851027231b5514677ca9c7305b6fac372",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-939634-02.png",
-    "colorEvidenceSha256": "695ebade859dbfead848dddd516dea616495e6af00eacfe542b8691da5517135",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/AssistBlade/AB-PRD-939634-02.png",
+    "colorEvidenceSha256": "826859d52f56dc3376e271c32da96bb174f9df96a00e1b578231e8c457407230",
     "targetAssetId": "AB-PRD-939634-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-bumper.png",
     "materialMaskSha256": "6e5dea0ad66150c18eb54f2d745f8cc0734832abb0d641be16a4b649928b88fe",
-    "outputSha256": "c67630b28a041fc5ebe7bd1183a4bf99ad2e05de6629031c4cf108959ab828b3"
+    "outputSha256": "2c3979a10a08967f89ff5db1c11b06b47c00ce40cf405d00aad682f6c16afae3"
   },
   {
     "beyId": "BEY-X-CX-04-PERSEUS-DARK-B-6-80W",
@@ -6530,12 +6530,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "bae11112b4179e5fee18bbc5a29e5de925db40b4e18a1ef4c21301373ade2e21",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX03_03@1.png",
     "shapeSourceSha256": "bae11112b4179e5fee18bbc5a29e5de925db40b4e18a1ef4c21301373ade2e21",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/LockChip/LC-PRD-939634-02.png",
-    "colorEvidenceSha256": "b5be7ab5b5f03127bd1c0da4637a8528bf682ce1b16a5487386efd54ce82bcc4",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/LockChip/LC-PRD-939634-02.png",
+    "colorEvidenceSha256": "803f230c878024b4066eeff4e50157f7ad5386fe1a6d586c16504d9a1ad2a2b4",
     "targetAssetId": "LC-PRD-939634-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-lock-chip-perseus.png",
     "materialMaskSha256": "bc848ff25ce0b39a01857ac4af7649dab3c86da916b45050dbf1f9f76b627190",
-    "outputSha256": "ff86ac3b35a251fa28f6dfa5bfd5db7978a770228385e97d306a233047f618e4"
+    "outputSha256": "e58beb6585fe20568f71a746349639556d6732fd66572c543db94e4b937ee951"
   },
   {
     "beyId": "BEY-X-CX-04-PERSEUS-DARK-B-6-80W",
@@ -6547,12 +6547,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "093e901ae48262b8a1fae96de306f4b96d293eb3a60135c5d8c1b052e87549ac",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX03_04@1.png",
     "shapeSourceSha256": "093e901ae48262b8a1fae96de306f4b96d293eb3a60135c5d8c1b052e87549ac",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-939634-02.png",
-    "colorEvidenceSha256": "bfe7521183a7a12c580e987fbbad41cbbdd91f9b0f61b230d2313ac70609ce93",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-939634-02.png",
+    "colorEvidenceSha256": "a97d582cf71d19d9e39a7283daf176f2981d9af483d915f38ff072d3835d6500",
     "targetAssetId": "MB-PRD-939634-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-dark.png",
     "materialMaskSha256": "663775e286e1777963d939f8a16976fb998f44043929144cf42ca6caa18625b8",
-    "outputSha256": "fe2358b00dbc08ed25a3fa330b0d4328942b84cc1b9891392a5120cb8c9418cd"
+    "outputSha256": "8ecd52f39ea2d2c9f7c0bdb35d509d1671718d9932dd907d27d487ab07b8212e"
   },
   {
     "beyId": "BEY-X-CX-04-PERSEUS-DARK-B-6-80W",
@@ -6564,12 +6564,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "e75e6c376a608d7af72a89aa30b7b9539cf76ccd0cf9d75e811ae50156e64e03",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX03_06@1.png",
     "shapeSourceSha256": "e75e6c376a608d7af72a89aa30b7b9539cf76ccd0cf9d75e811ae50156e64e03",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-939634-02.png",
-    "colorEvidenceSha256": "12bb7508a46a7f7076340807e70c629628f2d8ca426faf14fd3c210a24125fc5",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-939634-02.png",
+    "colorEvidenceSha256": "3173f18fe4bec9b03496920acebe81f6c00055d62644ee704b179dde6f6d9f30",
     "targetAssetId": "RC-PRD-939634-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-6-80.png",
     "materialMaskSha256": "ee23b7727b4e6d09877b563ebdd31c50fc2c12d28c5724c32ca7f2d2ccc4fd77",
-    "outputSha256": "644ec5d5dfd5348d4ce23e6ff58f818537613d1dd1bbb7606fec7825165368f5"
+    "outputSha256": "3682f52eaf77013c7210be86df9f55a1ad5ec3bba378040315c204824f6f5b79"
   },
   {
     "beyId": "BEY-X-CX-05-01-HELLS-REAPER-T-4-70K",
@@ -6651,12 +6651,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dd298d1efe9568d980ff716ad8ab1c28e3649eb3ab76939a7c77892a6792297f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX35_09@1.png",
     "shapeSourceSha256": "dd298d1efe9568d980ff716ad8ab1c28e3649eb3ab76939a7c77892a6792297f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-939627-02.png",
-    "colorEvidenceSha256": "7ea29693ebb0793a9a948083d205a685ecbeb03d4413779ec0e58e7848b5d20f",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-939627-02.png",
+    "colorEvidenceSha256": "03e427df0dba8a2a5cfc62ef8da146da5e0e3a3b3f8f02d6339973b248e4122a",
     "targetAssetId": "BT-PRD-939627-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-d.png",
     "materialMaskSha256": "e261acc0b3014feecc49938c73081ee53bc41a68edd3a0d4c6ba33aa0112aba8",
-    "outputSha256": "8b77fe5bfbb3dcb83344e982a1b888f9b211aaf66226d28e76ba8c7ac31df3fb"
+    "outputSha256": "d6098dfa9956eb9c00d7e54ce9329f70d391ccce31ab398bd1a29ceff5f694c8"
   },
   {
     "beyId": "BEY-X-CX-05-02-RHINO-REAPER-C-4-55D",
@@ -6668,12 +6668,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "cc747602dc7879647dd61000e02f6c021c461319368725bd04cbb5ab44353de0",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX05_10@1.png",
     "shapeSourceSha256": "cc747602dc7879647dd61000e02f6c021c461319368725bd04cbb5ab44353de0",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-939627-02.png",
-    "colorEvidenceSha256": "b4f30618e55e261254e576e07bebe1309dfc5a33adf269e8c1d97d0c61e01f82",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-939627-02.png",
+    "colorEvidenceSha256": "82b0f61ce768281b27908e8efd9e346611d11f19d366a1188f4d77ebc3cbcf20",
     "targetAssetId": "MB-PRD-939627-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-reaper.png",
     "materialMaskSha256": "7bfb8b8d6e905c05dd223a36fff712a240a6dadb7464ff39ab28a3df82d14a3d",
-    "outputSha256": "f74fd68d6a1be9817e26e334a0a530ddd4671ce80ae08f795ba7b113434e03d9"
+    "outputSha256": "3e71c0c2a5135d84995c1d28063669dd537ac2d31d62ee5b47550ff5363b2922"
   },
   {
     "beyId": "BEY-X-CX-05-02-RHINO-REAPER-C-4-55D",
@@ -6685,12 +6685,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "09da471e8189ae1862cbc64cfab475210b599344202da8c85342c9593fc54eaf",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX02_06@1.png",
     "shapeSourceSha256": "09da471e8189ae1862cbc64cfab475210b599344202da8c85342c9593fc54eaf",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-939627-02.png",
-    "colorEvidenceSha256": "14a99abbfc38ed7551a274f2e52468c4f9abaf68ba32b818d6a3fb2b493e7173",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-939627-02.png",
+    "colorEvidenceSha256": "78921a3432f27d384ff058c15b8af9d19c0a63c286d57bc479c80f601a5f90e4",
     "targetAssetId": "RC-PRD-939627-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-55.png",
     "materialMaskSha256": "2dae7f2e72606ac2979b0d524e5cea81c16e7920ed4eb1980e1eca686231add9",
-    "outputSha256": "aee0887de50a88b99ecdd54d2b95ac04403923fe067887098515cffcf8b9da17"
+    "outputSha256": "9b778bfb701be08af81b8c662851ed366b29f18e5dce896644614844b3b084bd"
   },
   {
     "beyId": "BEY-X-CX-05-03-HELLS-ARC-T-3-85O",
@@ -6702,12 +6702,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "08be21683ec673539b13387cbbb63703cba9b50b4f0bb635915b68ff95a650d7",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX16_07@1.png",
     "shapeSourceSha256": "08be21683ec673539b13387cbbb63703cba9b50b4f0bb635915b68ff95a650d7",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-939627-03.png",
-    "colorEvidenceSha256": "3d58ad492925774691bc5611c6100e8811bd3efce7c36dc38128dac465679db4",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-939627-03.png",
+    "colorEvidenceSha256": "3e41fd079f74c588e27cee96b3cf96ab2491b82bd0de56ef898453cdc04be171",
     "targetAssetId": "BT-PRD-939627-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-o.png",
     "materialMaskSha256": "74bab27f74a63c686b171d8f7c40e1fb53d490acc2b0f4a68ed1bd1b848efb61",
-    "outputSha256": "a95f5f8cb39608707255b5aeb1c52e1c1e9da427dbe0900cad2735399261a510"
+    "outputSha256": "1907bc4652dc4be5ffa826f02405a926997f654f6f009481da28286002fefdc3"
   },
   {
     "beyId": "BEY-X-CX-05-03-HELLS-ARC-T-3-85O",
@@ -6719,12 +6719,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "40cb173be6125baeaa8c64501e1d6b2bd8ae5c3c0ea88b939daf0f87ad647a2b",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG70_06@1.png",
     "shapeSourceSha256": "40cb173be6125baeaa8c64501e1d6b2bd8ae5c3c0ea88b939daf0f87ad647a2b",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-939627-03.png",
-    "colorEvidenceSha256": "67b4b26238d7f796c3b97d9ec74fb8857a2831a83502b280637843ccb87afa02",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/AssistBlade/AB-PRD-939627-03.png",
+    "colorEvidenceSha256": "e47a9907e7757ff3b6adb5d4891cbd033d88421b516fd397bbfc9d608ee7bc1b",
     "targetAssetId": "AB-PRD-939627-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-turn.png",
     "materialMaskSha256": "236519013dd3f83ab1a4738c258ab8f8c9bf49279e356b0f83a0d223f9aaffc2",
-    "outputSha256": "d47c82c361d2b2dfe72a766f9b386c0051e6c7b5d104002bcaf398ed6c86195d"
+    "outputSha256": "b755a3438679765bd721104cea79e0c8bd4ec5645d52593526477914ddf44ec8"
   },
   {
     "beyId": "BEY-X-CX-05-03-HELLS-ARC-T-3-85O",
@@ -6736,12 +6736,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "8c0ba341070871d8e0c40a8fa5414f94d7ab187364ce9482bb948afad7df5c3b",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX05_09@1.png",
     "shapeSourceSha256": "8c0ba341070871d8e0c40a8fa5414f94d7ab187364ce9482bb948afad7df5c3b",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/LockChip/LC-PRD-939627-03.png",
-    "colorEvidenceSha256": "123c5a73bb8970ee446123b90c81a3ba92d6650a60882b0c334bb94cbc5ee251",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/LockChip/LC-PRD-939627-03.png",
+    "colorEvidenceSha256": "570aa69cf8a194974ae2c5b7aee00a4ccdc15c8e355844a94f34d9a8d79258e1",
     "targetAssetId": "LC-PRD-939627-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-lock-chip-hells.png",
     "materialMaskSha256": "ca175bed43aad1acc80686fb3315bd1fdf6ab347e2242f70664476f689c9a807",
-    "outputSha256": "b56c56e50c3641ad60fd1e6c169075f5e0d8090200605870369d3cf013d945c7"
+    "outputSha256": "66203ed1ff0828a3cdd4fd1292bb9619fad43bb7b94a2b4378b7a277e9ed862f"
   },
   {
     "beyId": "BEY-X-CX-05-03-HELLS-ARC-T-3-85O",
@@ -6753,12 +6753,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "3dba9768fb28c102a4bfbf6c31297a417fd6a5ed952994808bb552cff2406c5d",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX02_04@1.png",
     "shapeSourceSha256": "3dba9768fb28c102a4bfbf6c31297a417fd6a5ed952994808bb552cff2406c5d",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-939627-03.png",
-    "colorEvidenceSha256": "fef4cd6570bcca3e1fd50e098f96b4afebfa6d3c41cb66bdfa6b6b5abe7e6b7b",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-939627-03.png",
+    "colorEvidenceSha256": "fc638ce2226ca00caa1a9a924848181923a48c7c55ba1e094dfc192dec760392",
     "targetAssetId": "MB-PRD-939627-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-arc.png",
     "materialMaskSha256": "7bf2f19260366f18a57998d301dc8ebff23bbe9858ef5ecb31303cc947579ccd",
-    "outputSha256": "3eb59055ad4f8dfebac5cfb2339bc00ce0dddf07ecbe0126afbaf25bea5392cd"
+    "outputSha256": "4418cb3db80163288b010c471cd778b8766ca6bf1564c13a6d20c9699dd2c5b4"
   },
   {
     "beyId": "BEY-X-CX-05-03-HELLS-ARC-T-3-85O",
@@ -6770,12 +6770,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f77b013e65abc1cd50b763185ffaadb109fb77e893f0132b818c06831e14eea7",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX10_04@1.png",
     "shapeSourceSha256": "f77b013e65abc1cd50b763185ffaadb109fb77e893f0132b818c06831e14eea7",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-939627-03.png",
-    "colorEvidenceSha256": "92803b3603f8ed2d09216bae3642202215d54b074c76ffb6d6724c0967f01039",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-939627-03.png",
+    "colorEvidenceSha256": "1e7cca08a244292ab525c733c62c25839cdb9c5bcedab3f92236fc33946702af",
     "targetAssetId": "RC-PRD-939627-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-85.png",
     "materialMaskSha256": "44a091276f206235b3c9b9d5dfc63cb64a08b962e147692104e9fc34190bc8f2",
-    "outputSha256": "429cfbe2c7e50efb30c33de583c6480451b9abed7688c81b5f30c974360058f2"
+    "outputSha256": "6f93e9b45dd9cd52e2e9387d2b335ecf6dd990f6866876357f033c68883e6ec8"
   },
   {
     "beyId": "BEY-X-CX-05-04-LEON-CREST-9-80K",
@@ -6787,12 +6787,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f7001ae85a4adf012019eb40870021f47d13a0d3ffe8d0376cead7dc1c992e78",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG54_04@1.png",
     "shapeSourceSha256": "f7001ae85a4adf012019eb40870021f47d13a0d3ffe8d0376cead7dc1c992e78",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-939627-04.png",
-    "colorEvidenceSha256": "3c63b541cbd70392c3d063829bc2e9e97906cbeb6b9c225fb8015cd557ccdfd0",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-939627-04.png",
+    "colorEvidenceSha256": "2faaad4e713e50cc83141cefa68975290e32898f7015f2645793904fce6a095a",
     "targetAssetId": "BT-PRD-939627-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-k.png",
     "materialMaskSha256": "18b99dc9f633d2f05486b8f05ec2f2f99a46c0dc89049b0231bf3373860ac4ad",
-    "outputSha256": "b515ccd5a1c7232c1cca85bc9867d15ee9b655979c1a136eb095f3a3296b2a80"
+    "outputSha256": "f1b3a2bc25a98eb57f808f5d3d766cb2a788b0f07ef4d626f2d372c8599e79eb"
   },
   {
     "beyId": "BEY-X-CX-05-04-LEON-CREST-9-80K",
@@ -6818,12 +6818,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "3500676a318cbe74fdbb2d525d598e1219e80de4783ffb2bbcd193751e38b9bd",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX12_06@1.png",
     "shapeSourceSha256": "3500676a318cbe74fdbb2d525d598e1219e80de4783ffb2bbcd193751e38b9bd",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-939627-04.png",
-    "colorEvidenceSha256": "a8d3c2e65b830f90f3bdbd456122f7ae481bf9f5ca05bf7427fd66351fd84bf9",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-939627-04.png",
+    "colorEvidenceSha256": "c870944c6d47ab89dc5901b811263b6a76397e514efd981ed515505c8174b191",
     "targetAssetId": "RC-PRD-939627-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-9-80.png",
     "materialMaskSha256": "b82c5f9b4a90fdec33f4fe8d74a0e64f73a430889331d87fab28de8a9b7033c3",
-    "outputSha256": "307c61665d58ad23d10d9975f63a3b49a4bb24890d3979fe44a7c68d8913c1c2"
+    "outputSha256": "5068278b2e4444aed1fce40f1f637c095c21129135efec343acafa8dc21c0b88"
   },
   {
     "beyId": "BEY-X-CX-05-05-PHOENIX-RUDDER-4-70LF",
@@ -6835,12 +6835,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "79ad17a950928cb74b45ce8c10ece38dd2eabd2f5b40e3cf15b6811fe3a1c801",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX20_03@1.png",
     "shapeSourceSha256": "79ad17a950928cb74b45ce8c10ece38dd2eabd2f5b40e3cf15b6811fe3a1c801",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-939627-05.png",
-    "colorEvidenceSha256": "91631184180e69621e226740b15b5652d3ce70cea8c053be5c19abf2e74b6619",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-939627-05.png",
+    "colorEvidenceSha256": "5ff5e5b654ebd1f7a52f33a822cc467134dc0b663b3db684b2c29b2beb8290eb",
     "targetAssetId": "BT-PRD-939627-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-lf.png",
     "materialMaskSha256": "1befdf64aba513b45cd6265c27325a15c9e1ec949b3435c5c824b1dbe53717a7",
-    "outputSha256": "506ff8f3c7cefa4850a5432ff3018e7970e311fa2a07976f7b75e2d120f368bf"
+    "outputSha256": "61540a5ff3e7f9570fd2d0cd205792339227577edc28ec93296ba54c5b8efa91"
   },
   {
     "beyId": "BEY-X-CX-05-05-PHOENIX-RUDDER-4-70LF",
@@ -6866,12 +6866,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a28a7ba73992e7b58c7a62d1b7d762dea97cb577ecb273eeb65f839998d5dcf2",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX38_03@1.png",
     "shapeSourceSha256": "a28a7ba73992e7b58c7a62d1b7d762dea97cb577ecb273eeb65f839998d5dcf2",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-939627-05.png",
-    "colorEvidenceSha256": "641598088db095d2d57e3106a48089193931b6d9f7206c38e6fa23ebb05d812d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-939627-05.png",
+    "colorEvidenceSha256": "595744034b86925d93d2906cb9112819aedbff267ad4438f24837b7f0eb1e001",
     "targetAssetId": "RC-PRD-939627-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-70.png",
     "materialMaskSha256": "cfe103f1c92ffb4bebda1643b463fa51340ff6f950ce182359742485bad1cf95",
-    "outputSha256": "3d0c7bfe64857ca848adaddeed0ef9f0347274718e9f8c9b821ea73884b7fdf5"
+    "outputSha256": "5f0677e7a9dfdf2fcef23eacd9b749ef09252abddcfb65538588b430be981325"
   },
   {
     "beyId": "BEY-X-CX-05-06-WHALE-WAVE-7-60K",
@@ -6883,12 +6883,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f7001ae85a4adf012019eb40870021f47d13a0d3ffe8d0376cead7dc1c992e78",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG54_04@1.png",
     "shapeSourceSha256": "f7001ae85a4adf012019eb40870021f47d13a0d3ffe8d0376cead7dc1c992e78",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-939627-06.png",
-    "colorEvidenceSha256": "8039beae176b376883f094780bc04e550534b145764e01ccf86ac818d1be5288",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-939627-06.png",
+    "colorEvidenceSha256": "18fb99206e45d8623ca38ccce15f11ffbaed28e53f45a4f7b36ccdb523458f21",
     "targetAssetId": "BT-PRD-939627-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-k.png",
     "materialMaskSha256": "18b99dc9f633d2f05486b8f05ec2f2f99a46c0dc89049b0231bf3373860ac4ad",
-    "outputSha256": "30487b0f1f5163e04b6f149d4e0a9f738490694e7683b737a5cf21bd42751f49"
+    "outputSha256": "aa0a07da6adae12aca80076a95cbfd2288acc7e2cec33c45df7d868e0b8a9814"
   },
   {
     "beyId": "BEY-X-CX-05-06-WHALE-WAVE-7-60K",
@@ -6914,12 +6914,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "8208aa7c61281ec51968af85f527e1dadd316f7581a5cca87cb42435f5e5919e",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX06_03@1.png",
     "shapeSourceSha256": "8208aa7c61281ec51968af85f527e1dadd316f7581a5cca87cb42435f5e5919e",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-939627-06.png",
-    "colorEvidenceSha256": "71e9d9579857373e27ef8a07cac7c8d3a62c0cadfe852b3925364f1d4d97fdbb",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-939627-06.png",
+    "colorEvidenceSha256": "5cb6a452653fa2a4ea52656ed4bd1bfd2ae9d185b30c2882f5e1d2ff5a39e120",
     "targetAssetId": "RC-PRD-939627-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-7-60.png",
     "materialMaskSha256": "c601f388e5a4827f447ea1b34b64ad2c8a592201ff8818c13768621723882e91",
-    "outputSha256": "b4e8bc4757bc14be1340c636c7aa6b424245b179827b524aff9ddcc369671ce0"
+    "outputSha256": "2f00a40892e303518e0eeb2642f4a8ad1e98f5c6fd49141ef66b82fb2a840a04"
   },
   {
     "beyId": "BEY-X-CX-06-01-FOX-BRUSH-J-9-70GR",
@@ -7001,12 +7001,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "4c935d62698e18365abaef8fcf0a55660c4973b773e84f83bae6c0916172fb84",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX03_04@1.png",
     "shapeSourceSha256": "4c935d62698e18365abaef8fcf0a55660c4973b773e84f83bae6c0916172fb84",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-956969-02.png",
-    "colorEvidenceSha256": "677fa8ce72a705b3c05903282c43d687c06e92514d1a82e27d992a6fd11d4822",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-956969-02.png",
+    "colorEvidenceSha256": "4f7314208585f78acb8cf0f05ec70f2b5a8a5888d869153e60a6081ba467e9d7",
     "targetAssetId": "BT-PRD-956969-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-db.png",
     "materialMaskSha256": "d234b709314b45dd85bcfc45f00c85ffa39221955fcd4c453c7b57fdf8d441d3",
-    "outputSha256": "916a463a9bfbca14aae0a7c30612c0d5459e764090566602c0d48e276646da00"
+    "outputSha256": "87cbe6583b35e936e53d7ac369aef6a8c740494a7f11c0c6211cbcd04ed95835"
   },
   {
     "beyId": "BEY-X-CX-06-02-FOX-BRUSH-J-0-80DB",
@@ -7018,12 +7018,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "62a8c5ce5413bd1bda88e7ff63ab924f0ee3170771806fc471d8ea5bc673d1bb",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX06_08@1.png",
     "shapeSourceSha256": "62a8c5ce5413bd1bda88e7ff63ab924f0ee3170771806fc471d8ea5bc673d1bb",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-956969-02.png",
-    "colorEvidenceSha256": "1151d360235e3073a8196c86287432c1a35657a002c51843fecd5022894aa0db",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/AssistBlade/AB-PRD-956969-02.png",
+    "colorEvidenceSha256": "0d05e9fd9d70ab9d14b35bfeb83b619f5bb31346c773ab614bc81806a8920fbe",
     "targetAssetId": "AB-PRD-956969-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-jagi.png",
     "materialMaskSha256": "61c3cbd976b3de032d222da945a1dad20090801d5eaf5d4064f638c74873940c",
-    "outputSha256": "d5b68eaa0bdcfb79df8fb0a009bd55d4164dfd11da2ae9f74f9e05f660f090d1"
+    "outputSha256": "ea3efd29a73927dbfeacb45380437993067fd688e7088532642cb7763c937cfd"
   },
   {
     "beyId": "BEY-X-CX-06-02-FOX-BRUSH-J-0-80DB",
@@ -7035,12 +7035,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a89582ebb1ae1ebf5cbb6005ec02e9604e8aee11204c99227b9c123e59a7af1a",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX06_06@1.png",
     "shapeSourceSha256": "a89582ebb1ae1ebf5cbb6005ec02e9604e8aee11204c99227b9c123e59a7af1a",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/LockChip/LC-PRD-956969-02.png",
-    "colorEvidenceSha256": "e38b9c4c4e609192be27422021ca6065e761e2a22b6fc24d68d01e1c5448715c",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/LockChip/LC-PRD-956969-02.png",
+    "colorEvidenceSha256": "25a9d257e3b53f84534e2f694c605f2ec339ab32cc592bfbb9e960df957e6b18",
     "targetAssetId": "LC-PRD-956969-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-lock-chip-fox.png",
     "materialMaskSha256": "2b8780dc60a7d3d7027ce83360512de12c2528fc69a655889b26926e36a9e12b",
-    "outputSha256": "a2bce489889f13deee1a0835962f1a36604b92990952f862400977bfc01415a3"
+    "outputSha256": "579316d4d8ccdcf64461cf7134f77da585f3cfcbb4c779f11463e5d2bc6638fa"
   },
   {
     "beyId": "BEY-X-CX-06-02-FOX-BRUSH-J-0-80DB",
@@ -7052,12 +7052,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "e6e120472f1eb49e316fd22e757daed4946bd6d3c2089aae9a627d7a4b8aa8c1",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX06_07@1.png",
     "shapeSourceSha256": "e6e120472f1eb49e316fd22e757daed4946bd6d3c2089aae9a627d7a4b8aa8c1",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-956969-02.png",
-    "colorEvidenceSha256": "a763764b589bd84e3c8ffd36cc06146666f02fe726702f6143f6f909a880da49",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-956969-02.png",
+    "colorEvidenceSha256": "5af8a7cb53d1a1f854355b8549fc127ac81b015876d107dbed9ba005eba8b399",
     "targetAssetId": "MB-PRD-956969-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-brush.png",
     "materialMaskSha256": "b01ef45b47558916ce57f06b2974d3a91ebfc2355e077c2cd24756cea766d4d7",
-    "outputSha256": "f76a609c2226c5a8326d6c00ca833ba39debc1608959c55def96304d04d7f001"
+    "outputSha256": "5ff7f49297f19abcc8a5ef04275e5b85772e51e1d3615370deb0dceeea67a495"
   },
   {
     "beyId": "BEY-X-CX-06-02-FOX-BRUSH-J-0-80DB",
@@ -7069,12 +7069,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "8f97f99a37e4dab0accae3cde58ff3ae8eccd773e5a7c076ec4f8ce32c5ab6ee",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX12_09@1.png",
     "shapeSourceSha256": "8f97f99a37e4dab0accae3cde58ff3ae8eccd773e5a7c076ec4f8ce32c5ab6ee",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-956969-02.png",
-    "colorEvidenceSha256": "59f2632a5bc5347e8251d2606c1f10dcf0bfe1c098425e4fba64d2876d3703b1",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-956969-02.png",
+    "colorEvidenceSha256": "c19204e8d4e93eb0d86517aace52d0ad88bb52b3e943f38196836b71f6bcfc21",
     "targetAssetId": "RC-PRD-956969-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-0-80.png",
     "materialMaskSha256": "ac6c5a332fd71740e0f6ce2878679aec5ecc0b454c6f3242ccc6f2cb6386c5f1",
-    "outputSha256": "b54c0f7968a80a3d03cf751adb5cff44e0c40391612ae76e3f44bb27ad3daf7f"
+    "outputSha256": "f9716d6dd5dc71acee28772b4c2d52d4733ac08eb4a82175d0fe6e0df5554215"
   },
   {
     "beyId": "BEY-X-CX-06-03-FOX-BRUSH-J-2-60U",
@@ -7086,12 +7086,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "d768440b1c78023260c7e35d65a2d44aefd544164db65a28cb300e0f15503b3e",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX33_04@1.png",
     "shapeSourceSha256": "d768440b1c78023260c7e35d65a2d44aefd544164db65a28cb300e0f15503b3e",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-956969-03.png",
-    "colorEvidenceSha256": "178cea272f834315b786a7158540396f4de67a9f9cd686ea509d3f17b1d8ced2",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-956969-03.png",
+    "colorEvidenceSha256": "a1b7b7e26faa204d396a4c8abed945a667845816f5c32ce7474ea590394cbfca",
     "targetAssetId": "BT-PRD-956969-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-u.png",
     "materialMaskSha256": "c41cf73c8a905ee3ee3f46714acb63b54b1ef6fab48693259c8e49fabb2988b7",
-    "outputSha256": "4c64aea5070d15779bc2a72d17dab14746ac92676233f67415bfc425a6517a56"
+    "outputSha256": "7136bf33e509efbe65f92fa6695257bed40183bbcb24ecb7e7903b0fc10f7584"
   },
   {
     "beyId": "BEY-X-CX-06-03-FOX-BRUSH-J-2-60U",
@@ -7103,12 +7103,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "62a8c5ce5413bd1bda88e7ff63ab924f0ee3170771806fc471d8ea5bc673d1bb",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX06_08@1.png",
     "shapeSourceSha256": "62a8c5ce5413bd1bda88e7ff63ab924f0ee3170771806fc471d8ea5bc673d1bb",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-956969-03.png",
-    "colorEvidenceSha256": "0bd9c832eb4f5dd6c205b3df9f28278b43c6388ddd7ec9e3646d819926a20520",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/AssistBlade/AB-PRD-956969-03.png",
+    "colorEvidenceSha256": "c9a37e8f7e70471b74af525996cafd38bc999f652a839842049fab5c936caf8d",
     "targetAssetId": "AB-PRD-956969-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-jagi.png",
     "materialMaskSha256": "61c3cbd976b3de032d222da945a1dad20090801d5eaf5d4064f638c74873940c",
-    "outputSha256": "64e1eec9a097f7c4e8ca18401bd205a81f997474d2d61b92ceddbecbf1599269"
+    "outputSha256": "0128df93136a5bd7b1585fafb17f4606b68ba5d8d4ed40196c508e91ddefcad6"
   },
   {
     "beyId": "BEY-X-CX-06-03-FOX-BRUSH-J-2-60U",
@@ -7120,12 +7120,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a89582ebb1ae1ebf5cbb6005ec02e9604e8aee11204c99227b9c123e59a7af1a",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX06_06@1.png",
     "shapeSourceSha256": "a89582ebb1ae1ebf5cbb6005ec02e9604e8aee11204c99227b9c123e59a7af1a",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/LockChip/LC-PRD-956969-03.png",
-    "colorEvidenceSha256": "a4c22ae33abe6be97291a45fc72a93bab499a71d0ab1ca71aa4310bbfe40d740",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/LockChip/LC-PRD-956969-03.png",
+    "colorEvidenceSha256": "d15d7e2e9f99ea4f6f417c11620d1a04f96bc209f794c1c78dca116622cac1f2",
     "targetAssetId": "LC-PRD-956969-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-lock-chip-fox.png",
     "materialMaskSha256": "2b8780dc60a7d3d7027ce83360512de12c2528fc69a655889b26926e36a9e12b",
-    "outputSha256": "2429894c03e0781b781c44bf1d07d9d82dbe8f802adca9ca255bc96f8a1b5877"
+    "outputSha256": "aa3b586acaf24a514dcb906ce5774872b9d482735e35907f9db09e66c002c781"
   },
   {
     "beyId": "BEY-X-CX-06-03-FOX-BRUSH-J-2-60U",
@@ -7137,12 +7137,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "e6e120472f1eb49e316fd22e757daed4946bd6d3c2089aae9a627d7a4b8aa8c1",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX06_07@1.png",
     "shapeSourceSha256": "e6e120472f1eb49e316fd22e757daed4946bd6d3c2089aae9a627d7a4b8aa8c1",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-956969-03.png",
-    "colorEvidenceSha256": "427327e329b662413d62b14b7c1d6bb6eb9af56541821687fb0326f2b082c61d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-956969-03.png",
+    "colorEvidenceSha256": "f7ab0959b9a61d175604c3fdbb97308469f70bb5bc0838766ded28f39ecc4d17",
     "targetAssetId": "MB-PRD-956969-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-brush.png",
     "materialMaskSha256": "b01ef45b47558916ce57f06b2974d3a91ebfc2355e077c2cd24756cea766d4d7",
-    "outputSha256": "13413f6973b31b2f236bb84554996eb5fc08b67af3098163a4d81be0b2f49d6f"
+    "outputSha256": "c442f490e84ee85ae89f5ac0d948a2284128d86669e580d089feacef4ad0243b"
   },
   {
     "beyId": "BEY-X-CX-06-03-FOX-BRUSH-J-2-60U",
@@ -7154,12 +7154,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "93c620732e2498b96e52511d03e4d853281722ed213b3bd61a4699e74ebc917d",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX34_03@1.png",
     "shapeSourceSha256": "93c620732e2498b96e52511d03e4d853281722ed213b3bd61a4699e74ebc917d",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-956969-03.png",
-    "colorEvidenceSha256": "0f9a44e7dae0d76bc8f55dfa877f3f12913618115fe328a54831285da55cba7d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-956969-03.png",
+    "colorEvidenceSha256": "8ed45dcb0b33bafbac218e551da960e3f75f708245c02bc2fa63b5159a232aa1",
     "targetAssetId": "RC-PRD-956969-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-2-60.png",
     "materialMaskSha256": "84d0bcb5de62463f2de70c4b069338aed1a75ba593f36c0b7dbea46007cdf846",
-    "outputSha256": "2cc91c6f9b1517e322e6e17b5cdbefa8339cf025734068339908eda68864d0a4"
+    "outputSha256": "c0f3a41b5947bddb77a5522920b344ca6ce6390b607b096e8b7c512ad800eab0"
   },
   {
     "beyId": "BEY-X-CX-07-PEGASUS-BLAST-A-TR",
@@ -7297,12 +7297,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "6bc836c3a64dd3fa3c634e71a708fa50dd2ad43e42df401bdef2f238326ad9ad",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG08_04@1.png",
     "shapeSourceSha256": "6bc836c3a64dd3fa3c634e71a708fa50dd2ad43e42df401bdef2f238326ad9ad",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-956983-02.png",
-    "colorEvidenceSha256": "9a2fb0a4f33af76ea039cfe2dff5bb0e8aea21b1155d236b902606f10ecaaa21",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-956983-02.png",
+    "colorEvidenceSha256": "065db1729b62341f2749b26d4f695bc18d6ce3396acc4838ff1ff75c6a5d56d7",
     "targetAssetId": "BT-PRD-956983-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-ht.png",
     "materialMaskSha256": "3cb3bbf9af1fc92dd3465cd13bebab02baf449bdaafe5e7b0a9205d4700ab3bc",
-    "outputSha256": "89c920d493c401ad6dd91c45c22851e71f47f938341aa4d9453d47fc52a0f250"
+    "outputSha256": "a4416be586b77c6d45dff14dffd8abd6c73348e8b6f900a45ce57345ba9010a6"
   },
   {
     "beyId": "BEY-X-CX-08-02-WHALE-FLAME-M-3-85HT",
@@ -7314,12 +7314,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "d5aa653e8ffce0805bbfeae40777406acc42a7984f5fadca28328e749a6b3af3",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX08_10@1.png",
     "shapeSourceSha256": "d5aa653e8ffce0805bbfeae40777406acc42a7984f5fadca28328e749a6b3af3",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-956983-02.png",
-    "colorEvidenceSha256": "131c571b69dc289fc2d262b0692d8e895a2fe44a238667b018a1d9bea78efc5f",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-956983-02.png",
+    "colorEvidenceSha256": "85ba6519e946f60636c2c2f1a069163cd6e94451a3398dd4719094538140ef6b",
     "targetAssetId": "MB-PRD-956983-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-flame.png",
     "materialMaskSha256": "e17ed08eeefc20ca071de0c2d38abc0bf0a2d0720ee42ad34190289280ab3efd",
-    "outputSha256": "6d71b2921eb1db50b86a521accac9d3940971275c209b3fd8373dc7462846ecf"
+    "outputSha256": "eb5eed04a63e798b315d04863c490485133642e17f8aeb2b9558fc81f91b2145"
   },
   {
     "beyId": "BEY-X-CX-08-02-WHALE-FLAME-M-3-85HT",
@@ -7331,12 +7331,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f77b013e65abc1cd50b763185ffaadb109fb77e893f0132b818c06831e14eea7",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX10_04@1.png",
     "shapeSourceSha256": "f77b013e65abc1cd50b763185ffaadb109fb77e893f0132b818c06831e14eea7",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-956983-02.png",
-    "colorEvidenceSha256": "bb592c32c97b8a33ac63dd315af154a88bc2044f5ff4c93ba73cfe69db7c7596",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-956983-02.png",
+    "colorEvidenceSha256": "010fcd72a843fbac3c494c246f5e81a80bf10a9ac0c19881f673650e6b14e76c",
     "targetAssetId": "RC-PRD-956983-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-85.png",
     "materialMaskSha256": "44a091276f206235b3c9b9d5dfc63cb64a08b962e147692104e9fc34190bc8f2",
-    "outputSha256": "2f7a4177ccfcc9396b20a1db1691e9e4c3dccf5d27ccdbef6041aa6ecf497056"
+    "outputSha256": "e59b49c4d3c675bb404cd491c1b38b5e6c5f8f7c46add721b572668322362ac3"
   },
   {
     "beyId": "BEY-X-CX-08-03-KERBEROS-DARK-W-1-60F",
@@ -7348,12 +7348,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_04@1.png",
     "shapeSourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-956983-03.png",
-    "colorEvidenceSha256": "a5677d0f2cc1f8a5a56a908eaec0b92a55e84cd48e57185e334d757ce923b747",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-956983-03.png",
+    "colorEvidenceSha256": "964b3f1dad52109cd5947498ab05b42a8d903b209da8d58e1ad8b11abc82445b",
     "targetAssetId": "BT-PRD-956983-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-f.png",
     "materialMaskSha256": "1f677f3e1aa08b8b43c5d209b37103aa7f5e4bb1d38cb379102b75e5113459ea",
-    "outputSha256": "b19eb0f4f29d5195a93cc4a65a76345910e5cf0d254a2c3a0945c2ae2c18f1d9"
+    "outputSha256": "ef68b2c910e142052e5d93eeb7241647eaf6ca2eec6366ca2ae7ae1b8bc0e913"
   },
   {
     "beyId": "BEY-X-CX-08-03-KERBEROS-DARK-W-1-60F",
@@ -7365,12 +7365,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "4e4e06bf3d806070be4613eae2a6b73dbcb0914f662a3284f6bf594a82b8179f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX08_11@1.png",
     "shapeSourceSha256": "4e4e06bf3d806070be4613eae2a6b73dbcb0914f662a3284f6bf594a82b8179f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-956983-03.png",
-    "colorEvidenceSha256": "3f51385ab1570eec374dec69f6212addf54a037e831e6b9b3090fb293083de14",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/AssistBlade/AB-PRD-956983-03.png",
+    "colorEvidenceSha256": "2d2254e84d83100276ef2bf9d99e450003e9c2c3e81e8344dc57b60a3cb0ef10",
     "targetAssetId": "AB-PRD-956983-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-wheel.png",
     "materialMaskSha256": "4923fbab0b9dbb6637e4330e06e95e412e21683d8aeed7eae7f631a62910f3c4",
-    "outputSha256": "6c533958d81b9b7b5707f0bba115923e79f68ca7b9bac9d2b4e426e0d0816212"
+    "outputSha256": "957026b9d8aa641ee4e32a4b66384ec30315226f5f5a1723508db17050cff7a5"
   },
   {
     "beyId": "BEY-X-CX-08-03-KERBEROS-DARK-W-1-60F",
@@ -7382,12 +7382,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "0c1f8c3392b2d05f4a371358c97cec0ab54982e0eef32af0ddc3319ec3503849",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX08_09@1.png",
     "shapeSourceSha256": "0c1f8c3392b2d05f4a371358c97cec0ab54982e0eef32af0ddc3319ec3503849",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/LockChip/LC-PRD-956983-03.png",
-    "colorEvidenceSha256": "791b967bd9aaa1558ab81c365cec4f7cb6fecc0bd457b0ca2d123a19291c6b41",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/LockChip/LC-PRD-956983-03.png",
+    "colorEvidenceSha256": "b8a04a4d722fac80bfc50f0a6e5d035938ef21a265177877dfa45aaad4c8ab00",
     "targetAssetId": "LC-PRD-956983-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-lock-chip-kerberos.png",
     "materialMaskSha256": "50d785d1de9da81f31355703fd6f3969f19cf5a1d7d80cb4940a1da4223ca290",
-    "outputSha256": "8f958258734f80b0b30acde71d9e0e91f85c7ff2f750c896a57fafc497ab8cd5"
+    "outputSha256": "0d9cb589ee95fe010b189a150cb404c322a7950917b8c611889a5ec8e32d835d"
   },
   {
     "beyId": "BEY-X-CX-08-03-KERBEROS-DARK-W-1-60F",
@@ -7399,12 +7399,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "093e901ae48262b8a1fae96de306f4b96d293eb3a60135c5d8c1b052e87549ac",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX03_04@1.png",
     "shapeSourceSha256": "093e901ae48262b8a1fae96de306f4b96d293eb3a60135c5d8c1b052e87549ac",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-956983-03.png",
-    "colorEvidenceSha256": "01b61bb8b89f1053c47bb334760e55e6546711551f5fa92315559927ca112f14",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-956983-03.png",
+    "colorEvidenceSha256": "f339bb37cefd202aeb805f3f7fd0e5c7a2d437996ba387c94577c3ff041e22fd",
     "targetAssetId": "MB-PRD-956983-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-dark.png",
     "materialMaskSha256": "663775e286e1777963d939f8a16976fb998f44043929144cf42ca6caa18625b8",
-    "outputSha256": "d55935385de95b3ae625b5a078be82767d4191b5692f83ddcedfe3ce45e33fc8"
+    "outputSha256": "ebbdabfc444cc933b889dc08dcf3cbe5a1726692b5133862edf332cf81ea6384"
   },
   {
     "beyId": "BEY-X-CX-08-03-KERBEROS-DARK-W-1-60F",
@@ -7416,12 +7416,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "c114eb3027062fd69de03dc76410489c4f3c35a630e25741913ee65f95da112f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX01_03@1.png",
     "shapeSourceSha256": "c114eb3027062fd69de03dc76410489c4f3c35a630e25741913ee65f95da112f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-956983-03.png",
-    "colorEvidenceSha256": "ddbf521e961756bb6d3c4aa7479b3ff6a8d6d55650257cd8e032a8f2aafe69dc",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-956983-03.png",
+    "colorEvidenceSha256": "34c8516b152e4cc41989689a0e1e04b30d6f96a582f539aacfe5ff5f5d12c0da",
     "targetAssetId": "RC-PRD-956983-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-1-60.png",
     "materialMaskSha256": "6bc958cf1c99c5ea780abd1623b19b9fd0d625a77c363b880e12ba903bf01526",
-    "outputSha256": "17a8182e835d73ec707136da959e34e196f90754fce06c7e230f4486e2796542"
+    "outputSha256": "230d58621ad4f0bec86fae69be5d4b7c93a58b1e6804ed74f2da58de7fad867b"
   },
   {
     "beyId": "BEY-X-CX-08-04-DRAN-BUSTER-5-80MN",
@@ -7433,12 +7433,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "9e433c3b27b982a0377c72d0aa98479d233e3f1477de35456b62b63a5e3621d0",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX05_07@1.png",
     "shapeSourceSha256": "9e433c3b27b982a0377c72d0aa98479d233e3f1477de35456b62b63a5e3621d0",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-956983-04.png",
-    "colorEvidenceSha256": "304ca4b8192316303180dc23da0e09cf88e7371d9c12174f0b4a4aa97fa0e744",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-956983-04.png",
+    "colorEvidenceSha256": "e8789df51afc3ae8c62195426ea620011433701240c0af22687e93f538324338",
     "targetAssetId": "BT-PRD-956983-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-mn.png",
     "materialMaskSha256": "60b0796cb91193d7dee5c1733669e23ef86b738940072f6943b6b94a50adb5f4",
-    "outputSha256": "2379ffb9389379f5e6a7a19b9c16649638e25add6fcd0faac04ed5e4f382fa34"
+    "outputSha256": "148ac64fb622e6ecf71680e0c28a48725158c29ecf2c227468e014f9b9847be1"
   },
   {
     "beyId": "BEY-X-CX-08-04-DRAN-BUSTER-5-80MN",
@@ -7464,12 +7464,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "2f1e70ef5aa22172092fd89f2a9840467768933a47b24ba267261b85eb4a0fc8",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX16_06@1.png",
     "shapeSourceSha256": "2f1e70ef5aa22172092fd89f2a9840467768933a47b24ba267261b85eb4a0fc8",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-956983-04.png",
-    "colorEvidenceSha256": "a839de5ba2bc49e1808c3078b425612d3a4c7d0a186c45e3b8be5adc5b6c1bd9",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-956983-04.png",
+    "colorEvidenceSha256": "fe4858ba15e0e24326152c84b87abb89bee33a95c7a88a4e65edb6fff5def546",
     "targetAssetId": "RC-PRD-956983-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-5-80.png",
     "materialMaskSha256": "1c55522f979ad948ca94c13a32649b1c5328c24d405a240d8dcaf9d779571dd4",
-    "outputSha256": "e0df73d5fb37deb0176fd787b7e0a55d5299fda3e994bb1cf0d836a4eb8a1b31"
+    "outputSha256": "8c35e8ec6d1729752b21a45b66c71261bfbf8fc52e86fca53fd8ed5a1a2ad355"
   },
   {
     "beyId": "BEY-X-CX-08-05-BLACK-TURTLE-7-70WB",
@@ -7481,12 +7481,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "e9bb6133aa4140bf939d84997b1846a6b87c5bc6a62c5e0dceec7663d4f8dca5",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX08_12@1.png",
     "shapeSourceSha256": "e9bb6133aa4140bf939d84997b1846a6b87c5bc6a62c5e0dceec7663d4f8dca5",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-956983-05.png",
-    "colorEvidenceSha256": "8ef6fae5121c49ece0734f2499dd249a375284cb76197ae5931160c63590400f",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-956983-05.png",
+    "colorEvidenceSha256": "b43dab5be6096e1237bf5198364e97eeff1a19d5487e2e40d62e0b86b6ec7112",
     "targetAssetId": "BT-PRD-956983-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-wb.png",
     "materialMaskSha256": "049afea697bd58b8d1c198a10ffe372733ca5c2b22c03c9adb171f4436930e4e",
-    "outputSha256": "26c2eef4314ca70577f83e6d0d92c96e392a90bc76088ae1c0621ea0d929cbf8"
+    "outputSha256": "2f47e267d83958480c7614eff2d6b2ffb73c49027f8ccdcb9034b6dffa8fc1e5"
   },
   {
     "beyId": "BEY-X-CX-08-05-BLACK-TURTLE-7-70WB",
@@ -7512,12 +7512,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "ba75c510a14466e66324ed81018761bc75184856214e9ee8e0d4290c52df3eb1",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX10_10@1.png",
     "shapeSourceSha256": "ba75c510a14466e66324ed81018761bc75184856214e9ee8e0d4290c52df3eb1",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-956983-05.png",
-    "colorEvidenceSha256": "22d2e7ce6512f865eea146bc5034fac80a16d21f2f7b282b467c46c09d7cf729",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-956983-05.png",
+    "colorEvidenceSha256": "a629607ffc971ed67ec3a37ab4332446fc019dc21cf28aaf0621c5e4961643e4",
     "targetAssetId": "RC-PRD-956983-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-7-70.png",
     "materialMaskSha256": "f9ae5234257175cebc79a95db23cebe55081f4728d3236be3473c33ceb290ebc",
-    "outputSha256": "378a9a93324b554435a38ca74e70963dfe7bb978132959612d1cfd4cd8476d1f"
+    "outputSha256": "8feb25d2f9280ebc9d83ff2a6bee18d4cdaa627020d2547b6b5de03769432ad8"
   },
   {
     "beyId": "BEY-X-CX-08-06-COBALT-DRAGOON-4-55WB",
@@ -7529,12 +7529,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "e9bb6133aa4140bf939d84997b1846a6b87c5bc6a62c5e0dceec7663d4f8dca5",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX08_12@1.png",
     "shapeSourceSha256": "e9bb6133aa4140bf939d84997b1846a6b87c5bc6a62c5e0dceec7663d4f8dca5",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-956983-06.png",
-    "colorEvidenceSha256": "81b73c560595527f1932bbfd6aabc48d8065cdba7121d7b68fe938568423efac",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-956983-06.png",
+    "colorEvidenceSha256": "dbf4ee5dde48c29034f65ed2ae5abd5afe7b11bebfcc447cd44d4cac004d2c1c",
     "targetAssetId": "BT-PRD-956983-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-wb.png",
     "materialMaskSha256": "049afea697bd58b8d1c198a10ffe372733ca5c2b22c03c9adb171f4436930e4e",
-    "outputSha256": "6828b137718bcd81c77fd6883cc609bc86b3bcadf59748527064e0e4faf79711"
+    "outputSha256": "59f8b602937d0f978b2bccc49dd94a8380c101e3878471f8ec57d78182e91688"
   },
   {
     "beyId": "BEY-X-CX-08-06-COBALT-DRAGOON-4-55WB",
@@ -7560,12 +7560,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "09da471e8189ae1862cbc64cfab475210b599344202da8c85342c9593fc54eaf",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX02_06@1.png",
     "shapeSourceSha256": "09da471e8189ae1862cbc64cfab475210b599344202da8c85342c9593fc54eaf",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-956983-06.png",
-    "colorEvidenceSha256": "dc5a8aba8f030560e32742d7d1fe2576a972a47b8d0f356f302cd8b8399a1bee",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-956983-06.png",
+    "colorEvidenceSha256": "7ec156a7d6e85c91b89579e57ac5e3040f93be4e71caff890e92fe91fb4915ba",
     "targetAssetId": "RC-PRD-956983-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-55.png",
     "materialMaskSha256": "2dae7f2e72606ac2979b0d524e5cea81c16e7920ed4eb1980e1eca686231add9",
-    "outputSha256": "1bb4fa8e514d8e340427ad42da161d33bc354874163ffde9a0528abc4a0ca040"
+    "outputSha256": "8ff447a75e6ed680c1791a6875034b3968d00679443e0702ac99e81d8f2b9a1f"
   },
   {
     "beyId": "BEY-X-CX-09-SOL-ECLIPSE-D-5-70TK",
@@ -8333,12 +8333,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_03@1.png",
     "shapeSourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-096146-01.png",
-    "colorEvidenceSha256": "d91a2e15d91d720370dafe05c81965212307fbeed537ec74810d8bd52ac93457",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-096146-01.png",
+    "colorEvidenceSha256": "051e1b21743a6c7f613a27de7280d5e19740cb3742dd54922d51ef0b46a8321c",
     "targetAssetId": "RC-PRD-096146-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-60.png",
     "materialMaskSha256": "6ff8e60cdc92b0fcad041c57c0e4fb195726f6690d99db33e122658a3e99102d",
-    "outputSha256": "89f4ffe17da15f9212e843d7edfdeb8c31af004ab3b11540f679e5199b122c41"
+    "outputSha256": "5b20fdd11e40a7a21ddea3b78e04221b7c5501aa7317d5921dc2ef3517a5359f"
   },
   {
     "beyId": "BEY-X-CX-17-02-UNICORN-DELTA-PO-1-80GR",
@@ -8350,12 +8350,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "559d79a41d1ff9533a8dc0362400abbb746246cdb036db017e3fd8f383eab185",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX06_10@1.png",
     "shapeSourceSha256": "559d79a41d1ff9533a8dc0362400abbb746246cdb036db017e3fd8f383eab185",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-096146-02.png",
-    "colorEvidenceSha256": "789078d54b7432db7408064ead8bfc7f3aca412681e555977b1d8831e60efc6d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-096146-02.png",
+    "colorEvidenceSha256": "93de000bfe1b080d6b1de330dd90477271d62e6be60428305535d3fa7f5fbe6f",
     "targetAssetId": "BT-PRD-096146-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-gr.png",
     "materialMaskSha256": "fb0d3319a5a5390c1e8a83773e4f6b10984390a4c96482fdde57d4b3b549992c",
-    "outputSha256": "e1617a8d21031be1529cb1cbedc29cc0c9a0948d8263099c5bd7d4c116f564ae"
+    "outputSha256": "d06e52bab43afa603fadce0fe2f4985a70404ed207d3c729835e7e9f17fbd517"
   },
   {
     "beyId": "BEY-X-CX-17-02-UNICORN-DELTA-PO-1-80GR",
@@ -8368,11 +8368,11 @@ const xPartPreviewMappings = [
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX17_12@1.png",
     "shapeSourceSha256": "9d6c918cda798cf670349b1ac08e1fc08cb544026e37c549134a1bcde217b1e4",
     "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-096146-02.png",
-    "colorEvidenceSha256": "d48bca32614f69bb4f32a9a4cd9e252814e5830105b50fe97066b4db9146f365",
+    "colorEvidenceSha256": "625643ff82a737df9b921e88d83a1aa59ba3c7c86c9e6f0305004ba4d63dc8f2",
     "targetAssetId": "AB-PRD-096146-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-odd.png",
     "materialMaskSha256": "ed31332c277d9ad8fec15f4bcbabfe902dbc8c46f6dce9a87447aaa5347789a8",
-    "outputSha256": "1d1fefd8fcd0630d49592f4b77f593662eb19066506f3d994aaa5979d53ec29f"
+    "outputSha256": "42273b871e15ac522aa2303e0ee0730f81508b9b5fae265cfdab68d0a16c0f9e"
   },
   {
     "beyId": "BEY-X-CX-17-02-UNICORN-DELTA-PO-1-80GR",
@@ -8384,12 +8384,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "e196830e66d32f12efd3716af927e5699a41411f2aabd1f0037ee31da36336d3",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX17_09@1.png",
     "shapeSourceSha256": "e196830e66d32f12efd3716af927e5699a41411f2aabd1f0037ee31da36336d3",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/LockChip/LC-PRD-096146-02.png",
-    "colorEvidenceSha256": "bfeb88f9975f7212c4b49c0f36caa7917463ff6a76a8131df594f276d0d64742",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/LockChip/LC-PRD-096146-02.png",
+    "colorEvidenceSha256": "21ed947bd2f95e42c84ca2a4044d48b83d80adb31298010cb70d0e6bc567e2cd",
     "targetAssetId": "LC-PRD-096146-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-lock-chip-unicorn.png",
     "materialMaskSha256": "f3f4a34e96caff6ad6e0129ec67b82b099dcacff74798b129634503aa87aaf68",
-    "outputSha256": "3f8cc58a87fff43189e38bdd11cf8c399bb8caada6d66a1c4572db2e9cf0f229"
+    "outputSha256": "4afa5feedbeb3546690d177d9b004ec51766814bb2b8f732dc1bbe732bd2206c"
   },
   {
     "beyId": "BEY-X-CX-17-02-UNICORN-DELTA-PO-1-80GR",
@@ -8402,11 +8402,11 @@ const xPartPreviewMappings = [
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX17_10@1.png",
     "shapeSourceSha256": "679fb4a97a31ebb984ab73094b73508b78e359ec21679a5a0358d35a1950590b",
     "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-096146-02.png",
-    "colorEvidenceSha256": "ea75a074f499250110266da651d62d406d3c5e0a1d43d637aa1a4493a106b06b",
+    "colorEvidenceSha256": "cbc0cc7b7e6214bdc8c49553d852a7154f61e7c915591c695b1079114a788848",
     "targetAssetId": "MB-PRD-096146-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-delta.png",
     "materialMaskSha256": "f296ec9917aa571b8229bf321e7807b296db99bf6dc6b3836495e898c57a7f49",
-    "outputSha256": "0360959839ae16561ebfecc31cde055dd4624b2db381120bd3c79b1cdeb3edeb"
+    "outputSha256": "4dc2673c7b0158860e609f1cb0e921ec2cf864d12207c6e0198e72b5a7ed0d6c"
   },
   {
     "beyId": "BEY-X-CX-17-02-UNICORN-DELTA-PO-1-80GR",
@@ -8419,11 +8419,11 @@ const xPartPreviewMappings = [
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX17_11@1.png",
     "shapeSourceSha256": "a5342af088cf80dc5602cf649072892e5252b96faba3f708dc3f3ded6993b937",
     "colorEvidence": "https://beyblade.phstudy.org/images/app/OverBlade/OV-PRD-096146-02.png",
-    "colorEvidenceSha256": "9f9351e63826b02c555deb670252d677daadacfdd2cae5e2ce6a4b6f7e4a6a8f",
+    "colorEvidenceSha256": "8583a4366cf168b63c18828eda1771a8a46f811e905c296e8f6833b530c7bd24",
     "targetAssetId": "OV-PRD-096146-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-over-blade-peak.png",
     "materialMaskSha256": "4d775a92b4bd02384277c6b69a5088a1a786bdbad609efa416182863c140061d",
-    "outputSha256": "64d997ee4bda2162b78eb2c9fd9237f702bdeaebb60017dbb5f3e99c33e8f096"
+    "outputSha256": "5d9f4552a487487c9f65870e40dce8e574d416770d055b12a7b6b9f66de4d3e7"
   },
   {
     "beyId": "BEY-X-CX-17-02-UNICORN-DELTA-PO-1-80GR",
@@ -8435,12 +8435,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "daa6384a2067053df806e2dfcd45ab70538cc3b3677ee261573f8fb52169f5dc",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX05_06@1.png",
     "shapeSourceSha256": "daa6384a2067053df806e2dfcd45ab70538cc3b3677ee261573f8fb52169f5dc",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-096146-02.png",
-    "colorEvidenceSha256": "1bd2932feebdc382041c98ab88d46225bd62cf7683539e6010a4bc4f6ee5a3b0",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-096146-02.png",
+    "colorEvidenceSha256": "89fe5b4a614de44143393e2b3dcd37f7c7b42a76574e946238eabc284fed2277",
     "targetAssetId": "RC-PRD-096146-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-1-80.png",
     "materialMaskSha256": "d9b197e9891789e751c8b9d0bf743072123431dd12482f5ac559e30549b62626",
-    "outputSha256": "fe064c936fdf8b3887656c979bc3e62e893c4f31764cbe6cc7eab37f8244e083"
+    "outputSha256": "bcf1c71900442d33113754160915e149872237f1a11ef5c780998fadf47cc127"
   },
   {
     "beyId": "BEY-X-CX-17-03-WARRIOR-SABER-9-65LO",
@@ -8452,12 +8452,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a33770c74035892b0bfac1d1ab2a33160e4e9d5ad746b2516916691631fbdca0",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX02_07@1.png",
     "shapeSourceSha256": "a33770c74035892b0bfac1d1ab2a33160e4e9d5ad746b2516916691631fbdca0",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-096146-03.png",
-    "colorEvidenceSha256": "aabdca8b7e876ad3cc711f8f49681c7b8b4e7d499a332508c483724b6fe0e646",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-096146-03.png",
+    "colorEvidenceSha256": "736b1e1ffbf5f647677214e595890d34b512099be41ec10eea18ab757fd3eebf",
     "targetAssetId": "BT-PRD-096146-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-lo.png",
     "materialMaskSha256": "9f95a9fa505dfd79aacda6104ebb0a4925bfc0bae2105faab575419f9b980282",
-    "outputSha256": "db50cd0028ff51d6011a0685754f4045c52d8503312d5e2c4d1f298d60461f6c"
+    "outputSha256": "11bc7e87640962c7954899cc992d596c4c1d7105db9a1ed73e6edeb0901fe6fa"
   },
   {
     "beyId": "BEY-X-CX-17-03-WARRIOR-SABER-9-65LO",
@@ -8483,12 +8483,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "6178fc8b5bb427c6de67f79aa3f1a6b43cb455c7b50c7c97df1a2e74b7f0ed30",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX16_06@1.png",
     "shapeSourceSha256": "6178fc8b5bb427c6de67f79aa3f1a6b43cb455c7b50c7c97df1a2e74b7f0ed30",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-096146-03.png",
-    "colorEvidenceSha256": "22c3a4ea228c229840d855ad0ec72edb63be5be5f3a044d99525254bd7309dab",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-096146-03.png",
+    "colorEvidenceSha256": "fa1151670ff731022590e6c005d2980df2439cb832ec1b6bab44b8943a807649",
     "targetAssetId": "RC-PRD-096146-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-9-65.png",
     "materialMaskSha256": "2731bace64cdde700d41fe7f717b0794fb34b210ee6fd70c136b8dd7bf6530f8",
-    "outputSha256": "388ab0fca8142d5aa1df9883944b49d1a6a7cbc8edb50cf7d0b200d79a01a1a4"
+    "outputSha256": "06479101fda625ab80220e75dbf5cb8d2b4fb9cb1d71dc9f3e13b9f03e530225"
   },
   {
     "beyId": "BEY-X-CX-17-04-HELLS-HAMMER-3-85GU",
@@ -8500,12 +8500,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "64fc82d21f5e7c0f4d6dddad6c984a47c93bced3f7711760ea5a248fafae7e9d",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX17_13@1.png",
     "shapeSourceSha256": "64fc82d21f5e7c0f4d6dddad6c984a47c93bced3f7711760ea5a248fafae7e9d",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-096146-04.png",
-    "colorEvidenceSha256": "10fee8819adfad9d393ef8f5e0f8e957de7a997c4207c3fcd02b5a9e45c5da4c",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-096146-04.png",
+    "colorEvidenceSha256": "ff02353d86151db3036193cfb61119d5092c1dfb191d26a6823cfcccd4ee47d6",
     "targetAssetId": "BT-PRD-096146-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-gu.png",
     "materialMaskSha256": "6b0d1d5bdbda2b23fd5d2ba9e58a1c88ba1eca07567fba7ca29f2e1b3d3b44e6",
-    "outputSha256": "d11437f876e1c89f8f6dcb95c927547e5f9a074a8d07e86805b01dccb2e82cbb"
+    "outputSha256": "c0ac2778268c0494be8a024b402f3c8fa054871a8565b847cf5951593048d2fb"
   },
   {
     "beyId": "BEY-X-CX-17-04-HELLS-HAMMER-3-85GU",
@@ -8531,12 +8531,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f77b013e65abc1cd50b763185ffaadb109fb77e893f0132b818c06831e14eea7",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX10_04@1.png",
     "shapeSourceSha256": "f77b013e65abc1cd50b763185ffaadb109fb77e893f0132b818c06831e14eea7",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-096146-04.png",
-    "colorEvidenceSha256": "fd99c545938a44ae76e448731f8a4a3b7b307be3d49e08e2774908b47c798c33",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-096146-04.png",
+    "colorEvidenceSha256": "1ef0c407570ee232ab7935f62357231e5d0c0c39d6163c8ebeb1b90eb5f3e0b4",
     "targetAssetId": "RC-PRD-096146-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-85.png",
     "materialMaskSha256": "44a091276f206235b3c9b9d5dfc63cb64a08b962e147692104e9fc34190bc8f2",
-    "outputSha256": "95e1a9f0b8db4e0d86fded9ff9a8207f5656dc95cd8636a8d25fc9fa34df456f"
+    "outputSha256": "600fce0c15e8a82aca9a323c0a2fc189a66b4766774310ecd4d7e172762a7f25"
   },
   {
     "beyId": "BEY-X-CX-17-05-TYRANNO-BEAT-3-60N",
@@ -8548,12 +8548,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a6f3b8aba2631a278f6bbabd4d59c6ada59b81367fecdbf87a99ee71b9848179",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX04_04@1.png",
     "shapeSourceSha256": "a6f3b8aba2631a278f6bbabd4d59c6ada59b81367fecdbf87a99ee71b9848179",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-096146-05.png",
-    "colorEvidenceSha256": "dd632bfced3865b0f4bc3f8ea4a80ac8d7b328ca04a69341d527113ffb60e79d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-096146-05.png",
+    "colorEvidenceSha256": "c03582f06bda4a8886578bcd89965bde0d61f661e9fe376c86c4898729c893a1",
     "targetAssetId": "BT-PRD-096146-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-n.png",
     "materialMaskSha256": "ced732de2d7beee7f32e77f8b3390b367b51226d929d0d1eb1dc3f3e0e9d55a7",
-    "outputSha256": "c013b297b6d05e24759b64b87bd3c8744cfaab38b70630fb0d206ebe4b68d866"
+    "outputSha256": "8dfd793003213d9e206e2b890c3726dfa6b7e755e2dd8e0a1c59bd94b82056de"
   },
   {
     "beyId": "BEY-X-CX-17-05-TYRANNO-BEAT-3-60N",
@@ -8579,12 +8579,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_03@1.png",
     "shapeSourceSha256": "371ff6b4beb3d297ec62ad1efdf54c48a76a77bf885de0d4a49eefecefdaf9a5",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-096146-05.png",
-    "colorEvidenceSha256": "4af8548bf0265826b5b57b38d5719035cd3fbda24ca1735ab5d61f43e504fb7e",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-096146-05.png",
+    "colorEvidenceSha256": "28f480c4dce99c9b14f39492b1d57d629ee4086e69f238e8f2562dc292a6ead2",
     "targetAssetId": "RC-PRD-096146-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-60.png",
     "materialMaskSha256": "6ff8e60cdc92b0fcad041c57c0e4fb195726f6690d99db33e122658a3e99102d",
-    "outputSha256": "dfcdd5b6d817b9f1021854ec008e7c365bc64e4026fc88cbc0fef0296d96fed0"
+    "outputSha256": "dbb92b53911a2cf6c8b66f568c62e4c741e26ff393e497d56df717450bbd9a41"
   },
   {
     "beyId": "BEY-X-CX-17-06-CRIMSON-GARUDA-7-80GU",
@@ -8596,12 +8596,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "64fc82d21f5e7c0f4d6dddad6c984a47c93bced3f7711760ea5a248fafae7e9d",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX17_13@1.png",
     "shapeSourceSha256": "64fc82d21f5e7c0f4d6dddad6c984a47c93bced3f7711760ea5a248fafae7e9d",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-096146-06.png",
-    "colorEvidenceSha256": "389e211fa776d45b3f5ea312ccc572f3ed260bcdfe37c82b4bb500d7d185ca32",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-096146-06.png",
+    "colorEvidenceSha256": "6989445f620bc28eed56b0c71bc102b358d42abc7dd28446e300ead167d50f42",
     "targetAssetId": "BT-PRD-096146-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-gu.png",
     "materialMaskSha256": "6b0d1d5bdbda2b23fd5d2ba9e58a1c88ba1eca07567fba7ca29f2e1b3d3b44e6",
-    "outputSha256": "36b80d5cf746f023ce489027d709f6946cac83b329cc18a3442fa8e44d57da38"
+    "outputSha256": "b647c256181e42ade959702189651d5b3975272ac63f1959ac70771a36f98238"
   },
   {
     "beyId": "BEY-X-CX-17-06-CRIMSON-GARUDA-7-80GU",
@@ -8627,12 +8627,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "aaac9477eee01415ef7f7e14128aa0cf705218f06920d652692ff2d3ab0a50b3",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX39_06@1.png",
     "shapeSourceSha256": "aaac9477eee01415ef7f7e14128aa0cf705218f06920d652692ff2d3ab0a50b3",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-096146-06.png",
-    "colorEvidenceSha256": "4fcd5c132d0d803e6e5bb9dcf2f74a6c813268b9d12fb196c3dd5d1e86e260c0",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-096146-06.png",
+    "colorEvidenceSha256": "345ad7b3ce7071eb83303202de06fb664498f75e043d4b6e26f7e71f69b80b67",
     "targetAssetId": "RC-PRD-096146-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-7-80.png",
     "materialMaskSha256": "e2bb958184b461f7072e1341bce30500fdec245f240041ab2cbdb5bf7d9bd2ff",
-    "outputSha256": "8e17a4561104de56878c64af3483c88539d605358d696e2d47930bea41244b1c"
+    "outputSha256": "5447157d357ec944b97fa15ea7de56c6d70ec156a10d30dfc4c3bb681870f2b9"
   },
   {
     "beyId": "BEY-X-CX-18-01-BRACHIO-WHIP-OW-5-70NR",
@@ -8728,12 +8728,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "bf5f4b92bc158389f8cd40d175d31ef51dadda5e1ec6eac65109b4ab94a5a4fe",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX18_11@1.png",
     "shapeSourceSha256": "bf5f4b92bc158389f8cd40d175d31ef51dadda5e1ec6eac65109b4ab94a5a4fe",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-096177-02.png",
-    "colorEvidenceSha256": "4d90806c3f811e0ab8b198edd625fa6b64c5e64756a321f1aca9cc45506093c5",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-096177-02.png",
+    "colorEvidenceSha256": "7b3e1f3c97ff6a1ca2282fe6267c5c10ed9b1d14f531d012fa228b4fd0d8b66d",
     "targetAssetId": "BT-PRD-096177-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-nr.png",
     "materialMaskSha256": "6cb8dac66c8c183ee174e0de2d5e384eb107c93a558d35a66deeafd733dc2c58",
-    "outputSha256": "8ef0f865396bd6cc8ee2918481411a091f6c6bd3a7af813982dbdb2f74bf56c6"
+    "outputSha256": "541a860b60330d0f5bcab9799dc1117df0d599cc6f2f28de4304d4c7cb901466"
   },
   {
     "beyId": "BEY-X-CX-18-02-BRACHIO-WHIP-OW-5-70NR",
@@ -8745,12 +8745,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "4e4e06bf3d806070be4613eae2a6b73dbcb0914f662a3284f6bf594a82b8179f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX08_11@1.png",
     "shapeSourceSha256": "4e4e06bf3d806070be4613eae2a6b73dbcb0914f662a3284f6bf594a82b8179f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-096177-02.png",
-    "colorEvidenceSha256": "9ec171486577df85b93f29b8d79b1202ff1fa9c11a2cd6105285638a133cd250",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/AssistBlade/AB-PRD-096177-02.png",
+    "colorEvidenceSha256": "5815bb505ca302c29c4008267a3a6e6ee56b563c7fc2292435ae2965bdd438b6",
     "targetAssetId": "AB-PRD-096177-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-wheel.png",
     "materialMaskSha256": "4923fbab0b9dbb6637e4330e06e95e412e21683d8aeed7eae7f631a62910f3c4",
-    "outputSha256": "8f8ec7e5496f44e95ddd6fe27dd3f5eb6271b78bc47f16dcae4b05f2f1d2b978"
+    "outputSha256": "27d558a14c78021bb2657006066b691df4286dcb7d0941a49f4834bc954b61ea"
   },
   {
     "beyId": "BEY-X-CX-18-02-BRACHIO-WHIP-OW-5-70NR",
@@ -8762,12 +8762,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "da9ed7588fc075d9458de0e898373a6ea0daf5028867f8ac5c1f29c28fd31808",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX18_06@1.png",
     "shapeSourceSha256": "da9ed7588fc075d9458de0e898373a6ea0daf5028867f8ac5c1f29c28fd31808",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/LockChip/LC-PRD-096177-02.png",
-    "colorEvidenceSha256": "a045f9c41dc67d7d5facac02737ef83e8291b3e4bf2c262a35bcafc215506223",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/LockChip/LC-PRD-096177-02.png",
+    "colorEvidenceSha256": "9a5a6d2f05117a8cab022b4ca9bdab86b47b2d9baea6d5a4b31d280b1b3aee8c",
     "targetAssetId": "LC-PRD-096177-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-lock-chip-brachio.png",
     "materialMaskSha256": "3501f7dd2454deae2b578685e31a31dd1e38139e458e57f9dda5141b4ba211f4",
-    "outputSha256": "3b9dd9d9d42b373d74d211c6f1abd79f94890b05d6ebeedea28e405f18fcc771"
+    "outputSha256": "b3339bdb6688940756a921c1111d190ee5b639543ce972e99f642b00a8b43093"
   },
   {
     "beyId": "BEY-X-CX-18-02-BRACHIO-WHIP-OW-5-70NR",
@@ -8779,12 +8779,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dc8e4e1beb7026d35beda47ff44a269662a4b0395a47c298255ccf237e7e52d7",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX18_07@1.png",
     "shapeSourceSha256": "dc8e4e1beb7026d35beda47ff44a269662a4b0395a47c298255ccf237e7e52d7",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-096177-02.png",
-    "colorEvidenceSha256": "bc80d4b166675fe8da0dcfcad0e6cf11f5fc14df02e44b36f9616e14f57c7582",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-096177-02.png",
+    "colorEvidenceSha256": "5781be84efb0b7fbbd3018dfaa2c24270df5481a935e84b9e63d750c3aa22c01",
     "targetAssetId": "MB-PRD-096177-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-whip.png",
     "materialMaskSha256": "30f696d14d240791d3e81db44ec2f0367b86e77be45f34a978a22367af2f6d95",
-    "outputSha256": "918b7aa3666eff12d44d13c1c74ef9144ddea0b386fd2193dcd5c3bbcf549aba"
+    "outputSha256": "7b48f12e350cb67df8dd9cbed7c6d101fa105dbafcc734771827b6e2f53db1c4"
   },
   {
     "beyId": "BEY-X-CX-18-02-BRACHIO-WHIP-OW-5-70NR",
@@ -8796,12 +8796,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a555e8821fe05eba657d26f9c455d6f683a12416621e976e3c3d75e8d2a8431f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX18_08@1.png",
     "shapeSourceSha256": "a555e8821fe05eba657d26f9c455d6f683a12416621e976e3c3d75e8d2a8431f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/OverBlade/OV-PRD-096177-02.png",
-    "colorEvidenceSha256": "097e287a2da9582ed9382ad64e0040396e39eca05a1afcdfa9c5ade311ab703a",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/OverBlade/OV-PRD-096177-02.png",
+    "colorEvidenceSha256": "d65dec02b92fd11a9cc7f36bd0b439bd23e2100fcabae5f11b6f94c1920d3f7f",
     "targetAssetId": "OV-PRD-096177-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-over-blade-outer.png",
     "materialMaskSha256": "f8f32d1d41e2d54de3816bbcdd3ff052ca310efdcf9b2922c3d991140d439c6f",
-    "outputSha256": "2fb5e9247faca3eb36dd62d420073a75f8cb82fad4daa508c2e0aa2f5230f77c"
+    "outputSha256": "59da2239476d38e1e4f2a33d2178e89b8ee06ddddb50d5e3d4c1399799dd8b22"
   },
   {
     "beyId": "BEY-X-CX-18-02-BRACHIO-WHIP-OW-5-70NR",
@@ -8813,12 +8813,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "13b1f4c8e2f826ae718d80525ed86f9ab21188d9462d0aa74629917aad54258f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX03_03@1.png",
     "shapeSourceSha256": "13b1f4c8e2f826ae718d80525ed86f9ab21188d9462d0aa74629917aad54258f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-096177-02.png",
-    "colorEvidenceSha256": "3abdf423d85597807dbd333a7b7225cb7832414c883623f98508cf8def477be5",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-096177-02.png",
+    "colorEvidenceSha256": "62801819959acbba6094a52d2f7d5b083028eee18aa1d4b4eb741aff79743970",
     "targetAssetId": "RC-PRD-096177-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-5-70.png",
     "materialMaskSha256": "a52977e8523c2f943bf00631a8b26b6000ea5d5d83e03be490ab9e1df33a9d55",
-    "outputSha256": "d6dda5645aeeb3b0b525b7137f3889de665a132ed4ac63fc09ea4e91b2e20145"
+    "outputSha256": "08233b41884d793bae66dc9bb94f909ebec20b0da97a739a9975ee6c3cb0b2aa"
   },
   {
     "beyId": "BEY-X-CX-18-03-BRACHIO-WHIP-OW-5-70NR",
@@ -8830,12 +8830,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "bf5f4b92bc158389f8cd40d175d31ef51dadda5e1ec6eac65109b4ab94a5a4fe",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX18_11@1.png",
     "shapeSourceSha256": "bf5f4b92bc158389f8cd40d175d31ef51dadda5e1ec6eac65109b4ab94a5a4fe",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-096177-03.png",
-    "colorEvidenceSha256": "9e5f5309f3d6bed7eb3df966ff37c4654260929529de1d8f46d793f2cc193870",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-096177-03.png",
+    "colorEvidenceSha256": "12aabd6dcc08fcd6fbe5e2dfeb1ca32d684e7ffe811b1f5ed4d8f782ab53d1de",
     "targetAssetId": "BT-PRD-096177-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-nr.png",
     "materialMaskSha256": "6cb8dac66c8c183ee174e0de2d5e384eb107c93a558d35a66deeafd733dc2c58",
-    "outputSha256": "3657159b7950bcfab5df2b0e5d628f036bffd19e90515755bb797010a2bba733"
+    "outputSha256": "326b6a954c867dfe5c727f34ede2c8cdfdac1a5a422b52d8f16027f24a515237"
   },
   {
     "beyId": "BEY-X-CX-18-03-BRACHIO-WHIP-OW-5-70NR",
@@ -8847,12 +8847,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "4e4e06bf3d806070be4613eae2a6b73dbcb0914f662a3284f6bf594a82b8179f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX08_11@1.png",
     "shapeSourceSha256": "4e4e06bf3d806070be4613eae2a6b73dbcb0914f662a3284f6bf594a82b8179f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/AssistBlade/AB-PRD-096177-03.png",
-    "colorEvidenceSha256": "eb519e6ff2d42af6a1e78efce8354c1beb401b989d1e57355580d791a274c1fd",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/AssistBlade/AB-PRD-096177-03.png",
+    "colorEvidenceSha256": "dfcaaa99df8bf94efcf6be11b61f6632767f3a9d14a7543b52e9dd1bbf155242",
     "targetAssetId": "AB-PRD-096177-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-assist-blade-wheel.png",
     "materialMaskSha256": "4923fbab0b9dbb6637e4330e06e95e412e21683d8aeed7eae7f631a62910f3c4",
-    "outputSha256": "b81a913fe40ae9830933d951e459b2925f983729e1acd7da9088beac3f3e4bc3"
+    "outputSha256": "21df675c280e794bb15c9e16ae9af90edc3a2e476325a94d5bdec5edee9eed49"
   },
   {
     "beyId": "BEY-X-CX-18-03-BRACHIO-WHIP-OW-5-70NR",
@@ -8864,12 +8864,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "da9ed7588fc075d9458de0e898373a6ea0daf5028867f8ac5c1f29c28fd31808",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX18_06@1.png",
     "shapeSourceSha256": "da9ed7588fc075d9458de0e898373a6ea0daf5028867f8ac5c1f29c28fd31808",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/LockChip/LC-PRD-096177-03.png",
-    "colorEvidenceSha256": "6bf268f6cf1fe116011417fdfe781f40b40ea24404edb266b873c381ec72c265",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/LockChip/LC-PRD-096177-03.png",
+    "colorEvidenceSha256": "c2febabf463b6e762ae0622ff844a19fd33157e56998a45819bd5e9ecc6d1da0",
     "targetAssetId": "LC-PRD-096177-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-lock-chip-brachio.png",
     "materialMaskSha256": "3501f7dd2454deae2b578685e31a31dd1e38139e458e57f9dda5141b4ba211f4",
-    "outputSha256": "56e38f931ec792f4b6e85d7383eb115374db6d653cfa46f3422d3b7c703b1583"
+    "outputSha256": "82cdc0472415df82a886e9b420bcce6ba5907fe32d998b11eecf6490ca3c7e6d"
   },
   {
     "beyId": "BEY-X-CX-18-03-BRACHIO-WHIP-OW-5-70NR",
@@ -8881,12 +8881,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dc8e4e1beb7026d35beda47ff44a269662a4b0395a47c298255ccf237e7e52d7",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX18_07@1.png",
     "shapeSourceSha256": "dc8e4e1beb7026d35beda47ff44a269662a4b0395a47c298255ccf237e7e52d7",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-096177-03.png",
-    "colorEvidenceSha256": "96adb5cc41a46cdcc0fdbf9bc5489fb2453dbf1cd92ba2c94c355d58d2f6c5b6",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-096177-03.png",
+    "colorEvidenceSha256": "c60a219c2d20237c254da380b27f663bc607c7982583acde45f12771b6afad6c",
     "targetAssetId": "MB-PRD-096177-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-whip.png",
     "materialMaskSha256": "30f696d14d240791d3e81db44ec2f0367b86e77be45f34a978a22367af2f6d95",
-    "outputSha256": "7d3e70d8ec1b95c972fbc7222a0f817c30b9dd7f031c8ff1ecd97af700a6b8ac"
+    "outputSha256": "70597188be49b52724ee76dce0cc27380a7c325b04c8c8573934c874905d84a5"
   },
   {
     "beyId": "BEY-X-CX-18-03-BRACHIO-WHIP-OW-5-70NR",
@@ -8898,12 +8898,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a555e8821fe05eba657d26f9c455d6f683a12416621e976e3c3d75e8d2a8431f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX18_08@1.png",
     "shapeSourceSha256": "a555e8821fe05eba657d26f9c455d6f683a12416621e976e3c3d75e8d2a8431f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/OverBlade/OV-PRD-096177-03.png",
-    "colorEvidenceSha256": "b2da4a680d28939cb9bcf0f5e7808140603e84686c594c8b3b9cf952f01b74c8",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/OverBlade/OV-PRD-096177-03.png",
+    "colorEvidenceSha256": "810bb988cf7d05ddb380280b366a9819a712298810663fe34173290d532a2aaf",
     "targetAssetId": "OV-PRD-096177-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-over-blade-outer.png",
     "materialMaskSha256": "f8f32d1d41e2d54de3816bbcdd3ff052ca310efdcf9b2922c3d991140d439c6f",
-    "outputSha256": "cb6eae6f4cb6826ec865864774d965041be29673ae6b90d319659e896f7de94e"
+    "outputSha256": "dca2ea011ce733ed241c234f932586fdad12885e9d0a3c0a9cb12864a9e1c100"
   },
   {
     "beyId": "BEY-X-CX-18-03-BRACHIO-WHIP-OW-5-70NR",
@@ -8915,12 +8915,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "13b1f4c8e2f826ae718d80525ed86f9ab21188d9462d0aa74629917aad54258f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX03_03@1.png",
     "shapeSourceSha256": "13b1f4c8e2f826ae718d80525ed86f9ab21188d9462d0aa74629917aad54258f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-096177-03.png",
-    "colorEvidenceSha256": "63994b83b57cd728968d5863f05e24471f334cd4909e74340619a13176bdf0d8",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-096177-03.png",
+    "colorEvidenceSha256": "69a56554dc0030a2626753748c45a21189ac70e257a94cb7b96a7c5f60e07cc5",
     "targetAssetId": "RC-PRD-096177-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-5-70.png",
     "materialMaskSha256": "a52977e8523c2f943bf00631a8b26b6000ea5d5d83e03be490ab9e1df33a9d55",
-    "outputSha256": "a859f998d21706d608ee70aaa89a236df4bc5ef447be31a460159b8dc70675bd"
+    "outputSha256": "c82a16322994c049547617ad8853a2997f81de635050a9f1a078c7d7809bb05b"
   },
   {
     "beyId": "BEY-X-UX-00-AERO-PEGASUS-3-70A",
@@ -9268,12 +9268,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "be478ba51b9fc9d9c762aef40802ede47aef221f6f40c4258e789e4dabf0c5e6",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX09_04@1.png",
     "shapeSourceSha256": "be478ba51b9fc9d9c762aef40802ede47aef221f6f40c4258e789e4dabf0c5e6",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-993773-00.png",
-    "colorEvidenceSha256": "66e8415ad2ab0be173cd2af4d29a28986f6d501eb2ade524ebf73cd17d6cc6ec",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-993773-00.png",
+    "colorEvidenceSha256": "d1c75d599b3087293554e972f5e775a817501060710730cb031d89447bd96c8b",
     "targetAssetId": "BT-PRD-993773-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-l.png",
     "materialMaskSha256": "f213322fe77d73346b5989c40230d356367f4a89c23b0606f2050d58024a4e04",
-    "outputSha256": "d7b6936250e2724eac31cd18f90f988806e1b6a5733b18299eab2a9f34783055"
+    "outputSha256": "3826589d2ccc8c218889c991cf6f918e2d226cea448a2b2a007589c34b5e1f2e"
   },
   {
     "beyId": "BEY-X-UX-00-WARRIOR-SABER-2-70L",
@@ -9302,12 +9302,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "c514e4ca2bdcfaa21b811e75391e171f2ea606f681dac1e348645f28980e1bb5",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX09_03@1.png",
     "shapeSourceSha256": "c514e4ca2bdcfaa21b811e75391e171f2ea606f681dac1e348645f28980e1bb5",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-993773-00.png",
-    "colorEvidenceSha256": "85fe188ae53ff936a7ed7ebcd441deafbc30cb90d8f73ae895a96a7d987b3080",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-993773-00.png",
+    "colorEvidenceSha256": "75f2a257457a9b205dd075f449ce706c43683a21fbdc879fb85a34839e57cf24",
     "targetAssetId": "RC-PRD-993773-00",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-2-70.png",
     "materialMaskSha256": "c1c172b2ca9310bb6158da67f3e0d1bf45599fa01b7c70c9d24f445bc97dfb2a",
-    "outputSha256": "003c7b1cf15db4af6bdc500115742562577319f578340990860826bbd6b62086"
+    "outputSha256": "68ce4ba184233bbdbaaeb886c320f3e417c3e6c42a20e6bdb0bc86cb54fc5ff8"
   },
   {
     "beyId": "BEY-X-UX-00-WARRIOR-SABER-5-60K",
@@ -9487,12 +9487,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "80bf27cf85d431126e9138e29c4ad0d2ad4fb55b5839453c34a824301d105134",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX01_04@1.png",
     "shapeSourceSha256": "80bf27cf85d431126e9138e29c4ad0d2ad4fb55b5839453c34a824301d105134",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914501-01.png",
-    "colorEvidenceSha256": "052bb53fb82928ab8e17ff2f8962e34a9d728e69c7960725e6c82fcf1e050e71",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914501-01.png",
+    "colorEvidenceSha256": "a7e933d89ae9b0a2e2b207481f47656c61f6dddc4e2e7906fd770a6005ce62dd",
     "targetAssetId": "BT-PRD-914501-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-a.png",
     "materialMaskSha256": "fd80d00a754b1e84e23963b7cb5a9dda8686ba5b25137f779afa8b844bc66a9c",
-    "outputSha256": "3759c4dab6f7bfff4d6bc14fbd0ad3597a5b9bd57c17ea8082139f7cd42d5f22"
+    "outputSha256": "f9bfdfbb87d1c7b9265dd7dbd0de39424b3cd443940c74c7880721c3b5b938be"
   },
   {
     "beyId": "BEY-X-UX-04-DRAN-BUSTER-1-60A",
@@ -9518,12 +9518,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "c114eb3027062fd69de03dc76410489c4f3c35a630e25741913ee65f95da112f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX01_03@1.png",
     "shapeSourceSha256": "c114eb3027062fd69de03dc76410489c4f3c35a630e25741913ee65f95da112f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914501-01.png",
-    "colorEvidenceSha256": "2801cc36e1136843fc94b85a6e2262dd81dea3480ed2d2868d948b095d35b20f",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914501-01.png",
+    "colorEvidenceSha256": "82d90de1ce45252aec906ca8592a59b4976a55cf6f97c18e79a64a25100f1c3a",
     "targetAssetId": "RC-PRD-914501-01",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-1-60.png",
     "materialMaskSha256": "6bc958cf1c99c5ea780abd1623b19b9fd0d625a77c363b880e12ba903bf01526",
-    "outputSha256": "8149cbdb84b299057ea328298185dec151a3b8bed8e0956c506300a6bd071e98"
+    "outputSha256": "b9e352b4a8960a2f2a56e1f7a12f9c11a23ac34fdd2979b29d92356c2ceb9541"
   },
   {
     "beyId": "BEY-X-UX-04-WIZARD-ROD-5-70DB",
@@ -9535,12 +9535,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "4c935d62698e18365abaef8fcf0a55660c4973b773e84f83bae6c0916172fb84",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX03_04@1.png",
     "shapeSourceSha256": "4c935d62698e18365abaef8fcf0a55660c4973b773e84f83bae6c0916172fb84",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914501-02.png",
-    "colorEvidenceSha256": "d009d3ad637e1bc97a541a6344814f1b3d7dda0dbc5f7c902b6884043df18f4d",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914501-02.png",
+    "colorEvidenceSha256": "e3418a54af16ddcdfdb07c6620029fc8ae732872a464fcaad3747f28c32fd899",
     "targetAssetId": "BT-PRD-914501-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-db.png",
     "materialMaskSha256": "d234b709314b45dd85bcfc45f00c85ffa39221955fcd4c453c7b57fdf8d441d3",
-    "outputSha256": "542270ada9ad1521245cf00be5409eac0e0384a86d0c593b90030c1a7446754b"
+    "outputSha256": "2036b201aac3da23417edac9a090a65ef885bda35e81ee4e0f862d9b80f5244d"
   },
   {
     "beyId": "BEY-X-UX-04-WIZARD-ROD-5-70DB",
@@ -9566,12 +9566,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "13b1f4c8e2f826ae718d80525ed86f9ab21188d9462d0aa74629917aad54258f",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX03_03@1.png",
     "shapeSourceSha256": "13b1f4c8e2f826ae718d80525ed86f9ab21188d9462d0aa74629917aad54258f",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914501-02.png",
-    "colorEvidenceSha256": "e96d02e6a236760dc60be158dab36a6c31c90b7bf35ba1100affee03a1076d83",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914501-02.png",
+    "colorEvidenceSha256": "1072717d64bd76dd66779227a3ba48632948ee04eca2fd2785c0b51619176854",
     "targetAssetId": "RC-PRD-914501-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-5-70.png",
     "materialMaskSha256": "a52977e8523c2f943bf00631a8b26b6000ea5d5d83e03be490ab9e1df33a9d55",
-    "outputSha256": "844d58c9c891616f93183dfe948cb71fb1847d257f2c2af4f3b55ef46b86a907"
+    "outputSha256": "c3c32327b0dcd94917d6f483edc20ed5041b9c3759307d88870c4d3e281ca153"
   },
   {
     "beyId": "BEY-X-UX-05-01-NINJA-SHADOW-1-80MN",
@@ -9625,12 +9625,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "79ad17a950928cb74b45ce8c10ece38dd2eabd2f5b40e3cf15b6811fe3a1c801",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX20_03@1.png",
     "shapeSourceSha256": "79ad17a950928cb74b45ce8c10ece38dd2eabd2f5b40e3cf15b6811fe3a1c801",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914549-02.png",
-    "colorEvidenceSha256": "dba7fead6d0943ec7752430058d21cb11756e38a65353b5fcdb05182baf76397",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914549-02.png",
+    "colorEvidenceSha256": "0d27436443493d61d532df76549a954a1b4244164ac47089af0c78bb6780bfd9",
     "targetAssetId": "BT-PRD-914549-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-lf.png",
     "materialMaskSha256": "1befdf64aba513b45cd6265c27325a15c9e1ec949b3435c5c824b1dbe53717a7",
-    "outputSha256": "731a4d12adb3d34e1a64f2cf5bf6a603f8a86557f7a10d9391f010592d73c833"
+    "outputSha256": "9bad53c440a4a03e45e1de932e84a07956c4389d85f18490903562e0a785a547"
   },
   {
     "beyId": "BEY-X-UX-05-02-NINJA-SHADOW-9-60LF",
@@ -9656,12 +9656,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a9f15da4e337da295476be6ecb594c49e5cb4a059343026096d89210b2db5a28",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX23_03@1.png",
     "shapeSourceSha256": "a9f15da4e337da295476be6ecb594c49e5cb4a059343026096d89210b2db5a28",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914549-02.png",
-    "colorEvidenceSha256": "ae3fa7c7ab67713d2b133f78f869e03f341552e500392a7738dfa3f222ce4abe",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914549-02.png",
+    "colorEvidenceSha256": "639283097521ddeb4a34f5d0253a4a339e0676034d150c58d6a3f69ef90d51e6",
     "targetAssetId": "RC-PRD-914549-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-9-60.png",
     "materialMaskSha256": "0a50fe02211337f7d8ed00535342ab291efd634f1b9aea7f3230506371eb20eb",
-    "outputSha256": "c614b44cb79a6722fea9c23aa75520f2faac7e7b7dd89767921b0acbeb1ab05a"
+    "outputSha256": "c0688cdc2226bea1b1579d377a57d6a9c6d1a4cf9ca1c23c2c905258f46d43ec"
   },
   {
     "beyId": "BEY-X-UX-05-03-NINJA-SHADOW-3-70GP",
@@ -9673,12 +9673,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "39c6d834bd3bee02f3e0e693a92603e115ad2d707eac1aabf09e1478fcb99a7b",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX39_07@1.png",
     "shapeSourceSha256": "39c6d834bd3bee02f3e0e693a92603e115ad2d707eac1aabf09e1478fcb99a7b",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-914549-03.png",
-    "colorEvidenceSha256": "b3e69dfcb3f67f814930f10f1940b2e2321d4cefb25561e6e17e9248376404e0",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-914549-03.png",
+    "colorEvidenceSha256": "019082e0c6e58e7e03bc35d00643e694af4fb14a307d9a501ee7d743b1a41792",
     "targetAssetId": "BT-PRD-914549-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-gp.png",
     "materialMaskSha256": "0e3086693276a7567279780728f88ce31d10e922a264897d36bb83bed1b2134c",
-    "outputSha256": "9f0642dd543d97eec399ae88117dc8109721a79171a88247382cbc3c706a6baa"
+    "outputSha256": "7bd53a0f71e98cd0d866a332de683964e4ddcfb86611be8e484049c836d1c948"
   },
   {
     "beyId": "BEY-X-UX-05-03-NINJA-SHADOW-3-70GP",
@@ -9704,12 +9704,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "b4904b464b77221410e7e56127a51f05a7a4bebe78120ae985e38698b8c6a053",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX02_03@1.png",
     "shapeSourceSha256": "b4904b464b77221410e7e56127a51f05a7a4bebe78120ae985e38698b8c6a053",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-914549-03.png",
-    "colorEvidenceSha256": "2923982fa1a9b2df7eff45b4f65e5ca029144e4ec52126a1f3b06a57c196d429",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-914549-03.png",
+    "colorEvidenceSha256": "2f01c69fa9b68dcbd070d3d77faba04adf039663e1d61d37a76908f3c7824f68",
     "targetAssetId": "RC-PRD-914549-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-70.png",
     "materialMaskSha256": "ae22bc0a41814b94cc06a97906e654b2c980f77f937a4a4f9a073481b85bbb67",
-    "outputSha256": "7325ec0cdba53591af10cdd986214bca4769d0684ef87d4532a4d171e5d38d9b"
+    "outputSha256": "2b230cef9b865c8cbb9473c4af356739dcbc403a77479c4cb15b3edb96388833"
   },
   {
     "beyId": "BEY-X-UX-06-LEON-CREST-7-60GN",
@@ -10099,12 +10099,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "16103c0f0ad490ca98e6927e7bdbf535efab6f67121f9b545f85cd153e531c0c",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX02_04@1.png",
     "shapeSourceSha256": "16103c0f0ad490ca98e6927e7bdbf535efab6f67121f9b545f85cd153e531c0c",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-939566-02.png",
-    "colorEvidenceSha256": "f43de4560414a6568a4113ddae6851fa90ef956ed103c4587ba2a1f788a11b63",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-939566-02.png",
+    "colorEvidenceSha256": "b688dcfef10ab05942b643db947e29f717ac84014ff267ff78c5fba76ccbf493",
     "targetAssetId": "BT-PRD-939566-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-h.png",
     "materialMaskSha256": "00c3fa87395890a1d19e7d0f0bbc2b5fe42a46afd95e14ecb429e05503163406",
-    "outputSha256": "90f210c04b228154b48399a227388a4ff739d9f9dad0f34957ae07014ace71d5"
+    "outputSha256": "fbbffcdb596efa3737612bdbd0b120a5319a9ec8b8f5186595ea249de00daa8a"
   },
   {
     "beyId": "BEY-X-UX-12-02-GHOST-CIRCLE-4-60H",
@@ -10130,12 +10130,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dfabdeea7c386938195fe7345d2208ddc884930f5334a2a020a3dc7dfd5c0908",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX02_03@1.png",
     "shapeSourceSha256": "dfabdeea7c386938195fe7345d2208ddc884930f5334a2a020a3dc7dfd5c0908",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-939566-02.png",
-    "colorEvidenceSha256": "dd8ea5604c4de6d985e3c80f5ae6e03dd3dada88949d14d663bc189b96b9ebaf",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-939566-02.png",
+    "colorEvidenceSha256": "28adecf484873c03e53ff8bbf2ab8e5ab939368d67568c703ff02bdf8f428796",
     "targetAssetId": "RC-PRD-939566-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-60.png",
     "materialMaskSha256": "12ab3a4ba0bea618b60f628fe64d0a27ba85d48f8a824924953b4dc2ca601a66",
-    "outputSha256": "03aff40a48ae823f048365fcfcf35b562cc711094c51e149fa854d46a9586b28"
+    "outputSha256": "3046b67c2590ed914f49a90e65ae246df1033314fbf43a1191f1a71ca701f842"
   },
   {
     "beyId": "BEY-X-UX-12-03-LEON-CLAW-0-80E",
@@ -10147,12 +10147,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "5d0ed6deea41bc8268f68fcb5ce9ac7557bbc99e6fbfa47c8733d2e28d6be719",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG32_04@1.png",
     "shapeSourceSha256": "5d0ed6deea41bc8268f68fcb5ce9ac7557bbc99e6fbfa47c8733d2e28d6be719",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-939566-03.png",
-    "colorEvidenceSha256": "36102d29392e9064421de1bda1236038d23aa3eec810fe6656bc0f6b3c0e808a",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-939566-03.png",
+    "colorEvidenceSha256": "6fab87a1e5e6d2feab37a27786966c9c79957a773e638693e15336c1c40336d1",
     "targetAssetId": "BT-PRD-939566-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-e.png",
     "materialMaskSha256": "7bd46a6ea2971b5e5dfe33ff3b721415b62ac2bc6bec50bdac045fa584b9828a",
-    "outputSha256": "d76520f0c3fd1fbc58445ca9884dbed04953f7360d2e567e4f61dc8a9aaefef7"
+    "outputSha256": "7b3ffa4b4dbb0679b3c4553cb8a1c1c2ecc6924aa3726cae9eb2415ec2049325"
   },
   {
     "beyId": "BEY-X-UX-12-03-LEON-CLAW-0-80E",
@@ -10178,12 +10178,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "8f97f99a37e4dab0accae3cde58ff3ae8eccd773e5a7c076ec4f8ce32c5ab6ee",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX12_09@1.png",
     "shapeSourceSha256": "8f97f99a37e4dab0accae3cde58ff3ae8eccd773e5a7c076ec4f8ce32c5ab6ee",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-939566-03.png",
-    "colorEvidenceSha256": "e80ada3699459c4bd50cc142c14e99c8828023c579ee9cc6fcfa1f63836898d0",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-939566-03.png",
+    "colorEvidenceSha256": "5c42c0bddb8e918f0589822bee4bfda2b20761d509cabade21bebc868a0051a5",
     "targetAssetId": "RC-PRD-939566-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-0-80.png",
     "materialMaskSha256": "ac6c5a332fd71740e0f6ce2878679aec5ecc0b454c6f3242ccc6f2cb6386c5f1",
-    "outputSha256": "a00c2f9a59a2e8a53381d03bbb7d7dec8349a91b6b45b02599a5cf7582276cf3"
+    "outputSha256": "1c02aab1af002000a73d09ba44aff41f0c828ab94d9e222031f15bc8e0e71130"
   },
   {
     "beyId": "BEY-X-UX-12-04-PHOENIX-FEATHER-2-60N",
@@ -10195,12 +10195,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a6f3b8aba2631a278f6bbabd4d59c6ada59b81367fecdbf87a99ee71b9848179",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX04_04@1.png",
     "shapeSourceSha256": "a6f3b8aba2631a278f6bbabd4d59c6ada59b81367fecdbf87a99ee71b9848179",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-939566-04.png",
-    "colorEvidenceSha256": "8455a838252ea6c54879af43ff63f7b668ff8a29d9d5f7a241849d56913cfa30",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-939566-04.png",
+    "colorEvidenceSha256": "515c3e5406edeed5d3f73b056ad6dc6de282927c506ec991089dd4bfe727a785",
     "targetAssetId": "BT-PRD-939566-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-n.png",
     "materialMaskSha256": "ced732de2d7beee7f32e77f8b3390b367b51226d929d0d1eb1dc3f3e0e9d55a7",
-    "outputSha256": "8094a50ed8a4401f99b965b694a2ca6be402aa6f81c41d7afa805fe85dd615a5"
+    "outputSha256": "7de953a7692f898818fc6e7f9170d543aa8be4cf8d414307a2936d00df5443c2"
   },
   {
     "beyId": "BEY-X-UX-12-04-PHOENIX-FEATHER-2-60N",
@@ -10226,12 +10226,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "93c620732e2498b96e52511d03e4d853281722ed213b3bd61a4699e74ebc917d",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX34_03@1.png",
     "shapeSourceSha256": "93c620732e2498b96e52511d03e4d853281722ed213b3bd61a4699e74ebc917d",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-939566-04.png",
-    "colorEvidenceSha256": "65a6c42e5eb2463c19a72d4cfec6918558ce4e25dc8004dc887027a9fb0bb14a",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-939566-04.png",
+    "colorEvidenceSha256": "2bf56c80a83a602bac0a068aadf379ee70795ac3e59609a24fe99e4383c308f5",
     "targetAssetId": "RC-PRD-939566-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-2-60.png",
     "materialMaskSha256": "84d0bcb5de62463f2de70c4b069338aed1a75ba593f36c0b7dbea46007cdf846",
-    "outputSha256": "b060faff38105a52d45eb6fbb18d1742bc025b6f275086ef630a8f233b36c652"
+    "outputSha256": "33ce5c8c60aac8acfd271de992c455bd646afacc4a93872b25740384dd13d76b"
   },
   {
     "beyId": "BEY-X-UX-12-05-NINJA-SHADOW-3-80F",
@@ -10243,12 +10243,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX01_04@1.png",
     "shapeSourceSha256": "f8181955b343d985d119ccc1141558621cf4e1b801cc8e127ec1744e50336ad1",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-939566-05.png",
-    "colorEvidenceSha256": "b5140ff856b47d88f210bc915a5c4ede8007b135b328c8530cfe87ea30b079e2",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-939566-05.png",
+    "colorEvidenceSha256": "885caa458251d243ee8cdc5a9a45d4e71a9350b236d88404bad87a71c23c1fa5",
     "targetAssetId": "BT-PRD-939566-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-f.png",
     "materialMaskSha256": "1f677f3e1aa08b8b43c5d209b37103aa7f5e4bb1d38cb379102b75e5113459ea",
-    "outputSha256": "88af93423f453692df312baee2e9419c2d6682a99e7aebdda4d9e0615ed6bc9d"
+    "outputSha256": "0beafeb158980c5341c91c9b436e92b3e547e95be9e2c02d2df36d8c461a8fbc"
   },
   {
     "beyId": "BEY-X-UX-12-05-NINJA-SHADOW-3-80F",
@@ -10274,12 +10274,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "afc219298b22151f4e15d7ae1096dfe9a510a99d8ac9523777bda9896e83637b",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX04_03@1.png",
     "shapeSourceSha256": "afc219298b22151f4e15d7ae1096dfe9a510a99d8ac9523777bda9896e83637b",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-939566-05.png",
-    "colorEvidenceSha256": "4af31018fddc8583e15780d2a7d9c5e984f61f88107dbbb12e8aadf6398eb867",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-939566-05.png",
+    "colorEvidenceSha256": "3f9243727346e42cc54833b1abfd1ad83d768698d2e02ee73a4b17cfc05315b4",
     "targetAssetId": "RC-PRD-939566-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-80.png",
     "materialMaskSha256": "307a21bd734cfb98df8fa735a038fd5c7246420be5bec23a63c9c1d7d120a540",
-    "outputSha256": "cfadb96632a90916f17d6ee8b9d5ddb1dea19296aab74a124a5ce3b54df7dd8c"
+    "outputSha256": "4772875c67b601de9be36320d013f9427eaced733a74e0366d9bec6a2732b4a7"
   },
   {
     "beyId": "BEY-X-UX-12-06-WYVERN-GALE-0-80C",
@@ -10291,12 +10291,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "663435ee2c92dca8c4af880eedafd1993b9a5a64276b48646018637ba6b340a7",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX34_04@1.png",
     "shapeSourceSha256": "663435ee2c92dca8c4af880eedafd1993b9a5a64276b48646018637ba6b340a7",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-939566-06.png",
-    "colorEvidenceSha256": "906bb6af1206194ff48d056691b688c3d636f4befd9bc283f3d315991d6b094f",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-939566-06.png",
+    "colorEvidenceSha256": "b0eb57a6aa7fc885234acf7e58e1144f4c225e0e82480da89a7dec920356cc6e",
     "targetAssetId": "BT-PRD-939566-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-c.png",
     "materialMaskSha256": "628b66802ed15d8f66115ee4cb56c4ef821e9fbc4a1a81d2ae646163617f5b32",
-    "outputSha256": "11f1588f9fa138c7cb6c90274043620929153956280440415e2ad5843676437c"
+    "outputSha256": "1475c95fe936da7f3147a99599f97768cf678fc9c1c7f56d22041129af1f1b27"
   },
   {
     "beyId": "BEY-X-UX-12-06-WYVERN-GALE-0-80C",
@@ -10322,12 +10322,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "8f97f99a37e4dab0accae3cde58ff3ae8eccd773e5a7c076ec4f8ce32c5ab6ee",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX12_09@1.png",
     "shapeSourceSha256": "8f97f99a37e4dab0accae3cde58ff3ae8eccd773e5a7c076ec4f8ce32c5ab6ee",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-939566-06.png",
-    "colorEvidenceSha256": "b3f19e7bb254d6c84fb832c7e1bec66988c087aa9ca5940e430f5e36ae99fcf6",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-939566-06.png",
+    "colorEvidenceSha256": "367a6d13b82ffe14e1a33cd0a82ccf0c17542c5df0ba446e443ec3228b1b883f",
     "targetAssetId": "RC-PRD-939566-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-0-80.png",
     "materialMaskSha256": "ac6c5a332fd71740e0f6ce2878679aec5ecc0b454c6f3242ccc6f2cb6386c5f1",
-    "outputSha256": "f4bb32fc1efb2f06ca19d4e5196501b880bd2c8c791f6d370b5fa99f0388f821"
+    "outputSha256": "4b2581a5b4002b82d400a3b81e5976928ebd3e5ddc2745470716ff928782ed11"
   },
   {
     "beyId": "BEY-X-UX-13-GOLEM-ROCK-1-60UN",
@@ -10619,12 +10619,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "97d9cd677fdfcd860a42f1eb819654b50ffc4141934ce2514c87e7c2f335abbe",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX03_04@1.png",
     "shapeSourceSha256": "97d9cd677fdfcd860a42f1eb819654b50ffc4141934ce2514c87e7c2f335abbe",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-990154-02.png",
-    "colorEvidenceSha256": "a7fff0e4de8798547d10a5fafb6e4a328cc2a0bf431368f399397c54d5922052",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-990154-02.png",
+    "colorEvidenceSha256": "73dba6f3d57656c867a7fdd2e3842361766029c114438b0d87f39c30555be120",
     "targetAssetId": "BT-PRD-990154-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-b.png",
     "materialMaskSha256": "8ce36f79ea9753791e71da0adad46d9bb1ebea103b7d37470bc4781eb1fbc8a0",
-    "outputSha256": "db0cf431be764cdcb85abbc4a51fe75e0671c965375183e6cdc9e7c34da8d07a"
+    "outputSha256": "f786a3a5fd9af8a87a308ca2a771973c0c1c920b9fc7ec38472c0050ab9b3922"
   },
   {
     "beyId": "BEY-X-UX-16-02-CLOCK-MIRAGE-9-65B",
@@ -10650,12 +10650,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "6178fc8b5bb427c6de67f79aa3f1a6b43cb455c7b50c7c97df1a2e74b7f0ed30",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX16_06@1.png",
     "shapeSourceSha256": "6178fc8b5bb427c6de67f79aa3f1a6b43cb455c7b50c7c97df1a2e74b7f0ed30",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-990154-02.png",
-    "colorEvidenceSha256": "9c95c2249518c5d73b37a4bcbde5b176763384518dc888a09da1b82a0bd3d583",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-990154-02.png",
+    "colorEvidenceSha256": "da898b8904a79ac658aec529ed6ab773074940cab7f355deeb587e6191e91f0f",
     "targetAssetId": "RC-PRD-990154-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-9-65.png",
     "materialMaskSha256": "2731bace64cdde700d41fe7f717b0794fb34b210ee6fd70c136b8dd7bf6530f8",
-    "outputSha256": "4eb01ce8398e2675f4aa718f31655316225f4aef2c5e074719dd5bb312f6a689"
+    "outputSha256": "ffcb49cd64f04a9366328beb29dcfcc0b23f12c73d66e969fc401d6511bd1167"
   },
   {
     "beyId": "BEY-X-UX-16-03-CLOCK-MIRAGE-9-65B",
@@ -10667,12 +10667,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "97d9cd677fdfcd860a42f1eb819654b50ffc4141934ce2514c87e7c2f335abbe",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX03_04@1.png",
     "shapeSourceSha256": "97d9cd677fdfcd860a42f1eb819654b50ffc4141934ce2514c87e7c2f335abbe",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-990154-03.png",
-    "colorEvidenceSha256": "0d44902a1a88d10efa102831160d27d30b1dc52d5a98e031cf20b8f56df374b9",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-990154-03.png",
+    "colorEvidenceSha256": "f32ff817fa039801bb02f2bca92bcd0ca5d45f0f01bbb615e89e88374c8cb0fb",
     "targetAssetId": "BT-PRD-990154-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-b.png",
     "materialMaskSha256": "8ce36f79ea9753791e71da0adad46d9bb1ebea103b7d37470bc4781eb1fbc8a0",
-    "outputSha256": "cfb142e1e20e2827f7531edb723574535c7d0297838705b254c0bca24428ab7e"
+    "outputSha256": "3800a24a58a3fac4b910568b791243d2d65df5a4652b146174a0b5ac874da611"
   },
   {
     "beyId": "BEY-X-UX-16-03-CLOCK-MIRAGE-9-65B",
@@ -10698,12 +10698,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "6178fc8b5bb427c6de67f79aa3f1a6b43cb455c7b50c7c97df1a2e74b7f0ed30",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX16_06@1.png",
     "shapeSourceSha256": "6178fc8b5bb427c6de67f79aa3f1a6b43cb455c7b50c7c97df1a2e74b7f0ed30",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-990154-03.png",
-    "colorEvidenceSha256": "56a1118a54666fd2e8000ed597720ae407a6d1a7735065c4a370c2af737401d2",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-990154-03.png",
+    "colorEvidenceSha256": "74ec02ac63c1c994e6bcaf0750d13f10601c5d2541c76dd958235e4d238c4318",
     "targetAssetId": "RC-PRD-990154-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-9-65.png",
     "materialMaskSha256": "2731bace64cdde700d41fe7f717b0794fb34b210ee6fd70c136b8dd7bf6530f8",
-    "outputSha256": "d5673479cb2473c7d727c452f777492f7e1ab9eccc5664839441160239d6b862"
+    "outputSha256": "ef50a2a79b697dbaa6b28f31531a518c7b1e49a41c24d1043d097b14b0acb7e7"
   },
   {
     "beyId": "BEY-X-UX-17-METEO-DRAGOON-3-70J",
@@ -10799,12 +10799,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "663435ee2c92dca8c4af880eedafd1993b9a5a64276b48646018637ba6b340a7",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX34_04@1.png",
     "shapeSourceSha256": "663435ee2c92dca8c4af880eedafd1993b9a5a64276b48646018637ba6b340a7",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-097167-02.png",
-    "colorEvidenceSha256": "5aa0bd51579f54b95a5ec0534a49d122b8af7433cd6533c301c6c1c9df3a0909",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-097167-02.png",
+    "colorEvidenceSha256": "c40233ad2c051171868cb50ddee84c71e34e176a66674cd93811c1b948036cea",
     "targetAssetId": "BT-PRD-097167-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-c.png",
     "materialMaskSha256": "628b66802ed15d8f66115ee4cb56c4ef821e9fbc4a1a81d2ae646163617f5b32",
-    "outputSha256": "19286bc81c3d0d5036b5f6a0c512d126850c33b81a06e5e2706f057b54447b48"
+    "outputSha256": "eb3baaaa39744b1601ba43cbb512831cf348f8591d5dd25f50f743117cc4df39"
   },
   {
     "beyId": "BEY-X-UX-18-02-MUMMY-CURSE-4-60C",
@@ -10830,12 +10830,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "dfabdeea7c386938195fe7345d2208ddc884930f5334a2a020a3dc7dfd5c0908",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX02_03@1.png",
     "shapeSourceSha256": "dfabdeea7c386938195fe7345d2208ddc884930f5334a2a020a3dc7dfd5c0908",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-097167-02.png",
-    "colorEvidenceSha256": "2056c0ababd87f266c5ec57adf43994385b3047836c3d97fcd99f2325ceea985",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-097167-02.png",
+    "colorEvidenceSha256": "965a24226da3264961bf4b5d6e9b35eb1f497244a96bcff3646dcc402f811ebc",
     "targetAssetId": "RC-PRD-097167-02",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-60.png",
     "materialMaskSha256": "12ab3a4ba0bea618b60f628fe64d0a27ba85d48f8a824924953b4dc2ca601a66",
-    "outputSha256": "bd6a9a334cb44ce14455a27df373a0d4aa59141aeec49ce8e3088f3bb91c0616"
+    "outputSha256": "3fac9ef55b5c6fe19eb833bbdb7ae1106886e4413027088c8362188afb54be7b"
   },
   {
     "beyId": "BEY-X-UX-18-03-PEGASUS-BRUSH-M-3-85W",
@@ -10847,12 +10847,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "50a783f8d8f36b8c66ab12e499bfe73d120bb285a6b26cb293184e827bb2c01c",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX03_07@1.png",
     "shapeSourceSha256": "50a783f8d8f36b8c66ab12e499bfe73d120bb285a6b26cb293184e827bb2c01c",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-097167-03.png",
-    "colorEvidenceSha256": "717cbacc0fee0cd88726c4075bef27b64006b0e7244bf4f9f66287cad33ee030",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-097167-03.png",
+    "colorEvidenceSha256": "8b5f74de9ffc2ccad9d72a12c88699ebc29f6ab7de125ee3ff83eaa9cf0c16c3",
     "targetAssetId": "BT-PRD-097167-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-w.png",
     "materialMaskSha256": "6dd541d08d69923402219b8a208d34eeebef80bb416de1afa9e066cdc63e0d0e",
-    "outputSha256": "99f33a40c3ee16b8aac5da1d54199389cba673c77f8e711975718fbae3bd8bfd"
+    "outputSha256": "75f0b3ca3aeedd9bf11f117fdfa0b25cbcbcda4d656139235cdcb673d7e5da54"
   },
   {
     "beyId": "BEY-X-UX-18-03-PEGASUS-BRUSH-M-3-85W",
@@ -10864,12 +10864,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "a957b1fea86749052fc2c5978dc79dffeffa1cb367795676e9b40d5140f7d30a",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX07_03@1.png",
     "shapeSourceSha256": "a957b1fea86749052fc2c5978dc79dffeffa1cb367795676e9b40d5140f7d30a",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/LockChip/LC-PRD-097167-03.png",
-    "colorEvidenceSha256": "52cb8c872c09488a7be2a5009e2700c70cbe7ace67995fa324164ef617ad7199",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/LockChip/LC-PRD-097167-03.png",
+    "colorEvidenceSha256": "43a781018ef309de86a6d3c7f85440966e9d7a355a735c2e1a20988d520a9b8b",
     "targetAssetId": "LC-PRD-097167-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-lock-chip-pegasus.png",
     "materialMaskSha256": "adad88f748dc3391d9a6781b42bff9d6d51cc274cc73ef5c4bc970ff2fd328bf",
-    "outputSha256": "4b4a9914f2f9d5473485e6117bbd38c915f31a9cf07b9990a95ad0311aa6492c"
+    "outputSha256": "767b55b4f916a0e0a1c7e06413283b0623665c7c7696f6a42cf77e7bc3df14b4"
   },
   {
     "beyId": "BEY-X-UX-18-03-PEGASUS-BRUSH-M-3-85W",
@@ -10881,12 +10881,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "e6e120472f1eb49e316fd22e757daed4946bd6d3c2089aae9a627d7a4b8aa8c1",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX06_07@1.png",
     "shapeSourceSha256": "e6e120472f1eb49e316fd22e757daed4946bd6d3c2089aae9a627d7a4b8aa8c1",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-097167-03.png",
-    "colorEvidenceSha256": "9a0c1c7195c85ec88afc727fb5532ae7fa26618d1746627f38becaa77f812924",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-097167-03.png",
+    "colorEvidenceSha256": "6b338d75b560441b24ef8f9747146d61cf4cce7bc6b5082120839b510cb9c2ee",
     "targetAssetId": "MB-PRD-097167-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-brush.png",
     "materialMaskSha256": "b01ef45b47558916ce57f06b2974d3a91ebfc2355e077c2cd24756cea766d4d7",
-    "outputSha256": "bca7afc5f399cd0386dffd514eef9ed9bb29123538c86df5dcb41b317b75f8e6"
+    "outputSha256": "f582158e726709628632566baaa88a8b9c0ddefe21bc0b40ad1ff96b6b19034b"
   },
   {
     "beyId": "BEY-X-UX-18-03-PEGASUS-BRUSH-M-3-85W",
@@ -10898,12 +10898,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "f77b013e65abc1cd50b763185ffaadb109fb77e893f0132b818c06831e14eea7",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX10_04@1.png",
     "shapeSourceSha256": "f77b013e65abc1cd50b763185ffaadb109fb77e893f0132b818c06831e14eea7",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-097167-03.png",
-    "colorEvidenceSha256": "4335c206c2f4a256c4e4e47ce52569a0712f090c1b86f9b49ee0a157ab0479d4",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-097167-03.png",
+    "colorEvidenceSha256": "91a60e8ed07cdab9ccb3870e581e0f3dce6f4283f5ef8e5891af1b81c827342b",
     "targetAssetId": "RC-PRD-097167-03",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-3-85.png",
     "materialMaskSha256": "44a091276f206235b3c9b9d5dfc63cb64a08b962e147692104e9fc34190bc8f2",
-    "outputSha256": "8cf5befe2ac849c32d641b1ecb9f91a267e448b243495755bbc1365dc92ee5d9"
+    "outputSha256": "f82d7b5d6093fee9c491dced3e1292a97f555264bd66e9b6255403829a28230f"
   },
   {
     "beyId": "BEY-X-UX-18-04-SOL-BRAVE-C-9-70TP",
@@ -10915,12 +10915,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "65029a383e69948cde9b8463d465a6b5e2ad2144170b8e7a28712f699b26595a",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX38_04@1.png",
     "shapeSourceSha256": "65029a383e69948cde9b8463d465a6b5e2ad2144170b8e7a28712f699b26595a",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-097167-04.png",
-    "colorEvidenceSha256": "ec1fc4fe4136be9873cd4014cc70a7cb20176cb33a48d32fbae99e663cb049f3",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-097167-04.png",
+    "colorEvidenceSha256": "907750ffc22be5bb93ab1dedad80447651fe655176c932823317501c3b9b6ab6",
     "targetAssetId": "BT-PRD-097167-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-tp.png",
     "materialMaskSha256": "456eded41572b71f4ae91be9e1b18ca1bb5337d5e48a7bac42c82aa91c62559f",
-    "outputSha256": "0e63b23155bbfa88abf2d24390a99d2fa2d4f67ffbd6bf6466c32bd35dfbc39b"
+    "outputSha256": "fef5bae961b3b37d3d8617f6e0f99ae67977b8513384ce6810f53e535f959966"
   },
   {
     "beyId": "BEY-X-UX-18-04-SOL-BRAVE-C-9-70TP",
@@ -10932,12 +10932,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "687eb042a4bba0c9d998ba2d0fd3aac64677003365ad2e776b571e0f00e9304c",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX09_06@1.png",
     "shapeSourceSha256": "687eb042a4bba0c9d998ba2d0fd3aac64677003365ad2e776b571e0f00e9304c",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/LockChip/LC-PRD-097167-04.png",
-    "colorEvidenceSha256": "0045d52889f507ebb4b847a32c18f9a2209315cf9fd6c0fa1beee9a566f02183",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/LockChip/LC-PRD-097167-04.png",
+    "colorEvidenceSha256": "74eb4fdefd59e64c5437e63b45241e053c173eb2e253219e89edf9e9ea187cd0",
     "targetAssetId": "LC-PRD-097167-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-lock-chip-sol.png",
     "materialMaskSha256": "9a2ebf5f7273341e97ee193b9f669c57294d6ae431185316dc7e1374ddc90b4b",
-    "outputSha256": "7c2e63808ccded0a817c580795c3ffe81e16a0bb230b648b38482550a81d2ac6"
+    "outputSha256": "43c0400d6a7fd7fa71deab9614fd841e1d58c016dda8de8cd97bfcf2c8abddbc"
   },
   {
     "beyId": "BEY-X-UX-18-04-SOL-BRAVE-C-9-70TP",
@@ -10949,12 +10949,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "c6f10c033e90ee622231979250ffc361668b9a7855a2836c5f152e769295f7db",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX01_04@1.png",
     "shapeSourceSha256": "c6f10c033e90ee622231979250ffc361668b9a7855a2836c5f152e769295f7db",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/MainBlade/MB-PRD-097167-04.png",
-    "colorEvidenceSha256": "3243b23ab61945402cb46ac4817340590971fef42694ab13b3c28b23758da68f",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/MainBlade/MB-PRD-097167-04.png",
+    "colorEvidenceSha256": "a072bdba6d6543f433e694708ff5b3b46bae82bb6a99da0265895a05e9564d51",
     "targetAssetId": "MB-PRD-097167-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-blade-main-blade-brave.png",
     "materialMaskSha256": "89f595439cb36582ab1ab3a76dde05ed72a994fd72056a522c43643b40413894",
-    "outputSha256": "9a0945cff47be06b1a0c1411af9a0c14a2b11c7b917691f643934d430b3afe28"
+    "outputSha256": "23491212793ae224c5a1054c5bd07b0d136614cc91d5170f4a973877f8a4a619"
   },
   {
     "beyId": "BEY-X-UX-18-04-SOL-BRAVE-C-9-70TP",
@@ -10966,12 +10966,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "8b03e7fa82d405b41f6b6ff75676865a993ebca7695b42f4ce29a2cf97b08295",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX07_r_03@1.png",
     "shapeSourceSha256": "8b03e7fa82d405b41f6b6ff75676865a993ebca7695b42f4ce29a2cf97b08295",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-097167-04.png",
-    "colorEvidenceSha256": "a85e40a850199200369527179905d4277037cc2dc8274ec413c2f48897701853",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-097167-04.png",
+    "colorEvidenceSha256": "9cece3c33f999fe1185316ec13ba9d0849d6b980b1ee398bf5dfcead3250334f",
     "targetAssetId": "RC-PRD-097167-04",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-9-70.png",
     "materialMaskSha256": "5c7721cf9fd661afc4ce6ab24b308620e75f548a84b3b66f8a43dba3dfa5f5de",
-    "outputSha256": "a963128dbec87db374f33e259df339a01243189a2d8ccab51bf4eac08b19d9b3"
+    "outputSha256": "ad6b04411cfa8173b8f3aa4164c3effcda0eabb5642d8cfa39857360852cad3c"
   },
   {
     "beyId": "BEY-X-UX-18-05-DRAN-DAGGER-7-55G",
@@ -10983,12 +10983,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "d01760a41466821b2d7cb4daf322576dcb10a8670f2b7f8be8accfbff84026c1",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX07_r_04@1.png",
     "shapeSourceSha256": "d01760a41466821b2d7cb4daf322576dcb10a8670f2b7f8be8accfbff84026c1",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-097167-05.png",
-    "colorEvidenceSha256": "2efe90b5e5f48b7e84f07e0aa03beba77d4b87b5b976e6d9e76a62b4d1881564",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-097167-05.png",
+    "colorEvidenceSha256": "1cf67cbaa700fea8a783720fd669a324a3784e613e2881655b9f7505b0b77bb9",
     "targetAssetId": "BT-PRD-097167-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-g.png",
     "materialMaskSha256": "f5e4d0aa11d97ee5bf50c1d3994257272f6680ce4dc9a756254c9a50fe53f1e3",
-    "outputSha256": "82ca7a010465e6344fc3cb4373b4c8cb5c3e8ea14df31e3b62e7a2697137a7e7"
+    "outputSha256": "c821018a0b3add62fca7102ba572c49b8bf3d56c3a8a7c3d76975d8754556701"
   },
   {
     "beyId": "BEY-X-UX-18-05-DRAN-DAGGER-7-55G",
@@ -11014,12 +11014,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "16c326561e4c5a4766a12bd1284aa6f90f94ba292b462df0af27a7bcb8a35c7d",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX18_09@1.png",
     "shapeSourceSha256": "16c326561e4c5a4766a12bd1284aa6f90f94ba292b462df0af27a7bcb8a35c7d",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-097167-05.png",
-    "colorEvidenceSha256": "21086aae4dfb06ef9d91b6d1bb09e028f64324c88fa21996400a127d0889ca77",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-097167-05.png",
+    "colorEvidenceSha256": "b1926b7ac8a57da5d23fcd7684b5bceac6447e10cefd130ef2bd4bf94bc30d16",
     "targetAssetId": "RC-PRD-097167-05",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-7-55.png",
     "materialMaskSha256": "390b8dbbfea37a1bcc20936ce4cc2dc0a68dda1a8a4d619dc8c56adcf7988263",
-    "outputSha256": "a983e46780a010317ad81dbc7adfa3052a997c70fb0e27a22e0f0c27c4a3746d"
+    "outputSha256": "6532659029b2537eaacb259a44a7afc3f0ec0bf5efee5c7847c2676d096e70bc"
   },
   {
     "beyId": "BEY-X-UX-18-06-PEARL-TIGER-4-80LR",
@@ -11031,12 +11031,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "889a2999f13d41f261dec990d88ec032b31788d375468616deeb9e8810c52af0",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX11_04@1.png",
     "shapeSourceSha256": "889a2999f13d41f261dec990d88ec032b31788d375468616deeb9e8810c52af0",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Bit/BT-PRD-097167-06.png",
-    "colorEvidenceSha256": "65ad60fa7438332c90ec9f6b49cdc6a4cc62ae597fdb72f44cedbe8d435a98bf",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Bit/BT-PRD-097167-06.png",
+    "colorEvidenceSha256": "7a1965b5b6f0c4dff83ff150c9156c35b6d518fa863d9ba45bf7ca77b3473380",
     "targetAssetId": "BT-PRD-097167-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-bit-lr.png",
     "materialMaskSha256": "c95ed5c4236c9120da8d47d34fd2182a6c8a66692ceb1aebee98b016d40ac1c4",
-    "outputSha256": "7afe24ce81e8672846b1f2cdff10392fcd85813218aa386810579679282091f6"
+    "outputSha256": "a277c964c03e7422778479934fba482169bd55657b60a338c4abf04ad88fd8ae"
   },
   {
     "beyId": "BEY-X-UX-18-06-PEARL-TIGER-4-80LR",
@@ -11062,12 +11062,12 @@ const xPartPreviewMappings = [
     "sourceSha256": "718ec59d0cf8d59580a980155d602453d5b4012554a0e6ce08017ee43dafe136",
     "shapeSource": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX03_03@1.png",
     "shapeSourceSha256": "718ec59d0cf8d59580a980155d602453d5b4012554a0e6ce08017ee43dafe136",
-    "colorEvidence": "https://beyblade.phstudy.org/images/app/Ratchet/RC-PRD-097167-06.png",
-    "colorEvidenceSha256": "1271939584bcb13f1510900e9abff2dc527767789fc67b49138f3a0bcbb79605",
+    "colorEvidence": "https://beyblade.phstudy.org/images/site/Ratchet/RC-PRD-097167-06.png",
+    "colorEvidenceSha256": "9bf05c062e61beccaeacb5672d61f5d1f7f7476a3db30d3ebf0ddd9bbd5d2943",
     "targetAssetId": "RC-PRD-097167-06",
     "materialMask": "data/source/x-part-preview-material-masks/part-x-ratchet-4-80.png",
     "materialMaskSha256": "8be9de21bb3afbbf95388504cbdfa251a285c2aae98f2ac1390fe469b8522692",
-    "outputSha256": "0f99ea7c7974f33bf874aefd4088dad8780d8ce22fd6b91a0ab8508be784117f"
+    "outputSha256": "cef0c64dee7d4fdbc8bdc204ad0d5ea8b7deb50c6c3e6d6991db9e33e3bdde03"
   },
   {
     "beyId": "BEY-X-UX-19-BULLET-GRIFFON-H",

@@ -384,7 +384,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-croco-crunch-2-60q/parts/part-x-bit-q.webp",
-      "outputSha256": "7a044f3882b6dd51e520dc8fce480c68192c891e3d10edee4f8b93a6a1059263",
+      "outputSha256": "1d3787b572f833bdadc3d04774a0ef0226227d0f8615994ccf6c081a4f059cc7",
       "alphaLevels": 249,
       "partialPixels": 4547,
       "foregroundPixels": 31487,
@@ -403,7 +403,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-croco-crunch-2-60q/parts/part-x-ratchet-2-60.webp",
-      "outputSha256": "ed3b6fbc3fdc5fea3191d66a346d88af631a585c72bae6c80021976366ada568",
+      "outputSha256": "302607519c9a88a5ea4e2f6edf6cd423e7aa4a38f682761c7bd3b93af7eb5720",
       "alphaLevels": 255,
       "partialPixels": 4858,
       "foregroundPixels": 92698,
@@ -498,7 +498,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-draciel-shield-7-60d/parts/part-x-bit-d.webp",
-      "outputSha256": "224204ebd9f966bdcb71ccb1f4a1301c02858e4ed6cc114a24f60384d79f2985",
+      "outputSha256": "efd2b9c853daab5dfcb9298a2de3096b1cd99f00237ed4c774e2db8f57d68dbc",
       "alphaLevels": 252,
       "partialPixels": 4468,
       "foregroundPixels": 32781,
@@ -517,7 +517,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-draciel-shield-7-60d/parts/part-x-ratchet-7-60.webp",
-      "outputSha256": "80c9cd3b769a559586ade090afe3c5f03955ddb948069939f64df4e43d21711c",
+      "outputSha256": "91188943847bc3dfc2b52185f2238311efa0af1e853d069bf888adc3b9b57ce2",
       "alphaLevels": 252,
       "partialPixels": 4101,
       "foregroundPixels": 78768,
@@ -555,7 +555,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-dragoon-storm-4-60ra/parts/part-x-bit-ra.webp",
-      "outputSha256": "9179936ab6f1dfb83dbceeb73f6c84f93fa6cf00c3aa6c93a1c2ab090a4906a2",
+      "outputSha256": "de38a8d67c75f66bbf55966c8595f1a312e1b5e5fdba61be1c8aa872c8190c97",
       "alphaLevels": 249,
       "partialPixels": 2911,
       "foregroundPixels": 32115,
@@ -593,7 +593,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-dragoon-storm-4-60ra/parts/part-x-ratchet-4-60.webp",
-      "outputSha256": "77e5c41b0d70f5cb774e2108a153b4bcb70dbe886d351f909b688ed6c375ad44",
+      "outputSha256": "4b9dcb47e26ca827cd2455a744ae9bf3df8cdcf35f33fcb4607db5c931c3d513",
       "alphaLevels": 251,
       "partialPixels": 5497,
       "foregroundPixels": 78742,
@@ -650,7 +650,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-dran-dagger-2-80gp/parts/part-x-bit-gp.webp",
-      "outputSha256": "face043b077e430d6a5eb47aded7e231baa0acee060ed76dcb961e75de77ae10",
+      "outputSha256": "d2d29d077d37b7e61b99895e5794d3517d3ca00b9a1d2bc5ba64589fdc028e9a",
       "alphaLevels": 253,
       "partialPixels": 2498,
       "foregroundPixels": 32932,
@@ -669,7 +669,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-dran-dagger-2-80gp/parts/part-x-ratchet-2-80.webp",
-      "outputSha256": "04a94378a8b5a373c25b542e9c751564cb7d696dfb13a18c841102bbb5fd7e9d",
+      "outputSha256": "3e43059dd29cb5b89475728795ed3003c1c615235eb5b54576e3aaba768768e7",
       "alphaLevels": 256,
       "partialPixels": 7066,
       "foregroundPixels": 98166,
@@ -783,7 +783,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-dran-sword-3-60f/parts/part-x-bit-f.webp",
-      "outputSha256": "ce5b34164ae5ff61e17334a8c78d24873945d8158e31f77fea254737d0c05020",
+      "outputSha256": "1528017da35d3711f3311a76ef3db6b4969ec520116f3941a3cc4ca18aa89007",
       "alphaLevels": 244,
       "partialPixels": 2426,
       "foregroundPixels": 28949,
@@ -821,7 +821,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-dran-sword-3-60f/parts/part-x-ratchet-3-60.webp",
-      "outputSha256": "40972929bc3a5a0bed47e15a75c93c0fb18c8444ba0797eaff066e6f47e2b030",
+      "outputSha256": "40ec4b12ca058f5f1ecd493f446ab01533e44769baa9684178f767267d8bf4c1",
       "alphaLevels": 243,
       "partialPixels": 3497,
       "foregroundPixels": 77614,
@@ -859,7 +859,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-dranzer-spiral-3-80t/parts/part-x-bit-t.webp",
-      "outputSha256": "90d51c233cfc41ea1cfc92a05639b03a84baeaf636bf1642ffed372fd87659d9",
+      "outputSha256": "74336e5fa5a869aebf0ad46ca1e688b86bf32511d32c18b1874d5b3719665cbd",
       "alphaLevels": 228,
       "partialPixels": 3248,
       "foregroundPixels": 28966,
@@ -878,7 +878,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-dranzer-spiral-3-80t/parts/part-x-ratchet-3-80.webp",
-      "outputSha256": "e8d46dffcf011f8f2d80554255742b1e794f668f99ce273a55446ae975e98e8e",
+      "outputSha256": "c4047d98dc645e6a76239fd73a8ef3156e32f3b612857f2dc176020e565f03ac",
       "alphaLevels": 255,
       "partialPixels": 5848,
       "foregroundPixels": 81563,
@@ -1011,7 +1011,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-hells-scythe-3-80f/parts/part-x-bit-f.webp",
-      "outputSha256": "844749fdaf8160c5936c87bdc2de6189328fcea6d16b3ceb4b6c35271f6b9df7",
+      "outputSha256": "6915f5bfdd4776c1f5f3ccd2c12c405f0725ae533e2f16917d4527dbbc38de85",
       "alphaLevels": 244,
       "partialPixels": 2426,
       "foregroundPixels": 28949,
@@ -1049,7 +1049,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-hells-scythe-3-80f/parts/part-x-ratchet-3-80.webp",
-      "outputSha256": "d59cab6a5415c2023d917c4a8007982470402e9e3afe1bdb58d6ce3c588ed31c",
+      "outputSha256": "c4abfa4ff20fde066573e4fb819a8a4306d5a659ca165befe7ec4d54a06edf1c",
       "alphaLevels": 255,
       "partialPixels": 5848,
       "foregroundPixels": 81563,
@@ -1752,7 +1752,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-phoenix-soar-9-80db/parts/part-x-bit-db.webp",
-      "outputSha256": "fcc5b4dfe80cd81ad83aad0587e0bfac7e14afdc1a5b18bb2175ee9b3df59131",
+      "outputSha256": "653bd44e953b3951d9a3a62913acc841402d066c3731af2b004833c17767ad5c",
       "alphaLevels": 256,
       "partialPixels": 10280,
       "foregroundPixels": 49558,
@@ -1790,7 +1790,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-phoenix-soar-9-80db/parts/part-x-ratchet-9-80.webp",
-      "outputSha256": "d9321016db1d7fc2d87a048070cbba757377316ba9e0929330d641554c9313fa",
+      "outputSha256": "9093643bbfc69ab3f9bda6a749dfee0e8137c7bd117ec1d07fb41181810194b6",
       "alphaLevels": 256,
       "partialPixels": 6010,
       "foregroundPixels": 86483,
@@ -2170,7 +2170,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-storm-pegasis-3-70ra/parts/part-x-bit-ra.webp",
-      "outputSha256": "4603ce67384f5faa187f85bdd520b54fa26e375f20f93342d8886cf922233dde",
+      "outputSha256": "009c23a364f71374dfde1024a9b54261c9ad1e1016fa8d6c4e17439a8f6526c0",
       "alphaLevels": 249,
       "partialPixels": 2911,
       "foregroundPixels": 32115,
@@ -2208,7 +2208,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-storm-pegasis-3-70ra/parts/part-x-ratchet-3-70.webp",
-      "outputSha256": "91a1ae7dcbf77fe647b71eed94c28f3162e86e06e821e0d34656262aa8f398c3",
+      "outputSha256": "f8d37e273461bafbf0780c4ab9f1f580d4679631efbf708eb5803d582dcd0b7c",
       "alphaLevels": 254,
       "partialPixels": 6464,
       "foregroundPixels": 88618,
@@ -2550,7 +2550,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-victory-valkyrie-2-60ra/parts/part-x-bit-ra.webp",
-      "outputSha256": "97570b797471ae9f0a2415bef16dc302a87fc3104724418c2ba71f45484c410a",
+      "outputSha256": "b2202e4c6be41336967f2e9e0cdda3f13b6bee2363ee013c8bc93f0341b9d6ae",
       "alphaLevels": 249,
       "partialPixels": 2911,
       "foregroundPixels": 32115,
@@ -2569,7 +2569,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-00-victory-valkyrie-2-60ra/parts/part-x-ratchet-2-60.webp",
-      "outputSha256": "72a20f99e5e418c88ce7b375823ac01fdec70acee4e23b0def76344896ea1e3e",
+      "outputSha256": "cd93f9dd0b9b60f55c3bc864832178564beb9fe41b640351e27b363ac7a35f7e",
       "alphaLevels": 255,
       "partialPixels": 4858,
       "foregroundPixels": 92698,
@@ -3310,7 +3310,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-14-02-shark-edge-4-80n/parts/part-x-bit-n.webp",
-      "outputSha256": "42bd5527679f87c2d8ac087cbc73e3277392d1dfe7f9aacf39a7c815f9643ed3",
+      "outputSha256": "d0a7e64694cc8004ebf7205f43866b3b7106a0048e2a963262bfb6e79ff36f1f",
       "alphaLevels": 234,
       "partialPixels": 3312,
       "foregroundPixels": 27368,
@@ -3329,7 +3329,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-14-02-shark-edge-4-80n/parts/part-x-ratchet-4-80.webp",
-      "outputSha256": "bd729f405858518173c260c90787c4aa976381809bd1dff7ab85b7a7bc4782e7",
+      "outputSha256": "86719ed243c9b9bac5c07d33e8a2e2059cf70b40ccb93c89ed88707685e4e43e",
       "alphaLevels": 254,
       "partialPixels": 5012,
       "foregroundPixels": 79750,
@@ -3367,7 +3367,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-14-03-dran-sword-3-80b/parts/part-x-bit-b.webp",
-      "outputSha256": "0afdb6fd471a7a983f840c72627555c5acdea22784c67894c6fefb35e8ca25ab",
+      "outputSha256": "b7c9fb38ae6b936da318e7cf77d8378c9336c255e600849b628475b003d055d9",
       "alphaLevels": 234,
       "partialPixels": 4339,
       "foregroundPixels": 28842,
@@ -3386,7 +3386,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-14-03-dran-sword-3-80b/parts/part-x-ratchet-3-80.webp",
-      "outputSha256": "49e56f61028b9226759cf4d0e4a541687991210aaeb4a47699c04346b04b9049",
+      "outputSha256": "9021dc285322ab1ae05555a8b81efb2d5ba4b12222293887c013688d5b82a241",
       "alphaLevels": 255,
       "partialPixels": 5848,
       "foregroundPixels": 81563,
@@ -3424,7 +3424,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-14-04-hells-scythe-4-80lf/parts/part-x-bit-lf.webp",
-      "outputSha256": "bbd2938198c2004f75734fe2b4938f77e220b9eaac5b58c0c47356d5eb6bf462",
+      "outputSha256": "9d52f4e46d446cfc1d6bfd7fa098c786d83ecdd3d95e44b58831bff395dfcf4f",
       "alphaLevels": 238,
       "partialPixels": 1985,
       "foregroundPixels": 15072,
@@ -3443,7 +3443,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-14-04-hells-scythe-4-80lf/parts/part-x-ratchet-4-80.webp",
-      "outputSha256": "3341ca67800865013c4713eb4d763a206850e37eb8559024e0487b96733ab691",
+      "outputSha256": "318ce892dc21574f6e605d96c3765c430505798a20b0740da9d98463e03ce962",
       "alphaLevels": 254,
       "partialPixels": 5012,
       "foregroundPixels": 79750,
@@ -3481,7 +3481,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-14-05-knight-shield-4-60lf/parts/part-x-bit-lf.webp",
-      "outputSha256": "d99d3ca67f6376d2670953967d1e48d71e9b08b2e9cd41d156c5c11ee5ca2b9e",
+      "outputSha256": "6444789b2d25668966e22be4c647611ad38fc0ab7869bed98009c9a5b20e256a",
       "alphaLevels": 238,
       "partialPixels": 1985,
       "foregroundPixels": 15072,
@@ -3500,7 +3500,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-14-05-knight-shield-4-60lf/parts/part-x-ratchet-4-60.webp",
-      "outputSha256": "932282f3591e8a162417e361305669a63b3e0ee56f4796fa588568652af1f468",
+      "outputSha256": "3e88798aa2e607da5d17540f713aecce5142b4f709a2abe1a1429c4895c201ef",
       "alphaLevels": 251,
       "partialPixels": 5497,
       "foregroundPixels": 78742,
@@ -3538,7 +3538,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-14-06-wizard-arrow-3-60t/parts/part-x-bit-t.webp",
-      "outputSha256": "7ca9d0471a07dcf6adf1fbd146e8d675d530de51d9a228b1dbe62f4a6922538d",
+      "outputSha256": "bb8966c738681bb8fc5e72decd8d7ed0c4181b5c18aca8c6f7764e20d55a8a86",
       "alphaLevels": 228,
       "partialPixels": 3248,
       "foregroundPixels": 28966,
@@ -3557,7 +3557,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-14-06-wizard-arrow-3-60t/parts/part-x-ratchet-3-60.webp",
-      "outputSha256": "7a4be5afc929f50af76c6052b8ca48c4a8664fb5ffa075c910c0aa10bfab6b11",
+      "outputSha256": "e5c970da7b556ab3a74387cc700d800073446b2ddec1ef919428065d25a84800",
       "alphaLevels": 243,
       "partialPixels": 3497,
       "foregroundPixels": 77614,
@@ -3652,7 +3652,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-16-02-viper-tail-4-60f/parts/part-x-bit-f.webp",
-      "outputSha256": "322cad96077f7d2829bc5d4a2e9a0d4f72738fd7954d1be1f8f8ec2601cefee5",
+      "outputSha256": "29b47a1e284a98e57a45e12873817d1d5ea121ee775bbd5287cf40f84db0fb69",
       "alphaLevels": 244,
       "partialPixels": 2426,
       "foregroundPixels": 28949,
@@ -3671,7 +3671,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-16-02-viper-tail-4-60f/parts/part-x-ratchet-4-60.webp",
-      "outputSha256": "cfe046b92558b4cabc9e2c756f3095d276cd34bca9b4a6787559cc99b361db15",
+      "outputSha256": "95ce88b9d776c2a523f48326f1e24768277961e1de1471c25e7b44272838e2f1",
       "alphaLevels": 251,
       "partialPixels": 5497,
       "foregroundPixels": 78742,
@@ -3728,7 +3728,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-16-03-viper-tail-3-80hn/parts/part-x-bit-hn.webp",
-      "outputSha256": "a4eba4e55f44cd3e0fc73c289e9b4ee43b049078328a9e17f51fad8d08ea976f",
+      "outputSha256": "a25cf3da41377fe1a01d3dcd252431b073bb54f94c1960009dfeaa765374e5bd",
       "alphaLevels": 248,
       "partialPixels": 4408,
       "foregroundPixels": 27195,
@@ -3747,7 +3747,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-16-03-viper-tail-3-80hn/parts/part-x-ratchet-3-80.webp",
-      "outputSha256": "9a234c4aec76cdd29cc461a0000fb3d11a25a0128565e262378c1ed58d47b59d",
+      "outputSha256": "8570153b787db17e8e663e9b3ea55709d17d2669cccf9db0e0d3e1d3dfa595b1",
       "alphaLevels": 255,
       "partialPixels": 5848,
       "foregroundPixels": 81563,
@@ -3804,7 +3804,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-17-dran-sword-3-60f/parts/part-x-bit-f.webp",
-      "outputSha256": "2681e0d5521adc9b20b0421321cee400242059190d6e6b650bb3188431aafc3f",
+      "outputSha256": "4f66aec0ad453ba0a327f199d332558a2a8d36e4319edc199d920cabf62fdda3",
       "alphaLevels": 244,
       "partialPixels": 2426,
       "foregroundPixels": 28949,
@@ -3823,7 +3823,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-17-dran-sword-3-60f/parts/part-x-ratchet-3-60.webp",
-      "outputSha256": "5ccbc7d2ee259d1edb60f5571397f6aa5a0cdda2351259d83b88ec797e076da9",
+      "outputSha256": "1941ffe7c322103e03e7b2d2d37a1ca5aace2ee4cef209e32c57ba5c6497fef8",
       "alphaLevels": 243,
       "partialPixels": 3497,
       "foregroundPixels": 77614,
@@ -3880,7 +3880,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-17-wizard-arrow-4-80b/parts/part-x-bit-b.webp",
-      "outputSha256": "64129532ddfb8f2f1f2c3de861bdc9c692f2ca0f44c62b9a8c55ddcf31e4ecfe",
+      "outputSha256": "ae5881e5783ff96ca9242aa6067c67dd22b38f6eeaa0f3d698a43566375d5e8c",
       "alphaLevels": 234,
       "partialPixels": 4339,
       "foregroundPixels": 28842,
@@ -3899,7 +3899,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-17-wizard-arrow-4-80b/parts/part-x-ratchet-4-80.webp",
-      "outputSha256": "a82b2987f0530cb99fdde66b5e3be8f8f9a0d1e547ab4563e5f95fd530d3e92e",
+      "outputSha256": "411dae70895066bfc3ecff638176ab310cda97a0c91050838952c3e41869f0ee",
       "alphaLevels": 254,
       "partialPixels": 5012,
       "foregroundPixels": 79750,
@@ -4488,7 +4488,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-24-01-wyvern-gale-5-80gb/parts/part-x-ratchet-5-80.webp",
-      "outputSha256": "36bfa80af048d2fd058ea6d928877f547e2ec7e5a60230273bd9bf9d8496b09e",
+      "outputSha256": "b1c10bb251c92788dff60db0361104ce4a626c00bc33a85684502cafaed45d95",
       "alphaLevels": 238,
       "partialPixels": 4018,
       "foregroundPixels": 74716,
@@ -4526,7 +4526,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-24-02-wyvern-gale-3-60t/parts/part-x-bit-t.webp",
-      "outputSha256": "41704241b047e4a2f5e49ab87628f3a80bea56d9bed25f43c2b226e9a329740c",
+      "outputSha256": "f012c06431d27cb3b60a8468692652a4ec2b310a20f5d79a734273cae9d14be7",
       "alphaLevels": 228,
       "partialPixels": 3248,
       "foregroundPixels": 28966,
@@ -4545,7 +4545,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-24-02-wyvern-gale-3-60t/parts/part-x-ratchet-3-60.webp",
-      "outputSha256": "b747001a61a87720c1013033dc403c0cb778ee618d5ff2c7e760d31c25779f78",
+      "outputSha256": "169178ea6da318b62ba534fc939bcab9722db872635ff40c803439daac3f8f5e",
       "alphaLevels": 243,
       "partialPixels": 3497,
       "foregroundPixels": 77614,
@@ -4583,7 +4583,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-24-03-knight-lance-4-60gb/parts/part-x-bit-gb.webp",
-      "outputSha256": "8bf5f0838c6098d7bc63eaaf7faa8a7ae13c85c153210920eab22c4e0bf54302",
+      "outputSha256": "4593a60a819559e652dfb31d756a17f8234fff2e2190b2abd5cba9e77b8d4afa",
       "alphaLevels": 253,
       "partialPixels": 3344,
       "foregroundPixels": 32143,
@@ -4602,7 +4602,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-24-03-knight-lance-4-60gb/parts/part-x-ratchet-4-60.webp",
-      "outputSha256": "b898f5fd030d66a9f4558de668c29a12832eaed5a80bcc82dc72190e7fb4f76a",
+      "outputSha256": "35c38aee831dad6af74955e16b3f480bdc1fd5845f573dbfc4bac3da6d78f48d",
       "alphaLevels": 251,
       "partialPixels": 5497,
       "foregroundPixels": 78742,
@@ -4640,7 +4640,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-24-04-viper-tail-5-60f/parts/part-x-bit-f.webp",
-      "outputSha256": "f16ef5a857b02cc0bb330705da0f735d577625704300b1fcb75b41d803e4a27b",
+      "outputSha256": "1e8544a33521460f0899ac38cb6cc14031037317df70ce9f2fa026b3205187b4",
       "alphaLevels": 244,
       "partialPixels": 2426,
       "foregroundPixels": 28949,
@@ -4659,7 +4659,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-24-04-viper-tail-5-60f/parts/part-x-ratchet-5-60.webp",
-      "outputSha256": "43da4cbc3a7543aee1b5f450d481af98822ef8e4f146779c3c829c2ecdef5424",
+      "outputSha256": "f79c567e05433246535af3ca8fd56285bc7bfa19ecca68a1c64a25dcaa833efa",
       "alphaLevels": 252,
       "partialPixels": 4933,
       "foregroundPixels": 75443,
@@ -4697,7 +4697,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-24-05-leon-claw-3-80hn/parts/part-x-bit-hn.webp",
-      "outputSha256": "61d8333f576e58a5b47127720c0a784f1a86cd7468b2a5bc421185865e78cf2f",
+      "outputSha256": "91583bac503c86c13bb47f214af3afb9155f2266c05f98f888253ca10d52ee2d",
       "alphaLevels": 248,
       "partialPixels": 4408,
       "foregroundPixels": 27195,
@@ -4716,7 +4716,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-24-05-leon-claw-3-80hn/parts/part-x-ratchet-3-80.webp",
-      "outputSha256": "4755933167db41d41cf26c2a6b2410a41340e83f75dcfc123b51edc2fb97b724",
+      "outputSha256": "282c60a45c79cc20fb43156cae0f623ff1168444eaab2280d9efb9f07754ce34",
       "alphaLevels": 255,
       "partialPixels": 5848,
       "foregroundPixels": 81563,
@@ -4754,7 +4754,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-24-06-wizard-arrow-4-80gb/parts/part-x-bit-gb.webp",
-      "outputSha256": "8f73558f6d1a53e0b2bf12582be7d4ed8a2dddd1e2d68b7e9e1a1eb520cc2bf3",
+      "outputSha256": "2dc572483bcc61270a70ac8bdd1ea0f58ea60db869c13949bfe14fbe39896d82",
       "alphaLevels": 253,
       "partialPixels": 3344,
       "foregroundPixels": 32143,
@@ -4773,7 +4773,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-24-06-wizard-arrow-4-80gb/parts/part-x-ratchet-4-80.webp",
-      "outputSha256": "8844b4ed2e4d75c64ca3bce0710b988b785f56ce5b02f17d9c114121502f8e1c",
+      "outputSha256": "385b032e80ec62b74037bfeb930e2e82d7cadb5ccbeb7cb8e780422cd8be08fc",
       "alphaLevels": 254,
       "partialPixels": 5012,
       "foregroundPixels": 79750,
@@ -4925,7 +4925,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-27-02-sphinx-cowl-4-80ht/parts/part-x-bit-ht.webp",
-      "outputSha256": "ce8350311fcebfcc8c3df5be6b9046fdc2235ce5c41f09046e6e7df13349ac34",
+      "outputSha256": "70d7fefa4c53c4ac74f20b26201d8ae82e9e1d933a0363a1278c81e556e833d5",
       "alphaLevels": 248,
       "partialPixels": 3300,
       "foregroundPixels": 36228,
@@ -4944,7 +4944,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-27-02-sphinx-cowl-4-80ht/parts/part-x-ratchet-4-80.webp",
-      "outputSha256": "2cd4b4bab4b261d9bde7cecaeeaead2c0a5b8889423061d208638a0646d33ffb",
+      "outputSha256": "5438568fa6ecb9349a557330fee54a406cc3fac0adedbccc56c6c6c36269873a",
       "alphaLevels": 254,
       "partialPixels": 5012,
       "foregroundPixels": 79750,
@@ -4982,7 +4982,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-27-03-sphinx-cowl-5-60o/parts/part-x-bit-o.webp",
-      "outputSha256": "13908d3f1c3c9cf6fc5de4c49264b3000fa5571cc965c45426bc80e076bc7d7b",
+      "outputSha256": "95d2c40ef8428c9cb96b1b552d85d7c572cbf2556133953465a9eff6b69747df",
       "alphaLevels": 224,
       "partialPixels": 2745,
       "foregroundPixels": 28501,
@@ -5001,7 +5001,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-27-03-sphinx-cowl-5-60o/parts/part-x-ratchet-5-60.webp",
-      "outputSha256": "d51d2de4552d1aee50b45542c6eb7644722f87a78f5b49f32c13e7e65cd6204b",
+      "outputSha256": "1ce42673be77d0b26d483e47e9848bda200c2711b24aea0a9514cbba8dc05b34",
       "alphaLevels": 252,
       "partialPixels": 4933,
       "foregroundPixels": 75443,
@@ -5077,7 +5077,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-31-02-tyranno-beat-3-60s/parts/part-x-bit-s.webp",
-      "outputSha256": "2d45520e44d357e951740273c0cfcfbaadef3ba0714c10a7d2963596eb289c1f",
+      "outputSha256": "9c56d8cdaabdcf34a58574df3e1862ae25c9eb9b89deb50196eff0c43ebb7f11",
       "alphaLevels": 255,
       "partialPixels": 4896,
       "foregroundPixels": 30808,
@@ -5096,7 +5096,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-31-02-tyranno-beat-3-60s/parts/part-x-ratchet-3-60.webp",
-      "outputSha256": "be4d7111f0232968dc02838bbd1e646d5fe5bf2a115c2236b48cb9dcb2d8d94e",
+      "outputSha256": "084dd63770c3ce979f64bf43c7cf1fa9e3419a4ac40ded3473e8dfd7fcedce04",
       "alphaLevels": 243,
       "partialPixels": 3497,
       "foregroundPixels": 77614,
@@ -5134,7 +5134,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-31-03-hells-chain-9-80o/parts/part-x-bit-o.webp",
-      "outputSha256": "c87bb404e4a76aa5ed48b9344a5e8fe181156e60c2b91204e200061609d70cd8",
+      "outputSha256": "8d04cd2f7aa8e733f3e71d861be6617cbf0ae6af7dde319da5d8a25e77fa8557",
       "alphaLevels": 224,
       "partialPixels": 2745,
       "foregroundPixels": 28501,
@@ -5153,7 +5153,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-31-03-hells-chain-9-80o/parts/part-x-ratchet-9-80.webp",
-      "outputSha256": "a46383ad44d6851c473d50ea2020b5563a2214cd351c461fe6d34b529341ec6f",
+      "outputSha256": "c6c17cdf45ee2eb781297338c1e4f565687b278336e6fb856f12f9f873df29fa",
       "alphaLevels": 256,
       "partialPixels": 6010,
       "foregroundPixels": 86483,
@@ -5191,7 +5191,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-31-04-dran-dagger-4-70p/parts/part-x-bit-p.webp",
-      "outputSha256": "64aeb3d28c2436a9edb6336d2c25c61ea9a9c3a376a865aa4c7cba6ea6b07a72",
+      "outputSha256": "32689246a76d2741751fa57f9cb0290c9d1eba7dc82a9f1a10790efcc10391fa",
       "alphaLevels": 254,
       "partialPixels": 4522,
       "foregroundPixels": 30817,
@@ -5210,7 +5210,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-31-04-dran-dagger-4-70p/parts/part-x-ratchet-4-70.webp",
-      "outputSha256": "a5566b47a0984cb3ea89d2751f0b499b30a0b09dc4cf50cbf5c58cd6368d53fd",
+      "outputSha256": "b575a07bb47171cfb66c5c718c0a7d740c3743a5fca01b3167a0abe4a0a3641c",
       "alphaLevels": 247,
       "partialPixels": 3389,
       "foregroundPixels": 79594,
@@ -5248,7 +5248,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-31-05-shark-edge-1-60q/parts/part-x-bit-q.webp",
-      "outputSha256": "16461d6cc23abfbbe4ae517d077a11f4e858b826cbb7dbd466e215a9ccb13b8d",
+      "outputSha256": "d1c3773750a11187a576b5abfc14e67deba066bb390b7574b620bb8287dd5ae7",
       "alphaLevels": 249,
       "partialPixels": 4547,
       "foregroundPixels": 31487,
@@ -5267,7 +5267,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-31-05-shark-edge-1-60q/parts/part-x-ratchet-1-60.webp",
-      "outputSha256": "d3f30687cc7f476c407849c1a3dd67b59cd597ef83de1fa72659cddfc3753617",
+      "outputSha256": "dff05fefb488384e378d996c12bc31611e3200e1315c8b4b6360583faef38231",
       "alphaLevels": 253,
       "partialPixels": 3003,
       "foregroundPixels": 92264,
@@ -5305,7 +5305,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-31-06-rhino-horn-5-80q/parts/part-x-bit-q.webp",
-      "outputSha256": "af333f665d4bbfff6d34d3d2ca8d7280e22eeb8bb3b724714c293f1ef0dc6bce",
+      "outputSha256": "f7e2730559c512c630cfd980bad6afa0b69c60ea54ac89c7c150c29e24ca0d5e",
       "alphaLevels": 249,
       "partialPixels": 4547,
       "foregroundPixels": 31487,
@@ -5324,7 +5324,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-31-06-rhino-horn-5-80q/parts/part-x-ratchet-5-80.webp",
-      "outputSha256": "7736178ccd1c0fe7a7e4d187046107f7c2c65b5aeb66590849f8fb08cc7efd57",
+      "outputSha256": "d10a4604ea03ed5656b7243396ddb5ce29cf6c78587329d5a6a5d309a38ff342",
       "alphaLevels": 238,
       "partialPixels": 4018,
       "foregroundPixels": 74716,
@@ -5419,7 +5419,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-35-01-black-turtle-4-60d/parts/part-x-ratchet-4-60.webp",
-      "outputSha256": "633d6b9524fb7b84366059829104b991bd3195bf746ff0880eb2a8618bf62e63",
+      "outputSha256": "3557c37c68d5696b5b810584766ea2a141f9606e355fa401db7e32fd2911542a",
       "alphaLevels": 251,
       "partialPixels": 5497,
       "foregroundPixels": 78742,
@@ -5457,7 +5457,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-35-02-black-turtle-9-80b/parts/part-x-bit-b.webp",
-      "outputSha256": "ca39eff7d50526d01465d80f70d2e1ffd1b5a4a5d3a8fd0519bff5b52dd24661",
+      "outputSha256": "679125686da211004abc5e1ce30767e0845988240e63e278ca728cb836309055",
       "alphaLevels": 234,
       "partialPixels": 4339,
       "foregroundPixels": 28842,
@@ -5476,7 +5476,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-35-02-black-turtle-9-80b/parts/part-x-ratchet-9-80.webp",
-      "outputSha256": "03367597f2aff5249f2761b7e118cc2544422135a25f636e1d0cc51a19b1cc10",
+      "outputSha256": "e40ce45c5c7d3729239170ca6b95c32a25c7fd514396daf458506cee951321b0",
       "alphaLevels": 256,
       "partialPixels": 6010,
       "foregroundPixels": 86483,
@@ -5514,7 +5514,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-35-03-unicorn-sting-3-70d/parts/part-x-bit-d.webp",
-      "outputSha256": "62b2e0bdce946c8539c37cc0a2e458c6ff26da57c005828864a3bbebdc564f41",
+      "outputSha256": "e378e20fd724c0f92e55d5c042720ae7956c1b258a432ce666770ddbeb5fb752",
       "alphaLevels": 252,
       "partialPixels": 4468,
       "foregroundPixels": 32781,
@@ -5533,7 +5533,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-35-03-unicorn-sting-3-70d/parts/part-x-ratchet-3-70.webp",
-      "outputSha256": "6b08ae241266336eee4a20fcfb8c181138534fd7b2096d0d67f08af5f89673de",
+      "outputSha256": "55531ec442e9c4e5d37b4912b410843fb1326079bb3dc9a2d7cc7d54470decd5",
       "alphaLevels": 254,
       "partialPixels": 6464,
       "foregroundPixels": 88618,
@@ -5571,7 +5571,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-35-04-wizard-rod-1-60r/parts/part-x-bit-r.webp",
-      "outputSha256": "e3778f17457721da3c5c76ffea035061ae557651144233e1a2c5c799dc4f49e7",
+      "outputSha256": "30651ea64cb18bb9552492da9dc6b555c4574fadd794557992eaf06c1028dba6",
       "alphaLevels": 251,
       "partialPixels": 2857,
       "foregroundPixels": 31147,
@@ -5590,7 +5590,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-35-04-wizard-rod-1-60r/parts/part-x-ratchet-1-60.webp",
-      "outputSha256": "3cd07ef62343214e4edf902addc0103d528395cf462661101bd9f040f9fd5414",
+      "outputSha256": "f968ba273ed322afce2fed03d1a9cc52d5106ae7b0157ed6bf90a6094bc8003d",
       "alphaLevels": 253,
       "partialPixels": 3003,
       "foregroundPixels": 92264,
@@ -5628,7 +5628,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-35-05-phoenix-soar-5-80h/parts/part-x-bit-h.webp",
-      "outputSha256": "b06b38cc4c827f05af1a7e7090cc322bb9a4bd1da33fe877292402da97d39d54",
+      "outputSha256": "7d1ed4ef781e8900c61d0f817d0c5de17f67ac69ca83c5f30b1e6fa3081e6ad8",
       "alphaLevels": 242,
       "partialPixels": 3086,
       "foregroundPixels": 32784,
@@ -5647,7 +5647,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-35-05-phoenix-soar-5-80h/parts/part-x-ratchet-5-80.webp",
-      "outputSha256": "f49dff3de1923d1336e4e8ceb64faa489740723e225518dfd03258fbf3512458",
+      "outputSha256": "1c1a7ffe7764cf44ed124f2ea2cfe441c133fef42435f8609b9b0cd8993397c7",
       "alphaLevels": 238,
       "partialPixels": 4018,
       "foregroundPixels": 74716,
@@ -5685,7 +5685,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-35-06-viper-tail-5-70d/parts/part-x-bit-d.webp",
-      "outputSha256": "46479f38e8f8b91e09017897ad70783d2609b73dd7bc1535762288416c64e7f9",
+      "outputSha256": "ae5099698cbfaf0af3b98bd0856189470337d484cfc85da2c048ff86a8667b93",
       "alphaLevels": 252,
       "partialPixels": 4468,
       "foregroundPixels": 32781,
@@ -5704,7 +5704,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-35-06-viper-tail-5-70d/parts/part-x-ratchet-5-70.webp",
-      "outputSha256": "01e157e6f89ca62b302deb15b543070785dcceeb7c07f49c8d6e3b6dd937ebfe",
+      "outputSha256": "ba9ac259e0bea2724b0c76c4d39844b85c122aaf6fba78e883ae1cbc0b63aad6",
       "alphaLevels": 256,
       "partialPixels": 7590,
       "foregroundPixels": 85132,
@@ -5799,7 +5799,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-36-02-whale-wave-4-70hn/parts/part-x-bit-hn.webp",
-      "outputSha256": "c5b9e181fa38d91c25d318f73d8d178d98cbebced4c11c7ca2121b76639eff18",
+      "outputSha256": "cf61ce738827dd889c39ae84e85e8cce4b4fb279f519fe7abca1f2839b8e0b02",
       "alphaLevels": 248,
       "partialPixels": 4408,
       "foregroundPixels": 27195,
@@ -5818,7 +5818,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-36-02-whale-wave-4-70hn/parts/part-x-ratchet-4-70.webp",
-      "outputSha256": "6dec0da611546ce3bef92c7e79c5fb84b80a9ac6d38f3f9e092ec3c522dd566c",
+      "outputSha256": "71a3bbd2c61c3ec60d189ecd81872cf18b15ed38d1ef659224ff77a595055753",
       "alphaLevels": 247,
       "partialPixels": 3389,
       "foregroundPixels": 79594,
@@ -5856,7 +5856,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-36-03-whale-wave-3-80gb/parts/part-x-bit-gb.webp",
-      "outputSha256": "dcdde322fb89441bd43a8f3bcfbcf772331934538dec94004d175d88b6ad53ac",
+      "outputSha256": "c6ee75a643b73171ff239f791bbd3f29eb5e5c074ecf65c68d3b2a2598b807ff",
       "alphaLevels": 253,
       "partialPixels": 3344,
       "foregroundPixels": 32143,
@@ -5875,7 +5875,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-36-03-whale-wave-3-80gb/parts/part-x-ratchet-3-80.webp",
-      "outputSha256": "2c568d7440d23fa70553e287d1aae9d81c9c9c44ab8acf2d9d3ee4627b7720ff",
+      "outputSha256": "07a0bc46ecab2ffab41ce34847aae5b3ea601cc80ac8f41c19ccf1f129e93911",
       "alphaLevels": 255,
       "partialPixels": 5848,
       "foregroundPixels": 81563,
@@ -6027,7 +6027,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-39-02-shelter-drake-5-70o/parts/part-x-bit-o.webp",
-      "outputSha256": "6a65cfc6a9190686a9e6709c084e398aac6da50dc8ba3b301db36cdb4911ca37",
+      "outputSha256": "f9700f62b3b7f798cc3bc32ec7f16b83684a90b48e9c6d664d1ea5cec80c154a",
       "alphaLevels": 224,
       "partialPixels": 2745,
       "foregroundPixels": 28501,
@@ -6046,7 +6046,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-39-02-shelter-drake-5-70o/parts/part-x-ratchet-5-70.webp",
-      "outputSha256": "f9e9724feeff104b109baba62ac947f6956e53b8e0b1590c5d6e04520a396180",
+      "outputSha256": "4131c31876d81c3d136647d731ac855ca9ab6b8388eaf5902b1300c11371aa45",
       "alphaLevels": 256,
       "partialPixels": 7590,
       "foregroundPixels": 85132,
@@ -6103,7 +6103,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-39-03-shelter-drake-3-60d/parts/part-x-bit-d.webp",
-      "outputSha256": "8f2729c0515d7d4a7cd9d6608d58c3b9828a1e8e2a8d0f71213ddabcdca03eec",
+      "outputSha256": "11d993d2ad4318f2e6715445a1c307ec9d95f9bbffd1ed278900b89a656c1b79",
       "alphaLevels": 252,
       "partialPixels": 4468,
       "foregroundPixels": 32781,
@@ -6122,7 +6122,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-39-03-shelter-drake-3-60d/parts/part-x-ratchet-3-60.webp",
-      "outputSha256": "f71f51e8e08be99a8b1e3bfa57448071584f7553163b70d4f5c15a412da28f9e",
+      "outputSha256": "29711499d72eee31515beff18f9428e2ae7edfe0237a1a55ed15c0b1bb7cb950",
       "alphaLevels": 243,
       "partialPixels": 3497,
       "foregroundPixels": 77614,
@@ -6388,7 +6388,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-48-01-cobalt-dragoon-9-80f/parts/part-x-bit-f.webp",
-      "outputSha256": "385865f499d4a169b214f60f70d0130d1d9f064366c9674cd808c19b8f6037b5",
+      "outputSha256": "b133d020c92b37fc86f0e25e3274f825f3832733dbd99bbd9fea8159dad91e8a",
       "alphaLevels": 244,
       "partialPixels": 2426,
       "foregroundPixels": 28949,
@@ -6407,7 +6407,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-48-01-cobalt-dragoon-9-80f/parts/part-x-ratchet-9-80.webp",
-      "outputSha256": "15f78e00bea7302081e49cfa2d1f007ea2b661e0222ed2699cd075180bc88fec",
+      "outputSha256": "9793be9f49e2a5f9f718a1786ea5bc52df5d2aee1ffd845b0e88d61f1fa4c708",
       "alphaLevels": 256,
       "partialPixels": 6010,
       "foregroundPixels": 86483,
@@ -6445,7 +6445,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-48-02-shark-edge-4-70e/parts/part-x-bit-e.webp",
-      "outputSha256": "09c6b7bbf8178c946e71fd33f745d1790efec60bff5e5bf02ae21d37fcbc2895",
+      "outputSha256": "89a50eb1ec74e20ee23bb535c3947a09575ebf1e32064153efaa1e2b79e830a1",
       "alphaLevels": 254,
       "partialPixels": 4659,
       "foregroundPixels": 42934,
@@ -6464,7 +6464,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-48-02-shark-edge-4-70e/parts/part-x-ratchet-4-70.webp",
-      "outputSha256": "64d5bb709812915397123e2e360bf3de9362ce8b7feff7de2f163373416f4137",
+      "outputSha256": "00870cd633ae5b90fff5c7ccf5950c73498560a4c0ad6ce50dd4844dca3fa57f",
       "alphaLevels": 247,
       "partialPixels": 3389,
       "foregroundPixels": 79594,
@@ -6502,7 +6502,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-48-03-mammoth-tusk-7-60s/parts/part-x-bit-s.webp",
-      "outputSha256": "28aa64e1c5dadc64c6f8f9114a6ff5e17531c908d0faaac8fca4f9822c66fcb8",
+      "outputSha256": "adba4cd2c1c13d0274b0cbba2c6b6abaeefe889512cf3ef5ac4fc48e72cc6620",
       "alphaLevels": 255,
       "partialPixels": 4896,
       "foregroundPixels": 30808,
@@ -6521,7 +6521,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-48-03-mammoth-tusk-7-60s/parts/part-x-ratchet-7-60.webp",
-      "outputSha256": "cd139c5ca45bd046b9b7a5f49fb3af92b2867edb7710d8f91154caed39d23693",
+      "outputSha256": "a82e25b2d5dc985bc62db56e074c2d28ff176b5d72fe1dd9024c29c6ef51d518",
       "alphaLevels": 252,
       "partialPixels": 4101,
       "foregroundPixels": 78768,
@@ -6559,7 +6559,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-48-04-hells-scythe-3-85gb/parts/part-x-bit-gb.webp",
-      "outputSha256": "d10f64766aaf599d6c5e8a043bc4c8e59b291c9f5c8cf8a8c6b154f8290fa854",
+      "outputSha256": "d65dc429247c75ba367fcac4d7acb5e24b54af7cbcab86b5d980055a58717f49",
       "alphaLevels": 253,
       "partialPixels": 3344,
       "foregroundPixels": 32143,
@@ -6578,7 +6578,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-48-04-hells-scythe-3-85gb/parts/part-x-ratchet-3-85.webp",
-      "outputSha256": "99405035582bd70642dbeb0f341267696a4cde6bcfc21bffe8a319a73091ae48",
+      "outputSha256": "0e498da2142763ff45a5a57c3a54cf3b406bd25d8e0eea1b700f533495e80781",
       "alphaLevels": 256,
       "partialPixels": 7794,
       "foregroundPixels": 86751,
@@ -6616,7 +6616,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-48-05-dran-buster-2-80q/parts/part-x-bit-q.webp",
-      "outputSha256": "46425dfd34580b18f11427596705e01221eda391c0677927398d45dc28b7287d",
+      "outputSha256": "ee947f469364aef048faea1ad0405a4395097c3563cd46a0d318f4bb19d69ad8",
       "alphaLevels": 249,
       "partialPixels": 4547,
       "foregroundPixels": 31487,
@@ -6635,7 +6635,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-48-05-dran-buster-2-80q/parts/part-x-ratchet-2-80.webp",
-      "outputSha256": "de227719f9e109d3999a6256ea08eea3be0266314da24ca42b3f6ccf838c08d8",
+      "outputSha256": "baeacc0e6aac80720c7cc8e67ef969ce3a5c33833e3891be054a8e52593a5eef",
       "alphaLevels": 256,
       "partialPixels": 7066,
       "foregroundPixels": 98166,
@@ -6730,7 +6730,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-02-heavens-ring-6-60tp/parts/part-x-bit-tp.webp",
-      "outputSha256": "d8b6fbc71fa0767653ce4a5cd3ffed05f11c0efc3379bda536893b42b3ef3ff0",
+      "outputSha256": "1041f56fb60bddb4a21f96ff3ab820bb9dbf343561e1ca9bee28346808b3503f",
       "alphaLevels": 255,
       "partialPixels": 5323,
       "foregroundPixels": 36535,
@@ -6749,7 +6749,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-02-heavens-ring-6-60tp/parts/part-x-ratchet-6-60.webp",
-      "outputSha256": "a00474326ef9310ae3d2e0291e767ab09b4c6fd634914f133ddeaef03ec4e9c4",
+      "outputSha256": "d436198b10a04c7fdb71a56f64784258dd8b2ca47aa5470e5114925b9b7b254b",
       "alphaLevels": 256,
       "partialPixels": 5709,
       "foregroundPixels": 84889,
@@ -6787,7 +6787,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-03-impact-drake-7-55fb/parts/part-x-bit-fb.webp",
-      "outputSha256": "0611e04d1a2cdb909cbedf34a7d5708d4c67f748ac2f0263c07525a97c96a6e5",
+      "outputSha256": "08721a188ee56109ef889fd6bd618932358193f9a751233fed33fffc5d7a0428",
       "alphaLevels": 248,
       "partialPixels": 2944,
       "foregroundPixels": 32377,
@@ -6806,7 +6806,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-03-impact-drake-7-55fb/parts/part-x-ratchet-7-55.webp",
-      "outputSha256": "5628366c704efcd90cdc4b067c5d01702ed2da2c134fbbf0ec0fb2f917bca317",
+      "outputSha256": "0fc3608c2704db8e1752349e164b0b3d11421f58b04890f01015460282dd64ed",
       "alphaLevels": 255,
       "partialPixels": 5851,
       "foregroundPixels": 34278,
@@ -6844,7 +6844,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-04-ghost-circle-m-85ds/parts/part-x-bit-ds.webp",
-      "outputSha256": "2646a3560af42d8003a4a81be368363fc2204042ddd3a95087b5e3bf9aa58e5c",
+      "outputSha256": "51a3ca32e6ce596c62116321753e473844a22a0abc24f9fc557b1cff95d19838",
       "alphaLevels": 255,
       "partialPixels": 4892,
       "foregroundPixels": 53670,
@@ -6863,7 +6863,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-04-ghost-circle-m-85ds/parts/part-x-ratchet-m-85.webp",
-      "outputSha256": "5f7c14e896d50677a456b47292072aa06094c25dd9d98eccfd692a3119f67325",
+      "outputSha256": "b9e6c58846f172309e383e7c2bfbb6db41fc057a33d0102f826e46337d45dd42",
       "alphaLevels": 256,
       "partialPixels": 6563,
       "foregroundPixels": 89881,
@@ -6901,7 +6901,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-05-wolf-flame-d-9-65l/parts/part-x-bit-l.webp",
-      "outputSha256": "89971b71b627f6ae4a9185520fd97207c0304354b210e3b8333c2b501195f3f9",
+      "outputSha256": "99590ebc61076acae1490aba6afa48c1e1fd9a650efa9f464bc13d15e45889c8",
       "alphaLevels": 254,
       "partialPixels": 3945,
       "foregroundPixels": 34893,
@@ -6920,7 +6920,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-05-wolf-flame-d-9-65l/parts/part-x-blade-assist-blade-dual.webp",
-      "outputSha256": "93b7a8a30743db915140e2ef9939022aed0942f91e13d90361a5d4f2e1adcee3",
+      "outputSha256": "481226475bbef0fee0bada2ccc19c883c6a757f90d73a5d80ef0467804007142",
       "alphaLevels": 256,
       "partialPixels": 7796,
       "foregroundPixels": 104083,
@@ -6939,7 +6939,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-05-wolf-flame-d-9-65l/parts/part-x-blade-lock-chip-wolf.webp",
-      "outputSha256": "4084640b1c4f9934f827a35f12e70cfdfcda3a0dca21469d322959a17b97e21a",
+      "outputSha256": "91ced1d15d15c529e36335bab67e4fe809433b23d5c92d0f5375a0a15d1ce2d5",
       "alphaLevels": 236,
       "partialPixels": 2358,
       "foregroundPixels": 23076,
@@ -6958,7 +6958,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-05-wolf-flame-d-9-65l/parts/part-x-blade-main-blade-flame.webp",
-      "outputSha256": "daef414dbc55aa544a09fc6f44a24777a0181ea1623b0b92f104d1b606ba511d",
+      "outputSha256": "ed3efbb15362a81da590ad6e37cced1f8af8ba6160e59ca2087a0424b92e21f4",
       "alphaLevels": 256,
       "partialPixels": 8296,
       "foregroundPixels": 99921,
@@ -6977,7 +6977,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-05-wolf-flame-d-9-65l/parts/part-x-ratchet-9-65.webp",
-      "outputSha256": "7a92b4387ffe49ced6d24a15e714b508e0369b4c6bae36786c3aee0a48c62309",
+      "outputSha256": "4bb9728bc358a0255d21b33360275a08e16f2bd801efca34494a8d6628e7c6e4",
       "alphaLevels": 256,
       "partialPixels": 7532,
       "foregroundPixels": 84818,
@@ -7015,7 +7015,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-06-kerberos-reaper-b-0-80wb/parts/part-x-bit-wb.webp",
-      "outputSha256": "3bf80becadb31c8745527d3ad65c7be1846f85b3ed5b36237789d823fabddafc",
+      "outputSha256": "497c51d1ed3bd1350f68290810a9ebd699a5621d5afef4a7653e7e018d25807f",
       "alphaLevels": 253,
       "partialPixels": 3208,
       "foregroundPixels": 36501,
@@ -7034,7 +7034,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-06-kerberos-reaper-b-0-80wb/parts/part-x-blade-assist-blade-bumper.webp",
-      "outputSha256": "24d915add6e847cb62a1a4ae423a17f46aa6210220cd1dba3ef27982a15e8deb",
+      "outputSha256": "107e2b5b93b24d199234dba1bcc5fc41a7acad43aca6a19b9818dadac3cef7f8",
       "alphaLevels": 256,
       "partialPixels": 7440,
       "foregroundPixels": 99441,
@@ -7053,7 +7053,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-06-kerberos-reaper-b-0-80wb/parts/part-x-blade-lock-chip-kerberos.webp",
-      "outputSha256": "977c0c9104a73e8e36e2fdc1762f1c8d260ec51ed5852172092f98597f22b393",
+      "outputSha256": "86a03a6a75a9e9ef4185c610d03e4b2607b42560f604c15ad43adc533957efc6",
       "alphaLevels": 240,
       "partialPixels": 2264,
       "foregroundPixels": 22268,
@@ -7072,7 +7072,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-06-kerberos-reaper-b-0-80wb/parts/part-x-blade-main-blade-reaper.webp",
-      "outputSha256": "16a483bd568829a570db59f74ff00c16d9c9817c48a871fe649e01de47120bff",
+      "outputSha256": "21894ab5a1bc55470c6d96e54b198092e0f040d322fab2e779e6db0286a4a7a7",
       "alphaLevels": 256,
       "partialPixels": 7348,
       "foregroundPixels": 93674,
@@ -7091,7 +7091,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-bx-50-06-kerberos-reaper-b-0-80wb/parts/part-x-ratchet-0-80.webp",
-      "outputSha256": "0c57823923b8c83cb13cfc87b2156ed573f579a63b1e135e80f9f598c4b20031",
+      "outputSha256": "6e27228882b67203362f8aa5070d2ba6955835b26b15238f76d7e06b7a6ef973",
       "alphaLevels": 253,
       "partialPixels": 4663,
       "foregroundPixels": 79816,
@@ -7129,7 +7129,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-bugs-antlers-b-2-60d/parts/part-x-bit-d.webp",
-      "outputSha256": "8c42c2aea01925b9abe4a5562daffe84e6b83d056ef5181edc0f1d3cc5161849",
+      "outputSha256": "2558caffcadb9a113bb7dce1297f10cfe6531963155a79db1a3de7903a428cd3",
       "alphaLevels": 252,
       "partialPixels": 4468,
       "foregroundPixels": 32781,
@@ -7148,7 +7148,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-bugs-antlers-b-2-60d/parts/part-x-blade-assist-blade-bumper.webp",
-      "outputSha256": "b7d72edd5cf47590ae44ba3bb2ab6d190c0b7c99b8cb65a3fcee344066240d55",
+      "outputSha256": "c839128de3b96f2e9c0c87e4324acb1c188c52db8e6d34bcb4e9c5f1971d0707",
       "alphaLevels": 256,
       "partialPixels": 7440,
       "foregroundPixels": 99441,
@@ -7167,7 +7167,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-bugs-antlers-b-2-60d/parts/part-x-ratchet-2-60.webp",
-      "outputSha256": "738777f25a4e5c74fdae5c604cc4696b6f005b33018cfedef8788ac128409db4",
+      "outputSha256": "b3065f4f1cd88e7657daf4e72840974ebdc59227c4a9c855f296167d56c79afb",
       "alphaLevels": 255,
       "partialPixels": 4858,
       "foregroundPixels": 92698,
@@ -7205,7 +7205,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-drake-brave-g-4-70i/parts/part-x-bit-i.webp",
-      "outputSha256": "f8d5a127b3cfb6075a0fc811dba3d4efc00d5415b91ffd28237c0a5a5e4947ac",
+      "outputSha256": "100d246f43b7fc293b71a2782489976abbf94014b7204eb2f0645a6e912e9c32",
       "alphaLevels": 250,
       "partialPixels": 3305,
       "foregroundPixels": 35343,
@@ -7224,7 +7224,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-drake-brave-g-4-70i/parts/part-x-blade-main-blade-brave.webp",
-      "outputSha256": "471025a3fc03dba9f59e7cec6d6f72679c3ad80256a1df410fe1713ea0d4c633",
+      "outputSha256": "b827f7696bc209d1f0c3a956b6184b07d643b0087e24744f1c350b0819dad36d",
       "alphaLevels": 256,
       "partialPixels": 7497,
       "foregroundPixels": 95380,
@@ -7243,7 +7243,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-drake-brave-g-4-70i/parts/part-x-ratchet-4-70.webp",
-      "outputSha256": "5fd287a59eec5dabf9d445e87d7c9e0801711b1848ef3dc8c394538e155d8562",
+      "outputSha256": "ff7f8112dcdb4567a712190fe3578b2cbcc623e43c8efd3f39ad65be78d2b6cb",
       "alphaLevels": 247,
       "partialPixels": 3389,
       "foregroundPixels": 79594,
@@ -7281,7 +7281,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-dran-brave-s-6-60v/parts/part-x-bit-v.webp",
-      "outputSha256": "98feb03a209fd4106543d87f5a5fe237fce5c290ed11c4966c1d8b7ae235c04e",
+      "outputSha256": "3d9a19ca006fa07bdb23da5e03ed72464548603d8f532bdd5df71a72c1df76e0",
       "alphaLevels": 255,
       "partialPixels": 3226,
       "foregroundPixels": 31616,
@@ -7300,7 +7300,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-dran-brave-s-6-60v/parts/part-x-blade-assist-blade-slash.webp",
-      "outputSha256": "72af081e14690e3f410bedd520bd2d957c4370e5137625ede1a1709c3b21cca2",
+      "outputSha256": "4331a761bd988bc7a293d0641e5286df68e8fc9489c919030c42e100839bc2d7",
       "alphaLevels": 256,
       "partialPixels": 4683,
       "foregroundPixels": 94635,
@@ -7319,7 +7319,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-dran-brave-s-6-60v/parts/part-x-blade-lock-chip-dran.webp",
-      "outputSha256": "9111d1c78f2d35b6d71ada01fd2c5009517991205e154c8f158247b9f02b8364",
+      "outputSha256": "ee1f59fa984c42fe59e4c14449813e4c7406fc68358795b7ea7097a25803f3ac",
       "alphaLevels": 254,
       "partialPixels": 2828,
       "foregroundPixels": 14122,
@@ -7338,7 +7338,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-dran-brave-s-6-60v/parts/part-x-blade-main-blade-brave.webp",
-      "outputSha256": "4c8440f7fd69339dc7a5f124a44b208dac6d55a97df36fcb9c954b983e424c74",
+      "outputSha256": "34137974c876c2c960c360784ecf623cc6bfe2c68617e27072af08c0776b50d5",
       "alphaLevels": 256,
       "partialPixels": 7497,
       "foregroundPixels": 95380,
@@ -7357,7 +7357,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-dran-brave-s-6-60v/parts/part-x-ratchet-6-60.webp",
-      "outputSha256": "f28793bc84253aa0a361661daba87fccc5d4691582c7de2443cbf019295373b3",
+      "outputSha256": "fcece6308c39bf1a7c96591d7699a29a55b3ae72a67d31c30e3fedd95266bf8e",
       "alphaLevels": 256,
       "partialPixels": 5709,
       "foregroundPixels": 84889,
@@ -7718,7 +7718,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-hornet-port-r-7-60t/parts/part-x-bit-t.webp",
-      "outputSha256": "20c2a3ba33368b953a2ca42bbff5a4d3b38a3df767222ff024a768e0018af5dd",
+      "outputSha256": "18c279f0d499860814b2b829647d717b242670785bb17d81feaafd0531ef0751",
       "alphaLevels": 228,
       "partialPixels": 3248,
       "foregroundPixels": 28966,
@@ -7737,7 +7737,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-hornet-port-r-7-60t/parts/part-x-blade-assist-blade-round.webp",
-      "outputSha256": "27dda065a2490ce24e9d6f7e88e65002dfecf86e146874ede7d6f86fcb71029c",
+      "outputSha256": "1344e648cfad8e47903b1d5faf7e85123210d0a08624cedaffc9bc94d27f1bf8",
       "alphaLevels": 256,
       "partialPixels": 10927,
       "foregroundPixels": 76821,
@@ -7756,7 +7756,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-hornet-port-r-7-60t/parts/part-x-ratchet-7-60.webp",
-      "outputSha256": "0eafd9e26796ede057b4c90a7c016a903902099f39996e49bc0cf247c0f5dc12",
+      "outputSha256": "f588759be29115aa413d85c3f17a91c47b89defd5259958574c659cec8b6369b",
       "alphaLevels": 252,
       "partialPixels": 4101,
       "foregroundPixels": 78768,
@@ -7794,7 +7794,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-kraken-riggle-s-3-70o/parts/part-x-bit-o.webp",
-      "outputSha256": "1d7f23382951983167f4423c9a2d07c5bd246a63863c510db3dda217c269262f",
+      "outputSha256": "20f0c202fb6710ae29f3ae8306e695fbfa203ee7a3e8fcbc7e977fffa22a7538",
       "alphaLevels": 224,
       "partialPixels": 2745,
       "foregroundPixels": 28501,
@@ -7813,7 +7813,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-kraken-riggle-s-3-70o/parts/part-x-blade-assist-blade-slash.webp",
-      "outputSha256": "5188dd7e8ebb0a43f5102c9e5dd65495fd3f63a93d3591fd20cce1f52d59c30b",
+      "outputSha256": "3bd79eb6a635baeacc5cc4544a63b1bf492dd1f01a55964e078abb21c7e11ed0",
       "alphaLevels": 256,
       "partialPixels": 4683,
       "foregroundPixels": 94635,
@@ -7832,7 +7832,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-00-kraken-riggle-s-3-70o/parts/part-x-ratchet-3-70.webp",
-      "outputSha256": "8e06a0c549cce65021ba9d28c6bd201b7108539f9e0edbfd1d9220af21252062",
+      "outputSha256": "5b60e7d39af9244a17b9b236851db7ec58bfaaf62ebbbba338e38c7af67208b0",
       "alphaLevels": 254,
       "partialPixels": 6464,
       "foregroundPixels": 88618,
@@ -8231,7 +8231,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-04-dran-brave-s-6-60v/parts/part-x-bit-v.webp",
-      "outputSha256": "59b767c7317d8ecd12aed0638e2d85377e41ff70d7dbfca57eb52fe4544f4594",
+      "outputSha256": "7a25643bfe226e395a2c65565a417c8242abcf52180919727c97697094956785",
       "alphaLevels": 255,
       "partialPixels": 3226,
       "foregroundPixels": 31616,
@@ -8250,7 +8250,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-04-dran-brave-s-6-60v/parts/part-x-blade-assist-blade-slash.webp",
-      "outputSha256": "968deef3a9f85e55c0a88af1138cdbf4efed71bfce5d8e4d775158abef00dce2",
+      "outputSha256": "ac1368e6b60d3b7f267aedddd822fbf1a7b6edab16c2abcb820742bd756aeb32",
       "alphaLevels": 256,
       "partialPixels": 4683,
       "foregroundPixels": 94635,
@@ -8269,7 +8269,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-04-dran-brave-s-6-60v/parts/part-x-blade-lock-chip-dran.webp",
-      "outputSha256": "eb7c59bcd62cba61f1d572ec27697f480602963aaf3dd2436ecf01e270a27149",
+      "outputSha256": "1e31df42aea3d8bb0b38d536d8d5b1820cec3e633011192f600a806be21bcc1d",
       "alphaLevels": 254,
       "partialPixels": 2828,
       "foregroundPixels": 14122,
@@ -8288,7 +8288,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-04-dran-brave-s-6-60v/parts/part-x-blade-main-blade-brave.webp",
-      "outputSha256": "299a89ed3552148e4ecedc2c6618bdf0837269e8c7f41d3bb3e2ef769c4d61ee",
+      "outputSha256": "5a4a9aeb4ebc35ec5f5e73f0c5ea0dddc5ea93b73a3c19b370482635263224d4",
       "alphaLevels": 256,
       "partialPixels": 7497,
       "foregroundPixels": 95380,
@@ -8307,7 +8307,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-04-dran-brave-s-6-60v/parts/part-x-ratchet-6-60.webp",
-      "outputSha256": "8f27b308448a3f7a8a7ea4ac0c0bc243e2518c22dec750d2499dca255e5577c9",
+      "outputSha256": "c1e579d202eeae5b85f8d63fa8745a2996ba9b1263122e832284c424677d5b82",
       "alphaLevels": 256,
       "partialPixels": 5709,
       "foregroundPixels": 84889,
@@ -8345,7 +8345,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-04-perseus-dark-b-6-80w/parts/part-x-bit-w.webp",
-      "outputSha256": "a21b576e7e440df55d3d90672d47d680ef3cfe4104afbb28ee95c8e1d3dbf752",
+      "outputSha256": "0930287ea2b973c53139fab9ac6cf03aa19affd2d160b9953a44e369e92bc1a6",
       "alphaLevels": 256,
       "partialPixels": 5328,
       "foregroundPixels": 28986,
@@ -8364,7 +8364,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-04-perseus-dark-b-6-80w/parts/part-x-blade-assist-blade-bumper.webp",
-      "outputSha256": "c67630b28a041fc5ebe7bd1183a4bf99ad2e05de6629031c4cf108959ab828b3",
+      "outputSha256": "2c3979a10a08967f89ff5db1c11b06b47c00ce40cf405d00aad682f6c16afae3",
       "alphaLevels": 256,
       "partialPixels": 7440,
       "foregroundPixels": 99441,
@@ -8383,7 +8383,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-04-perseus-dark-b-6-80w/parts/part-x-blade-lock-chip-perseus.webp",
-      "outputSha256": "ff86ac3b35a251fa28f6dfa5bfd5db7978a770228385e97d306a233047f618e4",
+      "outputSha256": "e58beb6585fe20568f71a746349639556d6732fd66572c543db94e4b937ee951",
       "alphaLevels": 233,
       "partialPixels": 2307,
       "foregroundPixels": 20382,
@@ -8402,7 +8402,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-04-perseus-dark-b-6-80w/parts/part-x-blade-main-blade-dark.webp",
-      "outputSha256": "fe2358b00dbc08ed25a3fa330b0d4328942b84cc1b9891392a5120cb8c9418cd",
+      "outputSha256": "8ecd52f39ea2d2c9f7c0bdb35d509d1671718d9932dd907d27d487ab07b8212e",
       "alphaLevels": 256,
       "partialPixels": 5921,
       "foregroundPixels": 93422,
@@ -8421,7 +8421,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-04-perseus-dark-b-6-80w/parts/part-x-ratchet-6-80.webp",
-      "outputSha256": "644ec5d5dfd5348d4ce23e6ff58f818537613d1dd1bbb7606fec7825165368f5",
+      "outputSha256": "3682f52eaf77013c7210be86df9f55a1ad5ec3bba378040315c204824f6f5b79",
       "alphaLevels": 255,
       "partialPixels": 4759,
       "foregroundPixels": 85805,
@@ -8535,7 +8535,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-05-02-rhino-reaper-c-4-55d/parts/part-x-bit-d.webp",
-      "outputSha256": "8b77fe5bfbb3dcb83344e982a1b888f9b211aaf66226d28e76ba8c7ac31df3fb",
+      "outputSha256": "d6098dfa9956eb9c00d7e54ce9329f70d391ccce31ab398bd1a29ceff5f694c8",
       "alphaLevels": 252,
       "partialPixels": 4468,
       "foregroundPixels": 32781,
@@ -8554,7 +8554,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-05-02-rhino-reaper-c-4-55d/parts/part-x-blade-main-blade-reaper.webp",
-      "outputSha256": "f74fd68d6a1be9817e26e334a0a530ddd4671ce80ae08f795ba7b113434e03d9",
+      "outputSha256": "3e71c0c2a5135d84995c1d28063669dd537ac2d31d62ee5b47550ff5363b2922",
       "alphaLevels": 256,
       "partialPixels": 7348,
       "foregroundPixels": 93674,
@@ -8573,7 +8573,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-05-02-rhino-reaper-c-4-55d/parts/part-x-ratchet-4-55.webp",
-      "outputSha256": "aee0887de50a88b99ecdd54d2b95ac04403923fe067887098515cffcf8b9da17",
+      "outputSha256": "9b778bfb701be08af81b8c662851ed366b29f18e5dce896644614844b3b084bd",
       "alphaLevels": 256,
       "partialPixels": 5101,
       "foregroundPixels": 81901,
@@ -8611,7 +8611,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-05-03-hells-arc-t-3-85o/parts/part-x-bit-o.webp",
-      "outputSha256": "a95f5f8cb39608707255b5aeb1c52e1c1e9da427dbe0900cad2735399261a510",
+      "outputSha256": "1907bc4652dc4be5ffa826f02405a926997f654f6f009481da28286002fefdc3",
       "alphaLevels": 224,
       "partialPixels": 2745,
       "foregroundPixels": 28501,
@@ -8630,7 +8630,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-05-03-hells-arc-t-3-85o/parts/part-x-blade-assist-blade-turn.webp",
-      "outputSha256": "d47c82c361d2b2dfe72a766f9b386c0051e6c7b5d104002bcaf398ed6c86195d",
+      "outputSha256": "b755a3438679765bd721104cea79e0c8bd4ec5645d52593526477914ddf44ec8",
       "alphaLevels": 256,
       "partialPixels": 7042,
       "foregroundPixels": 59599,
@@ -8649,7 +8649,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-05-03-hells-arc-t-3-85o/parts/part-x-blade-lock-chip-hells.webp",
-      "outputSha256": "b56c56e50c3641ad60fd1e6c169075f5e0d8090200605870369d3cf013d945c7",
+      "outputSha256": "66203ed1ff0828a3cdd4fd1292bb9619fad43bb7b94a2b4378b7a277e9ed862f",
       "alphaLevels": 234,
       "partialPixels": 2386,
       "foregroundPixels": 21093,
@@ -8668,7 +8668,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-05-03-hells-arc-t-3-85o/parts/part-x-blade-main-blade-arc.webp",
-      "outputSha256": "3eb59055ad4f8dfebac5cfb2339bc00ce0dddf07ecbe0126afbaf25bea5392cd",
+      "outputSha256": "4418cb3db80163288b010c471cd778b8766ca6bf1564c13a6d20c9699dd2c5b4",
       "alphaLevels": 256,
       "partialPixels": 9266,
       "foregroundPixels": 92557,
@@ -8687,7 +8687,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-05-03-hells-arc-t-3-85o/parts/part-x-ratchet-3-85.webp",
-      "outputSha256": "429cfbe2c7e50efb30c33de583c6480451b9abed7688c81b5f30c974360058f2",
+      "outputSha256": "6f93e9b45dd9cd52e2e9387d2b335ecf6dd990f6866876357f033c68883e6ec8",
       "alphaLevels": 256,
       "partialPixels": 7794,
       "foregroundPixels": 86751,
@@ -8725,7 +8725,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-05-04-leon-crest-9-80k/parts/part-x-bit-k.webp",
-      "outputSha256": "b515ccd5a1c7232c1cca85bc9867d15ee9b655979c1a136eb095f3a3296b2a80",
+      "outputSha256": "f1b3a2bc25a98eb57f808f5d3d766cb2a788b0f07ef4d626f2d372c8599e79eb",
       "alphaLevels": 255,
       "partialPixels": 3674,
       "foregroundPixels": 32247,
@@ -8744,7 +8744,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-05-04-leon-crest-9-80k/parts/part-x-ratchet-9-80.webp",
-      "outputSha256": "307c61665d58ad23d10d9975f63a3b49a4bb24890d3979fe44a7c68d8913c1c2",
+      "outputSha256": "5068278b2e4444aed1fce40f1f637c095c21129135efec343acafa8dc21c0b88",
       "alphaLevels": 256,
       "partialPixels": 6010,
       "foregroundPixels": 86483,
@@ -8782,7 +8782,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-05-05-phoenix-rudder-4-70lf/parts/part-x-bit-lf.webp",
-      "outputSha256": "506ff8f3c7cefa4850a5432ff3018e7970e311fa2a07976f7b75e2d120f368bf",
+      "outputSha256": "61540a5ff3e7f9570fd2d0cd205792339227577edc28ec93296ba54c5b8efa91",
       "alphaLevels": 238,
       "partialPixels": 1985,
       "foregroundPixels": 15072,
@@ -8801,7 +8801,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-05-05-phoenix-rudder-4-70lf/parts/part-x-ratchet-4-70.webp",
-      "outputSha256": "3d0c7bfe64857ca848adaddeed0ef9f0347274718e9f8c9b821ea73884b7fdf5",
+      "outputSha256": "5f0677e7a9dfdf2fcef23eacd9b749ef09252abddcfb65538588b430be981325",
       "alphaLevels": 247,
       "partialPixels": 3389,
       "foregroundPixels": 79594,
@@ -8839,7 +8839,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-05-06-whale-wave-7-60k/parts/part-x-bit-k.webp",
-      "outputSha256": "30487b0f1f5163e04b6f149d4e0a9f738490694e7683b737a5cf21bd42751f49",
+      "outputSha256": "aa0a07da6adae12aca80076a95cbfd2288acc7e2cec33c45df7d868e0b8a9814",
       "alphaLevels": 255,
       "partialPixels": 3674,
       "foregroundPixels": 32247,
@@ -8858,7 +8858,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-05-06-whale-wave-7-60k/parts/part-x-ratchet-7-60.webp",
-      "outputSha256": "b4e8bc4757bc14be1340c636c7aa6b424245b179827b524aff9ddcc369671ce0",
+      "outputSha256": "2f00a40892e303518e0eeb2642f4a8ad1e98f5c6fd49141ef66b82fb2a840a04",
       "alphaLevels": 252,
       "partialPixels": 4101,
       "foregroundPixels": 78768,
@@ -8934,7 +8934,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-06-02-fox-brush-j-0-80db/parts/part-x-bit-db.webp",
-      "outputSha256": "916a463a9bfbca14aae0a7c30612c0d5459e764090566602c0d48e276646da00",
+      "outputSha256": "87cbe6583b35e936e53d7ac369aef6a8c740494a7f11c0c6211cbcd04ed95835",
       "alphaLevels": 256,
       "partialPixels": 10280,
       "foregroundPixels": 49558,
@@ -8953,7 +8953,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-06-02-fox-brush-j-0-80db/parts/part-x-blade-assist-blade-jagi.webp",
-      "outputSha256": "d5b68eaa0bdcfb79df8fb0a009bd55d4164dfd11da2ae9f74f9e05f660f090d1",
+      "outputSha256": "ea3efd29a73927dbfeacb45380437993067fd688e7088532642cb7763c937cfd",
       "alphaLevels": 256,
       "partialPixels": 6844,
       "foregroundPixels": 95938,
@@ -8972,7 +8972,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-06-02-fox-brush-j-0-80db/parts/part-x-blade-lock-chip-fox.webp",
-      "outputSha256": "a2bce489889f13deee1a0835962f1a36604b92990952f862400977bfc01415a3",
+      "outputSha256": "579316d4d8ccdcf64461cf7134f77da585f3cfcbb4c779f11463e5d2bc6638fa",
       "alphaLevels": 253,
       "partialPixels": 3233,
       "foregroundPixels": 22829,
@@ -8991,7 +8991,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-06-02-fox-brush-j-0-80db/parts/part-x-blade-main-blade-brush.webp",
-      "outputSha256": "f76a609c2226c5a8326d6c00ca833ba39debc1608959c55def96304d04d7f001",
+      "outputSha256": "5ff7f49297f19abcc8a5ef04275e5b85772e51e1d3615370deb0dceeea67a495",
       "alphaLevels": 256,
       "partialPixels": 7988,
       "foregroundPixels": 94616,
@@ -9010,7 +9010,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-06-02-fox-brush-j-0-80db/parts/part-x-ratchet-0-80.webp",
-      "outputSha256": "b54c0f7968a80a3d03cf751adb5cff44e0c40391612ae76e3f44bb27ad3daf7f",
+      "outputSha256": "f9716d6dd5dc71acee28772b4c2d52d4733ac08eb4a82175d0fe6e0df5554215",
       "alphaLevels": 253,
       "partialPixels": 4663,
       "foregroundPixels": 79816,
@@ -9048,7 +9048,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-06-03-fox-brush-j-2-60u/parts/part-x-bit-u.webp",
-      "outputSha256": "4c64aea5070d15779bc2a72d17dab14746ac92676233f67415bfc425a6517a56",
+      "outputSha256": "7136bf33e509efbe65f92fa6695257bed40183bbcb24ecb7e7903b0fc10f7584",
       "alphaLevels": 250,
       "partialPixels": 2631,
       "foregroundPixels": 33221,
@@ -9067,7 +9067,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-06-03-fox-brush-j-2-60u/parts/part-x-blade-assist-blade-jagi.webp",
-      "outputSha256": "64e1eec9a097f7c4e8ca18401bd205a81f997474d2d61b92ceddbecbf1599269",
+      "outputSha256": "0128df93136a5bd7b1585fafb17f4606b68ba5d8d4ed40196c508e91ddefcad6",
       "alphaLevels": 256,
       "partialPixels": 6844,
       "foregroundPixels": 95938,
@@ -9086,7 +9086,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-06-03-fox-brush-j-2-60u/parts/part-x-blade-lock-chip-fox.webp",
-      "outputSha256": "2429894c03e0781b781c44bf1d07d9d82dbe8f802adca9ca255bc96f8a1b5877",
+      "outputSha256": "aa3b586acaf24a514dcb906ce5774872b9d482735e35907f9db09e66c002c781",
       "alphaLevels": 253,
       "partialPixels": 3233,
       "foregroundPixels": 22829,
@@ -9105,7 +9105,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-06-03-fox-brush-j-2-60u/parts/part-x-blade-main-blade-brush.webp",
-      "outputSha256": "13413f6973b31b2f236bb84554996eb5fc08b67af3098163a4d81be0b2f49d6f",
+      "outputSha256": "c442f490e84ee85ae89f5ac0d948a2284128d86669e580d089feacef4ad0243b",
       "alphaLevels": 256,
       "partialPixels": 7988,
       "foregroundPixels": 94616,
@@ -9124,7 +9124,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-06-03-fox-brush-j-2-60u/parts/part-x-ratchet-2-60.webp",
-      "outputSha256": "2cc91c6f9b1517e322e6e17b5cdbefa8339cf025734068339908eda68864d0a4",
+      "outputSha256": "c0f3a41b5947bddb77a5522920b344ca6ce6390b607b096e8b7c512ad800eab0",
       "alphaLevels": 255,
       "partialPixels": 4858,
       "foregroundPixels": 92698,
@@ -9219,7 +9219,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-08-02-whale-flame-m-3-85ht/parts/part-x-bit-ht.webp",
-      "outputSha256": "89c920d493c401ad6dd91c45c22851e71f47f938341aa4d9453d47fc52a0f250",
+      "outputSha256": "a4416be586b77c6d45dff14dffd8abd6c73348e8b6f900a45ce57345ba9010a6",
       "alphaLevels": 248,
       "partialPixels": 3300,
       "foregroundPixels": 36228,
@@ -9238,7 +9238,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-08-02-whale-flame-m-3-85ht/parts/part-x-blade-main-blade-flame.webp",
-      "outputSha256": "6d71b2921eb1db50b86a521accac9d3940971275c209b3fd8373dc7462846ecf",
+      "outputSha256": "eb5eed04a63e798b315d04863c490485133642e17f8aeb2b9558fc81f91b2145",
       "alphaLevels": 256,
       "partialPixels": 8296,
       "foregroundPixels": 99921,
@@ -9257,7 +9257,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-08-02-whale-flame-m-3-85ht/parts/part-x-ratchet-3-85.webp",
-      "outputSha256": "2f7a4177ccfcc9396b20a1db1691e9e4c3dccf5d27ccdbef6041aa6ecf497056",
+      "outputSha256": "e59b49c4d3c675bb404cd491c1b38b5e6c5f8f7c46add721b572668322362ac3",
       "alphaLevels": 256,
       "partialPixels": 7794,
       "foregroundPixels": 86751,
@@ -9295,7 +9295,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-08-03-kerberos-dark-w-1-60f/parts/part-x-bit-f.webp",
-      "outputSha256": "b19eb0f4f29d5195a93cc4a65a76345910e5cf0d254a2c3a0945c2ae2c18f1d9",
+      "outputSha256": "ef68b2c910e142052e5d93eeb7241647eaf6ca2eec6366ca2ae7ae1b8bc0e913",
       "alphaLevels": 244,
       "partialPixels": 2426,
       "foregroundPixels": 28949,
@@ -9314,7 +9314,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-08-03-kerberos-dark-w-1-60f/parts/part-x-blade-assist-blade-wheel.webp",
-      "outputSha256": "6c533958d81b9b7b5707f0bba115923e79f68ca7b9bac9d2b4e426e0d0816212",
+      "outputSha256": "957026b9d8aa641ee4e32a4b66384ec30315226f5f5a1723508db17050cff7a5",
       "alphaLevels": 253,
       "partialPixels": 5521,
       "foregroundPixels": 100332,
@@ -9333,7 +9333,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-08-03-kerberos-dark-w-1-60f/parts/part-x-blade-lock-chip-kerberos.webp",
-      "outputSha256": "8f958258734f80b0b30acde71d9e0e91f85c7ff2f750c896a57fafc497ab8cd5",
+      "outputSha256": "0d9cb589ee95fe010b189a150cb404c322a7950917b8c611889a5ec8e32d835d",
       "alphaLevels": 240,
       "partialPixels": 2264,
       "foregroundPixels": 22268,
@@ -9352,7 +9352,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-08-03-kerberos-dark-w-1-60f/parts/part-x-blade-main-blade-dark.webp",
-      "outputSha256": "d55935385de95b3ae625b5a078be82767d4191b5692f83ddcedfe3ce45e33fc8",
+      "outputSha256": "ebbdabfc444cc933b889dc08dcf3cbe5a1726692b5133862edf332cf81ea6384",
       "alphaLevels": 256,
       "partialPixels": 5921,
       "foregroundPixels": 93422,
@@ -9371,7 +9371,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-08-03-kerberos-dark-w-1-60f/parts/part-x-ratchet-1-60.webp",
-      "outputSha256": "17a8182e835d73ec707136da959e34e196f90754fce06c7e230f4486e2796542",
+      "outputSha256": "230d58621ad4f0bec86fae69be5d4b7c93a58b1e6804ed74f2da58de7fad867b",
       "alphaLevels": 253,
       "partialPixels": 3003,
       "foregroundPixels": 92264,
@@ -9409,7 +9409,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-08-04-dran-buster-5-80mn/parts/part-x-bit-mn.webp",
-      "outputSha256": "2379ffb9389379f5e6a7a19b9c16649638e25add6fcd0faac04ed5e4f382fa34",
+      "outputSha256": "148ac64fb622e6ecf71680e0c28a48725158c29ecf2c227468e014f9b9847be1",
       "alphaLevels": 238,
       "partialPixels": 3764,
       "foregroundPixels": 33062,
@@ -9428,7 +9428,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-08-04-dran-buster-5-80mn/parts/part-x-ratchet-5-80.webp",
-      "outputSha256": "e0df73d5fb37deb0176fd787b7e0a55d5299fda3e994bb1cf0d836a4eb8a1b31",
+      "outputSha256": "8c35e8ec6d1729752b21a45b66c71261bfbf8fc52e86fca53fd8ed5a1a2ad355",
       "alphaLevels": 238,
       "partialPixels": 4018,
       "foregroundPixels": 74716,
@@ -9466,7 +9466,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-08-05-black-turtle-7-70wb/parts/part-x-bit-wb.webp",
-      "outputSha256": "26c2eef4314ca70577f83e6d0d92c96e392a90bc76088ae1c0621ea0d929cbf8",
+      "outputSha256": "2f47e267d83958480c7614eff2d6b2ffb73c49027f8ccdcb9034b6dffa8fc1e5",
       "alphaLevels": 253,
       "partialPixels": 3208,
       "foregroundPixels": 36501,
@@ -9485,7 +9485,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-08-05-black-turtle-7-70wb/parts/part-x-ratchet-7-70.webp",
-      "outputSha256": "378a9a93324b554435a38ca74e70963dfe7bb978132959612d1cfd4cd8476d1f",
+      "outputSha256": "8feb25d2f9280ebc9d83ff2a6bee18d4cdaa627020d2547b6b5de03769432ad8",
       "alphaLevels": 255,
       "partialPixels": 6951,
       "foregroundPixels": 94048,
@@ -9523,7 +9523,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-08-06-cobalt-dragoon-4-55wb/parts/part-x-bit-wb.webp",
-      "outputSha256": "6828b137718bcd81c77fd6883cc609bc86b3bcadf59748527064e0e4faf79711",
+      "outputSha256": "59f8b602937d0f978b2bccc49dd94a8380c101e3878471f8ec57d78182e91688",
       "alphaLevels": 253,
       "partialPixels": 3208,
       "foregroundPixels": 36501,
@@ -9542,7 +9542,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-08-06-cobalt-dragoon-4-55wb/parts/part-x-ratchet-4-55.webp",
-      "outputSha256": "1bb4fa8e514d8e340427ad42da161d33bc354874163ffde9a0528abc4a0ca040",
+      "outputSha256": "8ff447a75e6ed680c1791a6875034b3968d00679443e0702ac99e81d8f2b9a1f",
       "alphaLevels": 256,
       "partialPixels": 5101,
       "foregroundPixels": 81901,
@@ -10055,7 +10055,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-01-unicorn-delta-po-3-60gu/parts/part-x-ratchet-3-60.webp",
-      "outputSha256": "89f4ffe17da15f9212e843d7edfdeb8c31af004ab3b11540f679e5199b122c41",
+      "outputSha256": "5b20fdd11e40a7a21ddea3b78e04221b7c5501aa7317d5921dc2ef3517a5359f",
       "alphaLevels": 243,
       "partialPixels": 3497,
       "foregroundPixels": 77614,
@@ -10093,7 +10093,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-02-unicorn-delta-po-1-80gr/parts/part-x-bit-gr.webp",
-      "outputSha256": "e1617a8d21031be1529cb1cbedc29cc0c9a0948d8263099c5bd7d4c116f564ae",
+      "outputSha256": "d06e52bab43afa603fadce0fe2f4985a70404ed207d3c729835e7e9f17fbd517",
       "alphaLevels": 254,
       "partialPixels": 3203,
       "foregroundPixels": 32279,
@@ -10112,7 +10112,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-02-unicorn-delta-po-1-80gr/parts/part-x-blade-assist-blade-odd.webp",
-      "outputSha256": "1d1fefd8fcd0630d49592f4b77f593662eb19066506f3d994aaa5979d53ec29f",
+      "outputSha256": "42273b871e15ac522aa2303e0ee0730f81508b9b5fae265cfdab68d0a16c0f9e",
       "alphaLevels": 256,
       "partialPixels": 6333,
       "foregroundPixels": 90448,
@@ -10131,7 +10131,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-02-unicorn-delta-po-1-80gr/parts/part-x-blade-lock-chip-unicorn.webp",
-      "outputSha256": "3f8cc58a87fff43189e38bdd11cf8c399bb8caada6d66a1c4572db2e9cf0f229",
+      "outputSha256": "4afa5feedbeb3546690d177d9b004ec51766814bb2b8f732dc1bbe732bd2206c",
       "alphaLevels": 230,
       "partialPixels": 2552,
       "foregroundPixels": 21926,
@@ -10150,7 +10150,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-02-unicorn-delta-po-1-80gr/parts/part-x-blade-main-blade-delta.webp",
-      "outputSha256": "0360959839ae16561ebfecc31cde055dd4624b2db381120bd3c79b1cdeb3edeb",
+      "outputSha256": "4dc2673c7b0158860e609f1cb0e921ec2cf864d12207c6e0198e72b5a7ed0d6c",
       "alphaLevels": 256,
       "partialPixels": 4548,
       "foregroundPixels": 88634,
@@ -10169,7 +10169,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-02-unicorn-delta-po-1-80gr/parts/part-x-blade-over-blade-peak.webp",
-      "outputSha256": "64d997ee4bda2162b78eb2c9fd9237f702bdeaebb60017dbb5f3e99c33e8f096",
+      "outputSha256": "5d9f4552a487487c9f65870e40dce8e574d416770d055b12a7b6b9f66de4d3e7",
       "alphaLevels": 256,
       "partialPixels": 7769,
       "foregroundPixels": 70024,
@@ -10188,7 +10188,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-02-unicorn-delta-po-1-80gr/parts/part-x-ratchet-1-80.webp",
-      "outputSha256": "fe064c936fdf8b3887656c979bc3e62e893c4f31764cbe6cc7eab37f8244e083",
+      "outputSha256": "bcf1c71900442d33113754160915e149872237f1a11ef5c780998fadf47cc127",
       "alphaLevels": 252,
       "partialPixels": 4674,
       "foregroundPixels": 73714,
@@ -10226,7 +10226,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-03-warrior-saber-9-65lo/parts/part-x-bit-lo.webp",
-      "outputSha256": "db50cd0028ff51d6011a0685754f4045c52d8503312d5e2c4d1f298d60461f6c",
+      "outputSha256": "11bc7e87640962c7954899cc992d596c4c1d7105db9a1ed73e6edeb0901fe6fa",
       "alphaLevels": 254,
       "partialPixels": 3001,
       "foregroundPixels": 33664,
@@ -10245,7 +10245,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-03-warrior-saber-9-65lo/parts/part-x-ratchet-9-65.webp",
-      "outputSha256": "388ab0fca8142d5aa1df9883944b49d1a6a7cbc8edb50cf7d0b200d79a01a1a4",
+      "outputSha256": "06479101fda625ab80220e75dbf5cb8d2b4fb9cb1d71dc9f3e13b9f03e530225",
       "alphaLevels": 256,
       "partialPixels": 7532,
       "foregroundPixels": 84818,
@@ -10283,7 +10283,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-04-hells-hammer-3-85gu/parts/part-x-bit-gu.webp",
-      "outputSha256": "d11437f876e1c89f8f6dcb95c927547e5f9a074a8d07e86805b01dccb2e82cbb",
+      "outputSha256": "c0ac2778268c0494be8a024b402f3c8fa054871a8565b847cf5951593048d2fb",
       "alphaLevels": 256,
       "partialPixels": 4269,
       "foregroundPixels": 37327,
@@ -10302,7 +10302,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-04-hells-hammer-3-85gu/parts/part-x-ratchet-3-85.webp",
-      "outputSha256": "95e1a9f0b8db4e0d86fded9ff9a8207f5656dc95cd8636a8d25fc9fa34df456f",
+      "outputSha256": "600fce0c15e8a82aca9a323c0a2fc189a66b4766774310ecd4d7e172762a7f25",
       "alphaLevels": 256,
       "partialPixels": 7794,
       "foregroundPixels": 86751,
@@ -10340,7 +10340,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-05-tyranno-beat-3-60n/parts/part-x-bit-n.webp",
-      "outputSha256": "c013b297b6d05e24759b64b87bd3c8744cfaab38b70630fb0d206ebe4b68d866",
+      "outputSha256": "8dfd793003213d9e206e2b890c3726dfa6b7e755e2dd8e0a1c59bd94b82056de",
       "alphaLevels": 234,
       "partialPixels": 3312,
       "foregroundPixels": 27368,
@@ -10359,7 +10359,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-05-tyranno-beat-3-60n/parts/part-x-ratchet-3-60.webp",
-      "outputSha256": "dfcdd5b6d817b9f1021854ec008e7c365bc64e4026fc88cbc0fef0296d96fed0",
+      "outputSha256": "dbb92b53911a2cf6c8b66f568c62e4c741e26ff393e497d56df717450bbd9a41",
       "alphaLevels": 243,
       "partialPixels": 3497,
       "foregroundPixels": 77614,
@@ -10397,7 +10397,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-06-crimson-garuda-7-80gu/parts/part-x-bit-gu.webp",
-      "outputSha256": "36b80d5cf746f023ce489027d709f6946cac83b329cc18a3442fa8e44d57da38",
+      "outputSha256": "b647c256181e42ade959702189651d5b3975272ac63f1959ac70771a36f98238",
       "alphaLevels": 256,
       "partialPixels": 4269,
       "foregroundPixels": 37327,
@@ -10416,7 +10416,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-17-06-crimson-garuda-7-80gu/parts/part-x-ratchet-7-80.webp",
-      "outputSha256": "8e17a4561104de56878c64af3483c88539d605358d696e2d47930bea41244b1c",
+      "outputSha256": "5447157d357ec944b97fa15ea7de56c6d70ec156a10d30dfc4c3bb681870f2b9",
       "alphaLevels": 256,
       "partialPixels": 4929,
       "foregroundPixels": 87741,
@@ -10511,7 +10511,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-18-02-brachio-whip-ow-5-70nr/parts/part-x-bit-nr.webp",
-      "outputSha256": "8ef0f865396bd6cc8ee2918481411a091f6c6bd3a7af813982dbdb2f74bf56c6",
+      "outputSha256": "541a860b60330d0f5bcab9799dc1117df0d599cc6f2f28de4304d4c7cb901466",
       "alphaLevels": 236,
       "partialPixels": 3008,
       "foregroundPixels": 30688,
@@ -10530,7 +10530,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-18-02-brachio-whip-ow-5-70nr/parts/part-x-blade-assist-blade-wheel.webp",
-      "outputSha256": "8f8ec7e5496f44e95ddd6fe27dd3f5eb6271b78bc47f16dcae4b05f2f1d2b978",
+      "outputSha256": "27d558a14c78021bb2657006066b691df4286dcb7d0941a49f4834bc954b61ea",
       "alphaLevels": 253,
       "partialPixels": 5521,
       "foregroundPixels": 100332,
@@ -10549,7 +10549,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-18-02-brachio-whip-ow-5-70nr/parts/part-x-blade-lock-chip-brachio.webp",
-      "outputSha256": "3b9dd9d9d42b373d74d211c6f1abd79f94890b05d6ebeedea28e405f18fcc771",
+      "outputSha256": "b3339bdb6688940756a921c1111d190ee5b639543ce972e99f642b00a8b43093",
       "alphaLevels": 241,
       "partialPixels": 1963,
       "foregroundPixels": 23005,
@@ -10568,7 +10568,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-18-02-brachio-whip-ow-5-70nr/parts/part-x-blade-main-blade-whip.webp",
-      "outputSha256": "918b7aa3666eff12d44d13c1c74ef9144ddea0b386fd2193dcd5c3bbcf549aba",
+      "outputSha256": "7b48f12e350cb67df8dd9cbed7c6d101fa105dbafcc734771827b6e2f53db1c4",
       "alphaLevels": 256,
       "partialPixels": 11105,
       "foregroundPixels": 80590,
@@ -10587,7 +10587,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-18-02-brachio-whip-ow-5-70nr/parts/part-x-blade-over-blade-outer.webp",
-      "outputSha256": "2fb5e9247faca3eb36dd62d420073a75f8cb82fad4daa508c2e0aa2f5230f77c",
+      "outputSha256": "59da2239476d38e1e4f2a33d2178e89b8ee06ddddb50d5e3d4c1399799dd8b22",
       "alphaLevels": 256,
       "partialPixels": 7091,
       "foregroundPixels": 72925,
@@ -10606,7 +10606,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-18-02-brachio-whip-ow-5-70nr/parts/part-x-ratchet-5-70.webp",
-      "outputSha256": "d6dda5645aeeb3b0b525b7137f3889de665a132ed4ac63fc09ea4e91b2e20145",
+      "outputSha256": "08233b41884d793bae66dc9bb94f909ebec20b0da97a739a9975ee6c3cb0b2aa",
       "alphaLevels": 256,
       "partialPixels": 7590,
       "foregroundPixels": 85132,
@@ -10644,7 +10644,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-18-03-brachio-whip-ow-5-70nr/parts/part-x-bit-nr.webp",
-      "outputSha256": "3657159b7950bcfab5df2b0e5d628f036bffd19e90515755bb797010a2bba733",
+      "outputSha256": "326b6a954c867dfe5c727f34ede2c8cdfdac1a5a422b52d8f16027f24a515237",
       "alphaLevels": 236,
       "partialPixels": 3008,
       "foregroundPixels": 30688,
@@ -10663,7 +10663,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-18-03-brachio-whip-ow-5-70nr/parts/part-x-blade-assist-blade-wheel.webp",
-      "outputSha256": "b81a913fe40ae9830933d951e459b2925f983729e1acd7da9088beac3f3e4bc3",
+      "outputSha256": "21df675c280e794bb15c9e16ae9af90edc3a2e476325a94d5bdec5edee9eed49",
       "alphaLevels": 253,
       "partialPixels": 5521,
       "foregroundPixels": 100332,
@@ -10682,7 +10682,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-18-03-brachio-whip-ow-5-70nr/parts/part-x-blade-lock-chip-brachio.webp",
-      "outputSha256": "56e38f931ec792f4b6e85d7383eb115374db6d653cfa46f3422d3b7c703b1583",
+      "outputSha256": "82cdc0472415df82a886e9b420bcce6ba5907fe32d998b11eecf6490ca3c7e6d",
       "alphaLevels": 241,
       "partialPixels": 1963,
       "foregroundPixels": 23005,
@@ -10701,7 +10701,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-18-03-brachio-whip-ow-5-70nr/parts/part-x-blade-main-blade-whip.webp",
-      "outputSha256": "7d3e70d8ec1b95c972fbc7222a0f817c30b9dd7f031c8ff1ecd97af700a6b8ac",
+      "outputSha256": "70597188be49b52724ee76dce0cc27380a7c325b04c8c8573934c874905d84a5",
       "alphaLevels": 256,
       "partialPixels": 11105,
       "foregroundPixels": 80590,
@@ -10720,7 +10720,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-18-03-brachio-whip-ow-5-70nr/parts/part-x-blade-over-blade-outer.webp",
-      "outputSha256": "cb6eae6f4cb6826ec865864774d965041be29673ae6b90d319659e896f7de94e",
+      "outputSha256": "dca2ea011ce733ed241c234f932586fdad12885e9d0a3c0a9cb12864a9e1c100",
       "alphaLevels": 256,
       "partialPixels": 7091,
       "foregroundPixels": 72925,
@@ -10739,7 +10739,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-cx-18-03-brachio-whip-ow-5-70nr/parts/part-x-ratchet-5-70.webp",
-      "outputSha256": "a859f998d21706d608ee70aaa89a236df4bc5ef447be31a460159b8dc70675bd",
+      "outputSha256": "c82a16322994c049547617ad8853a2997f81de635050a9f1a078c7d7809bb05b",
       "alphaLevels": 256,
       "partialPixels": 7590,
       "foregroundPixels": 85132,
@@ -11347,7 +11347,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-00-warrior-saber-2-70l/parts/part-x-bit-l.webp",
-      "outputSha256": "d7b6936250e2724eac31cd18f90f988806e1b6a5733b18299eab2a9f34783055",
+      "outputSha256": "3826589d2ccc8c218889c991cf6f918e2d226cea448a2b2a007589c34b5e1f2e",
       "alphaLevels": 254,
       "partialPixels": 3945,
       "foregroundPixels": 34893,
@@ -11385,7 +11385,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-00-warrior-saber-2-70l/parts/part-x-ratchet-2-70.webp",
-      "outputSha256": "003c7b1cf15db4af6bdc500115742562577319f578340990860826bbd6b62086",
+      "outputSha256": "68ce4ba184233bbdbaaeb886c320f3e417c3e6c42a20e6bdb0bc86cb54fc5ff8",
       "alphaLevels": 256,
       "partialPixels": 5842,
       "foregroundPixels": 89729,
@@ -11556,7 +11556,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-04-dran-buster-1-60a/parts/part-x-bit-a.webp",
-      "outputSha256": "3759c4dab6f7bfff4d6bc14fbd0ad3597a5b9bd57c17ea8082139f7cd42d5f22",
+      "outputSha256": "f9bfdfbb87d1c7b9265dd7dbd0de39424b3cd443940c74c7880721c3b5b938be",
       "alphaLevels": 246,
       "partialPixels": 2334,
       "foregroundPixels": 32203,
@@ -11575,7 +11575,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-04-dran-buster-1-60a/parts/part-x-ratchet-1-60.webp",
-      "outputSha256": "8149cbdb84b299057ea328298185dec151a3b8bed8e0956c506300a6bd071e98",
+      "outputSha256": "b9e352b4a8960a2f2a56e1f7a12f9c11a23ac34fdd2979b29d92356c2ceb9541",
       "alphaLevels": 253,
       "partialPixels": 3003,
       "foregroundPixels": 92264,
@@ -11632,7 +11632,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-04-wizard-rod-5-70db/parts/part-x-bit-db.webp",
-      "outputSha256": "542270ada9ad1521245cf00be5409eac0e0384a86d0c593b90030c1a7446754b",
+      "outputSha256": "2036b201aac3da23417edac9a090a65ef885bda35e81ee4e0f862d9b80f5244d",
       "alphaLevels": 256,
       "partialPixels": 10280,
       "foregroundPixels": 49558,
@@ -11651,7 +11651,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-04-wizard-rod-5-70db/parts/part-x-ratchet-5-70.webp",
-      "outputSha256": "844d58c9c891616f93183dfe948cb71fb1847d257f2c2af4f3b55ef46b86a907",
+      "outputSha256": "c3c32327b0dcd94917d6f483edc20ed5041b9c3759307d88870c4d3e281ca153",
       "alphaLevels": 256,
       "partialPixels": 7590,
       "foregroundPixels": 85132,
@@ -11708,7 +11708,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-05-02-ninja-shadow-9-60lf/parts/part-x-bit-lf.webp",
-      "outputSha256": "731a4d12adb3d34e1a64f2cf5bf6a603f8a86557f7a10d9391f010592d73c833",
+      "outputSha256": "9bad53c440a4a03e45e1de932e84a07956c4389d85f18490903562e0a785a547",
       "alphaLevels": 238,
       "partialPixels": 1985,
       "foregroundPixels": 15072,
@@ -11727,7 +11727,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-05-02-ninja-shadow-9-60lf/parts/part-x-ratchet-9-60.webp",
-      "outputSha256": "c614b44cb79a6722fea9c23aa75520f2faac7e7b7dd89767921b0acbeb1ab05a",
+      "outputSha256": "c0688cdc2226bea1b1579d377a57d6a9c6d1a4cf9ca1c23c2c905258f46d43ec",
       "alphaLevels": 252,
       "partialPixels": 3328,
       "foregroundPixels": 79344,
@@ -11765,7 +11765,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-05-03-ninja-shadow-3-70gp/parts/part-x-bit-gp.webp",
-      "outputSha256": "9f0642dd543d97eec399ae88117dc8109721a79171a88247382cbc3c706a6baa",
+      "outputSha256": "7bd53a0f71e98cd0d866a332de683964e4ddcfb86611be8e484049c836d1c948",
       "alphaLevels": 253,
       "partialPixels": 2498,
       "foregroundPixels": 32932,
@@ -11784,7 +11784,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-05-03-ninja-shadow-3-70gp/parts/part-x-ratchet-3-70.webp",
-      "outputSha256": "7325ec0cdba53591af10cdd986214bca4769d0684ef87d4532a4d171e5d38d9b",
+      "outputSha256": "2b230cef9b865c8cbb9473c4af356739dcbc403a77479c4cb15b3edb96388833",
       "alphaLevels": 254,
       "partialPixels": 6464,
       "foregroundPixels": 88618,
@@ -12183,7 +12183,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-12-02-ghost-circle-4-60h/parts/part-x-bit-h.webp",
-      "outputSha256": "90f210c04b228154b48399a227388a4ff739d9f9dad0f34957ae07014ace71d5",
+      "outputSha256": "fbbffcdb596efa3737612bdbd0b120a5319a9ec8b8f5186595ea249de00daa8a",
       "alphaLevels": 242,
       "partialPixels": 3086,
       "foregroundPixels": 32784,
@@ -12202,7 +12202,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-12-02-ghost-circle-4-60h/parts/part-x-ratchet-4-60.webp",
-      "outputSha256": "03aff40a48ae823f048365fcfcf35b562cc711094c51e149fa854d46a9586b28",
+      "outputSha256": "3046b67c2590ed914f49a90e65ae246df1033314fbf43a1191f1a71ca701f842",
       "alphaLevels": 251,
       "partialPixels": 5497,
       "foregroundPixels": 78742,
@@ -12240,7 +12240,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-12-03-leon-claw-0-80e/parts/part-x-bit-e.webp",
-      "outputSha256": "d76520f0c3fd1fbc58445ca9884dbed04953f7360d2e567e4f61dc8a9aaefef7",
+      "outputSha256": "7b3ffa4b4dbb0679b3c4553cb8a1c1c2ecc6924aa3726cae9eb2415ec2049325",
       "alphaLevels": 254,
       "partialPixels": 4659,
       "foregroundPixels": 42934,
@@ -12259,7 +12259,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-12-03-leon-claw-0-80e/parts/part-x-ratchet-0-80.webp",
-      "outputSha256": "a00c2f9a59a2e8a53381d03bbb7d7dec8349a91b6b45b02599a5cf7582276cf3",
+      "outputSha256": "1c02aab1af002000a73d09ba44aff41f0c828ab94d9e222031f15bc8e0e71130",
       "alphaLevels": 253,
       "partialPixels": 4663,
       "foregroundPixels": 79816,
@@ -12297,7 +12297,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-12-04-phoenix-feather-2-60n/parts/part-x-bit-n.webp",
-      "outputSha256": "8094a50ed8a4401f99b965b694a2ca6be402aa6f81c41d7afa805fe85dd615a5",
+      "outputSha256": "7de953a7692f898818fc6e7f9170d543aa8be4cf8d414307a2936d00df5443c2",
       "alphaLevels": 234,
       "partialPixels": 3312,
       "foregroundPixels": 27368,
@@ -12316,7 +12316,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-12-04-phoenix-feather-2-60n/parts/part-x-ratchet-2-60.webp",
-      "outputSha256": "b060faff38105a52d45eb6fbb18d1742bc025b6f275086ef630a8f233b36c652",
+      "outputSha256": "33ce5c8c60aac8acfd271de992c455bd646afacc4a93872b25740384dd13d76b",
       "alphaLevels": 255,
       "partialPixels": 4858,
       "foregroundPixels": 92698,
@@ -12354,7 +12354,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-12-05-ninja-shadow-3-80f/parts/part-x-bit-f.webp",
-      "outputSha256": "88af93423f453692df312baee2e9419c2d6682a99e7aebdda4d9e0615ed6bc9d",
+      "outputSha256": "0beafeb158980c5341c91c9b436e92b3e547e95be9e2c02d2df36d8c461a8fbc",
       "alphaLevels": 244,
       "partialPixels": 2426,
       "foregroundPixels": 28949,
@@ -12373,7 +12373,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-12-05-ninja-shadow-3-80f/parts/part-x-ratchet-3-80.webp",
-      "outputSha256": "cfadb96632a90916f17d6ee8b9d5ddb1dea19296aab74a124a5ce3b54df7dd8c",
+      "outputSha256": "4772875c67b601de9be36320d013f9427eaced733a74e0366d9bec6a2732b4a7",
       "alphaLevels": 255,
       "partialPixels": 5848,
       "foregroundPixels": 81563,
@@ -12411,7 +12411,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-12-06-wyvern-gale-0-80c/parts/part-x-bit-c.webp",
-      "outputSha256": "11f1588f9fa138c7cb6c90274043620929153956280440415e2ad5843676437c",
+      "outputSha256": "1475c95fe936da7f3147a99599f97768cf678fc9c1c7f56d22041129af1f1b27",
       "alphaLevels": 251,
       "partialPixels": 2799,
       "foregroundPixels": 35223,
@@ -12430,7 +12430,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-12-06-wyvern-gale-0-80c/parts/part-x-ratchet-0-80.webp",
-      "outputSha256": "f4bb32fc1efb2f06ca19d4e5196501b880bd2c8c791f6d370b5fa99f0388f821",
+      "outputSha256": "4b2581a5b4002b82d400a3b81e5976928ebd3e5ddc2745470716ff928782ed11",
       "alphaLevels": 253,
       "partialPixels": 4663,
       "foregroundPixels": 79816,
@@ -12753,7 +12753,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-16-02-clock-mirage-9-65b/parts/part-x-bit-b.webp",
-      "outputSha256": "db0cf431be764cdcb85abbc4a51fe75e0671c965375183e6cdc9e7c34da8d07a",
+      "outputSha256": "f786a3a5fd9af8a87a308ca2a771973c0c1c920b9fc7ec38472c0050ab9b3922",
       "alphaLevels": 234,
       "partialPixels": 4339,
       "foregroundPixels": 28842,
@@ -12772,7 +12772,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-16-02-clock-mirage-9-65b/parts/part-x-ratchet-9-65.webp",
-      "outputSha256": "4eb01ce8398e2675f4aa718f31655316225f4aef2c5e074719dd5bb312f6a689",
+      "outputSha256": "ffcb49cd64f04a9366328beb29dcfcc0b23f12c73d66e969fc401d6511bd1167",
       "alphaLevels": 256,
       "partialPixels": 7532,
       "foregroundPixels": 84818,
@@ -12810,7 +12810,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-16-03-clock-mirage-9-65b/parts/part-x-bit-b.webp",
-      "outputSha256": "cfb142e1e20e2827f7531edb723574535c7d0297838705b254c0bca24428ab7e",
+      "outputSha256": "3800a24a58a3fac4b910568b791243d2d65df5a4652b146174a0b5ac874da611",
       "alphaLevels": 234,
       "partialPixels": 4339,
       "foregroundPixels": 28842,
@@ -12829,7 +12829,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-16-03-clock-mirage-9-65b/parts/part-x-ratchet-9-65.webp",
-      "outputSha256": "d5673479cb2473c7d727c452f777492f7e1ab9eccc5664839441160239d6b862",
+      "outputSha256": "ef50a2a79b697dbaa6b28f31531a518c7b1e49a41c24d1043d097b14b0acb7e7",
       "alphaLevels": 256,
       "partialPixels": 7532,
       "foregroundPixels": 84818,
@@ -12943,7 +12943,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-18-02-mummy-curse-4-60c/parts/part-x-bit-c.webp",
-      "outputSha256": "19286bc81c3d0d5036b5f6a0c512d126850c33b81a06e5e2706f057b54447b48",
+      "outputSha256": "eb3baaaa39744b1601ba43cbb512831cf348f8591d5dd25f50f743117cc4df39",
       "alphaLevels": 251,
       "partialPixels": 2799,
       "foregroundPixels": 35223,
@@ -12962,7 +12962,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-18-02-mummy-curse-4-60c/parts/part-x-ratchet-4-60.webp",
-      "outputSha256": "bd6a9a334cb44ce14455a27df373a0d4aa59141aeec49ce8e3088f3bb91c0616",
+      "outputSha256": "3fac9ef55b5c6fe19eb833bbdb7ae1106886e4413027088c8362188afb54be7b",
       "alphaLevels": 251,
       "partialPixels": 5497,
       "foregroundPixels": 78742,
@@ -13000,7 +13000,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-18-03-pegasus-brush-m-3-85w/parts/part-x-bit-w.webp",
-      "outputSha256": "99f33a40c3ee16b8aac5da1d54199389cba673c77f8e711975718fbae3bd8bfd",
+      "outputSha256": "75f0b3ca3aeedd9bf11f117fdfa0b25cbcbcda4d656139235cdcb673d7e5da54",
       "alphaLevels": 256,
       "partialPixels": 5328,
       "foregroundPixels": 28986,
@@ -13019,7 +13019,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-18-03-pegasus-brush-m-3-85w/parts/part-x-blade-lock-chip-pegasus.webp",
-      "outputSha256": "4b4a9914f2f9d5473485e6117bbd38c915f31a9cf07b9990a95ad0311aa6492c",
+      "outputSha256": "767b55b4f916a0e0a1c7e06413283b0623665c7c7696f6a42cf77e7bc3df14b4",
       "alphaLevels": 231,
       "partialPixels": 1888,
       "foregroundPixels": 22805,
@@ -13038,7 +13038,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-18-03-pegasus-brush-m-3-85w/parts/part-x-blade-main-blade-brush.webp",
-      "outputSha256": "bca7afc5f399cd0386dffd514eef9ed9bb29123538c86df5dcb41b317b75f8e6",
+      "outputSha256": "f582158e726709628632566baaa88a8b9c0ddefe21bc0b40ad1ff96b6b19034b",
       "alphaLevels": 256,
       "partialPixels": 7988,
       "foregroundPixels": 94616,
@@ -13057,7 +13057,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-18-03-pegasus-brush-m-3-85w/parts/part-x-ratchet-3-85.webp",
-      "outputSha256": "8cf5befe2ac849c32d641b1ecb9f91a267e448b243495755bbc1365dc92ee5d9",
+      "outputSha256": "f82d7b5d6093fee9c491dced3e1292a97f555264bd66e9b6255403829a28230f",
       "alphaLevels": 256,
       "partialPixels": 7794,
       "foregroundPixels": 86751,
@@ -13095,7 +13095,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-18-04-sol-brave-c-9-70tp/parts/part-x-bit-tp.webp",
-      "outputSha256": "0e63b23155bbfa88abf2d24390a99d2fa2d4f67ffbd6bf6466c32bd35dfbc39b",
+      "outputSha256": "fef5bae961b3b37d3d8617f6e0f99ae67977b8513384ce6810f53e535f959966",
       "alphaLevels": 255,
       "partialPixels": 5323,
       "foregroundPixels": 36535,
@@ -13114,7 +13114,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-18-04-sol-brave-c-9-70tp/parts/part-x-blade-lock-chip-sol.webp",
-      "outputSha256": "7c2e63808ccded0a817c580795c3ffe81e16a0bb230b648b38482550a81d2ac6",
+      "outputSha256": "43c0400d6a7fd7fa71deab9614fd841e1d58c016dda8de8cd97bfcf2c8abddbc",
       "alphaLevels": 251,
       "partialPixels": 3712,
       "foregroundPixels": 21815,
@@ -13133,7 +13133,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-18-04-sol-brave-c-9-70tp/parts/part-x-blade-main-blade-brave.webp",
-      "outputSha256": "9a0945cff47be06b1a0c1411af9a0c14a2b11c7b917691f643934d430b3afe28",
+      "outputSha256": "23491212793ae224c5a1054c5bd07b0d136614cc91d5170f4a973877f8a4a619",
       "alphaLevels": 256,
       "partialPixels": 7497,
       "foregroundPixels": 95380,
@@ -13152,7 +13152,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-18-04-sol-brave-c-9-70tp/parts/part-x-ratchet-9-70.webp",
-      "outputSha256": "a963128dbec87db374f33e259df339a01243189a2d8ccab51bf4eac08b19d9b3",
+      "outputSha256": "ad6b04411cfa8173b8f3aa4164c3effcda0eabb5642d8cfa39857360852cad3c",
       "alphaLevels": 256,
       "partialPixels": 4353,
       "foregroundPixels": 84778,
@@ -13190,7 +13190,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-18-05-dran-dagger-7-55g/parts/part-x-bit-g.webp",
-      "outputSha256": "82ca7a010465e6344fc3cb4373b4c8cb5c3e8ea14df31e3b62e7a2697137a7e7",
+      "outputSha256": "c821018a0b3add62fca7102ba572c49b8bf3d56c3a8a7c3d76975d8754556701",
       "alphaLevels": 240,
       "partialPixels": 3841,
       "foregroundPixels": 35759,
@@ -13209,7 +13209,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-18-05-dran-dagger-7-55g/parts/part-x-ratchet-7-55.webp",
-      "outputSha256": "a983e46780a010317ad81dbc7adfa3052a997c70fb0e27a22e0f0c27c4a3746d",
+      "outputSha256": "6532659029b2537eaacb259a44a7afc3f0ec0bf5efee5c7847c2676d096e70bc",
       "alphaLevels": 255,
       "partialPixels": 5851,
       "foregroundPixels": 34278,
@@ -13247,7 +13247,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-18-06-pearl-tiger-4-80lr/parts/part-x-bit-lr.webp",
-      "outputSha256": "7afe24ce81e8672846b1f2cdff10392fcd85813218aa386810579679282091f6",
+      "outputSha256": "a277c964c03e7422778479934fba482169bd55657b60a338c4abf04ad88fd8ae",
       "alphaLevels": 254,
       "partialPixels": 2902,
       "foregroundPixels": 33569,
@@ -13266,7 +13266,7 @@
     },
     {
       "image": "assets/images/x/beys/bey-x-ux-18-06-pearl-tiger-4-80lr/parts/part-x-ratchet-4-80.webp",
-      "outputSha256": "0f99ea7c7974f33bf874aefd4088dad8780d8ce22fd6b91a0ab8508be784117f",
+      "outputSha256": "cef0c64dee7d4fdbc8bdc204ad0d5ea8b7deb50c6c3e6d6991db9e33e3bdde03",
       "alphaLevels": 254,
       "partialPixels": 5012,
       "foregroundPixels": 79750,

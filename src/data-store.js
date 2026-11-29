@@ -10,6 +10,7 @@ const animeInfo = { title: "", overview: [], characters: [], episodes: [], beyNa
 const searchIndexItems = [];
 const DATA_CACHE_VERSION = "20261129-x-catalog-photos";
 const X_ASSET_CACHE_VERSION = "20260827-burst-b36-official-front";
+const X_PART_PREVIEW_CACHE_VERSION = "20261129-x-part-previews-recolor";
 
 const versionAssetUrl = source => {
   const value = String(source || "");
@@ -17,7 +18,10 @@ const versionAssetUrl = source => {
   const hashIndex = value.indexOf("#");
   const path = hashIndex >= 0 ? value.slice(0, hashIndex) : value;
   const hash = hashIndex >= 0 ? value.slice(hashIndex) : "";
-  return `${path}${path.includes("?") ? "&" : "?"}v=${X_ASSET_CACHE_VERSION}${hash}`;
+  const version = /^(?:\.\/)?assets\/images\/x\/beys\/[^/]+\/parts\//.test(path)
+    ? X_PART_PREVIEW_CACHE_VERSION
+    : X_ASSET_CACHE_VERSION;
+  return `${path}${path.includes("?") ? "&" : "?"}v=${version}${hash}`;
 };
 
 const catalogCoreItemsById = new Map();
