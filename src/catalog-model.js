@@ -60,20 +60,34 @@ const partCategory = item => item.sub || "";
 const catalogCardTypeLabel = item => partDisplayTypeLabel(item);
 const beyCardCode = item => item.type === "bey" ? item.productNo || item.no || "" : "";
 const catalogCardActionMarkup = item => {
-  const name = [item.name || "항목", beyCardCode(item)].filter(Boolean).join(" ");
+  const name = [item.name || "항목", item.type === "bey" ? item.sub : "", beyCardCode(item)].filter(Boolean).join(" ");
   return `<button class="ui-card-button catalog-card-action" type="button" aria-label="${escapeAttributeValue(`${name} 상세 보기`)}"></button>`;
 };
-const catalogCardTitle = (label, title, className = "", code = "") => {
+const catalogCardTitle = (label, title, className = "", identifiers = "") => {
   const titleClass = ["card-name", className].filter(Boolean).join(" ");
-  const badge = label === "베이" ? "" : `<span class="catalog-card-badge">${label}</span>`;
-  const identifiers = code
-    ? `<span class="catalog-card-identifiers">${badge}<span class="catalog-card-code">${escapeHtml(code)}</span></span>`
-    : badge;
   return `
     <h3 class="${titleClass}">
       <span class="catalog-card-title">${title}</span>
-      ${identifiers}
+      ${label === "베이" ? identifiers : `<span class="catalog-card-badge">${label}</span>`}
     </h3>`;
+};
+const beyCardNameParts = item => {
+  const name = item.name || "";
+  if (item.series === "burst" && name.includes(".")) {
+    const split = name.indexOf(".");
+    return [name.slice(0, split), name.slice(split + 1)];
+  }
+  if (item.series === "x") {
+    let split = name.search(/\s+(?=(?:[A-Z0-9]+-\d{2})?[A-Z][A-Za-z\d]{0,3}(?:\s|$))/);
+    if (split > 0) {
+      if (item.parts?.some(id => id.startsWith("PART-X-BLADE-ASSIST-BLADE-"))) {
+        const assist = /[가-힣]([A-Z]+)$/.exec(name.slice(0, split));
+        if (assist) split -= assist[1].length;
+      }
+      return [name.slice(0, split), name.slice(split).trimStart()];
+    }
+  }
+  return [name, item.sub || ""];
 };
 const namedPartTypes = new Set(["face", "stoneface", "wheel", "clearwheel", "4dclearwheel", "lightwheel", "metalwheel", "4dmetalwheel", "chromewheel", "crystalwheel"]);
 const cardInfo = item => {
@@ -82,9 +96,13 @@ const cardInfo = item => {
     return `${catalogCardTitle(catalogCardTypeLabel(item), item.name, "code-name")}<p class="card-full-en">${fullEn}</p><p class="card-full-ko">${partKoName(item) || "&nbsp;"}</p>`;
   }
   if (item.type === "bey") {
-    const combo = partCategory(item);
-    const suffix = combo ? ` ${combo}` : "";
-    return `${catalogCardTitle(catalogCardTypeLabel(item), `${item.name}${suffix}`, "", beyCardCode(item))}<p class="card-full-en">${item.en}${suffix}</p><p class="card-full-ko">&nbsp;</p>`;
+    const [name, combination] = beyCardNameParts(item);
+    const code = beyCardCode(item);
+    const identifiers = combination || code ? `<span class="catalog-card-identifiers">
+      ${combination ? `<span class="catalog-card-combination">${escapeHtml(combination)}</span>` : ""}
+      ${code ? `<span class="catalog-card-code">${escapeHtml(code)}</span>` : ""}
+    </span>` : "";
+    return catalogCardTitle(catalogCardTypeLabel(item), escapeHtml(name), "", identifiers);
   }
   if (namedPartTypes.has(item.type)) {
     return `${catalogCardTitle(catalogCardTypeLabel(item), item.name)}<p class="card-full-en">${item.en}</p><p class="card-full-ko">&nbsp;</p>`;

@@ -1,8 +1,10 @@
 import { metalFightCharacters } from "./metal-fight-characters.mjs";
+import { metalFightMediaBeys } from "./metal-fight-media-beys.mjs";
 
 const animeInfo = {
   title: "메탈베이블레이드",
   overview: [],
+  mediaBeys: metalFightMediaBeys,
   characters: [
     ...metalFightCharacters,
     { id: "CHARACTER-X-GU-ISU", name: "구이수", season: "beyblade-x", role: "팀 페르소나", beys: ["드랜소드", "드랜대거", "드랜버스터", "드랜브레이브"] },

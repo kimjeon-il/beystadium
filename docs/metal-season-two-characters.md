@@ -43,15 +43,15 @@ English model text is retained for unmapped entries instead of inventing catalog
 
 Secondary character and episode references were cross-checked with existing catalog identities. Where exact retail color evidence remained unresolved, the source deliberately retains no target.
 
-## Source-only media appearance data
+## Media appearance details
 
-`data/source/metal-fight-media-beys.mjs` stores six season-two anime appearances with names, known combinations, stable character references, medium/season provenance and evidence URLs. It is deliberately not imported into the runtime catalog: no new cards, modals, products, parts, images or stats are introduced.
+`data/source/metal-fight-media-beys.mjs` stores six season-two anime appearances with names, known combinations, stable character references, medium/season provenance and evidence URLs. The anime data includes these records and connects each character's badge to its media detail. The toy catalog and release list use their existing retail records.
 
 Three exact combinations are confirmed anime-only: Virgo ED145ES, Ray Cancer 135SF and Ray Cancer M145Q. Poison Virgo ED145ES, Burn Wolf SW145WD and Grand Capricorne 145D have Hasbro releases, so their status is `released-unmapped`, with no claim that an existing catalog edition matches the anime colors. Retail-backed Marcus and unresolved Russian recolors remain outside this adjunct.
 
 Poison Virgo ED145ES and Burn Wolf SW145WD also appear in an [official Hasbro PDF](https://www.hasbro.com/common/assets/image/Printables/d83b87d6e2ab4791a7be48878ece4410/FBB2851619B9F36910D5201B397F8C0A/CE0E59CF5056900B10237924391C9AD2.pdf). Grand Capricorne's retail source is the [Team Excalibur Set](https://beyblade.fandom.com/wiki/Team_Excalibur_Set). Catalog absence alone is never treated as evidence of no retail release.
 
-The integrity tests require each media appearance to agree with its character's existing season-two text-only usage. Missing images and stats are omitted, not invented. The current UI remains unchanged; future media-specific display is deferred.
+The integrity tests require each media appearance to agree with its character's recorded season-two usage. The media detail shows the recorded combination, season and any confirmed unreleased status.
 
 ## Additional model changes without seasonal appearances
 

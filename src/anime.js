@@ -1,4 +1,4 @@
-import { characterBeyNames, characterForSeason, characterUsageGroups } from "#app/character-usage";
+import { characterBeyEntries, characterBeyNames, characterForSeason } from "#app/character-usage";
 import { appState } from "#app/state";
 import {
   animeCharacterAllSeason,
@@ -318,16 +318,8 @@ const animeCharacterCardMarkup = character => {
   const name = String(character?.name || character?.title || "").trim();
   const role = String(character?.role || "").trim();
   const description = String(character?.desc || "").trim();
-  const beys = characterBeyNames(character);
-  const linkedBeys = new Map();
-  for (const id of new Set(characterUsageGroups(character).flatMap(group => group.beyIds || []))) {
-    const name = animeInfo.beyNamesById[id];
-    if (!name) continue;
-    const [label] = characterBeyNames({ beys: [name] });
-    if (label) linkedBeys.set(label, linkedBeys.has(label) ? null : id);
-  }
-  const beyChips = beys.map(bey => {
-    const id = linkedBeys.get(bey);
+  const beys = characterBeyEntries(character, animeInfo);
+  const beyChips = beys.map(({ label: bey, id }) => {
     const label = escapeHtml(bey);
     const attrs = 'class="anime-character-bey-chip" data-anime-character-bey-chip';
     return id
@@ -340,11 +332,10 @@ const animeCharacterCardMarkup = character => {
       ${role ? `<span class="anime-character-role">${escapeHtml(role)}</span>` : ""}
     </header>
     <div class="anime-character-beys">
-      <span class="anime-character-beys__label">사용 베이</span>
-      <div class="anime-character-bey-list${beys.length ? "" : " is-empty"}"
+      <div class="anime-character-bey-list" role="group" aria-label="사용 베이"
         data-anime-character-bey-list
         data-anime-character-name="${escapeAttributeValue(name)}"
-        data-anime-character-beys="${escapeAttributeValue(JSON.stringify(beys))}">
+        data-anime-character-beys="${escapeAttributeValue(JSON.stringify(beys.map(({ label }) => label)))}">
         ${beyChips || `<span class="anime-character-bey-empty">등록 정보 없음</span>`}
         <button class="anime-character-bey-more" type="button"
           data-anime-character-bey-more

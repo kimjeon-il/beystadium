@@ -34,14 +34,13 @@
     .category-page__body--sidebar {
       --catalog-rail-width: 15rem;
       --catalog-rail-gap: 1.5rem;
-      --catalog-rail-overhang: clamp(0px, calc(max(var(--page-gutter), (100vw - var(--category-page-max)) / 2) - 2rem), var(--catalog-rail-width) + var(--catalog-rail-gap));
+      --catalog-rail-overhang: clamp(0px, calc(max(var(--page-gutter), (100vw - var(--category-page-max)) / 2) - var(--space-4)), var(--catalog-rail-width) + var(--catalog-rail-gap));
       grid-template-columns: var(--catalog-rail-width) minmax(0, 1fr);
       column-gap: var(--catalog-rail-gap);
       align-items: start;
       margin-inline-start: calc(-1 * var(--catalog-rail-overhang));
     }
     .catalog-panel {
-      --catalog-grid-columns: repeat(3, minmax(0, 1fr));
       --catalog-card-min-height: 222px;
       --catalog-card-padding: 14px;
       --catalog-grid-gap: 12px;
@@ -87,11 +86,6 @@
     }
     .catalog-panel .catalog-card {
       min-height: var(--catalog-card-min-height);
-    }
-  }
-  @media (min-width: 80rem) {
-    .catalog-panel.active {
-      --catalog-grid-columns: repeat(4, minmax(0, 1fr));
     }
   }
 
@@ -192,12 +186,24 @@
     gap: 3px 7px;
     max-width: 100%;
   }
+  .catalog-card-combination,
   .catalog-card-code {
     min-width: 0;
     overflow-wrap: anywhere;
     color: var(--ui-muted);
     font-size: var(--font-sm);
     font-variant-numeric: tabular-nums;
+  }
+  .catalog-card-combination {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .catalog-card-identifiers:has(.catalog-card-combination) {
+    flex-wrap: nowrap;
+  }
+  .catalog-card-code {
+    flex-shrink: 0;
   }
   .catalog-panel .catalog-card-title {
     flex: 0 0 auto;
@@ -213,8 +219,17 @@
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
+  :is(.catalog-panel .catalog-grid, .anime-panel .anime-character-grid) {
+    --catalog-grid-columns: repeat(auto-fill, minmax(min(100%, var(--catalog-grid-min-card-width)), 1fr));
+  }
   .catalog-panel .catalog-grid {
+    --catalog-grid-min-card-width: clamp(8.75rem, 25%, 13rem);
     align-items: stretch;
+  }
+  @media (min-width: 64rem) {
+    .catalog-panel .catalog-grid {
+      --catalog-grid-min-card-width: clamp(12.75rem, 20%, 14rem);
+    }
   }
 
   .catalog-rail-options,
@@ -300,9 +315,10 @@
     width: min(100%, 11rem);
   }
   .anime-panel .anime-character-grid {
-    --catalog-grid-columns: repeat(3, minmax(0, 1fr));
+    --catalog-grid-min-card-width: clamp(15rem, 26%, 17rem);
     --catalog-grid-gap: 14px;
     grid-auto-rows: auto;
+    align-items: start;
   }
   .anime-panel .anime-query-row {
     min-height: 0;
@@ -329,27 +345,24 @@
     padding: 0;
     border: 0;
   }
-  .anime-character-bey-list:has(.anime-character-bey-chip:first-child + button) {
-    height: var(--anime-character-bey-chip-height);
-  }
-  .anime-character-bey-list.is-empty {
-    height: auto;
-  }
   .anime-character-bey-popover {
     pointer-events: auto;
   }
   a.anime-character-bey-chip,
+  a.bey-relation-badge,
   a.anime-character-bey-popover__chip {
     background: var(--ui-control-hover);
     text-decoration: none;
   }
   a.anime-character-bey-chip:focus-visible,
+  a.bey-relation-badge:focus-visible,
   a.anime-character-bey-popover__chip:focus-visible {
     outline: var(--ui-focus-outline);
     outline-offset: -2px;
   }
   @media (hover: hover) and (pointer: fine) {
     a.anime-character-bey-chip:hover,
+    a.bey-relation-badge:hover,
     a.anime-character-bey-popover__chip:hover {
       border-color: var(--ui-muted);
     }
@@ -512,12 +525,6 @@
     }
   }
 
-  @media (max-width: 79.999rem) and (min-width: 40rem) {
-    .anime-panel .anime-character-grid {
-      --catalog-grid-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   @media (max-width: 39.999rem) {
     body.is-overview .app-shell {
       min-height: calc(100svh - var(--mobile-nav-height) - var(--mobile-safe-bottom));
@@ -536,6 +543,15 @@
     }
     .catalog-panel .catalog-card-title {
       -webkit-line-clamp: 3;
+    }
+    .catalog-panel .card-name:has(.catalog-card-combination) .catalog-card-title {
+      -webkit-line-clamp: 2;
+    }
+    .catalog-card-combination {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      white-space: normal;
     }
     .catalog-panel .catalog-card-visual .bey-image {
       max-width: 94%;
@@ -604,9 +620,6 @@
       font-weight: var(--font-weight-strong);
       line-height: 1.4;
       overflow-wrap: anywhere;
-    }
-    .anime-panel .anime-character-grid {
-      --catalog-grid-columns: minmax(0, 1fr);
     }
     .anime-episode-table tbody .anime-episode-row {
       min-height: 48px;

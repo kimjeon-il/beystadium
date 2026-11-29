@@ -210,9 +210,9 @@ test("X bey detail names use Japanese only from an explicit Japanese release con
   await domClick(page.locator(".release-list-page .table-list-dropdown summary"));
   await domClick(page.locator('[data-release-series="x"]'));
   await page.locator("#releaseSearchInput").fill("UX-00");
-  await domClick(page.locator('.release-product-row[data-product-id="PRODUCT-X-UX-00-DRAN-BUSTER-1-60A"]'));
+  await domClick(page.locator('.release-product-row[data-product-id="PRODUCT-X-UX-00-DRAN-BUSTER-1-60A"] .table-list-row-action'));
   const japaneseLink = page.locator(`#detailModal .composition-link[data-target-id="${targetId}"]`);
-  await expect(japaneseLink.locator("span")).toContainText(japaneseName);
+  await expect(japaneseLink).toContainText(japaneseName);
   await domClick(japaneseLink);
   await expect(page.locator("#detailModal .modal-name")).toHaveText(japaneseName);
 
@@ -222,9 +222,9 @@ test("X bey detail names use Japanese only from an explicit Japanese release con
   await domClick(page.locator(".release-list-page .table-list-dropdown summary"));
   await domClick(page.locator('[data-release-series="x"]'));
   await page.locator("#releaseSearchInput").fill("FC 바르셀로나");
-  await domClick(page.locator('.release-product-row[data-product-id="PRODUCT-X-UX-00-DRAN-BUSTER-1-60A-FC-BARCELONA"]'));
+  await domClick(page.locator('.release-product-row[data-product-id="PRODUCT-X-UX-00-DRAN-BUSTER-1-60A-FC-BARCELONA"] .table-list-row-action'));
   const koreanLink = page.locator(`#detailModal .composition-link[data-target-id="${targetId}"]`);
-  await expect(koreanLink.locator("span")).toContainText(koreanName);
+  await expect(koreanLink).toContainText(koreanName);
   await domClick(koreanLink);
   await expect(page.locator("#detailModal .modal-name")).toHaveText(koreanName);
 
@@ -250,7 +250,8 @@ test("X bey detail names use Japanese only from an explicit Japanese release con
   }, catalogHash);
   const catalogCard = page.locator(`.catalog-card[data-id="${targetId}"]`);
   await expect(catalogCard).toBeVisible();
-  await expect(catalogCard.locator(".catalog-card-title")).toContainText(koreanName);
+  await expect(catalogCard.locator(".catalog-card-title")).toHaveText("드랜버스터");
+  await expect(catalogCard.locator(".catalog-card-combination")).toHaveText("1-60A");
   await domClick(catalogCard.locator(".catalog-card-action"));
   await expect(page.locator("#detailModal .modal-name")).toHaveText(koreanName);
 
@@ -281,7 +282,8 @@ test("September Korean releases keep official spacing across list, detail, and s
   await page.goto(`/#toy-catalog?scope=bey&series=x&q=${encodeURIComponent("와이번 호버 8-80B")}`);
   const catalogCard = page.locator('#catalogGrid .catalog-card[data-id="BEY-X-UX-21-WYVERN-HOVER-8-80B"]');
   await expect(catalogCard).toBeVisible();
-  await expect(catalogCard.locator(".catalog-card-title")).toHaveText("와이번 호버 8-80B");
+  await expect(catalogCard.locator(".catalog-card-title")).toHaveText("와이번 호버");
+  await expect(catalogCard.locator(".catalog-card-combination")).toHaveText("8-80B");
   await domClick(catalogCard.locator(".catalog-card-action"));
   await expect(page.locator("#detailModal .modal-name")).toHaveText("와이번 호버 8-80B");
 

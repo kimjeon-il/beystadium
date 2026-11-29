@@ -3,6 +3,8 @@ import test from "node:test";
 import { metalFightMediaBeys } from "../data/source/metal-fight-media-beys.mjs";
 import { animeInfo } from "../data/source/anime.mjs";
 import { beyItems } from "../data/source/catalog.mjs";
+import { buildRuntimeData } from "../scripts/build-data-index.mjs";
+import { characterBeyEntries, characterForSeason } from "../src/character-usage.js";
 
 test("scoped Metal season-two media appearances retain provenance without becoming toy records", () => {
   assert.equal(metalFightMediaBeys.length, 6);
@@ -31,4 +33,18 @@ test("known Hasbro releases are not mistaken for media-only Beys and unresolved 
   const byName = new Map(metalFightMediaBeys.map(item => [item.name, item]));
   for (const name of ["Poison Virgo", "Burn Wolf", "Grand Capricorne"]) assert.equal(byName.get(name)?.retailStatus, "released-unmapped");
   assert.equal(metalFightMediaBeys.some(item => /MARCUS|DORA|NOWAGUMA/.test(item.characterIds.join(" "))), false);
+});
+
+test("all six media details resolve from the exact season and character without entering the toy catalog", () => {
+  const runtime = buildRuntimeData();
+  const registry = new Map(runtime.registry.items);
+  for (const item of metalFightMediaBeys) {
+    assert.equal(registry.get(item.id), "a");
+    for (const id of item.characterIds) {
+      const character = runtime.anime.characters.find(entry => entry.id === id);
+      const appearance = characterForSeason(character, item.season);
+      assert.ok(characterBeyEntries(appearance, runtime.anime).some(entry => entry.id === item.id), item.id);
+    }
+    assert.ok(Object.values(runtime.chunks).every(chunk => !chunk.beyItems.some(bey => bey.id === item.id)));
+  }
 });

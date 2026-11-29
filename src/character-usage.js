@@ -25,6 +25,21 @@ export const characterBeyNames = character => [...new Set((character?.beys || []
     .replace(/[.·].*$/, ""))
   .filter(Boolean))];
 
+export const characterBeyEntries = (character, { beyNamesById, mediaBeys }) => {
+  const linked = new Map();
+  const add = (name, id) => {
+    const [label] = characterBeyNames({ beys: [name] });
+    if (label) linked.set(label, linked.has(label) ? null : id);
+  };
+  const beyIds = character.beyIds || characterUsageGroups(character).flatMap(group => group.beyIds || []);
+  for (const id of new Set(beyIds)) add(beyNamesById[id], id);
+  for (const item of mediaBeys) {
+    const name = `${item.name} ${item.combination}`;
+    if (item.characterIds.includes(character.id) && character.beys?.includes(name)) add(name, item.id);
+  }
+  return characterBeyNames(character).map(label => ({ label, id: linked.get(label) }));
+};
+
 /** Preserve one identity while displaying only usage recorded for the chosen season. */
 export const characterUsageGroups = character => {
   const groups = Array.isArray(character?.usages)

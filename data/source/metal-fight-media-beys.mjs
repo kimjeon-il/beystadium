@@ -1,4 +1,4 @@
-// Source-only anime appearance records. These are NOT catalog toys or product mappings.
+// Anime appearance records, separate from the toy catalog and product mappings.
 // A retail combination can exist without a verified anime-color edition in this catalog.
 export const metalFightMediaBeys = [
   {

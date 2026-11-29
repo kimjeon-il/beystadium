@@ -6,9 +6,9 @@ const rareBeyGetItems = [];
 const toolsItems = [];
 const bookItems = [];
 const gameItems = [];
-const animeInfo = { title: "", overview: [], characters: [], episodes: [], beyNamesById: {} };
+const animeInfo = { title: "", overview: [], characters: [], episodes: [], mediaBeys: [], beyNamesById: {} };
 const searchIndexItems = [];
-const DATA_CACHE_VERSION = "20261129-x-catalog-photos";
+const DATA_CACHE_VERSION = "20261129-media-beys";
 const X_ASSET_CACHE_VERSION = "20260827-burst-b36-official-front";
 const X_PART_PREVIEW_CACHE_VERSION = "20261129-x-part-previews-source-audit";
 
@@ -268,6 +268,7 @@ const BeystadiumDataStore = (() => {
           animeInfo.overview = Array.isArray(payload.overview) ? payload.overview : [];
           animeInfo.characters = Array.isArray(payload.characters) ? payload.characters : [];
           animeInfo.episodes = Array.isArray(payload.episodes) ? payload.episodes : [];
+          animeInfo.mediaBeys = Array.isArray(payload.mediaBeys) ? payload.mediaBeys : [];
           animeInfo.beyNamesById = payload.beyNamesById || {};
           loadedChunks.add(key);
           window.dispatchEvent(new CustomEvent("beystadium:data-loaded", { detail: { kind: "anime", key } }));
@@ -331,6 +332,7 @@ const BeystadiumDataStore = (() => {
   };
   const isSeriesLoaded = series => loadedChunks.has(String(series || "").replace(/\s+/g, "-"));
   const hasItem = id => itemChunks.has(id)
+    || animeInfo.mediaBeys.some(item => item.id === id)
     || catalogCoreItemsById.has(id)
     || productItemsById.has(id)
     || toolsItemsById.has(id)

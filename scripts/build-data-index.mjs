@@ -176,6 +176,7 @@ function buildRegistry(chunks, data) {
   data.bookItems.forEach(item => items.push([item.id, chunkCode("common")]));
   data.gameItems.forEach(item => items.push([item.id, chunkCode("common")]));
   data.animeInfo.characters.filter(character => character.id).forEach(character => items.push([character.id, chunkCode("anime")]));
+  (data.animeInfo.mediaBeys || []).forEach(item => items.push([item.id, chunkCode("anime")]));
   episodeIds(data.animeInfo).filter(Boolean).forEach(id => items.push([id, chunkCode("anime")]));
   return { items };
 }
@@ -196,8 +197,8 @@ function buildManifest(chunks) {
       common: `./data/runtime/search/common.json?v=${VERSION}`,
       anime: `./data/runtime/search/anime.json?v=${VERSION}`
     },
-    registryChunk: `./data/runtime/registry.json?v=${VERSION}`,
-    animeChunk: `./data/runtime/anime.json?v=${VERSION}-character-links`,
+    registryChunk: `./data/runtime/registry.json?v=${VERSION}-media-beys`,
+    animeChunk: `./data/runtime/anime.json?v=${VERSION}-media-beys`,
     availableReleaseSeries: Object.fromEntries(["kr", "jp"].map(region => [
       region,
       SERIES_ORDER.filter(series => chunks[series].productItems.some(item => released(item.releases?.[region])))

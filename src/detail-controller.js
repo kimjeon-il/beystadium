@@ -1,4 +1,4 @@
-import { characterBeyNames, characterUsageGroups } from "#app/character-usage";
+import { characterBeyDisplayName, characterBeyEntries, characterUsageGroups } from "#app/character-usage";
 import { partDetailDisplayName } from "#app/part-name-core";
 import { animeSeasonLabels, isAnimeEpisodeHash } from "#app/anime-core";
 import { appState } from "#app/state";
@@ -103,6 +103,7 @@ function bindModalStepButtons(options = {}) {
 async function openDetailByKind(kind, targetId, options = {}) {
   if (!targetId) return;
   if (targetId.startsWith("CHARACTER-")) openCharacterDetail(targetId, options);
+  else if (targetId.startsWith("MEDIA-BEY-")) openMediaBeyDetail(targetId, options);
   else if (isAnimeEpisodeHash(targetId)) await openAnimeEpisodeDetail(targetId, options);
   else if (kind === "product-lineup") openProductLineupDetail(targetId, options);
   else if (kind === "product" || targetId.startsWith("PRODUCT-")) openProductEntry(targetId, options);
@@ -197,7 +198,9 @@ function openCharacterDetail(id, options = {}) {
   const groups = characterUsageGroups(character);
   const models = groups.map(group => `<section class="modal-section bey-relation-section">
     <h4 class="mounted-title">${escapeHtml(animeSeasonLabels[group.season] || "사용 베이")}</h4>
-    <div class="bey-relation-list">${characterBeyNames(group).map(name => `<span class="bey-relation-badge">${escapeHtml(name)}</span>`).join("")}</div>
+    <div class="bey-relation-list">${characterBeyEntries({ ...group, id }, animeInfo).map(({ label, id: beyId }) => beyId
+      ? `<a class="bey-relation-badge" href="#${escapeAttributeValue(beyId)}">${escapeHtml(label)}</a>`
+      : `<span class="bey-relation-badge">${escapeHtml(label)}</span>`).join("")}</div>
   </section>`).join("");
   const root = setModalContent(`<div class="modal-inner modal-inner--content">
     ${detailBackButton(options.backId, options.backProductId, options.backRelease, options.region)}
@@ -207,6 +210,20 @@ function openCharacterDetail(id, options = {}) {
   if (!root) return;
   bindCatalogModalBack(root);
   finishModalOpen({ contextKind: "character", contextId: id, contextOptions: options, root });
+}
+function openMediaBeyDetail(id, options) {
+  const item = animeInfo.mediaBeys.find(entry => entry.id === id);
+  if (!item || routeIfNeeded({ type: "detail", id, options })) return;
+  const name = characterBeyDisplayName(`${item.name} ${item.combination}`);
+  const season = animeSeasonLabels[item.season];
+  const tags = [season, item.retailStatus === "unreleased" ? "미발매" : ""]
+    .filter(Boolean).map(label => `<span>${escapeHtml(label)}</span>`).join("");
+  const root = setModalContent(`<div class="modal-inner modal-inner--content modal-inner--compact">
+    <div class="modal-info">${modalScrollArea(`
+      ${modalTitle(name)}
+      ${modalInfoSlot("", modalTagGroup(tags))}
+    `)}</div></div>`);
+  if (root) finishModalOpen({ contextKind: "media-bey", contextId: id, contextOptions: options, root });
 }
 function bindProductCompositionLinks(product, root = document, options = {}) {
   root.querySelectorAll(".product-composition-list").forEach(compositionList => compositionList.addEventListener("click", event => {

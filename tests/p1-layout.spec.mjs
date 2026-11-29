@@ -63,6 +63,7 @@ test("P1 search exposes every scope and opens an exact character or Bey", async 
   const bey = page.getByRole("link", { name: "스톰 페가시스", exact: true });
   const characterCard = page.locator('[data-anime-character-card="강타"]');
   await expect(characterCard).toHaveCSS("border-left-width", "1px");
+  await expect(characterCard.getByText("사용 베이", { exact: true })).toHaveCount(0);
   await expect(characterCard.locator(".anime-character-beys")).toHaveCSS("border-top-width", "0px");
   await expect(bey).toHaveCSS("text-decoration-line", "none");
   await bey.focus();
@@ -271,9 +272,54 @@ test("catalog keeps card heights consistent and identifies same-name editions", 
 
   for (const code of ["CX-19-01", "CX-19-02", "CX-19-03"]) {
     const card = grid.locator(`[data-id="BEY-X-${code}-CROCO-TREAD-TQ-5-50GN"]`);
+    await expect(card.locator(".catalog-card-title")).toHaveText("크로코 트레드");
+    await expect(card.locator(".catalog-card-combination")).toHaveText("TQ 5-50GN");
     await expect(card.getByText(code, { exact: true })).toBeVisible();
     await expect(card.getByRole("button", { name: `크로코 트레드 TQ 5-50GN ${code} 상세 보기` })).toBeVisible();
   }
+});
+
+test("cards use available width without moving the desktop catalog rail into the grid", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Resize the desktop browser across layout breakpoints.");
+  for (const [route, grid, widths] of [
+    ["/#toy-catalog?scope=bey&series=x", "#catalogGrid", [[393, 2], [639, 3], [640, 3], [1279, 4], [1280, 4], [1920, 5]]],
+    ["/#anime-character", "#animeCharacterGrid", [[393, 1], [540, 2], [1024, 3], [1440, 4], [1920, 4]]]
+  ]) {
+    await page.goto(route);
+    await expect(page.locator(grid).locator(".category-card").first()).toBeVisible();
+    for (const [width, columns] of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect.poll(() => page.locator(grid).evaluate(element =>
+        getComputedStyle(element).gridTemplateColumns.split(" ").length)).toBe(columns);
+      if (grid === "#catalogGrid" && width >= 1024) {
+        const rail = await page.locator(".catalog-filter-rail").boundingBox();
+        const cards = await page.locator(grid).boundingBox();
+        expect(rail.x + rail.width).toBeLessThan(cards.x);
+      }
+    }
+  }
+});
+
+test("character cards open the exact media Bey and restore the selected season", async ({ page }) => {
+  const route = "/#anime-character?season=metal-fight-2";
+  await page.goto(route);
+  const card = page.locator('[data-anime-character-card="챠우싱"]');
+  await expect(card.getByText("사용 베이", { exact: true })).toHaveCount(0);
+  await expect(card.locator(".anime-character-bey-list")).toHaveCSS("height", "28px");
+  const badge = card.getByRole("link", { name: "비르고", exact: true });
+  await expect(badge).toHaveAttribute("href", "#MEDIA-BEY-VIRGO-ED145ES");
+  await badge.click();
+  const modal = page.getByRole("dialog", { name: "비르고 ED145ES" });
+  await expect(modal).toBeVisible();
+  await expect(modal.getByText("미발매")).toBeVisible();
+  await page.reload();
+  await expect(modal).toBeVisible();
+  await page.locator("#modalClose").click();
+  await expect(page).toHaveURL(/#anime-character\?season=metal-fight-2/);
+  await expect(badge).toBeVisible();
+  const unresolved = page.locator('[data-anime-character-card="노와구마"]');
+  await expect(unresolved.getByText("로크 오르소")).toBeVisible();
+  await expect(unresolved.getByRole("link", { name: "로크 오르소" })).toHaveCount(0);
 });
 
 test("P1 media pages share links while preserving the existing content types", async ({ page }, testInfo) => {
