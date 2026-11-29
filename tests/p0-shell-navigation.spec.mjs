@@ -2,12 +2,13 @@ import { expect, test } from "@playwright/test";
 
 // P0 presentation contract: keep the existing route parser, search engine,
 // catalog data and detail-modal mechanics while changing the shared shell.
-test("desktop header lists only direct destinations", async ({ page }, testInfo) => {
+test("desktop header lists direct destinations and reserves the publication list", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "desktop header layout");
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "주 메뉴", exact: true });
-  await expect(nav.locator(":scope > *")).toHaveText(["홈", "도감", "발매목록", "등장인물", "방영목록"]);
+  await expect(nav.locator(":scope > *")).toHaveText(["홈", "도감", "발매목록", "등장인물", "방영목록", "연재목록"]);
+  await expect(nav.getByRole("button", { name: "연재목록 (준비 중)" })).toBeDisabled();
   for (const [name, address] of [
     ["도감", /#toy-catalog/],
     ["발매목록", /#toy-release/],
