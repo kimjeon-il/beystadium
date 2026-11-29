@@ -200,7 +200,7 @@
     display: none;
   }
 
-  .category-page__header:has(.media-section-tabs) {
+  .category-page__header:has(.category-section-tabs) {
     display: block;
     min-height: 0;
   }

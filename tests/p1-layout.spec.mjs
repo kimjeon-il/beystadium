@@ -331,7 +331,7 @@ test("character cards open the exact media Bey and restore the selected season",
 
 test("P1 media pages share links while preserving the existing content types", async ({ page }, testInfo) => {
   await page.goto("/#anime-character");
-  const characters = page.locator(".anime-panel .media-section-tabs");
+  const characters = page.locator(".anime-panel .category-section-tabs");
   await expect(characters).toBeVisible();
   await expect(page.locator("#animeCharacterGrid .anime-character-card").first()).toBeVisible();
   const columns = await page.locator("#animeCharacterGrid").evaluate(element =>
@@ -340,10 +340,29 @@ test("P1 media pages share links while preserving the existing content types", a
   else expect(columns).toBe(1);
   await characters.getByRole("link", { name: "방영목록" }).click();
   await expect(page).toHaveURL(/#anime-episode/);
-  await expect(page.locator(".anime-episodes-panel .media-section-tabs")).toBeVisible();
+  await expect(page.locator(".anime-episodes-panel .category-section-tabs")).toBeVisible();
   await expect(page.locator(".anime-episode-row").first()).toBeVisible();
-  await page.locator(".anime-episodes-panel .media-section-tabs").getByRole("link", { name: "등장인물" }).click();
+  await page.locator(".anime-episodes-panel .category-section-tabs").getByRole("link", { name: "등장인물" }).click();
   await expect(page.locator(".anime-character-card").first()).toBeVisible();
+});
+
+test("catalog and release section tabs navigate in both directions and identify the current page", async ({ page }) => {
+  await page.goto("/#toy-catalog?scope=bey&series=x");
+  const catalogTabs = page.locator(".catalog-panel").getByRole("navigation", { name: "완구 메뉴" });
+  const releaseTabs = page.locator(".release-panel").getByRole("navigation", { name: "완구 메뉴" });
+  await expect(catalogTabs).toBeInViewport();
+  await expect(catalogTabs.getByRole("link", { name: "도감" })).toHaveAttribute("aria-current", "page");
+  await catalogTabs.getByRole("link", { name: "발매목록" }).click();
+  await expect(page).toHaveURL(/#toy-release$/);
+  await expect(releaseTabs).toBeInViewport();
+  await expect(releaseTabs.getByRole("link", { name: "발매목록" })).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".release-product-row").first()).toBeVisible();
+  await releaseTabs.getByRole("link", { name: "도감" }).click();
+  await expect(page).toHaveURL(/#toy-catalog/);
+  await expect(catalogTabs.getByRole("link", { name: "도감" })).toHaveAttribute("aria-current", "page");
+  await expect(page.locator("#catalogGrid .catalog-card").first()).toBeVisible();
+  await page.goBack();
+  await expect(releaseTabs.getByRole("link", { name: "발매목록" })).toBeVisible();
 });
 
 test("P1 mobile release and episode rows share one table surface", async ({ page }, testInfo) => {

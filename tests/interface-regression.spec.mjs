@@ -639,7 +639,7 @@ test("persistent selections share badge and segment styles in both themes", { ta
     expect(await badgeStyle(page.locator('.search-category-button[aria-pressed="true"]'))).toEqual(selected);
 
     await page.goto("/#anime-character");
-    const mediaTabs = page.locator(".anime-panel .media-section-tabs");
+    const mediaTabs = page.locator(".anime-panel .category-section-tabs");
     await expect(mediaTabs).toHaveCSS("display", "grid");
     expect(await badgeStyle(mediaTabs)).toEqual(releaseGroup);
     expect(await badgeStyle(mediaTabs.locator('a[aria-current="page"]'))).toEqual(releaseSelection);

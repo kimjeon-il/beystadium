@@ -1,4 +1,4 @@
-const styleVersion = "20261129-character-cards";
+const styleVersion = "20261129-category-section-tabs";
 const styleOrder = ["page", "collection", "table", "release", "anime", "catalog", "search", "modal"];
 const styleLayerOrder = ["base", ...styleOrder, "mobile"];
 const styleFiles = Object.fromEntries(styleOrder.map(key => [key, `./styles/${key}.css?v=${styleVersion}`]));
