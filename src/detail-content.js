@@ -1,20 +1,19 @@
 import { appState } from "#app/state";
 import { productItemsById } from "#app/data-store";
 import { findCatalogItemById, partCategory, productCompositionItems, productLineupIds } from "#app/catalog-model";
-import { detailRelationBadge, detailSectionMarkup, modalInfoSlot } from "#app/detail-view";
+import { detailRelationBadge, detailSectionMarkup } from "#app/detail-view";
 import { RARE_BEY_GET_BADGE, productDisplayName, productRelease, rareBeyGetEntryProductIds, rareBeyGetEntryRegion, rareBeyGetEntryStartSortValue, releaseDateSortValue, releaseHasBadge, visibleRareBeyGetEntries } from "#app/release-core";
 import { partDisplayTypeLabel, typeLabels } from "#app/catalog-metadata";
 import { partDetailDisplayName, partKoName } from "#app/part-name-core";
 
-function productMetaSlot(item, region = appState.release.region) {
+function productMetaTags(item, region = appState.release.region) {
   if (!releaseHasBadge(item, RARE_BEY_GET_BADGE, region)) return "";
-  const badge = detailRelationBadge("레어 베이 겟 목록", "rare-bey-get-list-trigger", {
+  return detailRelationBadge("레어 베이 겟 목록", "rare-bey-get-list-trigger", {
     type: "button",
     "aria-label": "역대 레어 베이 겟 상품 보기",
     "data-release-region": region,
     "data-release-series": item.series || ""
   });
-  return modalInfoSlot("", badge, "single-line-info-slot");
 }
 const productLineupTitle = product => product.lineupTitle || "등장 베이";
 const productLineupComposition = (product, part) => {
@@ -122,16 +121,15 @@ const rareBeyGetListItemMarkup = (entry, region = appState.release.region) => {
   const release = productRelease(primaryProduct, entryRegion);
   const name = entry.name || release.name || productDisplayName(primaryProduct, entryRegion);
   const displayName = rareBeyGetListDisplayName(name);
-  const label = [displayName, entry.finish].filter(Boolean).join(" · ");
-  if (!productId) return detailRelationBadge(label, "rare-bey-get-list-item");
-  return detailRelationBadge(label, "rare-bey-get-list-item rare-bey-get-list-link", {
+  if (!productId) return detailRelationBadge(displayName, "rare-bey-get-list-item", {}, entry.finish);
+  return detailRelationBadge(displayName, "rare-bey-get-list-item rare-bey-get-list-link", {
     href: `#${productId}`,
     "data-product-id": productId,
     "data-release-region": entryRegion,
     "data-image-preview-product-id": productId,
     "data-image-preview-region": entryRegion,
-    "aria-label": `${label} 상세 보기`
-  });
+    "aria-label": [displayName, entry.finish, "상세 보기"].filter(Boolean).join(" ")
+  }, entry.finish);
 };
 const rareBeyGetListSectionMarkup = (title, entries, { region = appState.release.region, current = false } = {}) => {
   if (!entries.length) return "";
@@ -156,6 +154,6 @@ export {
   itemDisplayName,
   productComposition,
   productLineup,
-  productMetaSlot,
+  productMetaTags,
   rareBeyGetListMarkup
 };

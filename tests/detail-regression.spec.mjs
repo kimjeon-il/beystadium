@@ -706,7 +706,7 @@ test("mounted parts use text-only compact badges with localized names and keyboa
   await expect(section.locator(".mounted-title")).toHaveText("부품");
   const links = section.locator(".bey-relation-list .mounted-link");
   await expect(links).toHaveCount(5);
-  await expect(links).toHaveText(["페르세우스 · 페이스", "페르세우스 · 클리어휠", "그라비티", "아머디펜스145", "와이드디펜스"]);
+  await expect(links).toHaveText(["페르세우스", "페르세우스", "그라비티", "아머디펜스145", "와이드디펜스"]);
   await expect(links.locator("*")).toHaveCount(0);
   await waitForModalAnimations(page.locator("#detailModal"));
   const badges = await links.evaluateAll(elements => elements.map(element => {
@@ -730,13 +730,17 @@ test("mounted parts use text-only compact badges with localized names and keyboa
     expect(badge.width).toBeLessThan(badge.parentWidth);
   });
 
-  await expect(links.first()).toHaveAccessibleName("페르세우스 · 페이스");
+  await expect(links.first()).toHaveAccessibleName("페르세우스 페이스 상세 보기");
+  await expect(links.nth(1)).toHaveAccessibleName("페르세우스 클리어휠 상세 보기");
   await links.first().focus();
   await page.keyboard.press("Tab");
   await expect(links.nth(1)).toBeFocused();
   await links.first().focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#PART-METAL-FIGHT-FACE-PERSEUS$/);
+  await page.locator("#detailModal .modal-back").click();
+  await links.nth(1).click();
+  await expect(page).toHaveURL(/#PART-METAL-FIGHT-CLEARWHEEL-PERSEUS$/);
   expect(errors).toEqual([]);
 });
 

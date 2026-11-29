@@ -51,7 +51,7 @@ test("P1 search exposes every scope and opens an exact character or Bey", async 
   await page.setViewportSize({ width: 320, height: 750 });
   await page.goto(`/#search?q=${encodeURIComponent("강타")}&scope=character`);
   const scopes = page.locator("#searchResultsSearchScope");
-  await expect(scopes.getByRole("button", { name: "만화·도서" })).toBeInViewport();
+  await expect(scopes.getByRole("button", { name: "만화 / 도서" })).toBeInViewport();
   await expect(scopes.getByRole("button", { name: "방영" })).toBeInViewport();
   await expect(page.locator("#globalGrid")).toHaveCSS("border-top-width", "1px");
   await expect(page.locator("#globalGrid .search-result-item").first()).toHaveCSS("border-left-width", "0px");
@@ -155,7 +155,7 @@ test("catalog keeps card heights consistent and identifies same-name editions", 
   for (const code of ["CX-19-01", "CX-19-02", "CX-19-03"]) {
     const card = grid.locator(`[data-id="BEY-X-${code}-CROCO-TREAD-TQ-5-50GN"]`);
     await expect(card.getByText(code, { exact: true })).toBeVisible();
-    await expect(card.getByRole("button", { name: `크로코 트레드 TQ 5-50GN · ${code} 상세 보기` })).toBeVisible();
+    await expect(card.getByRole("button", { name: `크로코 트레드 TQ 5-50GN ${code} 상세 보기` })).toBeVisible();
   }
 });
 
@@ -199,19 +199,41 @@ test("P1 mobile release and episode rows share one table surface", async ({ page
   }
 });
 
-test("P1 Bey detail shows available art before related parts on both viewport sizes", async ({ page }, testInfo) => {
-  if (testInfo.project.name === "desktop") await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/#BEY-X-BX-04-KNIGHT-SHIELD-3-80N");
-  const modal = page.locator("#detailModal");
-  await expect(modal).toBeVisible();
-  const scroll = modal.locator(".modal-inner--content .modal-scroll-area");
-  await expect(scroll).toBeVisible();
-  const image = scroll.locator(".catalog-detail-visual img");
-  await expect(image).toBeVisible();
-  await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
-  const parts = scroll.locator(".mounted-parts").first();
-  expect((await image.boundingBox()).y).toBeLessThan((await parts.boundingBox()).y);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+test("catalog detail photos sit beside wide modals and above descriptions in narrow modals", async ({ page }, testInfo) => {
+  const desktop = testInfo.project.name === "desktop";
+  await page.setViewportSize(desktop ? { width: 1440, height: 900 } : { width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const content = page.locator("#detailModal[open] .catalog-detail-content");
+  for (const id of ["BEY-X-BX-04-KNIGHT-SHIELD-3-80N", "PART-X-BIT-T"]) {
+    await page.goto(`/#${id}`);
+    await expect(page.locator("#detailModal[open]")).toHaveAttribute("data-detail-id", id);
+    const image = content.locator(".catalog-detail-visual img");
+    await expect(image).toBeVisible();
+    await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    const { photo, title, tags, description, body, frame, overflow } = await content.evaluate(element => {
+      const rect = selector => element.querySelector(selector).getBoundingClientRect().toJSON();
+      const scroll = element.closest(".modal-scroll-area");
+      return {
+        photo: rect(".catalog-detail-visual img"), title: rect(".modal-name"), tags: rect(".modal-slot-tags"),
+        description: rect(".modal-description-region"), body: rect(".modal-body-block"),
+        frame: element.getBoundingClientRect().toJSON(), overflow: scroll.scrollWidth - scroll.clientWidth
+      };
+    });
+    expect(overflow).toBeLessThanOrEqual(1);
+    expect(photo.height).toBeCloseTo(photo.width, 0);
+    if (desktop) {
+      expect(photo.width).toBe(224);
+      expect(photo.top).toBeCloseTo(title.top, 0);
+      expect(photo.right).toBeCloseTo(frame.right, 0);
+      expect(photo.left - body.right).toBeGreaterThanOrEqual(23);
+    } else {
+      expect(photo.width).toBeCloseTo(172, 0);
+      expect(photo.left + photo.width / 2).toBeCloseTo(frame.left + frame.width / 2, 0);
+      expect(photo.top).toBeGreaterThanOrEqual(tags.bottom);
+      expect(photo.bottom).toBeLessThanOrEqual(body.top);
+      if (id.startsWith("PART-")) expect(photo.bottom).toBeLessThanOrEqual(description.top);
+    }
+  }
 });
 
 test("Bey, part, product and rare-prize details share the catalog layout", async ({ page }, testInfo) => {
@@ -232,6 +254,7 @@ test("Bey, part, product and rare-prize details share the catalog layout", async
   const beyLayout = await layoutFor("BEY-X-BX-04-KNIGHT-SHIELD-3-80N");
   expect(await layoutFor("PRODUCT-X-BX-04")).toEqual(beyLayout);
   await expect(detail.locator(".product-composition-list")).toHaveClass(/bey-relation-list/);
+  await expect(detail.locator(".catalog-detail-visual")).toHaveCount(0);
   expect(await layoutFor("PART-X-RATCHET-6-70")).toEqual(beyLayout);
   const partImage = detail.locator(".catalog-detail-visual img");
   await expect(partImage).toHaveAttribute("src", /part-x-ratchet-6-70\.webp/);
@@ -244,6 +267,8 @@ test("Bey, part, product and rare-prize details share the catalog layout", async
   await detail.getByRole("button", { name: "역대 레어 베이 겟 상품 보기" }).click();
   await expect(detail).toHaveAccessibleName("레어 베이 겟 목록");
   await expect(detail.locator(".rare-bey-get-list-section .bey-relation-list").first()).toBeVisible();
+  await expect(detail.locator(".rare-bey-get-list-item .detail-badge-secondary").first()).toBeVisible();
+  await expect(detail.locator(".rare-bey-get-list-item").first()).not.toContainText("·");
   await detail.locator(`.rare-bey-get-list-link[data-product-id="${prizeId}"]`).click();
   await expect(detail).toHaveAttribute("data-detail-id", prizeId);
   await detail.getByRole("button", { name: "레어 베이 겟 목록으로 돌아가기" }).click();

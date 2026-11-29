@@ -4,7 +4,7 @@ import { animeSeasonLabels, isAnimeEpisodeHash } from "#app/anime-core";
 import { appState } from "#app/state";
 import { animeInfo, bookItems, bookItemsById, catalogCoreItems, catalogCoreItemsById, gameItems, gameItemsById, productItems, productItemsById, toolsItems, toolsItemsById } from "#app/data-store";
 import { cardVisualMarkup, compareToolsItemsByFirstRelease, partCategory, productLineupIds, productSerialNumber, visibleCatalogCoreItems, visibleToolsItems } from "#app/catalog-model";
-import { itemDisplayDesc, itemDisplayName, productComposition, productLineup, productMetaSlot, rareBeyGetListMarkup } from "#app/detail-content";
+import { itemDisplayDesc, itemDisplayName, productComposition, productLineup, productMetaTags, rareBeyGetListMarkup } from "#app/detail-content";
 import { beyDetailSections, beyModalTags, bindModalTagPopovers, closeModalTagPopover, modalInfoSlot, modalScrollArea, modalTagGroup, modalTitle, partModalTags } from "#app/detail-view";
 import { openAnimeEpisodeDetail, openCategoryReleaseDetail } from "#app/feature-loaders";
 import { initializeImageLinkPreviews } from "#app/image-preview";
@@ -119,17 +119,19 @@ function detailName(item, region) {
   }
   return partDetailDisplayName(item, region);
 }
-function setCatalogDetailContent({ title, kind, steps = "", back = "", info = "", image = "", body = "" }) {
+function setCatalogDetailContent({ title, kind, steps = "", back = "", tags = "", description = "", image = "", body = "" }) {
   const art = image ? `<div class="catalog-detail-visual">${cardVisualMarkup({ image, name: title })}</div>` : "";
+  const info = tags || description || art ? modalInfoSlot(description, tags, description ? "" : "single-line-info-slot", art) : "";
   const bodyBlock = body ? `<div class="modal-body-block">${body}</div>` : "";
   const heading = modalTitle(title, kind === "product" ? "product-modal-name" : "");
   const root = setModalContent(`${steps}<div class="modal-inner modal-inner--content modal-inner--catalog-detail">
     ${back}
-    <div class="modal-info ${kind}-modal-info">${modalScrollArea(`${heading}${info}${art}${bodyBlock}`)}</div></div>`);
+    <div class="modal-info ${kind}-modal-info">${modalScrollArea(`<div class="catalog-detail-content">${heading}${info}${bodyBlock}</div>`)}</div></div>`);
   const detailImage = root?.querySelector(".catalog-detail-visual img");
   if (detailImage) {
     const hideUnavailableImage = () => {
-      detailImage.parentElement?.remove();
+      if (tags || description) detailImage.parentElement?.remove();
+      else detailImage.closest(".modal-info-slot")?.remove();
       scheduleScrollAffordances(root);
     };
     if (detailImage.complete && !detailImage.naturalWidth) hideUnavailableImage();
@@ -158,7 +160,8 @@ function openDetail(id, options = {}) {
     kind: isBey ? "bey" : "part",
     steps: modalStepButtons(stepItems, item.id, "item"),
     back: detailBackButton(detailOptions.backId, detailOptions.backProductId, detailOptions.backRelease, detailRegion),
-    info: tags || (!isBey && description) ? modalInfoSlot(description, tags, isBey || !description ? "single-line-info-slot" : "") : "",
+    tags,
+    description: isBey ? "" : description,
     image: item.image,
     body: isBey ? beyDetailSections(item, detailRegion) : partStats(item)
   });
@@ -280,13 +283,13 @@ function openProductLineupDetail(id, options = {}) {
   bindProductCompositionLinks(item, modalContentRoot, { ...detailOptions, region });
   finishModalOpen({ contextKind: "product-lineup", contextId: item.id, contextOptions: { ...detailOptions, region }, root: modalContentRoot });
 }
-function setProductModalContent(item, region, options, { steps, info, body }) {
+function setProductModalContent(item, region, options, { steps, tags, body }) {
   return setCatalogDetailContent({
     title: productDisplayName(item, region),
     kind: "product",
     steps,
     back: productModalBackButton(item, options, region),
-    info,
+    tags,
     image: productRelease(item, region).image || item.image,
     body
   });
@@ -313,7 +316,7 @@ function openProductDetail(id, options = {}) {
   const stepItems = productStepSource.filter(entry => productReleasedInRegion(entry, stepRegion));
   const modalContentRoot = setProductModalContent(item, region, options, {
     steps: modalStepButtons(stepItems, item.id, "product"),
-    info: productMetaSlot(item, region),
+    tags: productMetaTags(item, region),
     body: productComposition(item, region)
   });
   if (!modalContentRoot) return;

@@ -131,7 +131,7 @@
   overflow-wrap: anywhere;
 }
 
-.search-preview-item {
+.search-preview-item:has(.search-result-snippet) {
   grid-template-areas: "kind title" "snippet snippet";
 }
 
@@ -143,15 +143,28 @@
 
 .search-preview-item .search-result-snippet {
   grid-area: snippet;
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
+  display: flex;
+  min-width: 0;
+  gap: 8px;
   overflow: hidden;
   color: var(--ui-muted);
   font-size: var(--font-sm);
   font-weight: var(--font-weight-regular);
   line-height: 1.35;
   word-break: keep-all;
+}
+
+.search-result-snippet > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.catalog-search-help-popover .search-help-part-types {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 2px 8px;
 }
 
 .search-preview {

@@ -28,6 +28,8 @@ test("search rows show only the name and kind and still open details", async ({ 
   const preview = page.locator("#overviewSearchInputPreview");
   const previewRow = preview.locator(".search-preview-item").first();
   await expect(previewRow.locator(".search-result-snippet")).toBeVisible();
+  const metadata = await preview.locator(".search-result-snippet").evaluateAll(snippets => snippets.map(snippet => [...snippet.children].map(field => field.textContent)));
+  expect(metadata.every(fields => fields.length > 0 && fields.length <= 2 && fields.every(field => !field.includes("·")))).toBe(true);
   const previewStyle = await rowStyle(previewRow);
   await preview.getByRole("button", { name: "전체 검색결과 보기" }).click();
   const rows = page.locator("#globalGrid .search-result-item");

@@ -489,10 +489,8 @@
     line-height: 1.35;
   }
 
-  .mobile-row-meta > span + span::before {
-    content: "·";
-    margin-right: 7px;
-    color: var(--ui-line);
+  .release-product-cell > .mobile-row-meta > span {
+    white-space: nowrap;
   }
 
   .release-product-cell {

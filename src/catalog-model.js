@@ -57,7 +57,7 @@ const partCategory = item => item.sub || "";
 const catalogCardTypeLabel = item => partDisplayTypeLabel(item);
 const beyCardCode = item => item.type === "bey" ? item.productNo || item.no || "" : "";
 const catalogCardActionMarkup = item => {
-  const name = [item.name || "항목", beyCardCode(item)].filter(Boolean).join(" · ");
+  const name = [item.name || "항목", beyCardCode(item)].filter(Boolean).join(" ");
   return `<button class="ui-card-button catalog-card-action" type="button" aria-label="${escapeAttributeValue(`${name} 상세 보기`)}"></button>`;
 };
 const catalogCardTitle = (label, title, className = "", code = "") => {

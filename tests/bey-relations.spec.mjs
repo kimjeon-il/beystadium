@@ -81,7 +81,7 @@ test("verified Metal Bey users support keyboard navigation and season-labeled ch
   const user = modal.locator(`.bey-character-link[data-character-id="${kangTa}"]`);
   await expect(user).toHaveText("강타");
   await expect(user).toHaveAttribute("href", `#${kangTa}`);
-  await expect(user).toHaveAccessibleName("강타 · 사용 확인된 제품 사용자 상세 보기");
+  await expect(user).toHaveAccessibleName("강타 사용 확인된 제품 사용자 상세 보기");
   await waitForModalAnimations(modal);
   const userBox = await user.evaluate(node => {
     const rect = node.getBoundingClientRect();
@@ -224,7 +224,7 @@ test("every mounted and bundled badge matches its part detail title while Bey ti
     const partIds = await modal.locator(".mounted-link").evaluateAll(links => links.map(link => link.dataset.partId));
     for (const id of partIds) {
       const badge = modal.locator(`.mounted-link[data-part-id="${id}"]`);
-      const badgeTitle = (await badge.innerText()).split(" · ")[0];
+      const badgeTitle = await badge.innerText();
       await badge.click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
       await expect(modal.locator(".modal-name")).toHaveText(badgeTitle);

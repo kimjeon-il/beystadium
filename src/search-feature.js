@@ -1,15 +1,13 @@
 import { animeDisplayRegion, animeEpisodeTitle, animeSeasonLabels, episodeHashId } from "#app/anime-core";
-import { characterBeyDisplayName, characterBeyNames } from "#app/character-usage";
+import { characterBeyNames } from "#app/character-usage";
 import { appState } from "#app/state";
 import { animeInfo, BeystadiumDataStore, searchIndexItems } from "#app/data-store";
 import {
   animeAirDateLabel,
   itemSeriesLabel,
-  priceLabel,
   productDisplayName,
   productDisplayRegion,
   productRelease,
-  releaseDateLabel,
   seriesLabels
 } from "#app/release-core";
 import { escapeAttributeValue, escapeHtml } from "#app/markup-core";
@@ -21,7 +19,6 @@ import {
   compareScoredSearchResults,
   createSearchRecord,
   globalSearchQuery,
-  itemAttributeLabels,
   mainSearchItemText,
   matchSearchRecord,
   normalizeSearchScope,
@@ -36,7 +33,7 @@ import {
   globalSearchScopeValue,
   playEnterAnimation
 } from "#app/ui-elements";
-import { partDetailTypeLabel, structureLabels } from "#app/catalog-metadata";
+import { partDetailTypeLabel } from "#app/catalog-metadata";
 import { hideLinkImagePreview, initializeImageLinkPreviews } from "#app/image-preview";
 
 const mainSearchProductCompositionText = (item, region) => {
@@ -242,44 +239,15 @@ const searchResultTitle = entry => {
   const suffix = entry.item.type === "bey" && entry.item.sub ? ` ${entry.item.sub}` : "";
   return `${entry.item.name}${suffix}`;
 };
-const searchProductSnippet = item => {
-  const region = productDisplayRegion(item, appState.release.region);
-  const release = productRelease(item, region);
-  return [
-    release.no || item.no,
-    seriesLabels[item.series] || item.series || "",
-    release.kind,
-    releaseDateLabel(release.releaseDate || release.release),
-    priceLabel(release.price, region)
-  ].filter(Boolean).join(" · ");
-};
-const searchAnimeEpisodeSnippet = (episode, region = animeDisplayRegion) => [
-  animeSeasonLabels[episode.season] || episode.season || "",
-  animeAirDateLabel(episode.airDates?.[region] || ""),
-  episode.note || ""
-].filter(Boolean).join(" · ");
-const searchResultSnippet = entry => {
-  if (entry.kind === "tools") {
-    return [entry.item.category, entry.item.desc].filter(Boolean).join(" · ") || "장비 정보를 확인할 수 있습니다.";
+const searchPreviewMetadata = ({ kind, item }) => {
+  if (kind === "product") {
+    const release = productRelease(item, productDisplayRegion(item, appState.release.region));
+    return [release.no || item.no, itemSeriesLabel(item)];
   }
-  if (entry.kind === "product") return searchProductSnippet(entry.item) || "제품 정보를 확인할 수 있습니다.";
-  if (entry.kind === "book") return [entry.item.category, entry.item.desc].filter(Boolean).join(" · ") || "도서 정보를 확인할 수 있습니다.";
-  if (entry.kind === "game") return [entry.item.category, entry.item.desc].filter(Boolean).join(" · ") || "게임 정보를 확인할 수 있습니다.";
-  if (entry.kind === "anime") return searchAnimeEpisodeSnippet(entry.item) || "애니 회차 정보를 확인할 수 있습니다.";
-  if (entry.kind === "character") {
-    return [entry.item.role, ...(Array.isArray(entry.item.beys) ? entry.item.beys.map(characterBeyDisplayName) : []), entry.item.desc]
-      .filter(Boolean)
-      .join(" · ") || "등장인물 정보를 확인할 수 있습니다.";
-  }
-  const labels = itemAttributeLabels(entry.item).slice(0, 4);
-  const parts = [
-    entry.item.productNo,
-    itemSeriesLabel(entry.item),
-    entry.item.type === "bey" ? structureLabels[entry.item.structure] : "",
-    labels.join(" · "),
-    entry.item.desc
-  ].filter(Boolean);
-  return parts.join(" · ") || "베이와 부품 정보를 확인할 수 있습니다.";
+  if (kind === "anime") return [animeSeasonLabels[item.season], animeAirDateLabel(item.airDates?.[animeDisplayRegion] || "")];
+  if (kind === "character") return [item.role || animeSeasonLabels[item.season]];
+  if (kind === "tools" || kind === "book" || kind === "game") return [item.category];
+  return [item.productNo, itemSeriesLabel(item)];
 };
 const searchResultAttributes = entry => {
   if (entry.kind === "tools") return `data-tools-id="${escapeAttributeValue(entry.item.id)}"`;
@@ -375,9 +343,10 @@ const searchPreviewOptionId = (control, index) => `${control.preview.id}-option-
 const searchPreviewItemButton = (entry, control, index) => {
   const attr = searchResultAttributes(entry);
   const selected = index === control.highlightedIndex;
+  const metadata = searchPreviewMetadata(entry).filter(Boolean).map(value => `<span>${escapeHtml(value)}</span>`).join(" ");
   return `<button class="search-result-item search-preview-item${selected ? " is-active" : ""}" type="button" ${attr} role="option" id="${escapeAttributeValue(searchPreviewOptionId(control, index))}" data-search-preview-index="${index}" aria-selected="${selected ? "true" : "false"}">
     ${searchResultLabelMarkup(entry)}
-    <span class="search-result-snippet">${escapeHtml(searchResultSnippet(entry))}</span>
+    ${metadata ? `<span class="search-result-snippet">${metadata}</span>` : ""}
   </button>`;
 };
 const closeSearchPreviewCompetingLayers = () => {

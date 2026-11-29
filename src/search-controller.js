@@ -33,7 +33,7 @@ let focusResultsSearchOnOpen = false;
 const searchCategoryNav = document.querySelector(".search-category-nav");
 const searchCategoryOptions = [
   ["all", "전체"], ["bey", "베이"], ["parts", "부품"], ["tools", "장비"],
-  ["product", "제품"], ["character", "인물"], ["manga", "만화·도서"], ["anime", "방영"]
+  ["product", "제품"], ["character", "인물"], ["manga", "만화 / 도서"], ["anime", "방영"]
 ];
 const prepareSearchCategoryTabs = () => {
   if (!searchCategoryNav || searchCategoryNav.childElementCount) return;

@@ -60,20 +60,23 @@ const beySystemTag = item => {
   return label && description ? { group: "structure", label, description } : null;
 };
 const modalTagGroup = (tags, className = "") => tags ? `<div class="${["modal-tags", className].filter(Boolean).join(" ")}">${tags}</div>` : "";
-const modalInfoSlot = (description = "", tags = "", className = "") => {
+const modalInfoSlot = (description = "", tags = "", className = "", art = "") => {
   const hasDescription = String(description || "").trim().length > 0;
   const classes = ["modal-info-slot", className, hasDescription ? "has-description" : ""].filter(Boolean).join(" ");
-  return `<div class="${classes}"><div class="modal-slot-tags">${tags || ""}</div><div class="modal-description-region"><p class="modal-description">${escapeHtml(description || "")}</p><button class="modal-description-toggle" type="button" aria-label="부품 설명 펼치기" aria-expanded="false" hidden></button></div></div>`;
+  return `<div class="${classes}"><div class="modal-slot-tags">${tags || ""}</div>${art}<div class="modal-description-region"><p class="modal-description">${escapeHtml(description || "")}</p><button class="modal-description-toggle" type="button" aria-label="부품 설명 펼치기" aria-expanded="false" hidden></button></div></div>`;
 };
 const modalScrollArea = content => `<div class="modal-scroll-area">${content}</div>`;
 const modalTitle = (text, className = "") => `<h3 class="${["modal-name", className].filter(Boolean).join(" ")}">${escapeHtml(text)}</h3>`;
 const detailSectionMarkup = (title, content, { className = "", contentClass = "bey-relation-list" } = {}) => content
   ? `<section class="${["modal-section", "bey-relation-section", className].filter(Boolean).join(" ")}"><h4 class="mounted-title">${escapeHtml(title)}</h4><div class="${contentClass}">${content}</div></section>`
   : "";
-const detailRelationBadge = (label, className, attributes = {}) => {
+const detailRelationBadge = (label, className, attributes = {}, secondaryLabel = "") => {
   const tag = attributes.href ? "a" : attributes.type === "button" ? "button" : "span";
   const attrs = Object.entries(attributes).map(([key, value]) => ` ${key}="${escapeAttributeValue(value)}"`).join("");
-  return `<${tag} class="${["bey-relation-badge", className].filter(Boolean).join(" ")}"${attrs}>${escapeHtml(label)}</${tag}>`;
+  const content = secondaryLabel
+    ? `<span>${escapeHtml(label)}</span> <span class="detail-badge-secondary">${escapeHtml(secondaryLabel)}</span>`
+    : escapeHtml(label);
+  return `<${tag} class="${["bey-relation-badge", className].filter(Boolean).join(" ")}"${attrs}>${content}</${tag}>`;
 };
 function beyModalTags(item) {
   return modalTagGroup(orderedModalTagMarkup([beySystemTag(item), battleTypeTag(item), spinTag(item)]), "bey-modal-tags");
@@ -238,8 +241,8 @@ const beyPartSection = (title, bey, partIds, region, className = "") => {
   const links = parts.map((part, index) => {
     const name = names[index];
     const type = partDetailTypeLabel(part);
-    const label = type && names.indexOf(name) !== names.lastIndexOf(name) ? `${name} · ${type}` : name;
-    return detailRelationBadge(label, "mounted-link", { href: `#${part.id}`, "data-part-id": part.id, ...beyPartPreviewAttributes(bey, part) });
+    const accessibleName = type && names.indexOf(name) !== names.lastIndexOf(name) ? { "aria-label": `${name} ${type} 상세 보기` } : {};
+    return detailRelationBadge(name, "mounted-link", { href: `#${part.id}`, "data-part-id": part.id, ...accessibleName, ...beyPartPreviewAttributes(bey, part) });
   }).join("");
   return detailSectionMarkup(title, links, { className: ["mounted-parts", className].filter(Boolean).join(" ") });
 };
@@ -255,14 +258,14 @@ function beyDetailSections(item, region) {
       href: `#${product.id}`,
       "data-product-id": product.id,
       "data-release-region": productRegion,
-      "aria-label": `${name}${isRandom ? " · 무작위 구성 후보" : " · 포함 제품"} 상세 보기`
+      "aria-label": `${name} ${isRandom ? "무작위 구성 후보" : "포함 제품"} 상세 보기`
     });
   }).join("");
   const characters = relatedBeyCharacters(item, animeInfo.characters, catalogCoreItemsById).filter(character => character.id).map(character =>
     detailRelationBadge(character.name, "bey-character-link", {
       href: `#${character.id}`,
       "data-character-id": character.id,
-      "aria-label": `${character.name} · 사용 확인된 제품 사용자 상세 보기`
+      "aria-label": `${character.name} 사용 확인된 제품 사용자 상세 보기`
     })
   ).join("");
   return `${mounted}${bundled}${detailSectionMarkup("포함 제품", products, { className: "bey-products" })}${detailSectionMarkup("사용자", characters, { className: "bey-users" })}`;

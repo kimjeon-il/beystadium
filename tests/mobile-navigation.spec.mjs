@@ -316,6 +316,9 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     await expect(releaseRow).toBeVisible();
     await expect(releaseRow.locator(".mobile-row-meta")).toBeVisible();
     await expect(releaseRow.locator(".mobile-row-meta")).not.toHaveText("");
+    const releaseFields = releaseRow.locator(".mobile-row-meta > span");
+    await expect(releaseFields).toHaveCount(3);
+    expect(await releaseFields.nth(1).evaluate(field => getComputedStyle(field, "::before").content)).toBe("none");
     if (visual) {
       const [title, meta] = await releaseRow.evaluate(row =>
         [".release-product-link", ".mobile-row-meta"].map(selector => {

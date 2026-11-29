@@ -42,7 +42,7 @@ test('bey badges render product number, fallback name and explicitly verified ex
   assert.match(html, />사용자</);
   assert.match(html, />BX-99 상품 &lt;이름&gt; \(랜덤\)</);
   assert.match(html, /무작위 구성 후보/);
-  assert.match(html, /aria-label="구이수 · 사용 확인된 제품 사용자 상세 보기"/);
+  assert.match(html, /aria-label="구이수 사용 확인된 제품 사용자 상세 보기"/);
   assert.match(html, /href="#CHARACTER-X-TEST"/);
   assert.doesNotMatch(html, /<strong>|<b>|작품 속 모델 사용자/);
 });
@@ -85,7 +85,7 @@ test('Metal user badges match exact recorded retail IDs across season groups', a
   for (const id of [storm, galaxy]) {
     const html = beyDetailSections(catalogCoreItemsById.get(id), 'kr');
     assert.match(html, /href="#CHARACTER-METAL-FIGHT-KANG-TA"/, id);
-    assert.match(html, /aria-label="강타 · 사용 확인된 제품 사용자 상세 보기"/, id);
+    assert.match(html, /aria-label="강타 사용 확인된 제품 사용자 상세 보기"/, id);
     assert.equal((html.match(/class="bey-relation-badge bey-character-link"/g) || []).length, 1, id);
   }
   for (const id of [

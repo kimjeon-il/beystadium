@@ -1172,7 +1172,7 @@ test("search help shows only its summary when the full guide does not fit", asyn
 test("mobile detail uses one internal modal scroll without nested section scrollers", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "mobile detail scroll coverage");
   const errors = consoleErrors(page);
-  await page.setViewportSize({ width: 393, height: 330 });
+  await page.setViewportSize({ width: 320, height: 330 });
   await page.goto("/#PRODUCT-X-UX-10");
   await expect(page.locator("#detailModal")).toBeVisible();
 

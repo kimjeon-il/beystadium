@@ -16,7 +16,7 @@ const entries = [
   { id: "scope", label: "분류", options: [
     ["all", "전체"], ["bey", "베이"], ["parts", "부품"], ["tools", "장비"]
   ] },
-  { id: "system", label: "시스템 · 라인", options: [
+  { id: "system", label: "시스템 / 라인", options: [
     ["", "전체"], ["하이브리드", "하이브리드", "metal fight"],
     ["4D", "4D", "metal fight"], ["싱크롬", "싱크롬", "metal fight"],
     ["베이직라인", "베이직라인", "x"], ["유니크라인", "유니크라인", "x"],

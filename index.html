@@ -29,11 +29,11 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="./styles/base.css?v=20261129-local-font-segments" data-style-key="base">
-    <link rel="stylesheet" href="./styles/mobile.css?v=20261129-local-font-segments" data-style-key="mobile">
+    <link rel="stylesheet" href="./styles/base.css?v=20261129-clean-labels-modal-art" data-style-key="base">
+    <link rel="stylesheet" href="./styles/mobile.css?v=20261129-clean-labels-modal-art" data-style-key="mobile">
     <link rel="stylesheet" href="./styles/sport-tech-preview.css?v=20261129-local-font-segments" data-style-key="sport-tech-preview">
     <link rel="stylesheet" href="./styles/p0-shell.css?v=20261129-compact-filter-chips" data-style-key="p0-shell">
-    <link rel="stylesheet" href="./styles/p1-layout.css?v=20261129-local-font-segments" data-style-key="p1-layout">
+    <link rel="stylesheet" href="./styles/p1-layout.css?v=20261129-clean-labels-modal-art" data-style-key="p1-layout">
   </head>
   <body class="is-overview" data-active-panel="overview">
     <div class="data-load-status" id="dataLoadStatus" role="status" aria-live="polite" hidden>
@@ -259,13 +259,13 @@
                   <p>띄어쓰기로 여러 조건을 함께 검색할 수 있습니다.</p>
                   <dl data-help-details>
                     <dt>부품</dt>
-                    <dd>메탈: 페이스 · 휠 · 트랙 · 버텀<br>버스트: 레이어 · 디스크 · 드라이버<br>X: 블레이드 · 래칫 · 비트</dd>
+                    <dd class="search-help-part-types"><b>메탈</b><span>페이스, 휠, 트랙, 버텀</span><b>버스트</b><span>레이어, 디스크, 드라이버</span><b>X</b><span>블레이드, 래칫, 비트</span></dd>
                     <dt>타입</dt>
-                    <dd>공격형 · 방어형 · 지구형 · 균형형<br>어택형 · 디펜스형 · 스태미나형 · 밸런스형</dd>
+                    <dd>공격형, 방어형, 지구형, 균형형<br>어택형, 디펜스형, 스태미나형, 밸런스형</dd>
                     <dt>회전</dt>
-                    <dd>우회전 · 좌회전 · 양회전</dd>
+                    <dd>우회전, 좌회전, 양회전</dd>
                     <dt>장비</dt>
-                    <dd>런처 · 그립 · 스타디움 · 기타</dd>
+                    <dd>런처, 그립, 스타디움, 기타</dd>
                   </dl>
                 </div>
               </div>
@@ -376,7 +376,7 @@
         </div>
       </fieldset>
       <fieldset class="mobile-filter-group" data-mobile-filter-group="system">
-        <legend>시스템·라인</legend>
+        <legend>시스템 / 라인</legend>
         <div class="mobile-filter-options">
           <button class="ui-dropdown-item" type="button" data-mobile-filter-query="">전체</button>
           <button class="ui-dropdown-item" type="button" data-filter-system-series="metal fight" data-mobile-filter-query="하이브리드">하이브리드</button>
@@ -455,29 +455,29 @@
         "#app/scroll-affordance": "./src/scroll-affordance.js?v=20261129-shared-catalog-detail",
         "#app/search-core": "./src/search-core.js?v=20261128-catalog",
         "#app/search-engine": "./src/search-engine.js?v=20260731-mobile-highlight-fix",
-        "#app/catalog-model": "./src/catalog-model.js?v=20261129-interface",
+        "#app/catalog-model": "./src/catalog-model.js?v=20261129-clean-labels-modal-art",
         "#app/collection-view": "./src/collection-view.js?v=20261014-season-render-cache",
         "#app/catalog-view": "./src/catalog-view.js?v=20261129-catalog-grid",
         "#app/route-parser": "./src/route-parser.js?v=20261129-interface",
         "#app/navigation": "./src/navigation.js?v=20260714-scroll-affordance-overlay",
-        "#app/search-feature": "./src/search-feature.js?v=20261129-search-preview-parity",
+        "#app/search-feature": "./src/search-feature.js?v=20261129-clean-labels-modal-art",
         "#app/search-state": "./src/search-state.js?v=20260819-code-structure-cleanup",
-        "#app/search-controller": "./src/search-controller.js?v=20261129-interface",
+        "#app/search-controller": "./src/search-controller.js?v=20261129-clean-labels-modal-art",
         "#app/search-help-controller": "./src/search-help-controller.js?v=20260717-dead-code-cleanup",
         "#app/bey-relations": "./src/bey-relations.js?v=20261002-metal-new-characters",
         "#app/product-relations-core": "./src/product-relations-core.js?v=20261103-topblade-kr-products",
         "#app/part-name-core": "./src/part-name-core.js?v=20261002-full-part-names",
-        "#app/detail-view": "./src/detail-view.js?v=20261129-shared-catalog-detail",
-        "#app/detail-content": "./src/detail-content.js?v=20261129-full-part-modal-names",
+        "#app/detail-view": "./src/detail-view.js?v=20261129-clean-labels-modal-art",
+        "#app/detail-content": "./src/detail-content.js?v=20261129-clean-labels-modal-art",
         "#app/image-preview": "./src/image-preview.js?v=20261129-search-preview-parity",
         "#app/floating-layer": "./src/floating-layer.js?v=20260819-code-structure-cleanup",
         "#app/modal-context": "./src/modal-context.js?v=20261002-compact-relations",
-        "#app/style-loader": "./src/style-loader.js?v=20261129-local-font-segments",
+        "#app/style-loader": "./src/style-loader.js?v=20261129-clean-labels-modal-art",
         "#app/feature-loaders": "./src/feature-loaders.js?v=20260717-dead-code-cleanup",
         "#app/shell-controller": "./src/shell-controller.js?v=20261129-category-layout",
-        "#app/catalog-feature": "./src/catalog-feature.js?v=20261129-interface",
+        "#app/catalog-feature": "./src/catalog-feature.js?v=20261129-clean-labels-modal-art",
         "#app/modal-controller": "./src/modal-controller.js?v=20261129-shared-catalog-detail",
-        "#app/detail-controller": "./src/detail-controller.js?v=20261129-shared-catalog-detail",
+        "#app/detail-controller": "./src/detail-controller.js?v=20261129-clean-labels-modal-art",
         "#app/route-controller": "./src/route-controller.js?v=20261014-detail-hash-loading",
         "#app/release-page": "./src/release-page.js?v=20260804-mobile-release-badge-adjacent-stable",
         "#app/character-usage": "./src/character-usage.js?v=20261003-media-bey-korean-labels",
