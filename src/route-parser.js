@@ -1,5 +1,5 @@
 import { normalizeSearchScope } from "./search-scopes.js";
-import { catalogFacetGroups, normalizeCatalogFacets } from "./catalog-facets.js";
+import { catalogFacetGroups, normalizeCatalogFacets } from "./catalog-facets.js?v=20261129-burst-filters";
 
 const catalogRouteScopes = new Set(["all", "bey", "parts", "tools"]);
 const catalogSeries = new Set(["all", "topblade", "metal fight", "burst", "x"]);

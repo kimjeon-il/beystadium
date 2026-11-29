@@ -1,7 +1,7 @@
 import { appState } from "#app/state";
 import { navigateToRoute } from "#app/navigation";
 import { catalogSearch, catalogSearchScope, catalogSeriesFilter } from "#app/ui-elements";
-import { catalogFacetAvailable, catalogFacetGroups, normalizeCatalogFacets } from "./catalog-facets.js";
+import { catalogFacetGroups, catalogFacetOptions, normalizeCatalogFacets } from "./catalog-facets.js?v=20261129-burst-filters";
 
 const rail = document.querySelector(".catalog-filter-rail");
 const mobileBody = document.querySelector(".mobile-filter-sheet__body");
@@ -54,8 +54,13 @@ const syncCatalogFilterControls = (root, state) => {
     const node = root?.querySelector(`[data-catalog-filter-group="${group.id}"]`);
     if (!node) continue;
     const value = state[group.id] ?? state.filters[group.id] ?? "";
-    node.hidden = group.id !== "series" && group.id !== "scope" && !catalogFacetAvailable(group, state.series, state.scope);
+    const isFacet = group.id !== "series" && group.id !== "scope";
+    const options = new Map(isFacet ? catalogFacetOptions(group, state.series, state.scope) : group.options);
+    node.hidden = !options.size;
     for (const button of node.querySelectorAll("button")) {
+      const label = options.get(button.value);
+      button.hidden = Boolean(button.value) && !label;
+      if (label && button.textContent !== label) button.textContent = label;
       const selected = value === button.value;
       button.classList.toggle("active", selected);
       button.setAttribute("aria-pressed", String(selected));

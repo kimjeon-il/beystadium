@@ -27,6 +27,7 @@ import {
 } from "#app/catalog-metadata";
 import { animeSearch, catalogSearch, globalSearch, mobileDrawerSearch, setSearchInputValue } from "#app/ui-elements";
 import { normalizeSearchScope } from "./search-scopes.js";
+import { burstSystems } from "./catalog-filter-core.js?v=20261129-burst-filters";
 
 const mainSearchItemText = item => item
   ? [item.name, item.jpName, item.en, item.sub, item.no, item.productNo].filter(Boolean).join(" ")
@@ -38,29 +39,6 @@ const catalogListSpinSearchTerms = item => {
 };
 const itemNameWithSub = item => [item?.name, item?.sub].filter(Boolean).join(" ");
 const catalogItemKindSearchValues = item => item?.type === "bey" ? ["bey", "베이"] : ["parts", "부품"];
-const layerSystemFilterGroups = {
-  gachi: {
-    label: "진검레이어",
-    types: ["gachichip", "gachiweight", "gachibase", "gachilayer", "gachiupgrade"]
-  },
-  superking: {
-    label: "슈퍼킹레이어",
-    types: ["superkingchip", "superkingring", "superkingchassis", "superkingupgrade"]
-  },
-  db: {
-    label: "DB레이어",
-    types: ["dbcore", "dbblade", "dbarmor", "dblayer"]
-  }
-};
-const burstBeySystemFilterGroups = {
-  single: { label: "싱글레이어 시스템", aliases: ["싱글레이어"], partPrefixes: ["PART-BURST-LAYER-"] },
-  dual: { label: "듀얼레이어 시스템", aliases: ["듀얼레이어"], partPrefixes: ["PART-BURST-DUALLAYER-"] },
-  god: { label: "갓레이어 시스템", aliases: ["갓레이어"], partPrefixes: ["PART-BURST-GODLAYER-"] },
-  choz: { label: "초제트레이어 시스템", aliases: ["초제트레이어"], partPrefixes: ["PART-BURST-CHOZLAYER-"] },
-  gachi: { label: "진검레이어 시스템", aliases: ["진검레이어"], partPrefixes: ["PART-BURST-GACHIBASE-", "PART-BURST-GACHILAYER-"] },
-  superking: { label: "슈퍼킹레이어 시스템", aliases: ["슈퍼킹레이어"], partPrefixes: ["PART-BURST-SUPERKINGRING-"] },
-  db: { label: "DB레이어 시스템", aliases: ["DB레이어"], partPrefixes: ["PART-BURST-DBBLADE-", "PART-BURST-DBLAYER-"] }
-};
 const shouldIncludeSeriesSearchField = options => options?.includeSeries !== false;
 const searchTagAliases = {
   "크로스오버": ["crossover"],
@@ -114,8 +92,8 @@ const catalogAttributeChipCandidates = (() => {
     seenKeys.add(key);
     candidates.push({ key, label, aliasKeys: new Set(aliasKeys) });
   };
-  Object.values(layerSystemFilterGroups)
-    .forEach(group => add(`part-system:${catalogAttributeChipAliasKey(group.label)}`, group.label));
+  [burstSystems.gachi, burstSystems.superking, burstSystems.db]
+    .forEach(({ label }) => add(`part-system:${catalogAttributeChipAliasKey(label)}`, label));
   partClassificationFilterDescriptors()
     .forEach(descriptor => {
       const key = descriptor.group === "part-system"
@@ -135,8 +113,10 @@ const catalogAttributeChipCandidates = (() => {
             : [value];
     add(`system:${value}`, label, aliases);
   });
-  Object.values(burstBeySystemFilterGroups)
-    .forEach(group => add(`bey-system:${catalogAttributeChipAliasKey(group.label)}`, group.label, group.aliases));
+  Object.values(burstSystems).forEach(({ label }) => {
+    const fullLabel = `${label} 시스템`;
+    add(`bey-system:${catalogAttributeChipAliasKey(fullLabel)}`, fullLabel, [label]);
+  });
   Object.keys(battleTypeLabels.classic).forEach(value => {
     add(`battle:${value}`, battleTypeLabels.classic[value], [value, battleTypeLabels.modern[value]]);
   });

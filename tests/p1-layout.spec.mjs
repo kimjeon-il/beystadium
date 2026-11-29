@@ -38,10 +38,10 @@ test("P1 tablet filter hides incompatible lines and applies removable filters", 
   const sheet = page.getByRole("dialog", { name: "필터", exact: true });
   await expect(sheet.getByRole("button", { name: "4D", exact: true })).toBeHidden();
   await expect(sheet.getByRole("button", { name: "베이직라인", exact: true })).toBeVisible();
-  await sheet.getByRole("button", { name: "공격형", exact: true }).click();
+  await sheet.getByRole("button", { name: "어택형", exact: true }).click();
   await sheet.getByRole("button", { name: "필터 적용" }).click();
   await expect(page.locator("#catalogCount")).toHaveText("67");
-  await page.getByRole("button", { name: "필터 “공격형” 제거" }).click();
+  await page.getByRole("button", { name: "필터 “어택형” 제거" }).click();
   await expect(page.locator("#catalogSearchInput")).toHaveValue("");
   await page.locator('[data-query-chip-key="catalog-series"]').click();
   await expect(page.locator("#catalogSeriesFilter")).toHaveAttribute("data-scope", "all");
@@ -91,9 +91,9 @@ test("P1 desktop catalog sidebar updates the existing route and query without ch
   await expect(rail).toHaveCSS("border-top-width", "1px");
   await expect(rail).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   const type = rail.locator('[data-rail-group="type"]');
-  await type.getByRole("button", { name: "공격형" }).click();
+  await type.getByRole("button", { name: "어택형" }).click();
   await expect(page).toHaveURL(/type=attack/);
-  await expect(type.getByRole("button", { name: "공격형" })).toHaveAttribute("aria-pressed", "true");
+  await expect(type.getByRole("button", { name: "어택형" })).toHaveAttribute("aria-pressed", "true");
   await rail.locator('[data-rail-option="scope"][data-rail-value="parts"]').click();
   await expect(page.locator("#catalogSearchScope")).toHaveAttribute("data-scope", "parts");
   await expect(page).toHaveURL(/type=attack/);
@@ -129,20 +129,20 @@ test("catalog battle type filters match X types and preserve the name search", a
     if (mobile) await controls.locator("[data-mobile-filter-apply]").click();
   };
 
-  await applyType("공격형");
+  await applyType("어택형");
   await expect(input).toHaveValue("");
   await expect(grid.locator('[data-id="BEY-X-BX-53-AERO-PEGASUS-3-70A"]')).toBeVisible();
   await expect(grid.locator('[data-id="BEY-X-BX-53-KNIGHT-SHIELD-VERSION-2-0-3-80N"]')).toHaveCount(0);
   await expect(grid.getByText("크로코 트레드 TQ 5-50GN", { exact: true })).toHaveCount(0);
 
-  await applyType("방어형");
+  await applyType("디펜스형");
   await input.fill("크로코 트레드");
   await expect(grid.getByText("크로코 트레드 TQ 5-50GN", { exact: true })).toHaveCount(3);
   if (mobile) await page.locator("#mobileCatalogFilterOpen").click();
-  await expect(group.getByRole("button", { name: "방어형", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(group.getByRole("button", { name: "디펜스형", exact: true })).toHaveAttribute("aria-pressed", "true");
   if (mobile) await controls.locator(".mobile-filter-sheet__close").click();
 
-  await applyType("공격형");
+  await applyType("어택형");
   await expect(input).toHaveValue("크로코 트레드");
   await expect(page.locator("#catalogCount")).toHaveText("0");
   await applyType("전체");
@@ -217,6 +217,47 @@ test("catalog classifies 4D systems and X lines independently of name search", a
   for (const id of ["system", "line", "type", "spin"]) await expect(group(id)).toBeHidden();
   await applyFilters();
   await expect(page).not.toHaveURL(/line=unique/);
+});
+
+test("catalog uses Burst layer systems and series-specific battle type labels", async ({ page }, testInfo) => {
+  const mobile = testInfo.project.name === "mobile";
+  const controls = page.locator(mobile ? "#mobileCatalogFilters" : ".catalog-filter-rail");
+  const group = id => controls.locator(`[data-catalog-filter-group="${id}"]`);
+  const typeOptions = () => group("type").locator("button:visible");
+  const modern = ["전체", "어택형", "디펜스형", "스태미나형", "밸런스형"];
+  const classic = ["전체", "공격형", "방어형", "지구형", "균형형"];
+  await page.goto("/#toy-catalog?scope=bey&series=metal+fight");
+  if (mobile) await page.locator("#mobileCatalogFilterOpen").click();
+  await expect(typeOptions()).toHaveText(classic);
+  await group("series").getByRole("button", { name: "버스트", exact: true }).click();
+  await expect(typeOptions()).toHaveText(modern);
+  await expect(group("system").locator("button:visible")).toHaveText([
+    "전체", "싱글레이어", "듀얼레이어", "갓레이어", "초제트레이어", "진검레이어", "슈퍼킹레이어", "DB레이어"
+  ]);
+  await group("system").getByRole("button", { name: "갓레이어", exact: true }).click();
+  await group("type").getByRole("button", { name: "어택형", exact: true }).click();
+  if (mobile) await controls.locator("[data-mobile-filter-apply]").click();
+  await expect(page).toHaveURL(/series=burst.*system=god.*type=attack/);
+  await expect(page.getByRole("button", { name: "필터 “갓레이어” 제거" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "필터 “어택형” 제거" })).toBeVisible();
+  await page.reload();
+  const grid = page.locator("#catalogGrid");
+  await expect(grid.locator('[data-id="BEY-BURST-B-73-GOD-VALKYRIE-6V-RB"]')).toBeVisible();
+  await expect(grid.locator('[data-id="BEY-BURST-B-48-XENO-XCALIBUR-M-I"]')).toHaveCount(0);
+
+  if (mobile) await page.locator("#mobileCatalogFilterOpen").click();
+  await group("scope").getByRole("button", { name: "부품", exact: true }).click();
+  if (mobile) await controls.locator("[data-mobile-filter-apply]").click();
+  await expect(grid.locator('[data-id="PART-BURST-GODLAYER-GOD-VALKYRIE"]')).toBeVisible();
+  await expect(grid.locator('[data-id="PART-BURST-DRIVER-REBOOT"]')).toHaveCount(0);
+
+  if (mobile) await page.locator("#mobileCatalogFilterOpen").click();
+  await group("series").getByRole("button", { name: "X", exact: true }).click();
+  await expect(group("system")).toBeHidden();
+  await expect(typeOptions()).toHaveText(modern);
+  if (mobile) await controls.locator("[data-mobile-filter-apply]").click();
+  await expect(page).toHaveURL(/series=x.*type=attack/);
+  await expect(page).not.toHaveURL(/system=god/);
 });
 
 test("catalog keeps card heights consistent and identifies same-name editions", async ({ page }) => {

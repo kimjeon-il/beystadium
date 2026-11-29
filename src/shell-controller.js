@@ -3,7 +3,7 @@ import { BeystadiumDataStore } from "#app/data-store";
 import { navigateToRoute } from "#app/navigation";
 import { defaultReleaseSeries } from "#app/release-core";
 import { setSortDropdownLabel } from "#app/table-list-view";
-import { catalogFilterState, selectCatalogFilter, syncCatalogFilterControls } from "./p1-catalog-sidebar.js?v=20261129-catalog-facets";
+import { catalogFilterState, selectCatalogFilter, syncCatalogFilterControls } from "./p1-catalog-sidebar.js?v=20261129-burst-filters";
 import { bindScrollAffordances, clearScrollAffordance, clearScrollAffordances, scheduleScrollAffordances } from "#app/scroll-affordance";
 import {
   activeAppPanelName,

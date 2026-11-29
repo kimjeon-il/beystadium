@@ -33,7 +33,7 @@ import {
   toolsSearchFields
 } from "#app/search-engine";
 import { partDisplayTypeLabel } from "#app/catalog-metadata";
-import { catalogBattleTypeForTerm } from "./catalog-filter-core.js";
+import { burstSystems, catalogBattleTypeForTerm } from "./catalog-filter-core.js?v=20261129-burst-filters";
 
 const catalogSourceOrder = item => {
   if (!item || typeof item !== "object") return Number.MAX_SAFE_INTEGER;
@@ -308,9 +308,18 @@ const catalogXLine = item => {
   }
   return "";
 };
+const catalogItemMatchesSystem = (item, system) => {
+  if (item.series === "metal fight") return item.structure === system;
+  if (item.series !== "burst") return false;
+  const types = burstSystems[system]?.partTypes;
+  if (!types) return false;
+  return item.type === "bey"
+    ? item.parts?.some(id => types.includes(catalogCoreItemsById.get(id)?.type))
+    : types.includes(item.type);
+};
 const catalogItemMatchesFacets = item => {
   const { system, line, type, spin } = appState.catalog.filters;
-  return (!system || (item.series === "metal fight" && item.structure === system)) &&
+  return (!system || catalogItemMatchesSystem(item, system)) &&
     (!line || catalogXLine(item) === line) &&
     (!type || item.battleType === type) && (!spin || item.spin === spin);
 };

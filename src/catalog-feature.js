@@ -37,8 +37,8 @@ import {
   setSearchInputValue
 } from "#app/ui-elements";
 import { queryChipMarkup } from "#app/ui-markup";
-import { catalogFacetGroups } from "./catalog-facets.js";
-import { catalogSeriesFilterLabel, initializeCatalogFilterControls, syncDesktopCatalogFilters } from "./p1-catalog-sidebar.js?v=20261129-catalog-facets";
+import { catalogFacetGroups, catalogFacetOptions } from "./catalog-facets.js?v=20261129-burst-filters";
+import { catalogSeriesFilterLabel, initializeCatalogFilterControls, syncDesktopCatalogFilters } from "./p1-catalog-sidebar.js?v=20261129-burst-filters";
 
 const SEARCH_RENDER_DELAY = 100;
 let initialized = false;
@@ -135,9 +135,10 @@ const renderCatalogFilterChips = () => {
   if (root) {
     const series = appState.catalog.series;
     const chips = catalogQueryChips(catalogSearchQuery());
-    const filterChips = catalogFacetGroups.flatMap(({ id, options }) => {
-      const activeOption = options.find(([value]) => value === appState.catalog.filters[id]);
-      return activeOption ? [{ key: `catalog-facet:${id}`, label: activeOption[1], filter: true }] : [];
+    const filterChips = catalogFacetGroups.flatMap(facet => {
+      const activeOption = catalogFacetOptions(facet, series, appState.catalog.kind || "all")
+        .find(([value]) => value === appState.catalog.filters[facet.id]);
+      return activeOption ? [{ key: `catalog-facet:${facet.id}`, label: activeOption[1], filter: true }] : [];
     });
     if (series !== "all") filterChips.unshift({ key: "catalog-series", label: catalogSeriesFilterLabel(series), filter: true });
     chips.unshift(...filterChips);
