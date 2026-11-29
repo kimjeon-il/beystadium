@@ -832,7 +832,7 @@ body[data-active-panel="all"] .topbar-search {
   color: var(--ui-text);
 }
 
-.category-page {
+.app-panel.category-page {
   --category-gap: 12px;
   max-width: var(--category-page-max);
 }

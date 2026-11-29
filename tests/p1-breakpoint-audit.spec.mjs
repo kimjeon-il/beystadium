@@ -37,6 +37,7 @@ test("category screens share one frame and heading alignment", async ({ page }, 
         return {
           left: Math.round(bodyBox.left),
           right: Math.round(bodyBox.right),
+          width: Math.round(bodyBox.width),
           pageTop: Math.round(element.getBoundingClientRect().top),
           titleLeft: Math.round(headingBox.left),
           titleTop: Math.round(headingBox.top),
@@ -44,6 +45,7 @@ test("category screens share one frame and heading alignment", async ({ page }, 
         };
       });
       reference ??= frame;
+      expect(frame.width).toBeLessThanOrEqual(1320);
       for (const edge of Object.keys(frame)) {
         expect(Math.abs(frame[edge] - reference[edge]), `${name} at ${width}px: ${edge}`).toBeLessThanOrEqual(1);
       }
