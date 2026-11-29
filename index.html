@@ -15,7 +15,7 @@
     </script>
     <link
       rel="preload"
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/woff2/PretendardVariable.woff2"
+      href="./assets/fonts/pretendard-1.3.9/PretendardVariable.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -29,11 +29,11 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="./styles/base.css?v=20261129-shared-catalog-detail" data-style-key="base">
-    <link rel="stylesheet" href="./styles/mobile.css?v=20261129-shared-catalog-detail" data-style-key="mobile">
-    <link rel="stylesheet" href="./styles/sport-tech-preview.css?v=20261129-search-preview-parity" data-style-key="sport-tech-preview">
+    <link rel="stylesheet" href="./styles/base.css?v=20261129-local-font-segments" data-style-key="base">
+    <link rel="stylesheet" href="./styles/mobile.css?v=20261129-local-font-segments" data-style-key="mobile">
+    <link rel="stylesheet" href="./styles/sport-tech-preview.css?v=20261129-local-font-segments" data-style-key="sport-tech-preview">
     <link rel="stylesheet" href="./styles/p0-shell.css?v=20261129-compact-filter-chips" data-style-key="p0-shell">
-    <link rel="stylesheet" href="./styles/p1-layout.css?v=20261129-shared-catalog-detail" data-style-key="p1-layout">
+    <link rel="stylesheet" href="./styles/p1-layout.css?v=20261129-local-font-segments" data-style-key="p1-layout">
   </head>
   <body class="is-overview" data-active-panel="overview">
     <div class="data-load-status" id="dataLoadStatus" role="status" aria-live="polite" hidden>
@@ -297,7 +297,7 @@
         <section class="app-panel category-page anime-panel" data-app-panel="anime" aria-labelledby="characterTitle">
           <header class="category-page__header">
             <h2 class="category-page__title" id="characterTitle">애니메이션 등장인물</h2>
-            <nav class="media-section-tabs" aria-label="미디어 메뉴"><a href="#anime-character" aria-current="page">등장인물</a><a href="#anime-episode">방영목록</a></nav>
+            <nav class="media-section-tabs ui-segment-group" aria-label="미디어 메뉴"><a class="ui-segment" href="#anime-character" aria-current="page">등장인물</a><a class="ui-segment" href="#anime-episode">방영목록</a></nav>
           </header>
           <div class="category-page__body category-flow">
             <div class="catalog-control-bar anime-control-bar">
@@ -330,7 +330,7 @@
         <section class="app-panel category-page anime-episodes-panel" data-app-panel="anime-episodes" aria-labelledby="episodeListTitle">
           <header class="category-page__header">
             <h2 class="category-page__title" id="episodeListTitle">애니메이션 방영목록</h2>
-            <nav class="media-section-tabs" aria-label="미디어 메뉴"><a href="#anime-character">등장인물</a><a href="#anime-episode" aria-current="page">방영목록</a></nav>
+            <nav class="media-section-tabs ui-segment-group" aria-label="미디어 메뉴"><a class="ui-segment" href="#anime-character">등장인물</a><a class="ui-segment" href="#anime-episode" aria-current="page">방영목록</a></nav>
           </header>
           <div class="category-page__body category-flow">
             <div class="table-list-shell" data-anime-episodes-page-content></div>
@@ -449,9 +449,9 @@
         "#app/search-data-decoder": "./src/search-data-decoder.js?v=20261103-topblade-kr-products",
         "#app/ui-elements": "./src/ui-elements.js?v=20260819-code-structure-cleanup",
         "#app/catalog-metadata": "./src/catalog-metadata.js?v=20261128-catalog",
-        "#app/ui-markup": "./src/ui-markup.js?v=20260819-code-structure-cleanup",
+        "#app/ui-markup": "./src/ui-markup.js?v=20261129-local-font-segments",
         "#app/table-list-view": "./src/table-list-view.js?v=20261129-category-layout",
-        "#app/release-core": "./src/release-core.js?v=20261002-compact-relations",
+        "#app/release-core": "./src/release-core.js?v=20261129-local-font-segments",
         "#app/scroll-affordance": "./src/scroll-affordance.js?v=20261129-shared-catalog-detail",
         "#app/search-core": "./src/search-core.js?v=20261128-catalog",
         "#app/search-engine": "./src/search-engine.js?v=20260731-mobile-highlight-fix",
@@ -472,7 +472,7 @@
         "#app/image-preview": "./src/image-preview.js?v=20261129-search-preview-parity",
         "#app/floating-layer": "./src/floating-layer.js?v=20260819-code-structure-cleanup",
         "#app/modal-context": "./src/modal-context.js?v=20261002-compact-relations",
-        "#app/style-loader": "./src/style-loader.js?v=20261129-shared-catalog-detail",
+        "#app/style-loader": "./src/style-loader.js?v=20261129-local-font-segments",
         "#app/feature-loaders": "./src/feature-loaders.js?v=20260717-dead-code-cleanup",
         "#app/shell-controller": "./src/shell-controller.js?v=20261129-category-layout",
         "#app/catalog-feature": "./src/catalog-feature.js?v=20261129-interface",

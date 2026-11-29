@@ -9,8 +9,16 @@ test("cold home records actual text requests and preserves independent core budg
   const entries = observer.sizes;
   const core = new Set(["/", "/index.html", ...homeModulePaths, modulePath("#app/data-store"), stylePath("base"), stylePath("mobile"), "/data/runtime/index.json"]);
   const indexResponse = page.waitForResponse(response => new URL(response.url()).pathname === "/data/runtime/index.json");
+  const fontResponse = page.waitForResponse(response => response.request().resourceType() === "font");
   await page.goto("/");
   await indexResponse;
+  const font = await fontResponse;
+  expect(new URL(font.url()).origin).toBe(new URL(page.url()).origin);
+  expect(font.status()).toBe(200);
+  await expect.poll(() => page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts].some(face => face.family.replaceAll('"', "") === "Pretendard Variable" && face.status === "loaded");
+  })).toBe(true);
   await expect(page.locator("html")).not.toHaveClass(/route-booting/);
   await observer.drain();
   expect(observer.failures).toEqual([]);

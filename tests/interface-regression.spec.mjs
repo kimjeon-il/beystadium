@@ -527,7 +527,7 @@ test("long query chip truncates inside the mobile viewport", async ({ page }, te
   expect(layout.valueScrollWidth).toBeGreaterThan(layout.valueWidth);
 });
 
-test("persistent selections share compact badge styles and preserve navigation underlines in both themes", { tag: "@visual" }, async ({ page }, testInfo) => {
+test("persistent selections share badge and segment styles in both themes", { tag: "@visual" }, async ({ page }, testInfo) => {
   const badgeStyle = async locator => {
     await expect(locator).toBeVisible();
     return locator.evaluate(element => {
@@ -627,7 +627,9 @@ test("persistent selections share compact badge styles and preserve navigation u
     const regionTabs = page.locator(".release-region-tabs");
     await expect(regionTabs).toHaveCSS("display", "grid");
     await expect(regionTabs).toHaveCSS("height", "48px");
+    const releaseGroup = await badgeStyle(regionTabs);
     const releaseSelection = await badgeStyle(regionTabs.locator('[aria-pressed="true"]'));
+    const releaseUnselected = await badgeStyle(regionTabs.locator('[aria-pressed="false"]'));
     expect(releaseSelection).toMatchObject({ color: colors.accentText, background: colors.activeBackground });
 
     await page.goto("/#search?q=BX-01&scope=product");
@@ -636,17 +638,10 @@ test("persistent selections share compact badge styles and preserve navigation u
 
     await page.goto("/#anime-character");
     const mediaTabs = page.locator(".anime-panel .media-section-tabs");
-    const currentMedia = mediaTabs.locator('a[aria-current="page"]');
-    await expect(mediaTabs).toHaveCSS("display", mobile ? "grid" : "flex");
-    await expect(currentMedia).toHaveCSS("min-height", "44px");
-    if (mobile) {
-      await expect(currentMedia).toHaveCSS("border-bottom-width", "2px");
-      await expect(currentMedia).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    } else {
-      await expect(mediaTabs).toHaveCSS("border-top-width", "1px");
-      await expect(currentMedia).toHaveCSS("color", colors.accentText);
-      await expect(currentMedia).toHaveCSS("background-color", colors.activeBackground);
-    }
+    await expect(mediaTabs).toHaveCSS("display", "grid");
+    expect(await badgeStyle(mediaTabs)).toEqual(releaseGroup);
+    expect(await badgeStyle(mediaTabs.locator('a[aria-current="page"]'))).toEqual(releaseSelection);
+    expect(await badgeStyle(mediaTabs.locator("a:not([aria-current])"))).toEqual(releaseUnselected);
   }
 });
 
@@ -741,7 +736,7 @@ test("secondary control text and modal colors use accessible semantic tokens", {
       return state;
     });
     if (visual) {
-      expect(modalColors.overlay).toBe(modalColors.scrim);
+      expect(modalColors.overlay).toBe(testInfo.project.name === "mobile" ? modalColors.surface : modalColors.scrim);
       expect(modalColors.statFill).toBe(modalColors.accent);
     }
   }
@@ -921,7 +916,7 @@ test("keyboard focus indicators stay visible across interface surfaces", async (
 
     await page.goto("/#toy-release");
     await expect(page.locator(".release-product-row").first()).toBeVisible();
-    await expectFocusIndicator(page.locator(".release-region-tabs .ui-tab-button").first());
+    await expectFocusIndicator(page.locator(".release-region-tabs .ui-segment").first());
     await expectActionRowFocusIndicator(page.locator(".release-product-row").first());
     if (!mobile) await expectFocusIndicator(page.locator(".release-sort-button").first());
 
