@@ -121,12 +121,27 @@ function clearModalContext() {
     // Ignore storage restrictions.
   }
 }
+function persistModalScroll(scrollY) {
+  try {
+    const context = JSON.parse(sessionStorage.getItem(modalContextStorageKey) || "null");
+    if (!context?.originState) return;
+    const originRoute = modalOriginRouteSnapshot();
+    if (originRoute) {
+      context.originRoute = originRoute;
+      context.originState = { ...modalOriginState(originRoute), scrollY: validScrollY(scrollY) };
+    }
+    sessionStorage.setItem(modalContextStorageKey, JSON.stringify(context));
+  } catch {
+    // Scroll persistence is optional when storage is unavailable.
+  }
+}
 
 export {
   clearActiveDetailModalContext,
   clearModalContext,
   currentPageScrollY,
   modalOriginState,
+  persistModalScroll,
   rememberModalContext,
   restorePageScroll,
   restoredModalContext,

@@ -204,6 +204,8 @@ const fallbackDetailOriginContext = fallbackOriginRoute => {
   return { originRoute: fallbackOriginRoute, originState: {} };
 };
 async function restoreDetailFallbackOriginIfNeeded(restoredContext, fallbackOriginRoute, detailFeature) {
+  // A nonmodal sheet leaves the origin panel live; replacing its detail must not rebuild it.
+  if (detailFeature.modal?.open && detailFeature.modalController.isSheet) return false;
   const originContext = restorableStoredOriginContext(restoredContext)
     || explicitModalOriginContext(detailFeature)
     || fallbackDetailOriginContext(fallbackOriginRoute);

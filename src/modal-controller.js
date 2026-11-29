@@ -3,7 +3,7 @@ import { partItems } from "#app/data-store";
 import { zeroGBottomStartIndex } from "#app/catalog-model";
 import { closeModalTagPopover, detailSectionMarkup, positionModalTagPopover } from "#app/detail-view";
 import { hideLinkImagePreview } from "#app/image-preview";
-import { clearActiveDetailModalContext, clearModalContext, currentPageScrollY, rememberModalContext, restorePageScroll, validScrollY } from "#app/modal-context";
+import { clearActiveDetailModalContext, clearModalContext, currentPageScrollY, persistModalScroll, rememberModalContext, restorePageScroll, validScrollY } from "#app/modal-context";
 import { clearModalOriginRoute, routeIfNeeded } from "#app/navigation";
 import { escapeAttributeValue } from "#app/markup-core";
 import { bindScrollAffordances, clearScrollAffordances, scheduleScrollAffordances } from "#app/scroll-affordance";
@@ -46,6 +46,40 @@ class ModalController {
     this.pendingScrollY = null;
     this.viewportSyncFrame = 0;
     this.descriptionMeasureFrame = 0;
+    this.sheetMedia = window.matchMedia("(max-width: 39.999rem)");
+  }
+
+  get isSheet() {
+    return this.modal?.dataset.presentation === "sheet";
+  }
+
+  capturePageScroll() {
+    if (this.modal?.open && this.isSheet) this.scrollY = currentPageScrollY();
+    return validScrollY(this.scrollY);
+  }
+
+  syncPresentation() {
+    const sheet = this.sheetMedia.matches;
+    if (this.modal.open && sheet === this.isSheet) return;
+    const scrollY = this.capturePageScroll();
+    if (this.modal.open) this.modal.close();
+    this.clearLockStyles();
+    this.modal.dataset.presentation = sheet ? "sheet" : "modal";
+    if (sheet) {
+      document.body.classList.add("is-detail-sheet-open");
+      this.modal.setAttribute("aria-modal", "false");
+      this.modal.show();
+      restorePageScroll(scrollY);
+    } else {
+      const bodyRect = document.body.getBoundingClientRect();
+      document.body.style.setProperty("--modal-lock-left", `${bodyRect.left}px`);
+      document.body.style.setProperty("--modal-lock-width", `${this.getLockWidth()}px`);
+      document.body.style.setProperty("--modal-scroll-lock-top", `${scrollY * -1}px`);
+      document.documentElement.classList.add("is-modal-open");
+      document.body.classList.add("is-modal-open");
+      this.modal.setAttribute("aria-modal", "true");
+      this.modal.showModal();
+    }
   }
 
   get contentRoot() {
@@ -140,6 +174,7 @@ class ModalController {
   }
 
   clearLockStyles() {
+    document.body.classList.remove("is-detail-sheet-open");
     document.documentElement.classList.remove("is-modal-open");
     document.body.classList.remove("is-modal-open");
     document.body.style.removeProperty("--modal-lock-left");
@@ -148,6 +183,7 @@ class ModalController {
     document.body.style.removeProperty("--modal-viewport-height");
     document.body.style.removeProperty("--modal-scrollbar-center-shift");
     document.body.style.removeProperty("--modal-scroll-lock-top");
+    document.body.style.removeProperty("--modal-viewport-top");
   }
 
   syncViewportMetrics() {
@@ -155,12 +191,14 @@ class ModalController {
     const { width, height } = this.getViewportSize();
     document.body.style.setProperty("--modal-viewport-width", `${width}px`);
     document.body.style.setProperty("--modal-viewport-height", `${height}px`);
+    document.body.style.setProperty("--modal-viewport-top", `${window.visualViewport?.offsetTop || 0}px`);
     document.body.style.setProperty("--modal-lock-width", `${this.getLockWidth()}px`);
     document.body.style.setProperty("--modal-scrollbar-center-shift", `${this.getScrollbarCenterShift()}px`);
   }
 
   scheduleViewportSync() {
     if (!this.modal?.open) return;
+    this.syncPresentation();
     this.syncViewportMetrics();
     this.cancelViewportSync();
     this.viewportSyncFrame = requestAnimationFrame(() => {
@@ -180,13 +218,7 @@ class ModalController {
     } else {
       this.scrollY = currentPageScrollY();
     }
-    const bodyRect = document.body.getBoundingClientRect();
-    document.body.style.setProperty("--modal-lock-left", `${bodyRect.left}px`);
-    document.body.style.setProperty("--modal-lock-width", `${this.getLockWidth()}px`);
-    document.body.style.setProperty("--modal-scroll-lock-top", `${this.scrollY * -1}px`);
-    document.documentElement.classList.add("is-modal-open");
-    document.body.classList.add("is-modal-open");
-    this.modal.showModal();
+    this.syncPresentation();
     this.syncViewportMetrics();
     const scrollRoot = this.contentRoot || document;
     requestAnimationFrame(() => bindScrollAffordances(scrollRoot));
@@ -194,7 +226,7 @@ class ModalController {
   }
 
   close() {
-    const targetScrollY = validScrollY(this.scrollY);
+    const targetScrollY = this.capturePageScroll();
     hideLinkImagePreview();
     this.cancelDescriptionMeasure();
     if (this.modal?.open) this.modal.close();
@@ -282,6 +314,11 @@ function scheduleModalViewportSync() {
 }
 window.addEventListener("resize", scheduleModalViewportSync, { passive: true });
 window.visualViewport?.addEventListener("resize", scheduleModalViewportSync, { passive: true });
+window.visualViewport?.addEventListener("scroll", scheduleModalViewportSync, { passive: true });
+window.addEventListener("scroll", () => modalController.capturePageScroll(), { passive: true });
+window.addEventListener("pagehide", () => {
+  if (modal?.open && modalController.isSheet) persistModalScroll(modalController.capturePageScroll());
+});
 function closeModal() {
   modalController.close();
 }

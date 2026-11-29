@@ -60,6 +60,12 @@ const stabilizePrimaryRouteScroll = () => requestAnimationFrame(() => {
 const appliedRouteKey = route => `${currentPathWithSearch()}${serializeRoute(route)}`;
 function navigateToRoute(route, { replace = false, apply = true, preserveScroll = false, preserveSearch = false } = {}) {
   const normalizedRoute = normalizeRoute(route);
+  if (!apply && isPrimaryRoute(normalizedRoute) && appServices.modal?.open && appServices.modal.dataset.presentation === "sheet") {
+    // Background filters remain live without replacing the open detail's address.
+    rememberPrimaryRoute(normalizedRoute);
+    appState.modal.originRoute = routeSnapshot(normalizedRoute);
+    return Promise.resolve(true);
+  }
   syncModalOriginRoute(normalizedRoute, { explicit: isDetailRoute(normalizedRoute) });
   const nextUrl = `${currentPathWithSearch()}${serializeRoute(normalizedRoute)}`;
   if (`${currentPathWithSearch()}${window.location.hash}` !== nextUrl) {

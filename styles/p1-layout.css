@@ -8,9 +8,17 @@
   #detailModal[open] .modal-inner--character .character-detail-header {
     margin-bottom: 24px;
   }
-  #detailModal[open][data-modal-layout="content"]:has(.modal-inner--character) {
-    --modal-w: min(820px, calc(var(--modal-vw) - var(--modal-edge-gap)));
-    --modal-h: min(560px, calc(var(--modal-vh) - var(--modal-edge-gap)));
+  @media (min-width: 40rem) {
+    #detailModal[open] {
+      --modal-w: min(960px, calc(var(--modal-vw) - var(--modal-edge-gap)));
+      --modal-h: min(680px, calc(var(--modal-vh) - var(--modal-edge-gap)));
+    }
+  }
+  @media (max-width: 39.999rem) {
+    #detailModal[open][data-modal-layout="content"]:has(.modal-inner--character) {
+      --modal-w: min(820px, calc(var(--modal-vw) - var(--modal-edge-gap)));
+      --modal-h: min(560px, calc(var(--modal-vh) - var(--modal-edge-gap)));
+    }
   }
   #detailModal[open] .modal-inner--character .modal-name {
     margin-bottom: 0;
@@ -45,37 +53,10 @@
     min-width: 0;
   }
   .character-usage-heading {
-    margin: 0 0 8px;
+    margin: 0 0 16px;
     font-size: var(--font-md);
     color: var(--ui-muted);
     font-weight: var(--font-weight-strong);
-  }
-  .character-bey-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .character-bey-list > li + li {
-    border-top: 1px solid var(--ui-line);
-  }
-  .character-bey-list > li > :is(a, span) {
-    display: block;
-    padding: 14px 0;
-    color: var(--ui-text);
-    font-size: var(--font-md);
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-    text-decoration: none;
-  }
-  .character-bey-list > li > a:hover {
-    color: var(--ui-accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .character-bey-list > li > a:focus-visible {
-    outline: var(--ui-focus-outline);
-    outline-offset: 2px;
-    border-radius: var(--radius-control-sm);
   }
   @media (max-width: 639px) {
     #detailModal[open][data-modal-layout="content"]:has(.modal-inner--character) {
@@ -510,12 +491,14 @@
     border: 0;
   }
 
-  #detailModal[open][data-compact-detail] {
-    --modal-w: min(620px, calc(var(--modal-vw) - var(--modal-edge-gap)));
-    --modal-h: min(380px, calc(var(--modal-vh) - var(--modal-edge-gap)));
-  }
-  #detailModal[open][data-compact-detail]:has(.modal-inner--episode) {
-    --modal-h: min(240px, calc(var(--modal-vh) - var(--modal-edge-gap)));
+  @media (max-width: 39.999rem) {
+    #detailModal[open][data-compact-detail] {
+      --modal-w: min(620px, calc(var(--modal-vw) - var(--modal-edge-gap)));
+      --modal-h: min(380px, calc(var(--modal-vh) - var(--modal-edge-gap)));
+    }
+    #detailModal[open][data-compact-detail]:has(.modal-inner--episode) {
+      --modal-h: min(240px, calc(var(--modal-vh) - var(--modal-edge-gap)));
+    }
   }
   #detailModal[open][data-modal-layout="content"] :is(.modal-inner--compact, .modal-inner--catalog-detail, .modal-inner--character) .modal-scroll-area {
     display: block;
@@ -616,8 +599,6 @@
 
   @media (min-width: 68.75rem) {
     #detailModal[open]:not([data-compact-detail]) {
-      --modal-w: min(960px, calc(var(--modal-vw) - var(--modal-edge-gap)));
-      --modal-h: min(680px, calc(var(--modal-vh) - var(--modal-edge-gap)));
       --modal-inner-columns: minmax(290px, 36%) minmax(0, 1fr);
     }
     /* Content-only details have no artwork pane: use both inner grid tracks. */
@@ -791,4 +772,69 @@
     }
   }
 
+  @media (max-width: 39.999rem) {
+    body.is-detail-sheet-open {
+      padding-bottom: calc(var(--modal-viewport-height, 100dvh) * .65 + var(--mobile-nav-height) + var(--mobile-safe-bottom));
+    }
+    #detailModal[open][data-presentation="sheet"]:is([data-modal-layout], dialog) {
+      --modal-w: var(--modal-vw);
+      --modal-h: min(calc(var(--modal-vh) * .65), calc(var(--modal-vh) - 96px));
+      --modal-scroll-start: 62px;
+      position: fixed;
+      z-index: 1400;
+      pointer-events: none;
+    }
+    #detailModal[open][data-presentation="sheet"] .modal-overlay {
+      display: none;
+    }
+    #detailModal[open][data-presentation="sheet"] .modal-stage {
+      inset: calc(var(--modal-viewport-top, 0px) + var(--modal-vh) - var(--modal-h)) 0 auto;
+      width: var(--modal-w);
+      height: var(--modal-h);
+      place-items: stretch;
+    }
+    #detailModal[open][data-presentation="sheet"] #modalContent {
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #detailModal[open][data-presentation="sheet"] .modal-inner {
+      width: var(--modal-w);
+      height: var(--modal-h);
+      max-width: var(--modal-w);
+      max-height: var(--modal-h);
+      border: 0;
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -8px 32px rgb(0 0 0 / .18);
+    }
+    #detailModal[open][data-presentation="sheet"] .modal-close {
+      top: var(--modal-close-offset);
+      right: max(var(--modal-close-offset), env(safe-area-inset-right, 0px));
+    }
+    #detailModal[open][data-presentation="sheet"] .modal-step {
+      position: absolute;
+      bottom: max(var(--modal-close-offset), env(safe-area-inset-bottom, 0px));
+    }
+    #detailModal[open][data-presentation="sheet"] .modal-step-prev {
+      left: max(var(--modal-close-offset), env(safe-area-inset-left, 0px));
+    }
+    #detailModal[open][data-presentation="sheet"] .modal-step-next {
+      right: max(var(--modal-close-offset), env(safe-area-inset-right, 0px));
+    }
+    #detailModal[open][data-presentation="sheet"] .modal-scroll-area {
+      height: calc(100% - var(--modal-scroll-start) - max(62px, calc(env(safe-area-inset-bottom, 0px) + 52px)));
+    }
+    #detailModal[open][data-presentation="sheet"] .modal-stage.is-modal-stage-entering {
+      animation: detail-sheet-enter var(--motion-enter) var(--ease-emphasized) both;
+    }
+    @keyframes detail-sheet-enter {
+      from { transform: translateY(32px); opacity: .001; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #detailModal[open][data-presentation="sheet"] .modal-stage.is-modal-stage-entering {
+        animation: none;
+      }
+    }
+  }
 }

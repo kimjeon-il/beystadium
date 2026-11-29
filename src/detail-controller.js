@@ -9,7 +9,7 @@ import { beyDetailSections, beyModalTags, bindModalTagPopovers, closeModalTagPop
 import { openAnimeEpisodeDetail, openCategoryReleaseDetail } from "#app/feature-loaders";
 import { initializeImageLinkPreviews } from "#app/image-preview";
 import { bindModalDescriptionExpanders, cancelModalViewportSync, clearModalLockStyles, closeModalSession, finishModalOpen, modal, modalBackButtonMarkup, modalController, partStats, queueModalStepDirection, queueModalTransition, routeIfNeeded, scheduleModalDescriptionMeasure, setModalContent } from "#app/modal-controller";
-import { restorePageScroll, validScrollY } from "#app/modal-context";
+import { restorePageScroll } from "#app/modal-context";
 import { normalizeRoute } from "#app/route-parser";
 import { getModalCloseRoute, navigateToRoute } from "#app/navigation";
 import { registerAppServices } from "#app/services";
@@ -211,16 +211,16 @@ function openCharacterDetail(id, options = {}) {
   const character = animeInfo.characters.find(entry => entry.id === id);
   if (!character || routeIfNeeded({ type: "detail", id, options })) return;
   const portrait = characterPortraitMarkup(character);
-  const models = characterBeyEntries(character, animeInfo).map(({ label, id: beyId }) => `<li>${beyId
-    ? `<a href="#${escapeAttributeValue(beyId)}">${escapeHtml(label)}</a>`
-    : `<span>${escapeHtml(label)}</span>`}</li>`).join("");
+  const models = characterBeyEntries(character, animeInfo).map(({ label, id: beyId }) => beyId
+    ? `<a class="bey-relation-badge" href="#${escapeAttributeValue(beyId)}">${escapeHtml(label)}</a>`
+    : `<span class="bey-relation-badge">${escapeHtml(label)}</span>`).join("");
   const root = setModalContent(`<div class="modal-inner modal-inner--content modal-inner--character">
     ${detailBackButton(options.backId, options.backProductId, options.backRelease, options.region)}
     <div class="modal-info part-modal-info">${modalScrollArea(`<header class="character-detail-header">${modalTitle(character.name)}
       ${character.role ? `<p class="character-detail-role">${escapeHtml(character.role)}</p>` : ""}</header>
       <div class="modal-body-block character-detail-body${portrait ? " character-detail-body--illustrated" : ""}">${portrait}
         <section class="character-usage-panel" aria-label="사용 베이"><h4 class="character-usage-heading">사용 베이</h4>
-          <ul class="character-bey-list">${models}</ul>
+          <div class="bey-relation-list">${models}</div>
         </section>
       </div>`)}</div></div>`);
   if (!root) return;
@@ -449,13 +449,21 @@ function openGameDetail(id, options = {}) {
 }
 function closeDetail() {
   const targetRoute = getModalCloseRoute();
-  const targetScrollY = validScrollY(modalController.scrollY);
+  const targetScrollY = modalController.capturePageScroll();
   closeModalSession();
   navigateToRoute(targetRoute, { replace: true, preserveScroll: true, preserveSearch: true });
   restorePageScroll(targetScrollY);
 }
 document.querySelector("#modalClose").addEventListener("click", closeDetail);
-document.querySelector("[data-modal-overlay]")?.addEventListener("click", closeDetail);
+document.querySelector("[data-modal-overlay]")?.addEventListener("click", () => {
+  if (!modalController.isSheet) closeDetail();
+});
+document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || event.defaultPrevented || !modal.open || !modalController.isSheet) return;
+  event.preventDefault();
+  if (appState.modal.activeTagButton) closeModalTagPopover();
+  else closeDetail();
+});
 modal.addEventListener("cancel", event => {
   event.preventDefault();
   if (appState.modal.activeTagButton) {
@@ -465,6 +473,7 @@ modal.addEventListener("cancel", event => {
   closeDetail();
 });
 modal.addEventListener("close", () => {
+  if (modal.open) return;
   cancelModalViewportSync();
   clearModalLockStyles();
 });

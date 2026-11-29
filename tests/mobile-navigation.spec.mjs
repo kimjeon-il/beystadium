@@ -498,7 +498,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     expect(errors).toEqual([]);
   });
 
-  test("detail keeps a contained single-scroll modal and release titles open in one tap", async ({ page }) => {
+  test("detail keeps a scrollable nonmodal sheet and release titles open in one tap", async ({ page }) => {
     const errors = consoleErrors(page);
     await page.goto("/#toy-release");
     await expect(page.locator(".release-product-row").first()).toBeVisible();
@@ -529,7 +529,11 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
       };
     });
     if (visual) {
-      expect(backGeometry).toEqual({ left: 19, top: 19, width: 44, height: 44 });
+      const sheetRect = await shell.boundingBox();
+      expect(backGeometry.left).toBe(11);
+      expect(backGeometry.top).toBe(Math.round(sheetRect.y + 11));
+      expect(backGeometry.width).toBe(44);
+      expect(backGeometry.height).toBe(44);
     }
 
     const geometry = await shell.evaluate(element => {
@@ -552,20 +556,20 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
       };
     });
     if (visual) {
-      expect(geometry.left).toBe(8);
-      expect(geometry.top).toBe(8);
-      expect(geometry.width).toBe(geometry.viewportWidth - 16);
-      expect(geometry.height).toBe(geometry.viewportHeight - 16);
+      expect(geometry.left).toBe(0);
+      expect(geometry.top).toBeCloseTo(geometry.viewportHeight * .35, 0);
+      expect(geometry.width).toBe(geometry.viewportWidth);
+      expect(geometry.height).toBeCloseTo(geometry.viewportHeight * .65, 0);
     }
     expect(geometry.shellOverflow).toBe("hidden");
     expect(geometry.innerOverflow).toBe("auto");
     if (visual) {
       expect(geometry.borderWidth).toBe(0);
-      expect(geometry.radius).toBe(0);
+      expect(geometry.radius).toBe(24);
     }
-    expect(geometry.shadow).toBe("none");
+    expect(geometry.shadow).not.toBe("none");
     if (visual) {
-      expect(geometry.overlayDisplay).toBe("block");
+      expect(geometry.overlayDisplay).toBe("none");
       expect(geometry.sectionPadding).toBe("20px");
     }
 
@@ -618,17 +622,17 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
 
       if (width < 640) {
         if (visual) {
-          expect(appearance.left).toBe(8);
-          expect(appearance.top).toBe(8);
-          expect(Math.abs(appearance.width - (appearance.viewportWidth - 16))).toBeLessThanOrEqual(1);
-          expect(Math.abs(appearance.height - (appearance.viewportHeight - 16))).toBeLessThanOrEqual(1);
+          expect(appearance.left).toBe(0);
+          expect(appearance.top).toBeCloseTo(appearance.viewportHeight * .35, 0);
+          expect(appearance.width).toBe(appearance.viewportWidth);
+          expect(appearance.height).toBeCloseTo(appearance.viewportHeight * .65, 0);
           expect(appearance.borderWidth).toBe(0);
-          expect(appearance.radius).toBe(0);
+          expect(appearance.radius).toBe(24);
         }
-        expect(appearance.shadow).toBe("none");
+        expect(appearance.shadow).not.toBe("none");
       } else {
-        const expectedWidth = Math.min(720, appearance.viewportWidth - 48);
-        const expectedHeight = Math.min(620, appearance.viewportHeight - 48);
+        const expectedWidth = Math.min(960, appearance.viewportWidth - 48);
+        const expectedHeight = Math.min(680, appearance.viewportHeight - 48);
         if (visual) {
           expect(appearance.width).toBe(expectedWidth);
           expect(appearance.height).toBe(expectedHeight);
@@ -642,7 +646,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     }
   });
 
-  test("mobile modal centers against the full window including a classic scrollbar", async ({ page }) => {
+  test("mobile sheet aligns controls independently of the desktop scrollbar shift", async ({ page }) => {
     await page.setViewportSize({ width: 519, height: 818 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/#BEY-X-BX-02-HELLS-SCYTHE-4-60T");
@@ -662,7 +666,6 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
       const close = rect("#modalClose");
       const previous = rect(".modal-step-prev");
       const next = rect(".modal-step-next");
-      const syntheticScrollbarWidth = (Number.parseFloat(document.body.style.getPropertyValue("--modal-scrollbar-center-shift")) || 0) * 2;
       return {
         shellLeft: shell.left,
         shellRight: window.innerWidth - shell.right,
@@ -670,13 +673,14 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
         sectionRight: window.innerWidth - section.right,
         closeInset: shell.right - close.right,
         previousInset: previous.left - shell.left,
-        nextInset: shell.right - (next.right - syntheticScrollbarWidth)
+        nextInset: shell.right - next.right
       };
     });
 
     if (visual) {
-      expect(geometry.shellLeft).toBeCloseTo(geometry.shellRight, 1);
-      expect(geometry.sectionLeft).toBeCloseTo(geometry.sectionRight, 1);
+      expect(geometry.shellLeft).toBe(0);
+      expect(geometry.shellRight).toBeCloseTo(15, 1);
+      expect(Math.abs(geometry.sectionLeft - geometry.sectionRight)).toBeLessThanOrEqual(16);
     }
     expect(geometry.closeInset).toBeGreaterThanOrEqual(0);
     expect(geometry.previousInset).toBeGreaterThanOrEqual(0);
@@ -776,7 +780,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     expect(snapshots[0].focus.shadow).not.toBe(snapshots[0].rest.shadow);
   });
 
-  test("mobile modal backdrop shares the card surface across widths and themes", async ({ page }) => {
+  test("mobile sheet has no scrim and retains its surface across widths and themes", async ({ page }) => {
     const openAppearanceSample = async () => {
       const response = await page.goto("/#BEY-X-BX-04-KNIGHT-SHIELD-3-80N");
       // A hash-only navigation can retain the previous sample's pending route work.
@@ -795,22 +799,22 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
         const appearance = await dialog.evaluate(element => {
           const shellStyle = getComputedStyle(element.querySelector(".modal-inner"));
           return {
-            overlay: getComputedStyle(element.querySelector(".modal-overlay")).backgroundColor,
+            overlay: getComputedStyle(element.querySelector(".modal-overlay")).display,
             shell: shellStyle.backgroundColor,
             borderWidth: Number.parseFloat(shellStyle.borderTopWidth),
             radius: Number.parseFloat(shellStyle.borderTopLeftRadius),
             shadow: shellStyle.boxShadow
           };
         });
-        expect(appearance.overlay).toBe(appearance.shell);
+        expect(appearance.overlay).toBe("none");
         if (visual) {
           expect(appearance.borderWidth).toBe(0);
-          expect(appearance.radius).toBe(0);
+          expect(appearance.radius).toBe(24);
         }
-        expect(appearance.shadow).toBe("none");
+        expect(appearance.shadow).not.toBe("none");
 
         const detailUrl = page.url();
-        await dialog.locator(".modal-overlay").click({ position: { x: 2, y: 2 } });
+        await dialog.locator("#modalClose").click();
         await expect(dialog).toBeHidden();
         await expect(page).not.toHaveURL(detailUrl);
       }
@@ -871,11 +875,9 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
 
     expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth + 1);
     if (visual) {
-      expect(layout.shellLeft).toBeGreaterThanOrEqual(8);
-      expect(layout.shellLeft).toBeLessThanOrEqual(12);
-      expect(layout.shellRight).toBeGreaterThanOrEqual(8);
-      expect(layout.shellRight).toBeLessThanOrEqual(12);
-      expect(layout.shellRadius).toBe(0);
+      expect(layout.shellLeft).toBe(0);
+      expect(layout.shellRight).toBe(0);
+      expect(layout.shellRadius).toBe(24);
       expect(layout.activeBackground).toBe(layout.expectedActiveBackground);
     }
     expect(layout.activeTargetMinHeight).toBeGreaterThanOrEqual(44);
