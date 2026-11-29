@@ -1,41 +1,58 @@
-/*
- * Sport-Tech Archive — two-theme visual prototype.
- * Deliberately changes colors, elevation and visual feedback only.
- * All sizing, grid, positioning and route logic remain in the existing styles.
- */
+/* Shared palette for all screens and component states. */
 @layer base, page, collection, table, release, anime, catalog, search, modal, mobile, sport-tech-preview;
 
 @layer sport-tech-preview {
   :root {
-    --ui-bg: light-dark(#f5f7fb, #080f1f);
-    --ui-surface: light-dark(#f9fbfe, #111a2b);
-    --ui-surface-raised: light-dark(#ffffff, #172338);
-    --ui-section-bg: light-dark(#eaf0f8, #16243a);
-    --ui-control: light-dark(#eaf0fa, #1b2a42);
-    --ui-control-hover: light-dark(#e2ebfa, #253959);
-    --ui-control-text-active: light-dark(#111827, #f8fafc);
-    --ui-line: light-dark(#d6e0ed, #314159);
-    --ui-stroke-subtle: light-dark(#dce5f0, #2c3d55);
-    --ui-text: light-dark(#111827, #f8fafc);
-    --ui-muted: light-dark(#59677a, #a7b5cb);
-    --ui-control-text-muted: light-dark(#59677a, #a7b5cb);
+    --ui-bg: light-dark(#f5f7fa, #11161e);
+    --ui-surface: light-dark(#f4f6f8, #161e28);
+    --ui-surface-raised: light-dark(#ffffff, #1b2430);
+    --ui-section-bg: light-dark(#e9eef4, #232f3f);
+    --ui-control: light-dark(#e9edf3, #222d3b);
+    --ui-control-hover: light-dark(#e0e6ef, #2a3747);
+    --ui-text: light-dark(#182230, #edf2f8);
+    --ui-muted: light-dark(#505e70, #b1bfce);
+    --ui-line: light-dark(#ccd4df, #485669);
     --ui-accent: light-dark(#175cd3, #5aa8ff);
-    --ui-topbar-bg: light-dark(#ffffff, #101b2d);
-    --ui-surface-glass: light-dark(rgb(255 255 255 / 93%), rgb(17 26 43 / 92%));
-    --ui-scrim: rgb(4 10 23 / 66%);
-    --ui-elevation-1: 0 2px 8px light-dark(rgb(13 36 73 / 8%), rgb(0 0 0 / 22%)), 0 12px 26px light-dark(rgb(13 36 73 / 6%), rgb(0 0 0 / 16%));
-    --ui-elevation-2: 0 6px 18px light-dark(rgb(13 36 73 / 11%), rgb(0 0 0 / 30%)), 0 20px 44px light-dark(rgb(13 36 73 / 8%), rgb(0 0 0 / 23%));
-    --shadow-card-rest: 0 2px 10px light-dark(rgb(23 43 77 / 5%), rgb(0 0 0 / 15%));
+    --ui-error: light-dark(#9d2633, #ff9fab);
+    --ui-control-text-active: var(--ui-text);
+    --ui-control-text-muted: var(--ui-muted);
+    --ui-topbar-bg: var(--ui-surface-raised);
+    --ui-stroke-subtle: color-mix(in srgb, var(--ui-line) 75%, var(--ui-surface-raised));
+    --ui-surface-glass: color-mix(in srgb, var(--ui-surface-raised) 94%, transparent);
+    --ui-selected-bg: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface-raised));
+    --ui-badge-bg: var(--ui-control);
+    --ui-badge-text: var(--ui-text);
+    --ui-stat-track: color-mix(in srgb, var(--ui-control) 88%, var(--ui-text));
+    --ui-shadow-ink: light-dark(var(--ui-text), black);
+    --ui-scrim: light-dark(
+      color-mix(in srgb, var(--ui-shadow-ink) 58%, transparent),
+      color-mix(in srgb, var(--ui-shadow-ink) 72%, transparent)
+    );
+    --ui-elevation-1: 0 2px 8px color-mix(in srgb, var(--ui-shadow-ink) 12%, transparent),
+      0 12px 26px color-mix(in srgb, var(--ui-shadow-ink) 8%, transparent);
+    --ui-elevation-2: 0 6px 18px color-mix(in srgb, var(--ui-shadow-ink) 18%, transparent),
+      0 20px 44px color-mix(in srgb, var(--ui-shadow-ink) 12%, transparent);
+    --shadow-card-rest: 0 2px 10px color-mix(in srgb, var(--ui-shadow-ink) 7%, transparent);
     --shadow-hover: var(--ui-elevation-1);
     --shadow-floating: var(--ui-elevation-2);
-    --ui-focus-color: color-mix(in srgb, var(--ui-accent) 29%, transparent);
-    --primary-search-scope-bg: var(--ui-control);
-    --primary-search-scope-bg-hover: var(--ui-control-hover);
+    --ui-focus-color: var(--ui-accent);
+  }
+
+  @supports (color: oklch(from AccentColor 0.42 min(c, 0.14) h)) {
+    :root {
+      /* Keep the browser's hue while bounding contrast on either palette. */
+      --ui-accent-source: AccentColor;
+      --ui-accent: light-dark(
+        oklch(from var(--ui-accent-source) 0.42 min(c, 0.14) h),
+        oklch(from var(--ui-accent-source) 0.78 min(c, 0.14) h)
+      );
+    }
   }
 
   html[data-sport-theme="light"] { color-scheme: light; }
   html[data-sport-theme="dark"] { color-scheme: dark; }
-  html { accent-color: var(--ui-accent); }
+  /* AccentColor resolves from the native accent when accent-color is auto. */
+  html { accent-color: auto; }
 
   .topbar {
     background: var(--ui-topbar-bg);
@@ -78,18 +95,6 @@
     box-shadow: var(--shadow-floating);
   }
 
-  .ui-dropdown-item.active,
-  .ui-dropdown-item[aria-selected="true"] {
-    background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface-raised));
-    color: var(--ui-accent);
-  }
-
-  .ui-button.active,
-  .ui-button[aria-selected="true"] {
-    background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface-raised));
-    color: var(--ui-accent);
-  }
-
   .category-collection__meta-row,
   .catalog-query-row,
   .table-list-section {
@@ -106,18 +111,13 @@
     box-shadow: var(--shadow-card-rest);
   }
 
-  .catalog-card-badge {
-    background: color-mix(in srgb, var(--ui-accent) 13%, var(--ui-surface-raised));
-    color: var(--ui-accent);
-  }
-
   .modal-info,
   .modal-art {
     border-color: var(--ui-stroke-subtle);
   }
 
   .modal-art {
-    background: color-mix(in srgb, var(--ui-section-bg) 84%, var(--ui-surface-raised));
+    background: var(--ui-surface);
   }
 
   .mobile-bottom-nav {
@@ -151,5 +151,30 @@
       transition: none !important;
       transform: none !important;
     }
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --ui-accent: Highlight;
+    --ui-focus-color: Highlight;
+    --ui-selected-bg: Canvas;
+  }
+
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  :is(.catalog-card, .category-card, .product-card):has(.ui-card-button:focus-visible),
+  .table-list-row:has(.table-list-row-action:focus-visible),
+  :is(.search-box, .overview-search):has(input:focus-visible) {
+    outline: 2px solid Highlight;
+  }
+
+  :is(.ui-segment, .ui-button, .ui-dropdown-item, .catalog-rail-option, .search-category-button, .active-query-chip,
+      .search-preview .search-result-item, .modal-tag-info):is(.active, .active-query-chip, [aria-selected="true"], [aria-pressed="true"], [aria-current="page"], [aria-expanded="true"]):not(:focus-visible) {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
   }
 }

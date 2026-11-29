@@ -23,6 +23,8 @@
     width: 100%;
     max-width: 100%;
     margin: 0;
+  }
+  .overview-search:not(:focus-within) {
     box-shadow: none;
   }
   .overview-home {
@@ -208,7 +210,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: color-mix(in srgb, var(--ui-control) 35%, transparent);
+    background: var(--ui-surface);
     border-radius: 8px;
   }
   .catalog-panel .catalog-card-visual:empty {
@@ -320,10 +322,10 @@
     }
 
     &:is([aria-pressed="true"], .active-query-chip) {
-      border-color: var(--ui-text);
-      background: var(--ui-text);
-      color: var(--ui-surface);
-      font-weight: var(--font-weight-strong);
+      border-color: var(--ui-accent);
+      background: var(--ui-selected-bg);
+      color: var(--ui-accent);
+      font-weight: var(--font-weight-selected);
     }
 
     @media (pointer: coarse) {
@@ -336,6 +338,12 @@
   }
   .mobile-filter-options .ui-dropdown-item::before {
     content: none;
+  }
+  .bey-relation-badge,
+  .anime-character-bey-chip,
+  .anime-character-bey-popover__chip {
+    background: var(--ui-badge-bg);
+    color: var(--ui-badge-text);
   }
   .catalog-rail-option[hidden],
   .mobile-filter-options button[hidden] {

@@ -138,8 +138,8 @@ dialog[open] #modalClose.modal-close {
   padding: 0 13px;
   border: 0;
   border-radius: var(--radius-control-sm);
-  background: var(--ui-text);
-  color: var(--ui-surface);
+  background: var(--ui-badge-bg);
+  color: var(--ui-badge-text);
   font: inherit;
   font-size: var(--font-md);
   font-weight: var(--font-weight-strong);
@@ -158,18 +158,12 @@ dialog[open] #modalClose.modal-close {
 }
 
 .modal-tags > .modal-tag-info[aria-expanded="true"] {
-  background: color-mix(in srgb, var(--ui-text) 92%, var(--ui-surface) 8%);
-  color: var(--ui-surface);
-  border-color: transparent;
-  box-shadow: none;
-  outline: 0;
-  outline-offset: 0;
+  background: var(--ui-selected-bg);
+  color: var(--ui-accent);
+  border-color: var(--ui-accent);
 }
 
 .modal-tags > .modal-tag-info:focus-visible {
-  background: color-mix(in srgb, var(--ui-text) 92%, var(--ui-surface) 8%);
-  color: var(--ui-surface);
-  border-color: transparent;
   box-shadow: var(--ui-focus-ring);
   outline: 0;
   outline-offset: 0;
@@ -221,7 +215,7 @@ dialog[open] {
   display: grid;
   place-items: center;
   background: transparent;
-  --stat-track-bg: color-mix(in srgb, var(--ui-control) 82%, var(--ui-text) 18%);
+  --stat-track-bg: var(--ui-stat-track);
   --stat-fill-bg: var(--ui-accent);
   --stat-label-column-width: 5.5em;
   --modal-section-padding: var(--space-5);
@@ -897,12 +891,9 @@ dialog[open] .modal-step-next::after {
     box-shadow: var(--shadow-hover);
   }
 
-  .modal-tags > .modal-tag-info:hover {
-    background: color-mix(in srgb, var(--ui-text) 92%, var(--ui-surface) 8%);
-    color: var(--ui-surface);
-    border-color: transparent;
-    box-shadow: none;
-    outline: 0;
+  .modal-tags > .modal-tag-info:not([aria-expanded="true"]):hover {
+    background: var(--ui-control-hover);
+    color: var(--ui-badge-text);
   }
 
   .modal-description-toggle:hover {

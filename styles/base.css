@@ -16,25 +16,6 @@
   --page-gutter: clamp(18px, 5vw, 96px);
   --page-max: 1680px;
   --category-page-max: 1320px;
-  --ui-bg: light-dark(#f0f2f5, #101419);
-  --ui-surface: light-dark(#f7f9fc, #151b23);
-  --ui-section-bg: light-dark(#e9eef4, #1c2531);
-  --ui-control: light-dark(#e4e9f0, #202936);
-  --ui-control-hover: light-dark(#d7e0ea, #283344);
-  --ui-control-text-active: light-dark(#101827, #f3f6fa);
-  --ui-line: light-dark(#cfd6df, #303a48);
-  --ui-text: light-dark(#101827, #f3f6fa);
-  --ui-muted: light-dark(#667386, #a8b3c2);
-  --ui-control-text-muted: light-dark(#5b6779, #a8b3c2);
-  --ui-accent: light-dark(#334155, #d7dee8);
-  --ui-surface-raised: light-dark(#ffffff, #1a222d);
-  --ui-scrim: rgba(17, 24, 39, 0.58);
-  --ui-topbar-bg: light-dark(#f6f8fb, #131a22);
-  --ui-surface-glass: light-dark(color-mix(in srgb, #f7f9fc 86%, transparent), color-mix(in srgb, #151b23 88%, transparent));
-  --ui-stroke-subtle: light-dark(color-mix(in srgb, #cfd6df 72%, transparent), color-mix(in srgb, #3a4656 76%, transparent));
-  --ui-elevation-1: 0 1px 2px light-dark(rgba(16, 24, 39, 0.08), rgba(0, 0, 0, 0.22)), 0 8px 20px light-dark(rgba(16, 24, 39, 0.07), rgba(0, 0, 0, 0.18));
-  --ui-elevation-2: 0 2px 5px light-dark(rgba(16, 24, 39, 0.10), rgba(0, 0, 0, 0.28)), 0 18px 42px light-dark(rgba(16, 24, 39, 0.10), rgba(0, 0, 0, 0.24));
-  --ui-focus-color: color-mix(in srgb, var(--ui-accent) 24%, transparent);
   --ui-focus-ring: 0 0 0 3px var(--ui-focus-color);
   --ui-focus-outline: 3px solid var(--ui-focus-color);
   --motion-fast: 120ms;
@@ -52,6 +33,7 @@
   --font-weight-regular: 400;
   --font-weight-medium: 450;
   --font-weight-strong: 560;
+  --font-weight-selected: 650;
   --font-weight-title: 700;
   --ui-radius: 12px;
   --radius-control: var(--ui-radius);
@@ -76,9 +58,6 @@
   --border-subtle: 1px solid var(--ui-stroke-subtle);
   --border-line: 1px solid var(--ui-line);
   --shadow-rest: none;
-  --shadow-card-rest: 0 1px 1px color-mix(in srgb, var(--ui-text) 3%, transparent);
-  --shadow-hover: var(--ui-elevation-1);
-  --shadow-floating: var(--ui-elevation-2);
   --transition-control: background-color var(--motion-standard) var(--ease-standard), color var(--motion-standard) var(--ease-standard), border-color var(--motion-standard) var(--ease-standard), box-shadow var(--motion-standard) var(--ease-standard), transform var(--motion-fast) var(--ease-standard);
   --transition-surface: background-color var(--motion-standard) var(--ease-standard), border-color var(--motion-standard) var(--ease-standard), box-shadow var(--motion-standard) var(--ease-standard), transform var(--motion-standard) var(--ease-emphasized);
   --transition-highlight: opacity var(--motion-standard) var(--ease-emphasized), transform var(--motion-standard) var(--ease-emphasized);
@@ -792,7 +771,7 @@ body[data-active-panel="all"] .topbar-search {
 .topbar-primary-button::after{content:"";position:absolute;inset-inline:18px;bottom:4px;height:3px;border-radius:var(--radius-pill);background:currentColor;opacity:0;pointer-events:none;transition:opacity var(--motion-fast) var(--ease-standard)}
 .topbar-primary-button:not(:disabled):focus-visible{background:transparent;color:var(--ui-control-text-active);transform:none;outline:0;box-shadow:var(--ui-focus-ring)}
 .topbar-primary-button:not(:disabled):active{transform:none}
-.topbar-primary-button.active,.topbar-primary-button[aria-current="page"]{background:transparent;color:var(--ui-control-text-active);box-shadow:var(--shadow-rest)}
+.topbar-primary-button.active,.topbar-primary-button[aria-current="page"]{background:transparent;color:var(--ui-control-text-active)}
 .topbar-primary-button:not(:disabled).active::after,.topbar-primary-button:not(:disabled)[aria-current="page"]::after,.topbar-primary-button:not(:disabled):focus-visible::after{opacity:1}
 .topbar-primary-button.disabled,.topbar-primary-button:disabled{color:color-mix(in srgb,var(--ui-muted) 58%,transparent);cursor:not-allowed;opacity:.72;pointer-events:none}
 
@@ -1028,6 +1007,10 @@ html.route-booting .to-top {
   display: none;
 }
 
+.data-load-status.is-error [data-load-message] {
+  color: var(--ui-error);
+}
+
 .data-load-status button {
   min-height: 32px;
   padding: var(--space-1) var(--space-3);
@@ -1106,8 +1089,9 @@ html.route-booting .to-top {
 
 .ui-button.active,
 .ui-button[aria-selected="true"] {
-  background: var(--ui-control-hover);
-  color: var(--ui-control-text-active);
+  background: var(--ui-selected-bg);
+  color: var(--ui-accent);
+  font-weight: var(--font-weight-selected);
 }
 
 .ui-button:not(:disabled):not([aria-disabled="true"]):focus-visible {
@@ -1202,8 +1186,9 @@ html.route-booting .to-top {
 }
 
 .ui-segment:is([aria-pressed="true"], [aria-current="page"]) {
-  background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface-raised));
+  background: var(--ui-selected-bg);
   color: var(--ui-accent);
+  font-weight: var(--font-weight-selected);
 }
 
 :is(.ui-card-button,.ui-chip-button,.ui-segment,.ui-dropdown-item,.catalog-dropdown-menu button):focus-visible{outline:0;box-shadow:var(--ui-focus-ring)}
@@ -1249,29 +1234,30 @@ html.route-booting .to-top {
   pointer-events: none;
 }
 
-.ui-dropdown-item:focus-visible,
-.catalog-dropdown-menu button:focus-visible {
+.ui-dropdown-item:focus-visible:not(.active, [aria-selected="true"]),
+.catalog-dropdown-menu button:focus-visible:not(.active) {
   background: transparent;
   color: var(--ui-control-text-active);
 }
 
-.ui-dropdown-item.active,
+.ui-dropdown-item:is(.active, [aria-selected="true"]),
 .catalog-dropdown-menu button.active {
   background: transparent;
-  color: var(--ui-control-text-active);
+  color: var(--ui-accent);
+  font-weight: var(--font-weight-selected);
 }
 
 .ui-dropdown-item:focus-visible::before,
-.ui-dropdown-item.active::before,
+.ui-dropdown-item:is(.active, [aria-selected="true"])::before,
 .catalog-dropdown-menu button:focus-visible::before,
 .catalog-dropdown-menu button.active::before {
   opacity: 1;
   transform: scale(1);
 }
 
-.ui-dropdown-item.active::before,
+.ui-dropdown-item:is(.active, [aria-selected="true"])::before,
 .catalog-dropdown-menu button.active::before {
-  background: var(--ui-control-hover);
+  background: var(--ui-selected-bg);
 }
 
 .ui-dropdown-item:active,
@@ -1524,7 +1510,7 @@ body.menu-open .mobile-drawer {
   --sidebar-secondary-font-size: var(--font-sm);
   --sidebar-primary-font-weight: var(--font-weight-strong);
   --sidebar-secondary-font-weight: var(--font-weight-medium);
-  --sidebar-current-font-weight: var(--font-weight-strong);
+  --sidebar-current-font-weight: var(--font-weight-selected);
   --sidebar-pending-font-weight: var(--font-weight-medium);
   --sidebar-icon-slot-size: 48px;
   --sidebar-icon-y-gap: 6px;
@@ -1548,13 +1534,13 @@ body.menu-open .mobile-drawer {
   --sidebar-child-button-font-weight: var(--sidebar-secondary-font-weight);
   --sidebar-hover-bg: var(--ui-control-hover);
   --sidebar-pressed-bg: var(--ui-control-hover);
-  --sidebar-current-bg: var(--ui-control-hover);
-  --sidebar-current-color: var(--ui-control-text-active);
+  --sidebar-current-bg: var(--ui-selected-bg);
+  --sidebar-current-color: var(--ui-accent);
   --sidebar-current-marker-left: 5px;
   --sidebar-current-marker-width: 3px;
   --sidebar-current-marker-height: 22px;
   --sidebar-current-marker-opacity: 1;
-  --sidebar-accent: color-mix(in srgb, var(--ui-accent) 84%, var(--ui-text) 16%);
+  --sidebar-accent: var(--ui-accent);
   color: var(--ui-text);
 }
 
@@ -1771,11 +1757,11 @@ body.is-overview .app-shell {
     transform: translateY(var(--hover-lift-y));
   }
 
-  .topbar-primary-button:not(:disabled):hover{background:transparent;color:var(--ui-control-text-active);box-shadow:var(--shadow-rest);transform:none}
+  .topbar-primary-button:not(:disabled):hover{background:transparent;color:var(--ui-control-text-active);transform:none}
   .topbar-primary-button:not(:disabled):hover::after{opacity:1}
 
   .to-top:hover,
-  .ui-button:hover,
+  .ui-button:hover:not(.active, [aria-selected="true"]),
   .ui-icon-button:hover,
   .ui-segment:not([aria-pressed="true"], [aria-current="page"]):hover {
     background: var(--ui-control-hover);
@@ -1787,8 +1773,8 @@ body.is-overview .app-shell {
   .ui-icon-button:not(:disabled):not([aria-disabled="true"]):hover,
   .mobile-drawer-close:hover{transform:translateY(var(--hover-lift-y))}
 
-  .ui-dropdown-item:hover,
-  .catalog-dropdown-menu button:hover {
+  .ui-dropdown-item:hover:not(.active, [aria-selected="true"]),
+  .catalog-dropdown-menu button:hover:not(.active) {
     background: transparent;
     color: var(--ui-control-text-active);
   }
@@ -1804,7 +1790,7 @@ body.is-overview .app-shell {
     box-shadow: var(--shadow-hover);
   }
 
-  .sidebar-root .sidebar-button:not(:disabled):not([aria-disabled="true"]):hover,
+  .sidebar-root .sidebar-button:hover:not(:disabled, [aria-disabled="true"], .active, [aria-current="page"], :focus-visible),
   .mobile-drawer-close:hover {
     background: var(--sidebar-hover-bg);
     color: var(--ui-text);

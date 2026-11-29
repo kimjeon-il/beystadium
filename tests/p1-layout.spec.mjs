@@ -130,6 +130,7 @@ test("catalog battle type filters match X types and preserve the name search", a
   const mobile = testInfo.project.name === "mobile";
   await page.goto("/#toy-catalog?scope=bey&series=x");
   const grid = page.locator("#catalogGrid");
+  const crocoTreadCards = grid.getByRole("button", { name: /^크로코 트레드 TQ 5-50GN CX-19-0[1-3] 상세 보기$/ });
   const input = page.locator("#catalogSearchInput");
   const controls = page.locator(mobile ? "#mobileCatalogFilters" : ".catalog-filter-rail");
   const group = controls.locator(mobile ? '[data-mobile-filter-group="type"]' : '[data-rail-group="type"]');
@@ -143,11 +144,11 @@ test("catalog battle type filters match X types and preserve the name search", a
   await expect(input).toHaveValue("");
   await expect(grid.locator('[data-id="BEY-X-BX-53-AERO-PEGASUS-3-70A"]')).toBeVisible();
   await expect(grid.locator('[data-id="BEY-X-BX-53-KNIGHT-SHIELD-VERSION-2-0-3-80N"]')).toHaveCount(0);
-  await expect(grid.getByText("크로코 트레드 TQ 5-50GN", { exact: true })).toHaveCount(0);
+  await expect(crocoTreadCards).toHaveCount(0);
 
   await applyType("디펜스형");
   await input.fill("크로코 트레드");
-  await expect(grid.getByText("크로코 트레드 TQ 5-50GN", { exact: true })).toHaveCount(3);
+  await expect(crocoTreadCards).toHaveCount(3);
   if (mobile) await page.locator("#mobileCatalogFilterOpen").click();
   await expect(group.getByRole("button", { name: "디펜스형", exact: true })).toHaveAttribute("aria-pressed", "true");
   if (mobile) await controls.locator(".mobile-filter-sheet__close").click();
@@ -157,7 +158,7 @@ test("catalog battle type filters match X types and preserve the name search", a
   await expect(page.locator("#catalogCount")).toHaveText("0");
   await applyType("전체");
   await expect(input).toHaveValue("크로코 트레드");
-  await expect(grid.getByText("크로코 트레드 TQ 5-50GN", { exact: true })).toHaveCount(3);
+  await expect(crocoTreadCards).toHaveCount(3);
 });
 
 test("catalog classifies 4D systems and X lines independently of name search", async ({ page }, testInfo) => {

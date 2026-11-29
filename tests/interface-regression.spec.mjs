@@ -530,7 +530,8 @@ test("long query chip truncates inside the mobile viewport", async ({ page }, te
 test("persistent selections share badge and segment styles in both themes", { tag: "@visual" }, async ({ page }, testInfo) => {
   const badgeStyle = async locator => {
     await expect(locator).toBeVisible();
-    return locator.evaluate(element => {
+    return locator.evaluate(async element => {
+      await Promise.allSettled(element.getAnimations().map(animation => animation.finished));
       const style = getComputedStyle(element);
       return {
         height: element.getBoundingClientRect().height,
@@ -561,18 +562,13 @@ test("persistent selections share badge and segment styles in both themes", { ta
     if (testInfo.project.name === "desktop") await page.mouse.move(1, 1);
     const colors = await page.evaluate(() => ({
       ...(() => {
-        const hoverProbe = document.createElement("i");
-        hoverProbe.style.cssText = "position:fixed;background:var(--ui-control-hover)";
-        document.body.append(hoverProbe);
-        const neutralBackground = getComputedStyle(hoverProbe).backgroundColor;
         const activeProbe = document.createElement("i");
-        activeProbe.style.cssText = "background:color-mix(in srgb,var(--ui-accent) 12%,var(--ui-surface-raised));color:var(--ui-accent)";
+        activeProbe.style.cssText = "background:var(--ui-selected-bg);color:var(--ui-accent)";
         document.body.append(activeProbe);
         const activeBackground = getComputedStyle(activeProbe).backgroundColor;
         const accentText = getComputedStyle(activeProbe).color;
         activeProbe.remove();
-        hoverProbe.remove();
-        return { neutralBackground, activeBackground, accentText };
+        return { activeBackground, accentText };
       })(),
       menuBackground: getComputedStyle(document.querySelector(".topbar-primary-button.active")).backgroundColor,
       menuText: getComputedStyle(document.querySelector(".topbar-primary-button.active")).color,
@@ -582,7 +578,6 @@ test("persistent selections share badge and segment styles in both themes", { ta
       pageText: getComputedStyle(document.querySelector(".catalog-panel .catalog-pagination-nav .ui-button.active")).color,
       sidebarBackground: getComputedStyle(document.querySelector("#mobileDrawer .sidebar-button.active")).backgroundColor,
       sidebarText: getComputedStyle(document.querySelector("#mobileDrawer .sidebar-button.active")).color,
-      sidebarAccentToken: getComputedStyle(document.querySelector("#mobileDrawer")).getPropertyValue("--sidebar-accent").trim(),
       sidebarChannels: (() => {
         const canvas = document.createElement("canvas");
         canvas.width = 1;
@@ -602,14 +597,12 @@ test("persistent selections share badge and segment styles in both themes", { ta
     }));
     expect(colors.menuBackground).toBe("rgba(0, 0, 0, 0)");
     expect(colors.menuText).toBe(colors.accentText);
-    expect(colors.dropdownBackground).toBe(colors.neutralBackground);
+    expect(colors.dropdownBackground).toBe(colors.activeBackground);
     expect(colors.dropdownText).toBe(colors.accentText);
     expect(colors.pageBackground).toBe(colors.activeBackground);
     expect(colors.pageText).toBe(colors.accentText);
-    expect(colors.sidebarBackground).toBe(colors.neutralBackground);
+    expect(colors.sidebarBackground).toBe(colors.activeBackground);
     expect(colors.sidebarText).toBe(colors.accentText);
-    expect(colors.sidebarAccentToken).toContain("light-dark(#175cd3, #5aa8ff) 84%");
-    expect(colors.sidebarAccentToken).toContain("light-dark(#111827, #f8fafc) 16%");
     expect(colors.sidebarChannels.marker).toEqual(colors.sidebarChannels.icon);
 
     const applied = await badgeStyle(page.locator('[data-catalog-filter-chips="catalog"] .active-query-chip:not([data-query-chip-key="catalog-series"])'));
@@ -619,7 +612,8 @@ test("persistent selections share badge and segment styles in both themes", { ta
     const normal = await badgeStyle(catalogOptions.and(page.locator('[aria-pressed="false"]')).first());
     const selected = await badgeStyle(catalogOptions.and(page.locator('[aria-pressed="true"]')).first());
     expect(normal.height).toBe(28);
-    expect(selected).toMatchObject({ height: 28, decoration: "none", background: normal.color, color: normal.background });
+    expect(selected).toMatchObject({ height: 28, decoration: "none", background: colors.activeBackground, color: colors.accentText });
+    expect(Number(selected.weight)).toBeGreaterThan(Number(normal.weight));
     expect(applied).toEqual(selected);
     if (mobile) await page.locator(".mobile-filter-sheet__close").click();
 

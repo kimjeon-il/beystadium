@@ -89,8 +89,8 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-control-sm);
-  background: var(--ui-text);
-  color: var(--ui-surface);
+  background: var(--ui-badge-bg);
+  color: var(--ui-badge-text);
   font-size: var(--catalog-card-badge-font-size);
   font-weight: var(--font-weight-strong);
   line-height: 1;
@@ -189,16 +189,20 @@
 
 .search-results-pagination .ui-button:focus-visible,
 .catalog-pagination-nav .ui-button:focus-visible {
+  box-shadow: var(--ui-focus-ring), var(--shadow-hover);
+}
+
+.search-results-pagination .ui-button:focus-visible:not(.active),
+.catalog-pagination-nav .ui-button:focus-visible:not(.active) {
   background: var(--ui-control-hover);
   color: var(--ui-control-text-active);
-  box-shadow: var(--shadow-hover);
 }
 
 .search-results-pagination .ui-button.active,
 .catalog-pagination-nav .ui-button.active {
-  background: var(--ui-control-hover);
-  color: var(--ui-control-text-active);
-  box-shadow: var(--shadow-rest);
+  background: var(--ui-selected-bg);
+  color: var(--ui-accent);
+  font-weight: var(--font-weight-selected);
 }
 
 .search-results-pagination .ui-button:disabled,
@@ -224,8 +228,8 @@
     box-shadow: var(--shadow-hover);
   }
 
-  .search-results-pagination .ui-button:hover,
-  .catalog-pagination-nav .ui-button:hover {
+  .search-results-pagination .ui-button:hover:not(.active, :focus-visible),
+  .catalog-pagination-nav .ui-button:hover:not(.active, :focus-visible) {
     background: var(--ui-control-hover);
     color: var(--ui-control-text-active);
     box-shadow: var(--shadow-hover);

@@ -167,8 +167,8 @@
   min-height: calc(var(--font-xs) * 1.65);
   padding: 0 7px;
   border-radius: 999px;
-  background: var(--ui-text);
-  color: var(--ui-surface);
+  background: var(--ui-badge-bg);
+  color: var(--ui-badge-text);
   font-size: var(--font-xs);
   font-weight: var(--font-weight-strong);
   line-height: 1;
