@@ -21,7 +21,7 @@ test("the requested identities remain unscoped and do not create seasonal appear
     assert.equal(characterForSeason(character, "metal-fight-4d"), null);
     assert.deepEqual(character.beyIds, character.additionalUsage.beyIds);
     assert.deepEqual(character.beys, character.additionalUsage.beys);
-    for (const field of ["desc", "image", "portrait", "stats"]) assert.equal(field in character, false);
+    for (const field of ["desc", "portrait", "stats"]) assert.equal(field in character, false);
   }
 });
 test("new exact editions derive user links and catalog labels without family expansion", () => {

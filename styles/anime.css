@@ -37,6 +37,44 @@
   border-bottom: 1px solid var(--ui-line);
 }
 
+.anime-character-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.anime-character-card h3 a:hover {
+  text-decoration: underline;
+}
+
+.anime-character-card--illustrated {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+
+.anime-character-card__portrait {
+  grid-row: 2;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.anime-character-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.anime-character-card--illustrated .anime-character-summary {
+  grid-row: 3;
+}
+
+.anime-character-card--illustrated .anime-character-beys {
+  grid-row: 4;
+}
+
 .anime-character-card h3 {
   max-width: 100%;
   margin: 0;

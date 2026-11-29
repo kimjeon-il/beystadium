@@ -8,7 +8,8 @@ const bookItems = [];
 const gameItems = [];
 const animeInfo = { title: "", overview: [], characters: [], episodes: [], mediaBeys: [], beyNamesById: {} };
 const searchIndexItems = [];
-const DATA_CACHE_VERSION = "20261129-home-releases";
+const DATA_CACHE_VERSION = "20261129-metal-character-portraits";
+const METAL_CHARACTER_ASSET_CACHE_VERSION = "20261129-metal-character-portraits";
 const X_ASSET_CACHE_VERSION = "20260827-burst-b36-official-front";
 const X_PART_PREVIEW_CACHE_VERSION = "20261129-x-part-previews-source-audit";
 
@@ -18,7 +19,9 @@ const versionAssetUrl = source => {
   const hashIndex = value.indexOf("#");
   const path = hashIndex >= 0 ? value.slice(0, hashIndex) : value;
   const hash = hashIndex >= 0 ? value.slice(hashIndex) : "";
-  const version = /^(?:\.\/)?assets\/images\/x\/beys\/[^/]+\/parts\//.test(path)
+  const version = /^(?:\.\/)?assets\/images\/metal-fight\/characters\//.test(path)
+    ? METAL_CHARACTER_ASSET_CACHE_VERSION
+    : /^(?:\.\/)?assets\/images\/x\/beys\/[^/]+\/parts\//.test(path)
     ? X_PART_PREVIEW_CACHE_VERSION
     : X_ASSET_CACHE_VERSION;
   return `${path}${path.includes("?") ? "&" : "?"}v=${version}${hash}`;

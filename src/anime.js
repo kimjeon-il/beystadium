@@ -12,7 +12,7 @@ import {
 } from "#app/anime-core";
 import { renderCategoryCollection, renderPagination, scrollGridIntoView } from "#app/collection-view";
 import { animeSearchQuery, createSearchRecord, matchSearchRecord, matchesSearchText, prepareCatalogSearchQuery, searchFieldsFromValues } from "#app/search-engine";
-import { animeInfo } from "#app/data-store";
+import { animeInfo, versionAssetUrl } from "#app/data-store";
 import { escapeAttributeValue, escapeHtml } from "#app/markup-core";
 import { animeAirDateCompactLabel, animeAirDateLabel, responsiveDateSpans } from "#app/release-core";
 import { TableListController, tableListControlsMarkup, tableListDropdownMarkup, tableListPageMarkup, tableListTableMarkup } from "#app/table-list-view";
@@ -276,6 +276,12 @@ function initializeAnimeCharacterCards() {
   const grid = animeCharacterGrid();
   if (!grid || grid.dataset.animeCharacterCardsBound) return;
   grid.dataset.animeCharacterCardsBound = "true";
+  grid.addEventListener("error", event => {
+    if (!event.target.matches?.(".anime-character-portrait")) return;
+    const card = event.target.closest(".anime-character-card");
+    event.target.closest(".anime-character-card__portrait")?.remove();
+    card?.classList.remove("anime-character-card--illustrated");
+  }, true);
   grid.addEventListener("click", event => {
     const button = event.target.closest("[data-anime-character-bey-more]");
     if (!button || !grid.contains(button)) return;
@@ -318,6 +324,10 @@ const animeCharacterCardMarkup = character => {
   const name = String(character?.name || character?.title || "").trim();
   const role = String(character?.role || "").trim();
   const description = String(character?.desc || "").trim();
+  const image = character?.image || "";
+  const title = character?.id
+    ? `<a href="#${escapeAttributeValue(character.id)}">${escapeHtml(name)}</a>`
+    : escapeHtml(name);
   const beys = characterBeyEntries(character, animeInfo);
   const beyChips = beys.map(({ label: bey, id }) => {
     const label = escapeHtml(bey);
@@ -326,11 +336,14 @@ const animeCharacterCardMarkup = character => {
       ? `<a ${attrs} href="#${escapeAttributeValue(id)}">${label}</a>`
       : `<span ${attrs}>${label}</span>`;
   }).join("");
-  return `<article class="category-card anime-character-card" data-anime-character-card="${escapeAttributeValue(name)}">
+  return `<article class="category-card anime-character-card${image ? " anime-character-card--illustrated" : ""}" data-anime-character-card="${escapeAttributeValue(name)}">
     <header class="anime-character-card__header">
-      <h3>${escapeHtml(name)}</h3>
+      <h3>${title}</h3>
       ${role ? `<span class="anime-character-role">${escapeHtml(role)}</span>` : ""}
     </header>
+    ${image ? `<a class="anime-character-card__portrait" href="#${escapeAttributeValue(character.id)}" aria-label="${escapeAttributeValue(`${name} 상세 보기`)}">
+      <img class="anime-character-portrait" src="${escapeAttributeValue(versionAssetUrl(image))}" alt="${escapeAttributeValue(`${name} 공식 일러스트`)}" width="800" height="1000" loading="lazy" decoding="async">
+    </a>` : ""}
     <div class="anime-character-beys">
       <div class="anime-character-bey-list" role="group" aria-label="사용 베이"
         data-anime-character-bey-list

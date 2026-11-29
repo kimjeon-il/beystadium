@@ -52,13 +52,31 @@ export const characterUsageGroups = character => {
     : groups;
 };
 
+const portraitSeasonOrder = ["metal-fight", "metal-fight-2", "metal-fight-4d", "metal-fight-zerog"];
+
+/** Illustration dates do not establish an appearance or a toy usage. */
+export const characterPortraits = character => (Array.isArray(character?.portraits) ? character.portraits : [])
+  .filter(portrait => portraitSeasonOrder.includes(portrait.season) && portrait.image)
+  .slice().sort((a, b) => portraitSeasonOrder.indexOf(a.season) - portraitSeasonOrder.indexOf(b.season));
+
+export const characterPortraitImage = (character, season = "all") => {
+  const portraits = characterPortraits(character);
+  if (season === "all") return character?.image || portraits.at(-1)?.image || "";
+  return portraits.find(portrait => portrait.season === season)?.image
+    || (!portraits.length && character?.season === season ? character?.image : "") || "";
+};
+
 export const characterForSeason = (character, season = "all") => {
   if (season === "all") return character;
-  if (!Array.isArray(character?.usages)) return character?.season === season ? character : null;
+  const portraitFields = Array.isArray(character?.portraits) ? { image: characterPortraitImage(character, season) } : {};
+  if (!Array.isArray(character?.usages)) return character?.season === season
+    ? Object.keys(portraitFields).length ? { ...character, ...portraitFields } : character
+    : null;
   const groups = characterUsageGroups(character).filter(group => group.season === season);
   if (!groups.length) return null;
   return {
     ...character,
+    ...portraitFields,
     season,
     beys: [...new Set(groups.flatMap(group => group.beys || []))],
     beyIds: [...new Set(groups.flatMap(group => group.beyIds || []))]

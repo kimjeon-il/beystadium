@@ -93,7 +93,7 @@ test("Metal Fight characters contain no invented biographies, roles or assets", 
   for (const [, name] of expectedRoster) {
     const character = byName.get(name);
     assert.equal(character.role, "", character.name);
-    assert.deepEqual(Object.keys(character).filter(key => key !== "additionalUsage").sort(), (character.name === "피닉스"
+    assert.deepEqual(Object.keys(character).filter(key => !["additionalUsage", "image", "portraits"].includes(key)).sort(), (character.name === "피닉스"
       ? ["id", "name", "season", "role", "beyIds", "beys", "usages", "aliases"]
       : ["id", "name", "season", "role", "beyIds", "beys", "usages"]).sort(), character.name);
   }

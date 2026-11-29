@@ -1,8 +1,8 @@
-import { characterBeyDisplayName, characterBeyEntries, characterUsageGroups } from "#app/character-usage";
+import { characterBeyDisplayName, characterBeyEntries, characterPortraitImage, characterPortraits, characterUsageGroups } from "#app/character-usage";
 import { partDetailDisplayName } from "#app/part-name-core";
 import { animeSeasonLabels, isAnimeEpisodeHash } from "#app/anime-core";
 import { appState } from "#app/state";
-import { animeInfo, bookItems, bookItemsById, catalogCoreItems, catalogCoreItemsById, gameItems, gameItemsById, productItems, productItemsById, toolsItems, toolsItemsById } from "#app/data-store";
+import { animeInfo, bookItems, bookItemsById, catalogCoreItems, catalogCoreItemsById, gameItems, gameItemsById, productItems, productItemsById, toolsItems, toolsItemsById, versionAssetUrl } from "#app/data-store";
 import { cardVisualMarkup, compareToolsItemsByFirstRelease, partCategory, productLineupIds, productSerialNumber, visibleCatalogCoreItems, visibleToolsItems } from "#app/catalog-model";
 import { itemDisplayDesc, itemDisplayName, productComposition, productLineup, productMetaTags, rareBeyGetListMarkup } from "#app/detail-content";
 import { beyDetailSections, beyModalTags, bindModalTagPopovers, closeModalTagPopover, modalInfoSlot, modalScrollArea, modalTagGroup, modalTitle, partModalTags } from "#app/detail-view";
@@ -192,6 +192,22 @@ function openDetail(id, options = {}) {
   finishModalOpen({ contextKind: "item", contextId: item.id, contextOptions: detailOptions, root: modalContentRoot });
   scheduleModalDescriptionMeasure(modalContentRoot);
 }
+const portraitSeasonLabels = { "metal-fight": "1기", "metal-fight-2": "2기", "metal-fight-4d": "4D", "metal-fight-zerog": "제로G" };
+const characterPortraitMarkup = character => {
+  const portraits = characterPortraits(character);
+  const selected = portraits.find(portrait => portrait.image === characterPortraitImage(character));
+  if (!selected) return "";
+  return `<section class="character-portrait-panel" aria-label="${escapeAttributeValue(`${character.name} 공식 일러스트`)}">
+    <div class="character-portrait-visual"><img data-character-portrait src="${escapeAttributeValue(versionAssetUrl(selected.image))}"
+      alt="${escapeAttributeValue(`${character.name} ${portraitSeasonLabels[selected.season]} 공식 일러스트`)}" width="800" height="1000" decoding="async"></div>
+    ${portraits.length > 1 ? `<div class="character-portrait-seasons" role="group" aria-label="일러스트 시즌">
+      ${portraits.map(portrait => `<button type="button" data-character-portrait-season="${escapeAttributeValue(portrait.season)}"
+        aria-pressed="${portrait === selected}">${escapeHtml(portraitSeasonLabels[portrait.season])}</button>`).join("")}
+    </div>` : ""}
+    <p class="character-portrait-caption" data-character-portrait-caption>${escapeHtml(`${animeSeasonLabels[selected.season]} 공식 일러스트`)}</p>
+  </section>`;
+};
+
 function openCharacterDetail(id, options = {}) {
   const character = animeInfo.characters.find(entry => entry.id === id);
   if (!character || routeIfNeeded({ type: "detail", id, options })) return;
@@ -202,12 +218,26 @@ function openCharacterDetail(id, options = {}) {
       ? `<a class="bey-relation-badge" href="#${escapeAttributeValue(beyId)}">${escapeHtml(label)}</a>`
       : `<span class="bey-relation-badge">${escapeHtml(label)}</span>`).join("")}</div>
   </section>`).join("");
-  const root = setModalContent(`<div class="modal-inner modal-inner--content">
+  const root = setModalContent(`<div class="modal-inner modal-inner--content modal-inner--character">
     ${detailBackButton(options.backId, options.backProductId, options.backRelease, options.region)}
     <div class="modal-info part-modal-info">${modalScrollArea(`${modalTitle(character.name)}
       ${modalInfoSlot(character.role || "", modalTagGroup(groups.filter(group => animeSeasonLabels[group.season]).map(group => `<span>${escapeHtml(animeSeasonLabels[group.season])}</span>`).join("")))}
-      <div class="modal-body-block">${models}<p class="stat-note">베이의 사용자 표시는 사용이 확인된 개별 제품에만 연결합니다. 미확인 색상이나 세트판에는 연결하지 않습니다.</p></div>`)}</div></div>`);
+      <div class="modal-body-block">${characterPortraitMarkup(character)}${models}<p class="stat-note">베이의 사용자 표시는 사용이 확인된 개별 제품에만 연결합니다. 미확인 색상이나 세트판에는 연결하지 않습니다.</p></div>`)}</div></div>`);
   if (!root) return;
+  const portraitImage = root.querySelector("[data-character-portrait]");
+  portraitImage?.addEventListener("error", () => { portraitImage.hidden = true; });
+  root.querySelectorAll("[data-character-portrait-season]").forEach(button => button.addEventListener("click", () => {
+    const season = button.dataset.characterPortraitSeason;
+    const image = characterPortraitImage(character, season);
+    if (!image || !portraitImage) return;
+    portraitImage.hidden = false;
+    portraitImage.src = versionAssetUrl(image);
+    portraitImage.alt = `${character.name} ${portraitSeasonLabels[season]} 공식 일러스트`;
+    root.querySelector("[data-character-portrait-caption]").textContent = `${animeSeasonLabels[season]} 공식 일러스트`;
+    root.querySelectorAll("[data-character-portrait-season]").forEach(entry => {
+      entry.setAttribute("aria-pressed", String(entry === button));
+    });
+  }));
   bindCatalogModalBack(root);
   finishModalOpen({ contextKind: "character", contextId: id, contextOptions: options, root });
 }

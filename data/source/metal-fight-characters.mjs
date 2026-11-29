@@ -1,5 +1,6 @@
 import { unscopedMetalCharacterUsages } from "./metal-fight-unscoped-characters.mjs";
 import { beyItems } from "./catalog.mjs";
+import { metalFightCharacterImageFields } from "./metal-fight-character-images.mjs";
 
 const beyById = new Map(beyItems.map(bey => [bey.id, bey]));
 
@@ -277,6 +278,6 @@ const metalFightCharacters = [
       additionalUsage, beyIds: additionalUsage.beyIds, beys: additionalUsage.beys
     };
   })
-];
+].map(character => ({ ...character, ...metalFightCharacterImageFields(character.id) }));
 
 export { metalFightCharacters };

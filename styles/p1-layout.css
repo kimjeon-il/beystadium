@@ -430,7 +430,7 @@
   #detailModal[open][data-compact-detail]:has(.modal-inner--episode) {
     --modal-h: min(240px, calc(var(--modal-vh) - var(--modal-edge-gap)));
   }
-  #detailModal[open][data-modal-layout="content"] :is(.modal-inner--compact, .modal-inner--catalog-detail) .modal-scroll-area {
+  #detailModal[open][data-modal-layout="content"] :is(.modal-inner--compact, .modal-inner--catalog-detail, .modal-inner--character) .modal-scroll-area {
     display: block;
     height: calc(100% - var(--modal-scroll-start) - 28px);
   }

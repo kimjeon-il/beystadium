@@ -11,6 +11,7 @@ import { resolveProductComposition, resolveProductDisplayName, resolveProductRel
 
 const VERSION = "20261103-topblade-kr-products";
 const X_SERIES_VERSION = "20261129-x-catalog-photos";
+const ANIME_VERSION = "20261129-metal-character-portraits";
 const SERIES_SLUGS = {
   topblade: "topblade",
   "metal fight": "metal-fight",
@@ -217,7 +218,7 @@ function buildManifest(chunks, data) {
       anime: `./data/runtime/search/anime.json?v=${VERSION}`
     },
     registryChunk: `./data/runtime/registry.json?v=${VERSION}-media-beys`,
-    animeChunk: `./data/runtime/anime.json?v=${VERSION}-marcus-ko`,
+    animeChunk: `./data/runtime/anime.json?v=${ANIME_VERSION}`,
     availableReleaseSeries: Object.fromEntries(["kr", "jp"].map(region => [
       region,
       SERIES_ORDER.filter(series => chunks[series].productItems.some(item => released(item.releases?.[region])))
