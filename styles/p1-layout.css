@@ -322,10 +322,10 @@
     }
 
     &:is([aria-pressed="true"], .active-query-chip) {
-      border-color: var(--ui-accent);
-      background: var(--ui-selected-bg);
-      color: var(--ui-accent);
-      font-weight: var(--font-weight-selected);
+      border-color: var(--ui-badge-emphasis-bg);
+      background: var(--ui-badge-emphasis-bg);
+      color: var(--ui-badge-emphasis-text);
+      font-weight: var(--font-weight-strong);
     }
 
     @media (pointer: coarse) {

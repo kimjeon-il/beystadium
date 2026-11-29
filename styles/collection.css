@@ -89,8 +89,8 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-control-sm);
-  background: var(--ui-badge-bg);
-  color: var(--ui-badge-text);
+  background: var(--ui-badge-emphasis-bg);
+  color: var(--ui-badge-emphasis-text);
   font-size: var(--catalog-card-badge-font-size);
   font-weight: var(--font-weight-strong);
   line-height: 1;

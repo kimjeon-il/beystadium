@@ -138,8 +138,8 @@ dialog[open] #modalClose.modal-close {
   padding: 0 13px;
   border: 0;
   border-radius: var(--radius-control-sm);
-  background: var(--ui-badge-bg);
-  color: var(--ui-badge-text);
+  background: var(--ui-badge-emphasis-bg);
+  color: var(--ui-badge-emphasis-text);
   font: inherit;
   font-size: var(--font-md);
   font-weight: var(--font-weight-strong);
@@ -158,9 +158,7 @@ dialog[open] #modalClose.modal-close {
 }
 
 .modal-tags > .modal-tag-info[aria-expanded="true"] {
-  background: var(--ui-selected-bg);
-  color: var(--ui-accent);
-  border-color: var(--ui-accent);
+  background: var(--ui-badge-emphasis-hover);
 }
 
 .modal-tags > .modal-tag-info:focus-visible {
@@ -892,8 +890,7 @@ dialog[open] .modal-step-next::after {
   }
 
   .modal-tags > .modal-tag-info:not([aria-expanded="true"]):hover {
-    background: var(--ui-control-hover);
-    color: var(--ui-badge-text);
+    background: var(--ui-badge-emphasis-hover);
   }
 
   .modal-description-toggle:hover {

@@ -22,6 +22,9 @@
     --ui-selected-bg: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface-raised));
     --ui-badge-bg: var(--ui-control);
     --ui-badge-text: var(--ui-text);
+    --ui-badge-emphasis-bg: light-dark(#111827, #f8fafc);
+    --ui-badge-emphasis-text: light-dark(#f9fbfe, #111a2b);
+    --ui-badge-emphasis-hover: color-mix(in srgb, var(--ui-badge-emphasis-bg) 92%, var(--ui-badge-emphasis-text));
     --ui-stat-track: color-mix(in srgb, var(--ui-control) 88%, var(--ui-text));
     --ui-shadow-ink: light-dark(var(--ui-text), black);
     --ui-scrim: light-dark(

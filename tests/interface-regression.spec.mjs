@@ -612,7 +612,12 @@ test("persistent selections share badge and segment styles in both themes", { ta
     const normal = await badgeStyle(catalogOptions.and(page.locator('[aria-pressed="false"]')).first());
     const selected = await badgeStyle(catalogOptions.and(page.locator('[aria-pressed="true"]')).first());
     expect(normal.height).toBe(28);
-    expect(selected).toMatchObject({ height: 28, decoration: "none", background: colors.activeBackground, color: colors.accentText });
+    expect(selected).toMatchObject({
+      height: 28,
+      decoration: "none",
+      background: colorScheme === "light" ? "rgb(17, 24, 39)" : "rgb(248, 250, 252)",
+      color: colorScheme === "light" ? "rgb(249, 251, 254)" : "rgb(17, 26, 43)"
+    });
     expect(Number(selected.weight)).toBeGreaterThan(Number(normal.weight));
     expect(applied).toEqual(selected);
     if (mobile) await page.locator(".mobile-filter-sheet__close").click();
@@ -640,6 +645,30 @@ test("persistent selections share badge and segment styles in both themes", { ta
     expect(await badgeStyle(mediaTabs.locator("a:not([aria-current])"))).toEqual(releaseUnselected);
     await expect(page.locator(".anime-character-season-filter summary b")).toHaveCSS("font-size", releaseSelection.size);
     await expect(page.locator("#animeSearchInput")).toHaveCSS("font-size", releaseSelection.size);
+  }
+});
+
+test("classification and rarity badges retain their high contrast fill", { tag: "@visual" }, async ({ page }) => {
+  const destinations = [
+    ["./#search?q=BX-01&scope=bey", ".search-results-list .search-result-kind"],
+    ["./#toy-catalog?scope=parts&series=x", "#catalogGrid .catalog-card-badge"],
+    ["./#toy-release?region=kr&series=x&q=BXG-03", ".release-product-row .release-badge"],
+    ["./#BEY-X-BX-01-DRAN-SWORD-3-60F", "#detailModal .modal-tags > *"]
+  ];
+  for (const colorScheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    const fill = colorScheme === "light" ? "rgb(17, 24, 39)" : "rgb(248, 250, 252)";
+    const ink = colorScheme === "light" ? "rgb(249, 251, 254)" : "rgb(17, 26, 43)";
+    for (const [url, selector] of destinations) {
+      await page.goto(url);
+      const badge = page.locator(selector).first();
+      await expect(badge).toBeVisible();
+      await expect(badge).toHaveCSS("background-color", fill);
+      await expect(badge).toHaveCSS("color", ink);
+    }
+    await page.goto("./");
+    await page.locator("#overviewSearchInput").fill("BX-01");
+    await expect(page.locator(".search-preview .search-result-kind").first()).toHaveCSS("background-color", fill);
   }
 });
 
