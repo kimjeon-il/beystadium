@@ -164,7 +164,7 @@ def material_samples(reference_lab, reference_visible, selection, radial, catego
     return colors
 
 
-def transfer_material(values, reference, category, label, shadow_floor=0):
+def transfer_material(values, reference, category, label, shadow_floor=0, tone_strength=1):
     source_levels, source_mid, _, _ = palette(values)
     target_levels, target_mid, target_dark, target_bright = palette(reference)
     lightness = values[:, 0]
@@ -191,6 +191,10 @@ def transfer_material(values, reference, category, label, shadow_floor=0):
     detail = {1: 0.37, 2: 0.40, 3: 0.32, 4: 0.48, 5: 0.53}[label]
     detail *= 0.15 + 0.85 * min(target_chroma / 12, 1)
     output[:, 1:] = chroma + detail * residual
+
+    if tone_strength != 1:
+        # Tone down reflections inherited from a glossier source material.
+        output = target_mid + tone_strength * (output - target_mid)
 
     if category == "LockChip" and label == 5:
         # Preserve the neutral ink and the original printed edges.
@@ -221,6 +225,7 @@ def derive_material_variant(
     accent_color: str = "",
     reviewed_colors: dict[str, str] | None = None,
     reviewed_shadows: dict[str, int] | None = None,
+    reviewed_tone_strengths: dict[str, float] | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     aligned = align_reference(source, target, category)
     source_lab = srgb_to_lab(source[..., :3])
@@ -243,7 +248,8 @@ def derive_material_variant(
             target_lab, target_visible, selection, radial, category, label, accent_color
         )
         shadow_floor = (reviewed_shadows or {}).get(str(label), 0)
-        result[..., :3][selection] = transfer_material(source_lab[selection], samples, category, label, shadow_floor)
+        tone_strength = (reviewed_tone_strengths or {}).get(str(label), 1)
+        result[..., :3][selection] = transfer_material(source_lab[selection], samples, category, label, shadow_floor, tone_strength)
         changed |= selection
     if not np.any(changed):
         raise ValueError("empty material mask")
@@ -311,7 +317,7 @@ def main() -> None:
             raise ValueError(f"{record['targetAssetId']}: reference size changed")
         result, _ = derive_material_variant(
             source, target, labels, record["targetCategory"], record.get("accentColor", ""),
-            record.get("reviewedColors"), record.get("reviewedShadows"),
+            record.get("reviewedColors"), record.get("reviewedShadows"), record.get("reviewedToneStrengths"),
         )
         if not np.array_equal(source[..., 3], result[..., 3]):
             raise ValueError(f"{record['beyId']} {record['partId']}: alpha changed")

@@ -10,7 +10,7 @@ const animeInfo = { title: "", overview: [], characters: [], episodes: [], beyNa
 const searchIndexItems = [];
 const DATA_CACHE_VERSION = "20261129-x-catalog-photos";
 const X_ASSET_CACHE_VERSION = "20260827-burst-b36-official-front";
-const X_PART_PREVIEW_CACHE_VERSION = "20261129-x-part-previews-reviewed-colors";
+const X_PART_PREVIEW_CACHE_VERSION = "20261129-x-part-previews-source-audit";
 
 const versionAssetUrl = source => {
   const value = String(source || "");

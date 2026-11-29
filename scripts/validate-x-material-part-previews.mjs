@@ -121,6 +121,9 @@ for (const record of report.derivations) {
     for (const [label, floor] of Object.entries(record.reviewedShadows || {})) {
       assert.ok(record.reviewedColors?.[label] && Number.isFinite(floor) && floor >= 0 && floor <= 100);
     }
+    for (const [label, strength] of Object.entries(record.reviewedToneStrengths || {})) {
+      assert.ok(record.reviewedColors?.[label] && Number.isFinite(strength) && strength > 0 && strength <= 1);
+    }
     assert.equal(record.alphaPreserved, true, `${context}: alpha preservation flag missing`);
     assert.equal(
       record.outsideMaskRgbPreserved,

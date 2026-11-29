@@ -91,6 +91,14 @@ const mappingByContext = new Map(
   xPartPreviewMappings.map(entry => [contextKey(entry.beyId, entry.partId), entry])
 );
 const expectedOfficialSources = {
+  [contextKey("BEY-X-BX-00-DRAGOON-STORM-4-60RA", "PART-X-RATCHET-4-60")]:
+    "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG22_03@1.png",
+  [contextKey("BEY-X-BX-00-DRAGOON-STORM-4-60RA", "PART-X-BIT-RA")]:
+    "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG22_04@1.png",
+  [contextKey("BEY-X-BX-00-STORM-PEGASIS-3-70RA", "PART-X-RATCHET-3-70")]:
+    "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG47_03@1.png",
+  [contextKey("BEY-X-BX-00-STORM-PEGASIS-3-70RA", "PART-X-BIT-RA")]:
+    "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG47_04@1.png",
   [contextKey("BEY-X-BX-08-KNIGHT-SHIELD-4-80T", "PART-X-BIT-T")]:
     "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX08_r_04@1.png",
   [contextKey("BEY-X-BX-20-DRAN-DAGGER-4-60R", "PART-X-BLADE-DRAN-DAGGER")]:
