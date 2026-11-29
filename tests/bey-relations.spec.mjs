@@ -272,7 +272,7 @@ test("media Bey labels are Korean in cards, overflow, details and search while E
     await expect(page.locator('.search-result-item[data-anime-character-query="챠우싱"]')).toBeVisible();
     await page.reload();
     const result = page.locator('.search-result-item[data-anime-character-query="챠우싱"]');
-    await expect(result.locator(".search-result-snippet")).toHaveText("비르고 ED145ES · 포이즌 비르고 ED145ES");
+    await expect(result).toHaveAccessibleName("챠우싱 인물");
   }
   const characterId = "CHARACTER-METAL-FIGHT-CHAOXIN";
   await page.goto(`/#${characterId}`);

@@ -97,24 +97,12 @@
     gap: 8px;
   }
 
-  #globalGrid > .search-result-item {
-    --search-result-padding: 16px;
-    --search-result-gap: 8px 12px;
-    border: var(--border-subtle);
-    border-radius: var(--radius-card);
-    background: var(--ui-surface-raised);
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .search-category-button:not(.active):hover {
       background: var(--ui-control-hover);
       color: var(--ui-text);
     }
 
-    #globalGrid > .search-result-item:hover {
-      background: var(--ui-control-hover);
-      border-color: color-mix(in srgb, var(--ui-accent) 24%, var(--ui-stroke-subtle));
-    }
   }
 
   @media (max-width: 39.999rem) {
@@ -154,9 +142,5 @@
       padding-inline: 13px;
     }
 
-    #globalGrid > .search-result-item {
-      --search-result-padding: 12px;
-      --search-result-gap: 6px 8px;
-    }
   }
 }

@@ -294,7 +294,6 @@ const searchResultButton = entry => {
   return `<button class="search-result-item" type="button" ${attr}>
     <strong>${escapeHtml(searchResultTitle(entry))}</strong>
     <span class="search-result-kind">${escapeHtml(searchResultType(entry))}</span>
-    <span class="search-result-snippet">${escapeHtml(searchResultSnippet(entry))}</span>
   </button>`;
 };
 const searchResultButtonMarkupSlice = (renderKey, items, start, end) => {

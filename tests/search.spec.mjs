@@ -4,6 +4,20 @@ const resultIds = page => page.locator("#globalGrid .search-result-item").evalua
   item.dataset.id || item.dataset.productId || item.dataset.toolsId || item.dataset.bookId || item.dataset.gameId || item.dataset.animeIndex
 ));
 
+test("search rows show only the name and kind and still open details", async ({ page }) => {
+  await page.goto("/#search?q=BX-53&scope=all");
+  const rows = page.locator("#globalGrid .search-result-item");
+  await expect(rows).toHaveCount(4);
+  for (const row of await rows.all()) {
+    await expect(row.locator(":scope > *")).toHaveCount(2);
+    await expect(row.locator("strong")).toBeVisible();
+    await expect(row.locator(".search-result-kind")).toBeVisible();
+    await expect(row.locator(".search-result-snippet")).toHaveCount(0);
+  }
+  await rows.filter({ hasText: "올인원 세트" }).click();
+  await expect(page.getByRole("dialog", { name: "올인원 세트" })).toBeVisible();
+});
+
 test("empty global search shows an idle prompt instead of result items", async ({ page }) => {
   for (const query of ["", "   "]) {
     await page.goto("about:blank");

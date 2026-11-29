@@ -153,8 +153,11 @@
     background: var(--ui-surface-raised);
   }
   #globalGrid > .search-result-item {
+    min-height: var(--touch-target-min);
     grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "title kind" "snippet kind";
+    grid-template-areas: "title kind";
+    align-items: center;
+    gap: 0 12px;
     padding: 10px 8px;
     border: 0;
     border-radius: var(--radius-control-sm);
@@ -177,13 +180,10 @@
   }
   #globalGrid .search-result-kind {
     grid-area: kind;
-    align-self: start;
+    min-height: 0;
     padding-inline: 0;
     color: var(--ui-muted);
     background: transparent;
-  }
-  #globalGrid .search-result-snippet {
-    grid-area: snippet;
   }
 
   /* Keep a consistent photo area across the list. */
