@@ -85,7 +85,9 @@
   }
 
   .ui-button.active,
-  .ui-button[aria-selected="true"] {
+  .ui-button[aria-selected="true"],
+  .release-region-tabs button.active,
+  .release-region-tabs button[aria-selected="true"] {
     background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface-raised));
     color: var(--ui-accent);
   }

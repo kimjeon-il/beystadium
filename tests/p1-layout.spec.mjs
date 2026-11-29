@@ -214,15 +214,22 @@ test("P1 Bey detail shows available art before related parts on both viewport si
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
-test("P1 short part and equipment details fit a shorter dialog", async ({ page }) => {
-  for (const id of ["PART-METAL-FIGHT-FACE-PEGASIS", "TOOLS-X-WINDER-LAUNCHER"]) {
+test("part, Bey and product details share the same dialog size", async ({ page }, testInfo) => {
+  if (testInfo.project.name === "desktop") await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const sizeFor = async id => {
     await page.goto("/#" + id);
     const dialog = page.locator(`#detailModal[open][data-detail-id="${id}"]`);
-    const shell = dialog.locator(".modal-inner");
-    await expect(shell).toBeVisible();
-    await expect(shell).toHaveCSS("height", "380px");
     await expect(dialog.getByRole("button", { name: "상세 닫기" })).toBeVisible();
-  }
+    const { width, height } = await dialog.locator(".modal-inner").boundingBox();
+    return { width, height };
+  };
+  const beySize = await sizeFor("BEY-X-BX-04-KNIGHT-SHIELD-3-80N");
+  expect(await sizeFor("PRODUCT-X-BX-04")).toEqual(beySize);
+  expect(await sizeFor("PART-X-RATCHET-6-70")).toEqual(beySize);
+  await expect(page.locator("#detailModal .part-modal-info")).toContainText("높이");
+  await sizeFor("TOOLS-X-WINDER-LAUNCHER");
+  await expect(page.locator('#detailModal[data-detail-id="TOOLS-X-WINDER-LAUNCHER"] .modal-inner--compact')).toHaveCSS("height", "380px");
 });
 
 test("P1 catalog rail reflects hash-only query restoration with unchanged series and scope", async ({ page }, testInfo) => {

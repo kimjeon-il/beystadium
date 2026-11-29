@@ -1,4 +1,4 @@
-const styleVersion = "20261129-compact-filter-chips";
+const styleVersion = "20261129-search-preview-parity";
 const styleOrder = ["page", "collection", "table", "release", "anime", "catalog", "search", "modal"];
 const styleLayerOrder = ["base", ...styleOrder, "mobile"];
 const styleFiles = Object.fromEntries(styleOrder.map(key => [key, `./styles/${key}.css?v=${styleVersion}`]));

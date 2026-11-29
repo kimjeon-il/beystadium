@@ -710,7 +710,7 @@ test("mounted parts use text-only compact badges with localized names and keyboa
     expect(badge.tagName).toBe("A");
     expect(badge.href).toBe(`#${badge.partId}`);
     expect(badge.tabIndex).toBe(0);
-    expect(badge.height).toBeGreaterThanOrEqual(44);
+    expect(badge.height).toBe(28);
     expect(badge.width).toBeLessThan(badge.parentWidth);
   });
 

@@ -137,7 +137,7 @@ function openDetail(id, options = {}) {
   const art = item.type === "bey" && item.image ? `<div class="bey-detail-visual">${cardVisualMarkup(item)}</div>` : "";
   const visibleCoreItems = visibleCatalogCoreItems();
   const stepItems = visibleCoreItems.some(entry => entry.id === item.id) ? visibleCoreItems : catalogCoreItems;
-  const modalContentRoot = setModalContent(`${modalStepButtons(stepItems, item.id, "item")}<div class="modal-inner modal-inner--content ${item.type === "bey" ? "modal-inner--bey" : "modal-inner--compact"}">
+  const modalContentRoot = setModalContent(`${modalStepButtons(stepItems, item.id, "item")}<div class="modal-inner modal-inner--content ${item.type === "bey" ? "modal-inner--bey" : "modal-inner--part"}">
     ${detailBackButton(detailOptions.backId, detailOptions.backProductId, detailOptions.backRelease, detailRegion)}
     <div class="modal-info ${item.type === "bey" ? "bey-modal-info" : "part-modal-info"}">
     ${modalScrollArea(`${detailHeading(item, detailOptions)}

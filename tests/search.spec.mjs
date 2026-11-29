@@ -5,17 +5,67 @@ const resultIds = page => page.locator("#globalGrid .search-result-item").evalua
 ));
 
 test("search rows show only the name and kind and still open details", async ({ page }) => {
-  await page.goto("/#search?q=BX-53&scope=all");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const rowStyle = row => row.evaluate(element => {
+    const kind = element.querySelector(".search-result-kind");
+    const title = element.querySelector("strong");
+    const rowRect = element.getBoundingClientRect();
+    const kindRect = kind.getBoundingClientRect();
+    const titleRect = title.getBoundingClientRect();
+    return {
+      leadingInset: kindRect.left - rowRect.left,
+      labelGap: titleRect.left - kindRect.right,
+      badgeHeight: kindRect.height,
+      badgeBackground: getComputedStyle(kind).backgroundColor,
+      titleSize: getComputedStyle(title).fontSize
+    };
+  });
+  await page.goto("/");
+  const input = page.locator("#overviewSearchInput");
+  await input.click();
+  await expect(input).toHaveAttribute("data-search-input-bound", "true");
+  await input.fill("BX-53");
+  const preview = page.locator("#overviewSearchInputPreview");
+  const previewRow = preview.locator(".search-preview-item").first();
+  await expect(previewRow.locator(".search-result-snippet")).toBeVisible();
+  const previewStyle = await rowStyle(previewRow);
+  await preview.getByRole("button", { name: "전체 검색결과 보기" }).click();
   const rows = page.locator("#globalGrid .search-result-item");
   await expect(rows).toHaveCount(4);
   for (const row of await rows.all()) {
     await expect(row.locator(":scope > *")).toHaveCount(2);
+    await expect(row.locator(":scope > :first-child")).toHaveClass("search-result-kind");
     await expect(row.locator("strong")).toBeVisible();
-    await expect(row.locator(".search-result-kind")).toBeVisible();
     await expect(row.locator(".search-result-snippet")).toHaveCount(0);
+    expect(await rowStyle(row)).toEqual(previewStyle);
   }
   await rows.filter({ hasText: "올인원 세트" }).click();
   await expect(page.getByRole("dialog", { name: "올인원 세트" })).toBeVisible();
+});
+
+test("search results load the existing image preview on hover and preserve direct activation", async ({ page }, testInfo) => {
+  const requestedSeries = [];
+  page.on("request", request => {
+    if (new URL(request.url()).pathname.endsWith("/data/runtime/series/x.json")) requestedSeries.push(request.url());
+  });
+  await page.goto("/#search?q=6-70&scope=parts");
+  const part = page.locator('#globalGrid [data-id="PART-X-RATCHET-6-70"]');
+  const imagePreview = page.locator(".link-image-preview");
+  await expect(part).toBeVisible();
+  expect(requestedSeries).toHaveLength(0);
+  if (testInfo.project.name === "desktop") {
+    await part.hover();
+    await expect(imagePreview).toBeVisible();
+    await expect(imagePreview.locator("img")).toHaveAttribute("src", /\/part-x-ratchet-6-70\.webp\?v=/);
+    expect(requestedSeries).toHaveLength(1);
+    await page.locator("#searchResultsSearchInput").hover();
+    await expect(imagePreview).toBeHidden();
+    await part.focus();
+    await expect(imagePreview).toBeVisible();
+  }
+  await part.click();
+  await expect(page.getByRole("dialog", { name: "6-70" })).toBeVisible();
+  await expect(imagePreview).toBeHidden();
 });
 
 test("empty global search shows an idle prompt instead of result items", async ({ page }) => {

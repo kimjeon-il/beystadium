@@ -1,4 +1,4 @@
-import { bookItemsById, catalogCoreItemsById, gameItemsById, productItemsById, toolsItemsById, versionAssetUrl } from "#app/data-store";
+import { BeystadiumDataStore, bookItemsById, catalogCoreItemsById, gameItemsById, productItemsById, toolsItemsById, versionAssetUrl } from "#app/data-store";
 import { releaseRegionLabels } from "#app/release-core";
 import { clamp, visualViewportRect } from "#app/floating-layer";
 
@@ -66,7 +66,8 @@ function positionLinkImagePreview() {
     hideLinkImagePreview();
     return;
   }
-  const anchorRect = activeAnchor.getBoundingClientRect();
+  const positionAnchor = activeAnchor.querySelector("[data-image-preview-position]") || activeAnchor;
+  const anchorRect = positionAnchor.getBoundingClientRect();
   const viewport = visualViewportRect();
   if (anchorRect.bottom <= viewport.top || anchorRect.top >= viewport.bottom
     || anchorRect.right <= viewport.left || anchorRect.left >= viewport.right) {
@@ -161,10 +162,13 @@ function loadLinkImagePreview(anchor, source, token) {
 
 function showLinkImagePreview(anchor, { delay = hoverDelay, mode = "pointer" } = {}) {
   const source = previewSourceForAnchor(anchor);
-  if (!source || failedSources.has(source)) {
+  const series = anchor.dataset.imagePreviewSeries;
+  const needsSeries = !source && series && !BeystadiumDataStore.isSeriesLoaded(series);
+  if ((!source && !needsSeries) || failedSources.has(source)) {
     hideLinkImagePreview();
     return false;
   }
+  if (activeAnchor && activeAnchor !== anchor) hideLinkImagePreview();
   clearTimeout(openTimer);
   activeAnchor = anchor;
   activeSource = source;
@@ -172,9 +176,17 @@ function showLinkImagePreview(anchor, { delay = hoverDelay, mode = "pointer" } =
   if (mode === "touch") startTouchCloseWatcher();
   else clearTouchCloseWatcher();
   const token = ++requestToken;
-  openTimer = window.setTimeout(() => {
+  openTimer = window.setTimeout(async () => {
     openTimer = 0;
-    loadLinkImagePreview(anchor, source, token);
+    if (needsSeries) await BeystadiumDataStore.ensureSeries(series, { background: true });
+    if (token !== requestToken || !anchor.isConnected) return;
+    const readySource = source || previewSourceForAnchor(anchor);
+    if (!readySource || failedSources.has(readySource)) {
+      hideLinkImagePreview();
+      return;
+    }
+    activeSource = readySource;
+    loadLinkImagePreview(anchor, readySource, token);
   }, delay);
   return true;
 }
@@ -249,6 +261,7 @@ function initializeImageLinkPreviews() {
     hideLinkImagePreview();
   }, true);
   document.addEventListener("scroll", handlePreviewScroll, { capture: true, passive: true });
+  window.addEventListener("hashchange", hideLinkImagePreview);
   window.addEventListener("resize", schedulePreviewPosition, { passive: true });
   window.visualViewport?.addEventListener("resize", schedulePreviewPosition, { passive: true });
   window.visualViewport?.addEventListener("scroll", handlePreviewScroll, { passive: true });

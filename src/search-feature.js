@@ -37,6 +37,7 @@ import {
   playEnterAnimation
 } from "#app/ui-elements";
 import { partDetailTypeLabel, structureLabels } from "#app/catalog-metadata";
+import { hideLinkImagePreview, initializeImageLinkPreviews } from "#app/image-preview";
 
 const mainSearchProductCompositionText = (item, region) => {
   const composition = productCompositionItems(item, region);
@@ -289,11 +290,23 @@ const searchResultAttributes = entry => {
   if (entry.kind === "anime") return `data-anime-episode-id="${escapeAttributeValue(episodeHashId(entry.index))}"`;
   return `data-id="${escapeAttributeValue(entry.item.id)}"`;
 };
+const searchResultLabelMarkup = entry => `
+    <span class="search-result-kind">${escapeHtml(searchResultType(entry))}</span>
+    <strong data-image-preview-position>${escapeHtml(searchResultTitle(entry))}</strong>`;
+const searchResultImagePreviewAttributes = ({ kind, item }) => {
+  if (!item.series || !["catalog-item", "tools", "product"].includes(kind)) return "";
+  const series = `data-image-preview-series="${escapeAttributeValue(item.series)}"`;
+  const id = escapeAttributeValue(item.id);
+  if (kind === "product") {
+    const region = productDisplayRegion(item, appState.release.region);
+    return ` ${series} data-image-preview-product-id="${id}" data-image-preview-region="${escapeAttributeValue(region)}"`;
+  }
+  return ` ${series} data-image-preview-id="${id}"`;
+};
 const searchResultButton = entry => {
   const attr = searchResultAttributes(entry);
-  return `<button class="search-result-item" type="button" ${attr}>
-    <strong>${escapeHtml(searchResultTitle(entry))}</strong>
-    <span class="search-result-kind">${escapeHtml(searchResultType(entry))}</span>
+  return `<button class="search-result-item" type="button" ${attr}${searchResultImagePreviewAttributes(entry)}>
+    ${searchResultLabelMarkup(entry)}
   </button>`;
 };
 const searchResultButtonMarkupSlice = (renderKey, items, start, end) => {
@@ -363,8 +376,7 @@ const searchPreviewItemButton = (entry, control, index) => {
   const attr = searchResultAttributes(entry);
   const selected = index === control.highlightedIndex;
   return `<button class="search-result-item search-preview-item${selected ? " is-active" : ""}" type="button" ${attr} role="option" id="${escapeAttributeValue(searchPreviewOptionId(control, index))}" data-search-preview-index="${index}" aria-selected="${selected ? "true" : "false"}">
-    <span class="search-result-kind">${escapeHtml(searchResultType(entry))}</span>
-    <strong>${escapeHtml(searchResultTitle(entry))}</strong>
+    ${searchResultLabelMarkup(entry)}
     <span class="search-result-snippet">${escapeHtml(searchResultSnippet(entry))}</span>
   </button>`;
 };
@@ -557,6 +569,8 @@ const renderGlobalCards = () => {
   const grid = document.querySelector("#globalGrid");
   const count = document.querySelector("#globalCount");
   if (!grid || !count) return;
+  initializeImageLinkPreviews();
+  hideLinkImagePreview();
   const { scope, preparedQuery, renderKey } = syncSearchResultRenderState(globalSearchScopeValue(), globalSearchQuery());
   const summary = count.closest(".search-results-summary");
   if (preparedQuery.isEmpty) {

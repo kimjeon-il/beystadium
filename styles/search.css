@@ -69,14 +69,15 @@
 
 .search-result-item {
   width: 100%;
-  min-height: var(--search-result-min-height, auto);
+  min-height: var(--search-result-min-height, 0);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: "kind title" "snippet snippet";
-  gap: var(--search-result-gap, 4px 8px);
-  padding: var(--search-result-padding, 11px 10px);
+  grid-template-areas: "kind title";
+  align-items: center;
+  gap: 4px 8px;
+  padding: 10px;
   border: 0;
-  border-radius: var(--search-result-radius, var(--ui-radius));
+  border-radius: var(--radius-control-sm);
   background: transparent;
   background-clip: padding-box;
   color: var(--ui-text);
@@ -104,15 +105,15 @@
   grid-area: kind;
   width: auto;
   align-self: center;
-  min-height: var(--search-kind-min-height, 26px);
+  min-height: 22px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--search-kind-padding, 0 9px);
+  padding: 0 8px;
   border-radius: 999px;
   background: var(--ui-text);
   color: var(--ui-surface);
-  font-size: var(--search-kind-font-size, var(--font-xs));
+  font-size: var(--font-xs);
   font-weight: var(--font-weight-medium);
   line-height: 1;
   white-space: nowrap;
@@ -121,46 +122,39 @@
 .search-result-item strong {
   grid-area: title;
   min-width: 0;
+  max-width: 100%;
+  justify-self: start;
   color: var(--ui-text);
-  font-size: var(--search-title-font-size, var(--font-md));
+  font-size: var(--font-md);
   font-weight: var(--font-weight-medium);
-  line-height: var(--search-title-line-height, 1.25);
-  white-space: var(--search-title-white-space, normal);
-  overflow: var(--search-title-overflow, visible);
-  text-overflow: var(--search-title-text-overflow, clip);
+  line-height: 1.22;
+  overflow-wrap: anywhere;
 }
 
-.search-result-snippet {
+.search-preview-item {
+  grid-template-areas: "kind title" "snippet snippet";
+}
+
+.search-preview-item strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-preview-item .search-result-snippet {
   grid-area: snippet;
-  display: var(--search-snippet-display, block);
-  -webkit-line-clamp: var(--search-snippet-line-clamp, initial);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
-  overflow: var(--search-snippet-overflow, visible);
+  overflow: hidden;
   color: var(--ui-muted);
-  font-size: var(--search-snippet-font-size, var(--font-sm));
+  font-size: var(--font-sm);
   font-weight: var(--font-weight-regular);
-  line-height: var(--search-snippet-line-height, 1.55);
+  line-height: 1.35;
   word-break: keep-all;
 }
 
 .search-preview {
-  --search-result-min-height: 0;
-  --search-result-gap: 4px 8px;
-  --search-result-padding: 10px;
-  --search-result-radius: var(--radius-control-sm);
-  --search-kind-min-height: 22px;
-  --search-kind-padding: 0 8px;
-  --search-kind-font-size: var(--font-xs);
-  --search-title-font-size: var(--font-md);
-  --search-title-line-height: 1.22;
-  --search-title-white-space: nowrap;
-  --search-title-overflow: hidden;
-  --search-title-text-overflow: ellipsis;
-  --search-snippet-display: -webkit-box;
-  --search-snippet-line-clamp: 1;
-  --search-snippet-overflow: hidden;
-  --search-snippet-font-size: var(--font-sm);
-  --search-snippet-line-height: 1.35;
   position: absolute;
   top: calc(100% + var(--search-preview-offset, var(--floating-layer-gap)));
   left: 0;

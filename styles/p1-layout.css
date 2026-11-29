@@ -81,9 +81,6 @@
       font-size: var(--font-sm);
       font-weight: var(--font-weight-strong);
     }
-    .catalog-rail-option[hidden] {
-      display: none;
-    }
     .catalog-panel .catalog-card {
       min-height: var(--catalog-card-min-height);
     }
@@ -124,50 +121,21 @@
       grid-column: 1;
     }
   }
-  .mobile-filter-options button[hidden],
   .mobile-filter-group[hidden] {
     display: none;
   }
 
   #globalGrid {
+    --search-result-min-height: var(--touch-target-min);
     gap: 2px;
     padding: 6px;
     border: var(--border-subtle);
     border-radius: var(--radius-section);
     background: var(--ui-surface-raised);
   }
-  #globalGrid > .search-result-item {
-    min-height: var(--touch-target-min);
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "title kind";
-    align-items: center;
-    gap: 0 12px;
-    padding: 10px 8px;
-    border: 0;
-    border-radius: var(--radius-control-sm);
-    background: transparent;
-    box-shadow: none;
-  }
-  #globalGrid > .search-result-item strong {
-    grid-area: title;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
   #globalGrid > .search-result-item:focus-visible {
     outline: var(--ui-focus-outline);
     outline-offset: -2px;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    #globalGrid > .search-result-item:hover {
-      background: var(--ui-control-hover);
-    }
-  }
-  #globalGrid .search-result-kind {
-    grid-area: kind;
-    min-height: 0;
-    padding-inline: 0;
-    color: var(--ui-muted);
-    background: transparent;
   }
 
   /* Keep a consistent photo area across the list. */
@@ -243,9 +211,7 @@
 
   .catalog-rail-options,
   .mobile-filter-options,
-  .search-category-nav,
-  .release-region-tabs,
-  .media-section-tabs {
+  .search-category-nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -254,8 +220,7 @@
   }
 
   :is(.catalog-rail-option, .mobile-filter-options .ui-dropdown-item, .search-category-button,
-      .release-region-tabs button, .media-section-tabs a, .active-query-chip,
-      .bey-relation-badge, .rare-bey-get-chip) {
+      .active-query-chip, .bey-relation-badge, .rare-bey-get-chip) {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -293,7 +258,7 @@
       }
     }
 
-    &:is([aria-pressed="true"], [aria-current="page"], .active-query-chip) {
+    &:is([aria-pressed="true"], .active-query-chip) {
       border-color: var(--ui-text);
       background: var(--ui-text);
       color: var(--ui-surface);
@@ -311,14 +276,48 @@
   .mobile-filter-options .ui-dropdown-item::before {
     content: none;
   }
+  .catalog-rail-option[hidden],
+  .mobile-filter-options button[hidden] {
+    display: none;
+  }
   @media (pointer: coarse) {
     .catalog-rail-options,
     .mobile-filter-options,
-    .search-category-nav,
-    .release-region-tabs,
-    .media-section-tabs {
+    .search-category-nav {
       row-gap: 8px;
     }
+  }
+
+  .media-section-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 4px;
+    border: var(--border-subtle);
+    border-radius: var(--radius-control);
+    background: var(--ui-surface-raised);
+  }
+  .media-section-tabs a {
+    display: inline-flex;
+    min-width: 108px;
+    min-height: var(--touch-target-min);
+    padding: 0 14px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-control-sm);
+    color: var(--ui-muted);
+    font-size: var(--font-sm);
+    font-weight: var(--font-weight-strong);
+    text-decoration: none;
+  }
+  .media-section-tabs a[aria-current="page"] {
+    background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface-raised));
+    color: var(--ui-accent);
+  }
+  .media-section-tabs a:focus-visible {
+    outline: 0;
+    box-shadow: var(--ui-focus-ring);
   }
   .anime-panel .anime-character-grid {
     --catalog-grid-columns: repeat(3, minmax(0, 1fr));
@@ -388,11 +387,11 @@
   #detailModal[open][data-compact-detail]:has(.modal-inner--episode) {
     --modal-h: min(240px, calc(var(--modal-vh) - var(--modal-edge-gap)));
   }
-  #detailModal[open][data-modal-layout="content"] :is(.modal-inner--compact, .modal-inner--product, .modal-inner--bey) .modal-scroll-area {
+  #detailModal[open][data-modal-layout="content"] :is(.modal-inner--compact, .modal-inner--product, .modal-inner--bey, .modal-inner--part) .modal-scroll-area {
     display: block;
     height: calc(100% - var(--modal-scroll-start) - 28px);
   }
-  #detailModal[open][data-modal-layout="content"] :is(.modal-inner--compact, .modal-inner--product, .modal-inner--bey) .modal-body-block {
+  #detailModal[open][data-modal-layout="content"] :is(.modal-inner--compact, .modal-inner--product, .modal-inner--bey, .modal-inner--part) .modal-body-block {
     margin: 14px 0 0;
     width: 100%;
     max-width: min(100%, 720px);
@@ -590,6 +589,25 @@
     .anime-episode-table .mobile-row-meta {
       grid-area: auto;
       justify-content: flex-end;
+    }
+    .media-section-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+    .media-section-tabs a {
+      min-width: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+    }
+    .media-section-tabs a[aria-current="page"] {
+      border-bottom-color: currentColor;
+      background: transparent;
+      color: var(--ui-text);
     }
   }
   /* Highlight the whole row on hover and keyboard focus. */

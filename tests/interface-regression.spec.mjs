@@ -624,8 +624,11 @@ test("persistent selections share compact badge styles and preserve navigation u
     if (mobile) await page.locator(".mobile-filter-sheet__close").click();
 
     await page.goto("/#toy-release");
-    expect(await badgeStyle(page.locator('.release-region-tabs [aria-pressed="false"]'))).toEqual(normal);
-    expect(await badgeStyle(page.locator('.release-region-tabs [aria-pressed="true"]'))).toEqual(selected);
+    const regionTabs = page.locator(".release-region-tabs");
+    await expect(regionTabs).toHaveCSS("display", "grid");
+    await expect(regionTabs).toHaveCSS("height", "48px");
+    const releaseSelection = await badgeStyle(regionTabs.locator('[aria-pressed="true"]'));
+    expect(releaseSelection).toMatchObject({ color: colors.accentText, background: colors.activeBackground });
 
     await page.goto("/#search?q=BX-01&scope=product");
     expect(await badgeStyle(page.locator('.search-category-button[aria-pressed="false"]').first())).toEqual(normal);
@@ -633,8 +636,17 @@ test("persistent selections share compact badge styles and preserve navigation u
 
     await page.goto("/#anime-character");
     const mediaTabs = page.locator(".anime-panel .media-section-tabs");
-    expect(await badgeStyle(mediaTabs.locator("a:not([aria-current])"))).toEqual(normal);
-    expect(await badgeStyle(mediaTabs.locator('a[aria-current="page"]'))).toEqual(selected);
+    const currentMedia = mediaTabs.locator('a[aria-current="page"]');
+    await expect(mediaTabs).toHaveCSS("display", mobile ? "grid" : "flex");
+    await expect(currentMedia).toHaveCSS("min-height", "44px");
+    if (mobile) {
+      await expect(currentMedia).toHaveCSS("border-bottom-width", "2px");
+      await expect(currentMedia).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    } else {
+      await expect(mediaTabs).toHaveCSS("border-top-width", "1px");
+      await expect(currentMedia).toHaveCSS("color", colors.accentText);
+      await expect(currentMedia).toHaveCSS("background-color", colors.activeBackground);
+    }
   }
 });
 
