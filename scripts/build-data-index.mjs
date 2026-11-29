@@ -9,6 +9,7 @@ import { bookItems, gameItems, toolsItems } from "../data/source/secondary.mjs";
 import { characterUsageGroups } from "../src/character-usage.js";
 
 const VERSION = "20261103-topblade-kr-products";
+const X_SERIES_VERSION = "20261129-x-catalog-photos";
 const SERIES_SLUGS = {
   topblade: "topblade",
   "metal fight": "metal-fight",
@@ -185,7 +186,7 @@ function buildManifest(chunks) {
     series: SERIES_ORDER.map(series => SERIES_SLUGS[series]),
     chunks: Object.fromEntries(SERIES_ORDER.map(series => {
       const slug = SERIES_SLUGS[series];
-      return [slug, `./data/runtime/series/${slug}.json?v=${VERSION}`];
+      return [slug, `./data/runtime/series/${slug}.json?v=${slug === "x" ? X_SERIES_VERSION : VERSION}`];
     })),
     searchChunks: {
       topblade: './data/runtime/search/topblade.json?v=' + VERSION,

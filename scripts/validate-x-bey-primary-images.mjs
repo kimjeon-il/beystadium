@@ -202,9 +202,14 @@ const randomBoosterSelectGroups = [
     "BEY-X-CX-18-01-BRACHIO-WHIP-OW-5-70NR",
     "BEY-X-CX-18-02-BRACHIO-WHIP-OW-5-70NR",
     "BEY-X-CX-18-03-BRACHIO-WHIP-OW-5-70NR"
+  ]],
+  ["CX19", [
+    "BEY-X-CX-19-01-CROCO-TREAD-TQ-5-50GN",
+    "BEY-X-CX-19-02-CROCO-TREAD-TQ-5-50GN",
+    "BEY-X-CX-19-03-CROCO-TREAD-TQ-5-50GN"
   ]]
 ];
-assert.equal(randomBoosterSelectGroups.flatMap(([, ids]) => ids).length, 24);
+assert.equal(randomBoosterSelectGroups.flatMap(([, ids]) => ids).length, 27);
 for (const [productCode, ids] of randomBoosterSelectGroups) {
   ids.forEach((id, index) => {
     const expectedFileName = `${productCode}_${String(index + 2).padStart(2, "0")}@1.png`;

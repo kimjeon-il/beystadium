@@ -8,7 +8,7 @@ const bookItems = [];
 const gameItems = [];
 const animeInfo = { title: "", overview: [], characters: [], episodes: [], beyNamesById: {} };
 const searchIndexItems = [];
-const DATA_CACHE_VERSION = "20261129-character-links";
+const DATA_CACHE_VERSION = "20261129-x-catalog-photos";
 const X_ASSET_CACHE_VERSION = "20260827-burst-b36-official-front";
 
 const versionAssetUrl = source => {

@@ -1,8 +1,8 @@
 import { appState } from "#app/state";
 import {
   cardInfo,
-  cardVisualMarkup,
   catalogCardActionMarkup,
+  catalogCardVisualMarkup,
   catalogRenderKey,
   toolsCard,
   visibleCatalogItems
@@ -41,7 +41,7 @@ const updateCatalogCount = visibleItems => {
 const catalogItemCard = item => `
     <article class="category-card catalog-card${item.type === "bey" ? " bey-card" : ""}" data-id="${item.id}">
       ${catalogCardActionMarkup(item)}
-      ${item.image ? `<div class="catalog-card-visual">${cardVisualMarkup(item)}</div>` : ""}
+      ${catalogCardVisualMarkup(item)}
       ${cardInfo(item)}
     </article>`;
 const catalogCard = item => item.category ? toolsCard(item) : catalogItemCard(item);

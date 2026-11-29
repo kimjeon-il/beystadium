@@ -278,6 +278,25 @@
       ]
     },
     {
+      "id": "BEY-X-BX-00-DRAN-SWORD-VERSION-2-0-3-60F",
+      "image": "assets/images/x/beys/bey-x-bx-00-dran-sword-version-2-0-3-60f/bey-x-bx-00-dran-sword-version-2-0-3-60f.webp",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG49_01@1.png",
+      "sourceSha256": "5b6e2c35b0665b1f8547e15227e681917fa1de8855d41f2aa48438cace149381",
+      "sourceKind": "official-assembled-front",
+      "segmentationModel": "u2netp",
+      "alphaMatting": false,
+      "keepLargestComponent": true,
+      "preserveSourcePixels": true,
+      "outputSha256": "b28e7e9c3b41a902135e23657e9041462c8ccf95cd7a44af47dae11f96f41cd4",
+      "preNormalizationSha256": "bcded64205990ee2bef49f0ad38cf4529e6b4bfa9e6c4163c022a864ce281a32",
+      "normalizedForegroundBox": [
+        49,
+        44,
+        398,
+        404
+      ]
+    },
+    {
       "id": "BEY-X-BX-00-DRANZER-SPIRAL-3-80T",
       "image": "assets/images/x/beys/bey-x-bx-00-dranzer-spiral-3-80t/bey-x-bx-00-dranzer-spiral-3-80t.webp",
       "sourceKind": "official-assembled-front",
@@ -2762,6 +2781,63 @@
       ]
     },
     {
+      "id": "BEY-X-BX-54-SIEG-SUPERION-0-70LP",
+      "image": "assets/images/x/beys/bey-x-bx-54-sieg-superion-0-70lp/bey-x-bx-54-sieg-superion-0-70lp.webp",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX54_01@1.png",
+      "sourceSha256": "b352f0522d7bfbf4b9ccf07319b4710e099e3b693eb19d948dc260a7480ebf10",
+      "sourceKind": "official-assembled-front",
+      "segmentationModel": "u2netp",
+      "alphaMatting": false,
+      "keepLargestComponent": true,
+      "preserveSourcePixels": true,
+      "outputSha256": "8c4547255de9d43bb2cd6b9def50bb1804e410365610636c833049c6c8d0b00e",
+      "preNormalizationSha256": "8f5c8375ea3ce5f3b51a4e58cb9a6e00432099f75304da988608725d70525134",
+      "normalizedForegroundBox": [
+        49,
+        44,
+        399,
+        404
+      ]
+    },
+    {
+      "id": "BEY-X-BX-55-01-HORUS-SHATTER-3-85MO",
+      "image": "assets/images/x/beys/bey-x-bx-55-01-horus-shatter-3-85mo/bey-x-bx-55-01-horus-shatter-3-85mo.webp",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BX55_02@1.png",
+      "sourceSha256": "e8a03db381cfc6ebeaf60f87270caafc2b3902a0119b239b0484f13906144f29",
+      "sourceKind": "official-assembled-front",
+      "segmentationModel": "u2netp",
+      "alphaMatting": false,
+      "keepLargestComponent": true,
+      "preserveSourcePixels": true,
+      "outputSha256": "16bbef4365b4a2cbee651e416aaba63887c32cae26a7626a77ea5f089909f49c",
+      "preNormalizationSha256": "ef491c68507948ce0996212c872b2a8dbf2f6e69925a0944a652d7870a06bf8f",
+      "normalizedForegroundBox": [
+        44,
+        44,
+        404,
+        404
+      ]
+    },
+    {
+      "id": "BEY-X-CX-00-BAHAMUT-BLITZ-BK-1-50I",
+      "image": "assets/images/x/beys/bey-x-cx-00-bahamut-blitz-bk-1-50i/bey-x-cx-00-bahamut-blitz-bk-1-50i.webp",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG64_01@1.png",
+      "sourceSha256": "b21143f0319fdb09144fb729c4393925f5c4d9ce6277099d77f1d3e0c92c6f6e",
+      "sourceKind": "official-assembled-front",
+      "segmentationModel": "u2netp",
+      "alphaMatting": false,
+      "keepLargestComponent": true,
+      "preserveSourcePixels": true,
+      "outputSha256": "c0d0f656e3e6fe6963319f133eca4ad759cf8efb803dfce9acb6b8f57bede7d9",
+      "preNormalizationSha256": "d0495a70aa1ef007f351c3e8780d3b4b27dd9b3cf3a825b0db0142f46147369b",
+      "normalizedForegroundBox": [
+        45,
+        44,
+        402,
+        404
+      ]
+    },
+    {
       "id": "BEY-X-CX-00-BUGS-ANTLERS-B-2-60D",
       "view": "front-top",
       "sourceRef": "x-images",
@@ -3663,6 +3739,82 @@
       "sourceSha256": "8a303cef9f7f6f28aba11d23071521995fac7a7da3a7ab108793b212df852f72"
     },
     {
+      "id": "BEY-X-CX-19-01-CROCO-TREAD-TQ-5-50GN",
+      "image": "assets/images/x/beys/bey-x-cx-19-01-croco-tread-tq-5-50gn/bey-x-cx-19-01-croco-tread-tq-5-50gn.webp",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX19_02@1.png",
+      "sourceSha256": "f02647e258b1fe5496ae69780c70bde13a56d1cb825c4814bad2a0bff82db7f5",
+      "sourceKind": "official-assembled-front",
+      "segmentationModel": "u2netp",
+      "alphaMatting": false,
+      "keepLargestComponent": true,
+      "preserveSourcePixels": true,
+      "outputSha256": "c5482c9dcf4c14caca62612121c53b27f3a5cdc7f51d76cef9d232d8ed638f31",
+      "preNormalizationSha256": "af9463436dd1087e9bafb0468fe174871f0a42fc4d8000dc0674b9d63f9c0902",
+      "normalizedForegroundBox": [
+        46,
+        44,
+        402,
+        404
+      ]
+    },
+    {
+      "id": "BEY-X-CX-19-02-CROCO-TREAD-TQ-5-50GN",
+      "image": "assets/images/x/beys/bey-x-cx-19-02-croco-tread-tq-5-50gn/bey-x-cx-19-02-croco-tread-tq-5-50gn.webp",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX19_03@1.png",
+      "sourceSha256": "bb40b2ff1b67204a7a24d9df4fe712dfe7c2c053f3ce3afc6c04e55c95a0dd1f",
+      "sourceKind": "official-assembled-front",
+      "segmentationModel": "u2netp",
+      "alphaMatting": false,
+      "keepLargestComponent": true,
+      "preserveSourcePixels": true,
+      "outputSha256": "13e87a3d2dfdd8388e5844dd887eacaffeb62efc45ac5e6dc0cb7d7edb133b70",
+      "preNormalizationSha256": "fe758910fda5c5a765881ff008d13e2e269de7336f8dad7e8b8ef1762c772498",
+      "normalizedForegroundBox": [
+        46,
+        44,
+        401,
+        404
+      ]
+    },
+    {
+      "id": "BEY-X-CX-19-03-CROCO-TREAD-TQ-5-50GN",
+      "image": "assets/images/x/beys/bey-x-cx-19-03-croco-tread-tq-5-50gn/bey-x-cx-19-03-croco-tread-tq-5-50gn.webp",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX19_04@1.png",
+      "sourceSha256": "2312f3828bbff83e91c0d5e234377439759c9999b0283607262a6d4b056ac490",
+      "sourceKind": "official-assembled-front",
+      "segmentationModel": "u2netp",
+      "alphaMatting": false,
+      "keepLargestComponent": true,
+      "preserveSourcePixels": true,
+      "outputSha256": "5eaa66445848f8d2fc0a64fe0188e9cbfe204b5adc281d68e82cfa5a7b3f4de0",
+      "preNormalizationSha256": "36eeb776a2fa3b03f7c133130825149eab8fba874673f507e184a7260b594dd9",
+      "normalizedForegroundBox": [
+        46,
+        44,
+        401,
+        404
+      ]
+    },
+    {
+      "id": "BEY-X-CX-20-PHOENIX-FORCE-WH-M-65MT",
+      "image": "assets/images/x/beys/bey-x-cx-20-phoenix-force-wh-m-65mt/bey-x-cx-20-phoenix-force-wh-m-65mt.webp",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/CX20_02@1.png",
+      "sourceSha256": "32c5a81723004cb55de990fa93233047b58ff6965f3d30bb228a4797a2ce773d",
+      "sourceKind": "official-assembled-front",
+      "segmentationModel": "u2netp",
+      "alphaMatting": false,
+      "keepLargestComponent": true,
+      "preserveSourcePixels": true,
+      "outputSha256": "df61671635c77a127c1385307a209d6b8c6d129d985d0b49554634d3791f46ee",
+      "preNormalizationSha256": "81a7696c6b31c3e6693d5ba63f926346d9a8c944895ad5e287003059a5816bc5",
+      "normalizedForegroundBox": [
+        47,
+        44,
+        401,
+        404
+      ]
+    },
+    {
       "id": "BEY-X-UX-00-AERO-PEGASUS-3-70A",
       "image": "assets/images/x/beys/bey-x-ux-00-aero-pegasus-3-70a/bey-x-ux-00-aero-pegasus-3-70a.webp",
       "sourceKind": "official-assembled-front",
@@ -3751,6 +3903,25 @@
         51,
         44,
         397,
+        404
+      ]
+    },
+    {
+      "id": "BEY-X-UX-00-GLORY-VALKYRIE-LF",
+      "image": "assets/images/x/beys/bey-x-ux-00-glory-valkyrie-lf/bey-x-ux-00-glory-valkyrie-lf.webp",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/BXG63_01@1.png",
+      "sourceSha256": "154769174ba87c80eac715dbc7709a250b9a5854adc6bd6f620f04cb76fca68a",
+      "sourceKind": "official-assembled-front",
+      "segmentationModel": "u2netp",
+      "alphaMatting": false,
+      "keepLargestComponent": true,
+      "preserveSourcePixels": true,
+      "outputSha256": "4e3ba04759df974a25218cf110081a75d4ef91f8391460bffc8650ca6f2beca7",
+      "preNormalizationSha256": "23b6dbebcaf7f28ac5726f6ed95c2c08acb429f24c02b5025d7ab694965a9713",
+      "normalizedForegroundBox": [
+        51,
+        44,
+        396,
         404
       ]
     },
@@ -4642,6 +4813,82 @@
         44,
         395,
         404
+      ]
+    },
+    {
+      "id": "BEY-X-UX-21-HELLS-NETHER-Z",
+      "image": "assets/images/x/beys/bey-x-ux-21-hells-nether-z/bey-x-ux-21-hells-nether-z.webp",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX21_02@1.png",
+      "sourceSha256": "864f65738e79c61a622e7674812f25940d74d9b9750e936dea77d4e7058a47d9",
+      "sourceKind": "official-assembled-front",
+      "segmentationModel": "u2netp",
+      "alphaMatting": false,
+      "keepLargestComponent": true,
+      "preserveSourcePixels": true,
+      "outputSha256": "0d554e619b58664df45a70876942ab6741194d61b8b2d9ea39465f6bd6be7ddc",
+      "preNormalizationSha256": "a479542cb2a8a71e1adc17e07d851755aab62566cd24d30a74f06a83a9fbcac3",
+      "normalizedForegroundBox": [
+        44,
+        47,
+        404,
+        401
+      ]
+    },
+    {
+      "id": "BEY-X-UX-21-SILVER-WOLF-9-70R",
+      "image": "assets/images/x/beys/bey-x-ux-21-silver-wolf-9-70r/bey-x-ux-21-silver-wolf-9-70r.webp",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX21_05@1.png",
+      "sourceSha256": "8c9c67357aa9d2bd7879d3d37db28c6bb8eb20103e4d27caea454d8c1b1e6fa2",
+      "sourceKind": "official-assembled-front",
+      "segmentationModel": "u2netp",
+      "alphaMatting": false,
+      "keepLargestComponent": true,
+      "preserveSourcePixels": true,
+      "outputSha256": "e246bf7e34987327d3d14aab945a091e0c3958eca2871de408a849047cf251b9",
+      "preNormalizationSha256": "fbd00a436736c4e455510e00f2385cdc28006a6b23aa98eba1d581a8b8fd3120",
+      "normalizedForegroundBox": [
+        44,
+        44,
+        404,
+        404
+      ]
+    },
+    {
+      "id": "BEY-X-UX-21-WYVERN-HOVER-8-80B",
+      "image": "assets/images/x/beys/bey-x-ux-21-wyvern-hover-8-80b/bey-x-ux-21-wyvern-hover-8-80b.webp",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX21_09@1.png",
+      "sourceSha256": "8076a9f2c8bb4fa11990427c7442e480349f37d04d7f10d8f1a3d8cc2df5b9dd",
+      "sourceKind": "official-assembled-front",
+      "segmentationModel": "u2netp",
+      "alphaMatting": false,
+      "keepLargestComponent": true,
+      "preserveSourcePixels": true,
+      "outputSha256": "4b7648a562b5315cf1e4dde76acd207605333bbc4257db0e054a32d70c0204ff",
+      "preNormalizationSha256": "0e50b909e72bdf6580107e4fbd752fcb5371477a139744ad8ba3693c69883c15",
+      "normalizedForegroundBox": [
+        44,
+        44,
+        403,
+        404
+      ]
+    },
+    {
+      "id": "BEY-X-UX-22-VANISH-LUCIFER-WW",
+      "image": "assets/images/x/beys/bey-x-ux-22-vanish-lucifer-ww/bey-x-ux-22-vanish-lucifer-ww.webp",
+      "sourceUrl": "https://beyblade.takaratomy.co.jp/beyblade-x/lineup/_image/UX22_01@1.png",
+      "sourceSha256": "13b375358eb2fce58f9a35a80826e916dc45fe2a0192f55019d9839f862b3e51",
+      "sourceKind": "official-assembled-front",
+      "segmentationModel": "u2netp",
+      "alphaMatting": false,
+      "keepLargestComponent": true,
+      "preserveSourcePixels": true,
+      "outputSha256": "da89b75884cf7537a37c350172500ec9e1a10fcbca9f8755aad633f2dda1d716",
+      "preNormalizationSha256": "79d2770669bb962d0c8688bb6454714d9217c1ecf901bce3dd590795d0ea4933",
+      "normalizedForegroundBox": [
+        44,
+        47,
+        404,
+        401
       ]
     }
   ],

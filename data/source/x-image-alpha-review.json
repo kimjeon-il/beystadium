@@ -17861,6 +17861,1545 @@
         139,
         92
       ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-bx-00-dran-sword-version-2-0-3-60f/bey-x-bx-00-dran-sword-version-2-0-3-60f.webp",
+      "outputSha256": "b28e7e9c3b41a902135e23657e9041462c8ccf95cd7a44af47dae11f96f41cd4",
+      "alphaLevels": 252,
+      "partialPixels": 4334,
+      "foregroundPixels": 91385,
+      "bbox": [
+        49,
+        44,
+        398,
+        404
+      ],
+      "margins": [
+        49,
+        44,
+        50,
+        44
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-bx-00-dran-sword-version-2-0-3-60f/parts/part-x-bit-f.webp",
+      "outputSha256": "0374440c3323f560e0489233d3cc099d9d75f84dae4e5370d4281bc4bc3213f4",
+      "alphaLevels": 17,
+      "partialPixels": 1337,
+      "foregroundPixels": 26904,
+      "bbox": [
+        145,
+        92,
+        303,
+        356
+      ],
+      "margins": [
+        145,
+        92,
+        145,
+        92
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-bx-00-dran-sword-version-2-0-3-60f/parts/part-x-ratchet-3-60.webp",
+      "outputSha256": "3a27510c03d12d221ca5f99807757e3382f861e8e650eda73b48c27cb226f6ae",
+      "alphaLevels": 19,
+      "partialPixels": 2085,
+      "foregroundPixels": 85703,
+      "bbox": [
+        46,
+        59,
+        401,
+        388
+      ],
+      "margins": [
+        46,
+        59,
+        47,
+        60
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-bx-54-sieg-superion-0-70lp/bey-x-bx-54-sieg-superion-0-70lp.webp",
+      "outputSha256": "8c4547255de9d43bb2cd6b9def50bb1804e410365610636c833049c6c8d0b00e",
+      "alphaLevels": 237,
+      "partialPixels": 4063,
+      "foregroundPixels": 93861,
+      "bbox": [
+        49,
+        44,
+        399,
+        404
+      ],
+      "margins": [
+        49,
+        44,
+        49,
+        44
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-bx-54-sieg-superion-0-70lp/parts/part-x-ratchet-0-70.webp",
+      "outputSha256": "dee09f7606634fff033575a9f9325e0d18ab7e2a0a807a29d3247061db42892f",
+      "alphaLevels": 43,
+      "partialPixels": 2028,
+      "foregroundPixels": 67066,
+      "bbox": [
+        66,
+        82,
+        381,
+        365
+      ],
+      "margins": [
+        66,
+        82,
+        67,
+        83
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-bx-55-01-horus-shatter-3-85mo/bey-x-bx-55-01-horus-shatter-3-85mo.webp",
+      "outputSha256": "16bbef4365b4a2cbee651e416aaba63887c32cae26a7626a77ea5f089909f49c",
+      "alphaLevels": 238,
+      "partialPixels": 3400,
+      "foregroundPixels": 101798,
+      "bbox": [
+        44,
+        44,
+        404,
+        404
+      ],
+      "margins": [
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-cx-00-bahamut-blitz-bk-1-50i/bey-x-cx-00-bahamut-blitz-bk-1-50i.webp",
+      "outputSha256": "c0d0f656e3e6fe6963319f133eca4ad759cf8efb803dfce9acb6b8f57bede7d9",
+      "alphaLevels": 176,
+      "partialPixels": 3264,
+      "foregroundPixels": 95490,
+      "bbox": [
+        45,
+        44,
+        402,
+        404
+      ],
+      "margins": [
+        45,
+        44,
+        46,
+        44
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-cx-00-bahamut-blitz-bk-1-50i/parts/part-x-bit-i.webp",
+      "outputSha256": "e5b22e65634dea0c6737b1652716251b70400c5c01145a92ce2dcec95eb38ff9",
+      "alphaLevels": 19,
+      "partialPixels": 1506,
+      "foregroundPixels": 35899,
+      "bbox": [
+        134,
+        78,
+        313,
+        370
+      ],
+      "margins": [
+        134,
+        78,
+        135,
+        78
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-cx-00-bahamut-blitz-bk-1-50i/parts/part-x-blade-assist-blade-knuckle.webp",
+      "outputSha256": "369c99281e1118efead7e373b5b8791e20cc89e85d09d138b78ef8c2dfb8c7e1",
+      "alphaLevels": 33,
+      "partialPixels": 4827,
+      "foregroundPixels": 77223,
+      "bbox": [
+        46,
+        50,
+        402,
+        398
+      ],
+      "margins": [
+        46,
+        50,
+        46,
+        50
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-cx-00-bahamut-blitz-bk-1-50i/parts/part-x-blade-lock-chip-bahamut.webp",
+      "outputSha256": "85ffb89df459a0375a37d03763755b284c85c2b31ebab8b621ee19ea2208f0a5",
+      "alphaLevels": 19,
+      "partialPixels": 1069,
+      "foregroundPixels": 20961,
+      "bbox": [
+        137,
+        138,
+        310,
+        310
+      ],
+      "margins": [
+        137,
+        138,
+        138,
+        138
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-cx-00-bahamut-blitz-bk-1-50i/parts/part-x-blade-main-blade-blitz.webp",
+      "outputSha256": "0962bc0536e3a126b6a8b37d33ab839c30350d05bcd6b0b533eb2842cbdcfc7b",
+      "alphaLevels": 25,
+      "partialPixels": 2865,
+      "foregroundPixels": 58350,
+      "bbox": [
+        65,
+        60,
+        383,
+        388
+      ],
+      "margins": [
+        65,
+        60,
+        65,
+        60
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-cx-00-bahamut-blitz-bk-1-50i/parts/part-x-blade-over-blade-brake.webp",
+      "outputSha256": "66d1c541bad94391d099ed33121831d3f5999abb12e4dfceb8c6c229a598b6da",
+      "alphaLevels": 23,
+      "partialPixels": 3643,
+      "foregroundPixels": 50070,
+      "bbox": [
+        46,
+        44,
+        402,
+        404
+      ],
+      "margins": [
+        46,
+        44,
+        46,
+        44
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-cx-00-bahamut-blitz-bk-1-50i/parts/part-x-ratchet-1-50.webp",
+      "outputSha256": "0d2fa4b2aeecb9e2836e39a9858a7e3b7b91513f107d262370d010a6fa45580b",
+      "alphaLevels": 20,
+      "partialPixels": 2179,
+      "foregroundPixels": 93963,
+      "bbox": [
+        46,
+        56,
+        401,
+        391
+      ],
+      "margins": [
+        46,
+        56,
+        47,
+        57
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-cx-19-01-croco-tread-tq-5-50gn/bey-x-cx-19-01-croco-tread-tq-5-50gn.webp",
+      "outputSha256": "c5482c9dcf4c14caca62612121c53b27f3a5cdc7f51d76cef9d232d8ed638f31",
+      "alphaLevels": 18,
+      "partialPixels": 2226,
+      "foregroundPixels": 96925,
+      "bbox": [
+        46,
+        44,
+        402,
+        404
+      ],
+      "margins": [
+        46,
+        44,
+        46,
+        44
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-cx-19-01-croco-tread-tq-5-50gn/parts/part-x-bit-gn.webp",
+      "outputSha256": "3d8f98f24bce6e76e39299df8c6204db2cd41954caec36a6f866cec1eaf3f384",
+      "alphaLevels": 18,
+      "partialPixels": 1444,
+      "foregroundPixels": 31305,
+      "bbox": [
+        136,
+        87,
+        311,
+        360
+      ],
+      "margins": [
+        136,
+        87,
+        137,
+        88
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-cx-19-02-croco-tread-tq-5-50gn/bey-x-cx-19-02-croco-tread-tq-5-50gn.webp",
+      "outputSha256": "13e87a3d2dfdd8388e5844dd887eacaffeb62efc45ac5e6dc0cb7d7edb133b70",
+      "alphaLevels": 147,
+      "partialPixels": 3508,
+      "foregroundPixels": 96962,
+      "bbox": [
+        46,
+        44,
+        401,
+        404
+      ],
+      "margins": [
+        46,
+        44,
+        47,
+        44
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-cx-19-03-croco-tread-tq-5-50gn/bey-x-cx-19-03-croco-tread-tq-5-50gn.webp",
+      "outputSha256": "5eaa66445848f8d2fc0a64fe0188e9cbfe204b5adc281d68e82cfa5a7b3f4de0",
+      "alphaLevels": 169,
+      "partialPixels": 3737,
+      "foregroundPixels": 96895,
+      "bbox": [
+        46,
+        44,
+        401,
+        404
+      ],
+      "margins": [
+        46,
+        44,
+        47,
+        44
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-cx-20-phoenix-force-wh-m-65mt/bey-x-cx-20-phoenix-force-wh-m-65mt.webp",
+      "outputSha256": "df61671635c77a127c1385307a209d6b8c6d129d985d0b49554634d3791f46ee",
+      "alphaLevels": 215,
+      "partialPixels": 3818,
+      "foregroundPixels": 97956,
+      "bbox": [
+        47,
+        44,
+        401,
+        404
+      ],
+      "margins": [
+        47,
+        44,
+        47,
+        44
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-cx-20-phoenix-force-wh-m-65mt/parts/part-x-blade-assist-blade-heavy.webp",
+      "outputSha256": "bf5fd7ffe273355d0b45b0588ff84eac0c10147299c1397d49ad47abe228bffd",
+      "alphaLevels": 21,
+      "partialPixels": 2286,
+      "foregroundPixels": 86215,
+      "bbox": [
+        46,
+        45,
+        402,
+        402
+      ],
+      "margins": [
+        46,
+        45,
+        46,
+        46
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-cx-20-phoenix-force-wh-m-65mt/parts/part-x-blade-lock-chip-phoenix.webp",
+      "outputSha256": "1016f7e9220c7035e6ce5476faaa46cab202d7ba1ac9b9b85841a91e41001698",
+      "alphaLevels": 20,
+      "partialPixels": 1093,
+      "foregroundPixels": 22009,
+      "bbox": [
+        135,
+        134,
+        313,
+        313
+      ],
+      "margins": [
+        135,
+        134,
+        135,
+        135
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-ux-00-glory-valkyrie-lf/bey-x-ux-00-glory-valkyrie-lf.webp",
+      "outputSha256": "4e3ba04759df974a25218cf110081a75d4ef91f8391460bffc8650ca6f2beca7",
+      "alphaLevels": 251,
+      "partialPixels": 3942,
+      "foregroundPixels": 95487,
+      "bbox": [
+        51,
+        44,
+        396,
+        404
+      ],
+      "margins": [
+        51,
+        44,
+        52,
+        44
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-ux-00-glory-valkyrie-lf/parts/part-x-bit-lf.webp",
+      "outputSha256": "6b72e0f5575317b096fc577ea18431b1a54b55c9620346b21cbc4d15e5504689",
+      "alphaLevels": 20,
+      "partialPixels": 987,
+      "foregroundPixels": 14924,
+      "bbox": [
+        164,
+        128,
+        283,
+        319
+      ],
+      "margins": [
+        164,
+        128,
+        165,
+        129
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-ux-00-glory-valkyrie-lf/parts/part-x-blade-glory-valkyrie.webp",
+      "outputSha256": "257518c0d1c78f490b25493c53bf6a09d287f65e552ee848ea9dfed9fbea7fd4",
+      "alphaLevels": 27,
+      "partialPixels": 2256,
+      "foregroundPixels": 100188,
+      "bbox": [
+        46,
+        45,
+        402,
+        402
+      ],
+      "margins": [
+        46,
+        45,
+        46,
+        46
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-ux-21-hells-nether-z/bey-x-ux-21-hells-nether-z.webp",
+      "outputSha256": "0d554e619b58664df45a70876942ab6741194d61b8b2d9ea39465f6bd6be7ddc",
+      "alphaLevels": 236,
+      "partialPixels": 3420,
+      "foregroundPixels": 98125,
+      "bbox": [
+        44,
+        47,
+        404,
+        401
+      ],
+      "margins": [
+        44,
+        47,
+        44,
+        47
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-ux-21-hells-nether-z/parts/part-x-bit-z.webp",
+      "outputSha256": "ea3b0fa9664882892aaf39901fbaaa65774d88406767ad0fe011b0089699141f",
+      "alphaLevels": 19,
+      "partialPixels": 1440,
+      "foregroundPixels": 33252,
+      "bbox": [
+        136,
+        85,
+        312,
+        363
+      ],
+      "margins": [
+        136,
+        85,
+        136,
+        85
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-ux-21-silver-wolf-9-70r/bey-x-ux-21-silver-wolf-9-70r.webp",
+      "outputSha256": "e246bf7e34987327d3d14aab945a091e0c3958eca2871de408a849047cf251b9",
+      "alphaLevels": 250,
+      "partialPixels": 3775,
+      "foregroundPixels": 100560,
+      "bbox": [
+        44,
+        44,
+        404,
+        404
+      ],
+      "margins": [
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-ux-21-silver-wolf-9-70r/parts/part-x-bit-r.webp",
+      "outputSha256": "01d3d6e92f1d5cdfa1205be03829c8fee410ff5279122f7f731983d9397635ac",
+      "alphaLevels": 22,
+      "partialPixels": 1465,
+      "foregroundPixels": 30994,
+      "bbox": [
+        137,
+        83,
+        310,
+        365
+      ],
+      "margins": [
+        137,
+        83,
+        138,
+        83
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-ux-21-silver-wolf-9-70r/parts/part-x-blade-silver-wolf.webp",
+      "outputSha256": "528bfdd9041dc84462c26201325fe2579aca2594bace28b59c7ec3fb0eaddb5a",
+      "alphaLevels": 22,
+      "partialPixels": 2176,
+      "foregroundPixels": 90787,
+      "bbox": [
+        46,
+        56,
+        401,
+        392
+      ],
+      "margins": [
+        46,
+        56,
+        47,
+        56
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-ux-21-silver-wolf-9-70r/parts/part-x-ratchet-9-70.webp",
+      "outputSha256": "27c996c56045909c71f41738ab7c8101e5a95c2a5dd1dc67a665a0234aa9563f",
+      "alphaLevels": 20,
+      "partialPixels": 2083,
+      "foregroundPixels": 83424,
+      "bbox": [
+        46,
+        65,
+        402,
+        383
+      ],
+      "margins": [
+        46,
+        65,
+        46,
+        65
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-ux-21-wyvern-hover-8-80b/bey-x-ux-21-wyvern-hover-8-80b.webp",
+      "outputSha256": "4b7648a562b5315cf1e4dde76acd207605333bbc4257db0e054a32d70c0204ff",
+      "alphaLevels": 216,
+      "partialPixels": 3409,
+      "foregroundPixels": 97257,
+      "bbox": [
+        44,
+        44,
+        403,
+        404
+      ],
+      "margins": [
+        44,
+        44,
+        45,
+        44
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-ux-21-wyvern-hover-8-80b/parts/part-x-bit-b.webp",
+      "outputSha256": "aef35ac45d132f3a447139b2671c9e22a99a23533a72ccadaade2f10c3d373e5",
+      "alphaLevels": 17,
+      "partialPixels": 1453,
+      "foregroundPixels": 31489,
+      "bbox": [
+        135,
+        84,
+        313,
+        364
+      ],
+      "margins": [
+        135,
+        84,
+        135,
+        84
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-ux-22-vanish-lucifer-ww/bey-x-ux-22-vanish-lucifer-ww.webp",
+      "outputSha256": "da89b75884cf7537a37c350172500ec9e1a10fcbca9f8755aad633f2dda1d716",
+      "alphaLevels": 207,
+      "partialPixels": 3305,
+      "foregroundPixels": 102225,
+      "bbox": [
+        44,
+        47,
+        404,
+        401
+      ],
+      "margins": [
+        44,
+        47,
+        44,
+        47
+      ]
+    },
+    {
+      "image": "assets/images/x/beys/bey-x-ux-22-vanish-lucifer-ww/parts/part-x-bit-ww.webp",
+      "outputSha256": "0ca27324e0d0c6d5a13720b9fb9def23d35fc7419cdcdcbbe9aa3970459a910e",
+      "alphaLevels": 17,
+      "partialPixels": 1500,
+      "foregroundPixels": 34487,
+      "bbox": [
+        135,
+        78,
+        313,
+        370
+      ],
+      "margins": [
+        135,
+        78,
+        135,
+        78
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/bit/part-x-bit-lp.webp",
+      "outputSha256": "b437abc9b14a01531ac058712a8a9ce4727d7f1423239d209e586095a3da557c",
+      "alphaLevels": 19,
+      "partialPixels": 1476,
+      "foregroundPixels": 32348,
+      "bbox": [
+        135,
+        83,
+        312,
+        365
+      ],
+      "margins": [
+        135,
+        83,
+        136,
+        83
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/bit/part-x-bit-mo.webp",
+      "outputSha256": "d971b5fcdc92d9713dc7465a752a6b725c3550861298f8560c66f8d16a73c4ba",
+      "alphaLevels": 19,
+      "partialPixels": 1434,
+      "foregroundPixels": 30455,
+      "bbox": [
+        137,
+        85,
+        310,
+        363
+      ],
+      "margins": [
+        137,
+        85,
+        138,
+        85
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/bit/part-x-bit-mt.webp",
+      "outputSha256": "20afcf00f9d763171d2d8e3eeef571a37c7916f4af9eabdd54d3489a5e5cd626",
+      "alphaLevels": 17,
+      "partialPixels": 1464,
+      "foregroundPixels": 33129,
+      "bbox": [
+        134,
+        84,
+        313,
+        364
+      ],
+      "margins": [
+        134,
+        84,
+        135,
+        84
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-assist-blade-charge.webp",
+      "outputSha256": "7e5cd719a860c8854647baf3dcba7b920644da6240542de0efca0ea1a262426e",
+      "alphaLevels": 26,
+      "partialPixels": 3128,
+      "foregroundPixels": 84404,
+      "bbox": [
+        46,
+        45,
+        402,
+        403
+      ],
+      "margins": [
+        46,
+        45,
+        46,
+        45
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-assist-blade-gravity.webp",
+      "outputSha256": "b1ac140fc6257b29bf2e4f322497bfc7ca5f07355fa6e7b74670aa20e88f7d1a",
+      "alphaLevels": 26,
+      "partialPixels": 3403,
+      "foregroundPixels": 77356,
+      "bbox": [
+        63,
+        44,
+        385,
+        403
+      ],
+      "margins": [
+        63,
+        44,
+        63,
+        45
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-assist-blade-massive.webp",
+      "outputSha256": "28ff1861a8c86b05421d03720f14dc234cb277dbacdc9421a449bda623893f4d",
+      "alphaLevels": 28,
+      "partialPixels": 3027,
+      "foregroundPixels": 80335,
+      "bbox": [
+        46,
+        49,
+        402,
+        399
+      ],
+      "margins": [
+        46,
+        49,
+        46,
+        49
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-assist-blade-quell.webp",
+      "outputSha256": "acf922eed8c50e1d5c52f198b13757bdeb7739256823231e46849db2e78dc04f",
+      "alphaLevels": 24,
+      "partialPixels": 2272,
+      "foregroundPixels": 84065,
+      "bbox": [
+        46,
+        49,
+        402,
+        398
+      ],
+      "margins": [
+        46,
+        49,
+        46,
+        50
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-dran-sword-version-2-0.webp",
+      "outputSha256": "67ba4f6ff283a316ebd7a44698e20acec459333c002a03ea8d1223770b8ffdac",
+      "alphaLevels": 25,
+      "partialPixels": 2204,
+      "foregroundPixels": 89215,
+      "bbox": [
+        46,
+        51,
+        402,
+        397
+      ],
+      "margins": [
+        46,
+        51,
+        46,
+        51
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-hells-nether.webp",
+      "outputSha256": "35c227301281c3f4e822c3fa310a3e2d6a793db17684df839ff718a651ef3a84",
+      "alphaLevels": 20,
+      "partialPixels": 2092,
+      "foregroundPixels": 89164,
+      "bbox": [
+        45,
+        59,
+        402,
+        388
+      ],
+      "margins": [
+        45,
+        59,
+        46,
+        60
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-hells-scythe-version-2-0.webp",
+      "outputSha256": "a14bdbd7692f203fe45a4420c0d3f419f394072a88c12c5177da441bb78b89a9",
+      "alphaLevels": 34,
+      "partialPixels": 2217,
+      "foregroundPixels": 89482,
+      "bbox": [
+        45,
+        60,
+        402,
+        388
+      ],
+      "margins": [
+        45,
+        60,
+        46,
+        60
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-horus-shatter.webp",
+      "outputSha256": "c7ae0c5c50e5799becdd83283302ee8a41a21ac5b13c949f27f263bcb179f4d4",
+      "alphaLevels": 26,
+      "partialPixels": 2125,
+      "foregroundPixels": 92349,
+      "bbox": [
+        46,
+        59,
+        402,
+        388
+      ],
+      "margins": [
+        46,
+        59,
+        46,
+        60
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-lock-chip-croco.webp",
+      "outputSha256": "93ab14a5f4d73f126cb3c4fdc85afd37ee77b618e8e34d631235f80bd5325a9a",
+      "alphaLevels": 17,
+      "partialPixels": 1115,
+      "foregroundPixels": 22526,
+      "bbox": [
+        134,
+        134,
+        313,
+        313
+      ],
+      "margins": [
+        134,
+        134,
+        135,
+        135
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-lock-chip-leon.webp",
+      "outputSha256": "01bdf6d4daddb79f6ea122f3fef52177e826b6c4f3e1bcfb23c071c91067d809",
+      "alphaLevels": 195,
+      "partialPixels": 663,
+      "foregroundPixels": 16380,
+      "bbox": [
+        147,
+        147,
+        301,
+        301
+      ],
+      "margins": [
+        147,
+        147,
+        147,
+        147
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-main-blade-fang.webp",
+      "outputSha256": "bd6aafc49b176ec6b593ea8f7042189ce22356636bf30bad9bce3eeecb42f82c",
+      "alphaLevels": 241,
+      "partialPixels": 1370,
+      "foregroundPixels": 15405,
+      "bbox": [
+        145,
+        145,
+        303,
+        303
+      ],
+      "margins": [
+        145,
+        145,
+        145,
+        145
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-main-blade-force.webp",
+      "outputSha256": "1181950b8cddf9876bb0b86f79d98a53749fec7743ed030d9c45e8bd26fcff5d",
+      "alphaLevels": 19,
+      "partialPixels": 2214,
+      "foregroundPixels": 63665,
+      "bbox": [
+        46,
+        43,
+        402,
+        404
+      ],
+      "margins": [
+        46,
+        43,
+        46,
+        44
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-main-blade-tread.webp",
+      "outputSha256": "ca17c10208e10d895216bbba95f198b9e74c47afc9ae44813328b81653486bc4",
+      "alphaLevels": 27,
+      "partialPixels": 3582,
+      "foregroundPixels": 54888,
+      "bbox": [
+        46,
+        44,
+        402,
+        403
+      ],
+      "margins": [
+        46,
+        44,
+        46,
+        45
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-ninja-knife.webp",
+      "outputSha256": "da6b4cb188fde7f28ebe5030ea6884af720e1cf7420bcce372e47433d630388f",
+      "alphaLevels": 242,
+      "partialPixels": 957,
+      "foregroundPixels": 60700,
+      "bbox": [
+        80,
+        80,
+        367,
+        367
+      ],
+      "margins": [
+        80,
+        80,
+        81,
+        81
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-over-blade-tab.webp",
+      "outputSha256": "088062a01fb105b4bb05fc831ec67ca28a4965486200a677a41dacd22b6e150d",
+      "alphaLevels": 25,
+      "partialPixels": 4461,
+      "foregroundPixels": 74034,
+      "bbox": [
+        46,
+        48,
+        402,
+        399
+      ],
+      "margins": [
+        46,
+        48,
+        46,
+        49
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-over-blade-wide.webp",
+      "outputSha256": "48e40a2f4cd7a4350341e6c66cb130db95e4fc4fe57b2c58c5eefffcd875e9a4",
+      "alphaLevels": 26,
+      "partialPixels": 2165,
+      "foregroundPixels": 61509,
+      "bbox": [
+        71,
+        74,
+        377,
+        373
+      ],
+      "margins": [
+        71,
+        74,
+        71,
+        75
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-sieg-superion.webp",
+      "outputSha256": "a38a65acd8d71e6385a283325ad83a7ca51281c3bc28f44923636e182ac002cd",
+      "alphaLevels": 22,
+      "partialPixels": 2277,
+      "foregroundPixels": 89795,
+      "bbox": [
+        46,
+        54,
+        402,
+        394
+      ],
+      "margins": [
+        46,
+        54,
+        46,
+        54
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-vanish-lucifer.webp",
+      "outputSha256": "0185e383a8b2f21a6b8214a073e475489d14b74cba145239c961371af50bfaa1",
+      "alphaLevels": 18,
+      "partialPixels": 2216,
+      "foregroundPixels": 96358,
+      "bbox": [
+        46,
+        49,
+        402,
+        399
+      ],
+      "margins": [
+        46,
+        49,
+        46,
+        49
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/blade/part-x-blade-wyvern-hover.webp",
+      "outputSha256": "43741059b6c4e6aff89baf01dcc7aac82b4209d1b17b91342b1164eff02396ab",
+      "alphaLevels": 17,
+      "partialPixels": 2078,
+      "foregroundPixels": 88940,
+      "bbox": [
+        46,
+        57,
+        402,
+        391
+      ],
+      "margins": [
+        46,
+        57,
+        46,
+        57
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/ratchet/part-x-ratchet-5-50.webp",
+      "outputSha256": "8cef2492b0170f0ea22a01d5424dac8d74161cafd65215a8f138add4d1b14bfa",
+      "alphaLevels": 17,
+      "partialPixels": 2059,
+      "foregroundPixels": 80322,
+      "bbox": [
+        47,
+        67,
+        401,
+        381
+      ],
+      "margins": [
+        47,
+        67,
+        47,
+        67
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/ratchet/part-x-ratchet-8-80.webp",
+      "outputSha256": "009d378b2f41b93f9826a6723acf3894bd99f573318436590c78375cea1c81d7",
+      "alphaLevels": 29,
+      "partialPixels": 1993,
+      "foregroundPixels": 48779,
+      "bbox": [
+        87,
+        106,
+        360,
+        342
+      ],
+      "margins": [
+        87,
+        106,
+        88,
+        106
+      ]
+    },
+    {
+      "image": "assets/images/x/parts/ratchet/part-x-ratchet-m-65.webp",
+      "outputSha256": "98a427640a31d208b6a1e6f09acdc63cf618855c84de3e23e63ba03fd4a3a55e",
+      "alphaLevels": 22,
+      "partialPixels": 2372,
+      "foregroundPixels": 84296,
+      "bbox": [
+        47,
+        59,
+        401,
+        389
+      ],
+      "margins": [
+        47,
+        59,
+        47,
+        59
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-battle-deck-case.webp",
+      "outputSha256": "c7da88cab96bd8315b08bd266148fca26df00e6e9d005114efcaedd5fb072c97",
+      "alphaLevels": 253,
+      "partialPixels": 3379,
+      "foregroundPixels": 63198,
+      "bbox": [
+        24,
+        91,
+        424,
+        357
+      ],
+      "margins": [
+        24,
+        91,
+        24,
+        91
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-bey-battle-logger.webp",
+      "outputSha256": "00e564fb4f54d4c51b03a2426e0958ac31fd3d316b47bd241bddcf45dafe070b",
+      "alphaLevels": 29,
+      "partialPixels": 2170,
+      "foregroundPixels": 49075,
+      "bbox": [
+        17,
+        132,
+        430,
+        316
+      ],
+      "margins": [
+        17,
+        132,
+        18,
+        132
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-beyblade-sticker-01.webp",
+      "outputSha256": "fc5ead7fb8a7af2040c1d1f9ffe0c263b549da23dd1a8bd3f53b8ad178a9e146",
+      "alphaLevels": 164,
+      "partialPixels": 1971,
+      "foregroundPixels": 53471,
+      "bbox": [
+        24,
+        155,
+        424,
+        293
+      ],
+      "margins": [
+        24,
+        155,
+        24,
+        155
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-beyblade-sticker-02.webp",
+      "outputSha256": "60025225199569a673427a96e95a41d41238e734fa68de07e37c4b3c3f4da02b",
+      "alphaLevels": 176,
+      "partialPixels": 2120,
+      "foregroundPixels": 41281,
+      "bbox": [
+        24,
+        168,
+        424,
+        280
+      ],
+      "margins": [
+        24,
+        168,
+        24,
+        168
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-beyblade-sticker-03.webp",
+      "outputSha256": "dde95c87884726e2e307843c99bf8ad9c3ac4ae3f6722d2b27c5d761cbfa6dc9",
+      "alphaLevels": 108,
+      "partialPixels": 1982,
+      "foregroundPixels": 36724,
+      "bbox": [
+        24,
+        178,
+        424,
+        270
+      ],
+      "margins": [
+        24,
+        178,
+        24,
+        178
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-beyblade-storage-box.webp",
+      "outputSha256": "0fd9a3bc19298190799797fd8dadc8fd87ccb7a71326344ef3cd5f973b6d8f03",
+      "alphaLevels": 17,
+      "partialPixels": 1668,
+      "foregroundPixels": 41714,
+      "bbox": [
+        54,
+        121,
+        394,
+        326
+      ],
+      "margins": [
+        54,
+        121,
+        54,
+        122
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-custom-grip.webp",
+      "outputSha256": "25b4a91808cc9f065ee18e707648bbee287f56918c5c5597ca2476a810ab7b9d",
+      "alphaLevels": 255,
+      "partialPixels": 3549,
+      "foregroundPixels": 51876,
+      "bbox": [
+        75,
+        24,
+        373,
+        424
+      ],
+      "margins": [
+        75,
+        24,
+        75,
+        24
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-double-xtreme-stadium.webp",
+      "outputSha256": "de59e8a6699d391f6377fa3ec53cffc01333475dc9f3f1106d1bd363105d2228",
+      "alphaLevels": 24,
+      "partialPixels": 1874,
+      "foregroundPixels": 63016,
+      "bbox": [
+        49,
+        91,
+        398,
+        357
+      ],
+      "margins": [
+        49,
+        91,
+        50,
+        91
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-dran-sword-blade.webp",
+      "outputSha256": "63ebba83c7a14b7055d5a54ac00745811f34c9733aba3bc47d7c4a3b517f1037",
+      "alphaLevels": 254,
+      "partialPixels": 3881,
+      "foregroundPixels": 76344,
+      "bbox": [
+        44,
+        89,
+        404,
+        358
+      ],
+      "margins": [
+        44,
+        89,
+        44,
+        90
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-entry-launcher.webp",
+      "outputSha256": "35d4f34a6aefda3206961609feb22fd0329823aab4817a082cd48bf520784d95",
+      "alphaLevels": 255,
+      "partialPixels": 4101,
+      "foregroundPixels": 20593,
+      "bbox": [
+        61,
+        24,
+        386,
+        424
+      ],
+      "margins": [
+        61,
+        24,
+        62,
+        24
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-gear-case.webp",
+      "outputSha256": "c5a865728552e39cf058387412cc334a22f2fcf7558247a323545edbb0d11609",
+      "alphaLevels": 31,
+      "partialPixels": 3069,
+      "foregroundPixels": 97848,
+      "bbox": [
+        58,
+        23,
+        390,
+        425
+      ],
+      "margins": [
+        58,
+        23,
+        58,
+        23
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-hold-launcher.webp",
+      "outputSha256": "a19d60467acc4e6ed184178d317e5e033eec5022c9543a21e5700023dcc5ce51",
+      "alphaLevels": 228,
+      "partialPixels": 2930,
+      "foregroundPixels": 23080,
+      "bbox": [
+        183,
+        24,
+        264,
+        424
+      ],
+      "margins": [
+        183,
+        24,
+        184,
+        24
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-infinity-stadium.webp",
+      "outputSha256": "a8b35162487b4c1d1a99d416ceed0e94ff5ba697a4706df89fa635bc6034cbfc",
+      "alphaLevels": 18,
+      "partialPixels": 1824,
+      "foregroundPixels": 62178,
+      "bbox": [
+        50,
+        95,
+        398,
+        353
+      ],
+      "margins": [
+        50,
+        95,
+        50,
+        95
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-launcher-grip.webp",
+      "outputSha256": "87451546216b74a64f9442b819d07ae223a7fc53eb6c113bd45ebbd34dbf5d1a",
+      "alphaLevels": 254,
+      "partialPixels": 3334,
+      "foregroundPixels": 44655,
+      "bbox": [
+        24,
+        98,
+        424,
+        350
+      ],
+      "margins": [
+        24,
+        98,
+        24,
+        98
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-launcher.webp",
+      "outputSha256": "55869cfba20e556a27c83004e37d073d7c94cc91ea3c8a180426499f94ee132d",
+      "alphaLevels": 254,
+      "partialPixels": 4476,
+      "foregroundPixels": 25816,
+      "bbox": [
+        61,
+        24,
+        386,
+        424
+      ],
+      "margins": [
+        61,
+        24,
+        62,
+        24
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-phoenix-feather-blade.webp",
+      "outputSha256": "9058b0d5dec7f4413f252c39c3028d55096ee817440f9a74db6ff262a04cca53",
+      "alphaLevels": 256,
+      "partialPixels": 5223,
+      "foregroundPixels": 91104,
+      "bbox": [
+        44,
+        56,
+        404,
+        391
+      ],
+      "margins": [
+        44,
+        56,
+        44,
+        57
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-rubber-custom-grip.webp",
+      "outputSha256": "38423454eb01b5ac42c76c8f9209b4c0d6f61904dbd3e273ccfe533f25f4721b",
+      "alphaLevels": 25,
+      "partialPixels": 2237,
+      "foregroundPixels": 61350,
+      "bbox": [
+        46,
+        18,
+        401,
+        430
+      ],
+      "margins": [
+        46,
+        18,
+        47,
+        18
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-string-launcher-l.webp",
+      "outputSha256": "bfe89b4feb977dc3de1f7ff2fd268beb73ed2c7d03afefda3e090e26763fd6e0",
+      "alphaLevels": 28,
+      "partialPixels": 2412,
+      "foregroundPixels": 55081,
+      "bbox": [
+        53,
+        84,
+        394,
+        364
+      ],
+      "margins": [
+        53,
+        84,
+        54,
+        84
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-string-launcher.webp",
+      "outputSha256": "8c5dcc476fb4dc64ac66aa8f7f2912764d56684bbe47ce8f70d34defe833d73c",
+      "alphaLevels": 28,
+      "partialPixels": 1840,
+      "foregroundPixels": 39717,
+      "bbox": [
+        74,
+        113,
+        374,
+        334
+      ],
+      "margins": [
+        74,
+        113,
+        74,
+        114
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-wide-xtreme-stadium.webp",
+      "outputSha256": "81c05b3b3b9333c963bc63180c56f469ffd719ef38b12b12223e3fcd936a20bb",
+      "alphaLevels": 23,
+      "partialPixels": 2098,
+      "foregroundPixels": 84118,
+      "bbox": [
+        22,
+        62,
+        425,
+        386
+      ],
+      "margins": [
+        22,
+        62,
+        23,
+        62
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-winder-launcher-l.webp",
+      "outputSha256": "6a49877ecea35529f4cd7372d7a1950f453b37d222419eb75203f72a46bac95b",
+      "alphaLevels": 255,
+      "partialPixels": 3855,
+      "foregroundPixels": 17283,
+      "bbox": [
+        111,
+        24,
+        336,
+        424
+      ],
+      "margins": [
+        111,
+        24,
+        112,
+        24
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-winder-launcher.webp",
+      "outputSha256": "55eb042e970ec36ca70838ec7a6f8f4fd201133a8523a3c667ed26002de47c16",
+      "alphaLevels": 25,
+      "partialPixels": 2695,
+      "foregroundPixels": 27632,
+      "bbox": [
+        53,
+        12,
+        395,
+        436
+      ],
+      "margins": [
+        53,
+        12,
+        53,
+        12
+      ]
+    },
+    {
+      "image": "assets/images/x/tools/tools-x-xtreme-stadium.webp",
+      "outputSha256": "22c184f0b80f692028299515474ffb77621fb3d6d4a9313a2b818349f14e7f40",
+      "alphaLevels": 18,
+      "partialPixels": 2147,
+      "foregroundPixels": 79388,
+      "bbox": [
+        21,
+        80,
+        427,
+        367
+      ],
+      "margins": [
+        21,
+        80,
+        21,
+        81
+      ]
     }
   ]
 }

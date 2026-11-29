@@ -3,6 +3,9 @@ const xCatalogImagePath = item => {
   if (item.type === "bey") {
     return `assets/images/x/beys/${itemId}/${itemId}.webp`;
   }
+  if (item.id.startsWith("TOOLS-X-")) {
+    return `assets/images/x/tools/${itemId}.webp`;
+  }
   if (!["blade", "ratchet", "bit"].includes(item.type)) {
     throw new Error(`${item.id}: unsupported X image item type ${item.type}`);
   }

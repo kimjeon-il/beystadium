@@ -5,7 +5,9 @@ import path from "node:path";
 
 import { beyItems, partItems } from "../data/source/catalog.mjs";
 import { productItems } from "../data/source/products.mjs";
+import { toolsItems } from "../data/source/secondary.mjs";
 import { xImageReview } from "../data/source/x-image-review.mjs";
+import { xImageUnavailable } from "../data/source/x-images.mjs";
 import { xCatalogImagePath } from "./x-image-paths.mjs";
 
 const SPECIAL_PRODUCT_IDS = {
@@ -280,7 +282,9 @@ const SUPPLEMENT_DIR = path.resolve(".cache/x-official-supplement");
 
 const xBeys = beyItems.filter(item => item.series === "x");
 const xParts = partItems.filter(item => item.series === "x");
-const itemById = new Map([...xBeys, ...xParts].map(item => [item.id, item]));
+const xTools = toolsItems.filter(item => item.series === "x");
+const itemById = new Map([...xBeys, ...xParts, ...xTools].map(item => [item.id, item]));
+const unavailableById = new Map(xImageUnavailable.map(entry => [entry.id, entry.reason]));
 const productById = new Map(productItems.filter(item => item.series === "x").map(item => [item.id, item]));
 const reviewedById = new Map(xImageReview.map(entry => [entry.id, entry]));
 if (reviewedById.size !== xImageReview.length) {
@@ -583,7 +587,7 @@ async function main() {
     }
     selected.set(review.id, {
       id: review.id,
-      kind: item.type === "bey" ? "bey" : "part",
+      kind: item.category ? "tool" : item.type === "bey" ? "bey" : "part",
       productId: "",
       slug: "reviewed-source",
       limited: false,
@@ -625,22 +629,27 @@ async function main() {
     .map(entry => entry.id);
   const missingBeys = xBeys.filter(item => !mappedIds.has(item.id)).map(item => item.id);
   const missingParts = xParts.filter(item => !mappedIds.has(item.id)).map(item => item.id);
+  const missingTools = xTools.filter(item => !mappedIds.has(item.id)).map(item => item.id);
   const report = {
     sourceRoot: SOURCE_ROOT,
     totals: {
       beys: xBeys.length,
       parts: xParts.length,
+      tools: xTools.length,
       mappedBeys: selectedEntries.filter(entry => entry.kind === "bey").length,
       mappedParts: selectedEntries.filter(entry => entry.kind === "part").length,
+      mappedTools: selectedEntries.filter(entry => entry.kind === "tool").length,
       reviewedMappings: selectedEntries.length - unreviewedIds.length,
       unreviewedMappings: unreviewedIds.length,
       missingBeys: missingBeys.length,
-      missingParts: missingParts.length
+      missingParts: missingParts.length,
+      missingTools: missingTools.length
     },
     selected: selectedEntries,
     unreviewedIds,
     missingBeys,
     missingParts,
+    missingTools,
     pages
   };
 
@@ -652,8 +661,8 @@ async function main() {
     if (unreviewedIds.length) {
       throw new Error(`Unreviewed X image mappings: ${unreviewedIds.join(", ")}`);
     }
-    const unavailable = [...missingBeys, ...missingParts].map(id => {
-      const reason = UNAVAILABLE_REASONS[id];
+    const unavailable = [...missingBeys, ...missingParts, ...missingTools].map(id => {
+      const reason = unavailableById.get(id) || UNAVAILABLE_REASONS[id];
       if (!reason) throw new Error(`Missing unavailable-image reason: ${id}`);
       return { id, reason };
     });

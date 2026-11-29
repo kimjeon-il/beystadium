@@ -341,10 +341,21 @@ function openProductDetail(id, options = {}) {
 function openSimpleCatalogDetail({ item, options = {}, kind, stepItems, tags = "" }) {
   if (routeIfNeeded({ type: "detail", id: item.id, options })) return;
   const backButton = productBackButton({ backProductId: options.backProductId, backRelease: options.backRelease, region: options.region });
-  const modalContentRoot = setModalContent(`${modalStepButtons(stepItems, item.id, kind)}<div class="modal-inner modal-inner--content modal-inner--compact">
+  const title = itemDisplayName(item, options.region);
+  const description = itemDisplayDesc(item, options.region);
+  const steps = modalStepButtons(stepItems, item.id, kind);
+  const modalContentRoot = item.image ? setCatalogDetailContent({
+    title,
+    kind,
+    steps,
+    back: backButton,
+    tags,
+    description,
+    image: item.image
+  }) : setModalContent(`${steps}<div class="modal-inner modal-inner--content modal-inner--compact">
     ${backButton}
-    <div class="modal-info part-modal-info">${modalScrollArea(`${modalTitle(itemDisplayName(item, options.region))}
-    ${modalInfoSlot(itemDisplayDesc(item, options.region), tags)}`)}</div></div>`);
+    <div class="modal-info part-modal-info">${modalScrollArea(`${modalTitle(title)}
+    ${modalInfoSlot(description, tags)}`)}</div></div>`);
   if (!modalContentRoot) return;
   bindModalStepButtons({ [kind]: options });
   bindCatalogModalBack(modalContentRoot);

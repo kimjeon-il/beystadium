@@ -53,6 +53,9 @@ const findCatalogItemById = id => catalogCoreItemsById.get(id) || toolsItemsById
 const cardVisualMarkup = item => item.image
   ? `<img class="bey-image" src="${escapeAttributeValue(versionAssetUrl(item.image))}" alt="${escapeAttributeValue(item.name || "")}" width="240" height="240" sizes="(max-width: 639px) calc((100vw - 44px) / 2), (max-width: 1023px) 28vw, 220px" loading="lazy" decoding="async">`
   : "";
+const catalogCardVisualMarkup = item => item.image
+  ? `<div class="catalog-card-visual">${cardVisualMarkup(item)}</div>`
+  : "";
 const partCategory = item => item.sub || "";
 const catalogCardTypeLabel = item => partDisplayTypeLabel(item);
 const beyCardCode = item => item.type === "bey" ? item.productNo || item.no || "" : "";
@@ -105,6 +108,7 @@ const catalogListSearchScore = (item, query) => matchSearchRecord(catalogListSea
 const toolsCard = item => `
   <article class="category-card catalog-card product-card" data-tools-id="${item.id}">
     ${catalogCardActionMarkup(item)}
+    ${catalogCardVisualMarkup(item)}
     ${catalogCardTitle(item.category, item.name)}
     <p class="card-full-en">${item.en}</p>
     <p class="card-full-ko">&nbsp;</p>
@@ -379,6 +383,7 @@ export {
   cardInfo,
   catalogCardActionMarkup,
   cardVisualMarkup,
+  catalogCardVisualMarkup,
   catalogRenderKey,
   catalogSortOptions,
   catalogVisibleItemsCache,

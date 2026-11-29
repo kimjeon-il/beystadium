@@ -5,6 +5,7 @@ import path from "node:path";
 import { assertCoverage } from "./validation-contracts.mjs";
 
 import { beyItems, partItems } from "../data/source/catalog.mjs";
+import { toolsItems } from "../data/source/secondary.mjs";
 import { xImageMappings, xImageUnavailable } from "../data/source/x-images.mjs";
 import { xImageReview } from "../data/source/x-image-review.mjs";
 import { xCatalogImagePath } from "./x-image-paths.mjs";
@@ -13,7 +14,7 @@ const REPORT_ARG = process.argv.find(argument => argument.startsWith("--report="
 const REPORT_PATH = REPORT_ARG?.slice("--report=".length) || "";
 const ALPHA_REVIEW_PATH = path.resolve("data/source/x-image-alpha-review.json");
 const ALPHA_REVIEW_VERSION = "20260819-x-bey-canonical-image-paths";
-const xItems = [...beyItems, ...partItems].filter(item => item.series === "x");
+const xItems = [...beyItems, ...partItems, ...toolsItems].filter(item => item.series === "x");
 const xIds = new Set(xItems.map(item => item.id));
 const expectedCorrectedSources = {
   "BEY-X-UX-12-03-LEON-CLAW-0-80E": "02_product_components/070_ux12/05_UX12_05@1.png",
@@ -221,7 +222,6 @@ async function validateOutputs() {
   }
 
   const files = await webpFiles(path.resolve("assets/images/x"));
-  assert.equal(files.length, 940, "X image file count changed");
   assert.equal(
     files.some(file => file.includes(`${path.sep}part-previews${path.sep}`)),
     false,

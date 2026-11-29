@@ -1,3 +1,5 @@
+import { applyXImages } from "./x-images.mjs";
+
 const toolsItems = [
   { id: "TOOLS-METAL-FIGHT-TOOL", series: "metal fight", name: "툴", en: "Tool", category: "기타", desc: "" },
   { id: "TOOLS-METAL-FIGHT-BEYPOINT-CARD", series: "metal fight", name: "포인트카드", jpName: "베이포인트카드", en: "BeyPoint Card", category: "기타", desc: "" },
@@ -140,6 +142,8 @@ const toolsItems = [
   { id: "TOOLS-X-DOUBLE-XTREME-STADIUM", series: "x", name: "더블익스트림스타디움", en: "Double Xtreme Stadium", category: "스타디움", desc: "" },
   { id: "TOOLS-X-INFINITY-STADIUM", series: "x", name: "인피니티스타디움", en: "Infinity Stadium", category: "스타디움", desc: "" }
 ];
+
+applyXImages(toolsItems);
 
 export { toolsItems, bookItems, gameItems };
 

@@ -208,7 +208,8 @@ def process_image(
     target_foreground_size: int | None = None,
     source_restore_points: list[list[int]] | None = None,
 ) -> None:
-    original = Image.open(source).convert("RGB")
+    source_mode = "RGBA" if background_removal == "source-alpha" else "RGB"
+    original = Image.open(source).convert(source_mode)
     if source_crop:
         original = original.crop(tuple(source_crop))
     if source_scale != 1.0:
@@ -219,7 +220,11 @@ def process_image(
             ),
             Image.Resampling.LANCZOS,
         )
-    if background_removal == "connected-light-background":
+    if background_removal == "source-alpha":
+        alpha = np.asarray(original.getchannel("A")).copy()
+        original = original.convert("RGB")
+        rgba = np.dstack((np.asarray(original), alpha))
+    elif background_removal == "connected-light-background":
         alpha = connected_light_background_alpha(
             original,
             background_threshold,
@@ -258,7 +263,7 @@ def process_image(
                 alpha_matting_erode_size=4,
                 post_process_mask=True,
             ).convert("RGBA")
-    if background_removal != "connected-light-background":
+    if background_removal not in ("source-alpha", "connected-light-background"):
         rgba = np.asarray(removed).copy()
         alpha = rgba[:, :, 3].copy()
         if not alpha_matting:
@@ -377,6 +382,8 @@ def current_image_path(entry: dict) -> Path:
     if item_id.startswith("BEY-X-"):
         item_slug = item_id.lower()
         return Path("assets/images/x/beys") / item_slug / f"{item_slug}.webp"
+    if item_id.startswith("TOOLS-X-"):
+        return Path("assets/images/x/tools") / f"{item_id.lower()}.webp"
     if item_id.startswith("PART-X-"):
         for part_type in ("blade", "ratchet", "bit"):
             if item_id.startswith(f"PART-X-{part_type.upper()}-"):

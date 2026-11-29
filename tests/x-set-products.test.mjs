@@ -223,7 +223,8 @@ test("Evangelion deck set reuses shared parts and exposes its storage box", () =
     name: "베이블레이드 수납 박스",
     en: "Beyblade Storage Box",
     category: "기타",
-    desc: ""
+    desc: "",
+    image: "assets/images/x/tools/tools-x-beyblade-storage-box.webp"
   });
 });
 
