@@ -757,8 +757,18 @@ const metalFightCharacterImages = [
   {
     "id": "CHARACTER-METAL-FIGHT-WALES",
     "name": "웨일즈",
-    "portraits": [],
-    "missingReason": "Full action-art reupload saved as wales.png, but alpha is entirely opaque and checkerboard baked in. BCC #173 is a promising official provenance reference but its scan was inaccessible, so matching the reupload to official retail card remains unverified.",
+    "portraits": [
+      {
+        "season": "metal-fight-2",
+        "image": "assets/images/metal-fight/characters/wales/metal-fight-2.png",
+        "sourcePage": "https://toppng.com/free-image/beyblade-metal-fusion-wales-PNG-free-PNG-Images_363919",
+        "sourceImage": "https://toppng.com/uploads/preview/beyblade-metal-fusion-wales-11564086232capda3fkrz.png",
+        "selectionNote": "User explicitly requested adding this full-body pose after background removal.",
+        "processing": "imagegen-cutout",
+        "processingNote": "Baked checkerboard removed from user-selected full-body reupload; branded official Wales promo corroborates the same pose. AI background extraction may alter fine edges.",
+        "outputSha256": "65cf6169c1655a8c00b4cc1ae62a5779026f3a9ca842815c2f76cb90b7e5af81"
+      }
+    ],
     "searchEvidence": [
       "https://www.beyblade-fc.com/posts/baku-chara",
       "https://www.beyblade-fc.com/posts/drawn/aehspk",
@@ -770,8 +780,18 @@ const metalFightCharacterImages = [
   {
     "id": "CHARACTER-METAL-FIGHT-SOPHIE",
     "name": "소피",
-    "portraits": [],
-    "missingReason": "Full action-art reupload saved as sophie.png, but alpha is entirely opaque. BCC #172 is a promising official provenance reference but its scan was inaccessible, so matching the reupload to official retail card remains unverified.",
+    "portraits": [
+      {
+        "season": "metal-fight-2",
+        "image": "assets/images/metal-fight/characters/sophie/metal-fight-2.png",
+        "sourcePage": "https://www.clipartkey.com/view/JRTimb_beyblade-metal-masters-grand-cetus-beyblade-metal-masters/",
+        "sourceImage": "https://www.clipartkey.com/mpngs/m/153-1531184_beyblade-metal-masters-grand-cetus-beyblade-metal-masters.png",
+        "selectionNote": "User explicitly requested adding this full-body pose after background removal.",
+        "processing": "imagegen-cutout",
+        "processingNote": "Light background and edge halo removed from user-selected full-figure reupload. AI background extraction is not a byte-identical official alpha original.",
+        "outputSha256": "956d3dcf00abbe37f04b887f4f2ba1000891dfa84dfc80238e52c8c33dfd5659"
+      }
+    ],
     "searchEvidence": [
       "https://www.beyblade-fc.com/posts/baku-chara",
       "https://www.beyblade-fc.com/posts/drawn/aehspk",
@@ -844,8 +864,18 @@ const metalFightCharacterImages = [
   {
     "id": "CHARACTER-METAL-FIGHT-ARGO",
     "name": "아르고",
-    "portraits": [],
-    "missingReason": "Actual Korean BB91 package front/back saved but no character illustration. Other candidates were screenshots or unverified art; no complete official render verified.",
+    "portraits": [
+      {
+        "season": "metal-fight-2",
+        "image": "assets/images/metal-fight/characters/argo/metal-fight-2.png",
+        "sourcePage": "https://www.imdb.com/pt/title/tt27586204/mediaviewer/rm3875558913/",
+        "sourceImage": "https://m.media-amazon.com/images/M/MV5BOGZlMjllYjUtMGFhZC00MWEzLTlkMWUtZTRiNjIzZjI3NjQxXkEyXkFqcGc%40._V1_.jpg",
+        "selectionNote": "User explicitly requested adding this full-body pose after background removal.",
+        "processing": "imagegen-retouch",
+        "processingNote": "User explicitly requested retouch as well as background removal. Built-in image_gen polished linework/cel shading and removed the dark compressed cast while using original muscular build, costume, grin and pose as reference. Blue wallpaper, logos, text and separate Bey removed. AI-retouched derivative, not untouched official art.",
+        "outputSha256": "fb685733c93d08307be9c039b92feb333055b9d74e3da10064691723ed7d8632"
+      }
+    ],
     "searchEvidence": [
       "https://www.beyblade-fc.com/posts/baku-chara",
       "https://www.beyblade-fc.com/posts/drawn/aehspk",
