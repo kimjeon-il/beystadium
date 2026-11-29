@@ -2,20 +2,24 @@ import { expect, test } from "@playwright/test";
 
 // P0 presentation contract: keep the existing route parser, search engine,
 // catalog data and detail-modal mechanics while changing the shared shell.
-test("desktop header groups direct destinations without adding navigation depth", async ({ page }, testInfo) => {
+test("desktop header lists only direct destinations", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "desktop header layout");
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  const groups = page.locator(".topbar-primary-nav .topbar-nav-group");
-  await expect(groups).toHaveCount(2);
-  await expect(groups.nth(0)).toHaveAttribute("aria-label", "완구");
-  await expect(groups.nth(1)).toHaveAttribute("aria-label", "미디어");
-  await expect(groups.nth(0).locator("button")).toHaveCount(2);
-  await expect(groups.nth(1).locator("button")).toHaveCount(3);
-  await expect(page.locator(".topbar-nav-label").first()).toBeVisible();
-  await page.locator(".topbar [data-category-catalog-open]").click();
-  await expect(page).toHaveURL(/#toy-catalog/);
-  await expect(page.locator(".topbar [data-category-catalog-open]")).toHaveAttribute("aria-current", "page");
+  const nav = page.getByRole("navigation", { name: "주 메뉴", exact: true });
+  await expect(nav.locator(":scope > *")).toHaveText(["홈", "도감", "발매목록", "등장인물", "방영목록"]);
+  for (const [name, address] of [
+    ["도감", /#toy-catalog/],
+    ["발매목록", /#toy-release/],
+    ["등장인물", /#anime-character/],
+    ["방영목록", /#anime-episode/],
+    ["홈", /\/$/]
+  ]) {
+    const destination = nav.getByRole("button", { name, exact: true });
+    await destination.click();
+    await expect(page).toHaveURL(address);
+    await expect(destination).toHaveAttribute("aria-current", "page");
+  }
 });
 
 test("unified-search shortcuts retain the query and synchronize the existing scope control", async ({ page }) => {

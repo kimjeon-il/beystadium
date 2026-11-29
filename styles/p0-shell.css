@@ -1,45 +1,14 @@
 /*
- * P0 common shell only: desktop navigation grouping, mobile bottom navigation,
+ * P0 common shell only: desktop navigation, mobile bottom navigation,
  * and the unified search page. Catalog/release/anime layouts are P1 work.
  * The existing route, search ranking, data loading and modal mechanics are unchanged.
  */
 @layer base, page, collection, table, release, anime, catalog, search, modal, mobile, sport-tech-preview, layout-p0;
 
 @layer layout-p0 {
-  /* Group direct destinations without turning them into nested menus. */
   @media (min-width: 40rem) {
     .topbar-primary-nav {
-      gap: clamp(8px, 1vw, 18px);
-    }
-
-    .topbar-nav-group,
-    .topbar-nav-links {
-      display: flex;
-      align-items: center;
-      min-width: 0;
-    }
-
-    .topbar-nav-group {
-      gap: clamp(5px, .7vw, 10px);
-    }
-
-    .topbar-nav-links {
-      gap: 2px;
-    }
-
-    .topbar-nav-label {
-      flex: 0 0 auto;
-      color: var(--ui-muted);
-      font-size: .6875rem;
-      font-weight: var(--font-weight-strong);
-      letter-spacing: .015em;
-      white-space: nowrap;
-    }
-
-    .topbar-nav-divider {
-      flex: 0 0 1px;
-      height: 22px;
-      background: var(--ui-stroke-subtle);
+      gap: clamp(4px, .6vw, 10px);
     }
 
     .topbar-primary-nav .topbar-primary-button {
@@ -62,16 +31,6 @@
   }
 
   @media (min-width: 40rem) and (max-width: 79.999rem) {
-    .topbar-nav-label,
-    .topbar-nav-divider {
-      display: none;
-    }
-
-    .topbar-nav-group,
-    .topbar-nav-links {
-      gap: 0;
-    }
-
     .topbar-primary-nav .topbar-primary-button {
       padding-inline: clamp(5px, .7vw, 10px);
     }
@@ -81,11 +40,6 @@
     .topbar {
       grid-template-columns: minmax(0, 1fr) minmax(160px, 220px);
       gap: clamp(8px, 1vw, 14px);
-    }
-
-    .topbar-primary-nav {
-      justify-self: start;
-      gap: 0;
     }
 
     .topbar-search {

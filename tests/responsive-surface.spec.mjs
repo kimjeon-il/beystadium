@@ -289,7 +289,7 @@ test("topbar stays 72px and keeps search available from 640px", { tag: "@design-
       await expect(page.locator(".mobile-topbar")).toBeHidden();
       await expect(home).toBeVisible();
       await expect(primaryNav).toBeVisible();
-      await expect(primaryNav.locator(".topbar-primary-button")).toHaveCount(6);
+      await expect(primaryNav.locator(".topbar-primary-button")).toHaveCount(5);
       await expect(menuButton).toBeHidden();
       await expect(page.locator(".mobile-bottom-nav")).toBeHidden();
 
