@@ -35,13 +35,13 @@ test("P1 tablet filter hides incompatible lines and applies removable filters", 
   await page.setViewportSize({ width: 768, height: 850 });
   await page.goto("/#toy-catalog?scope=bey&series=x");
   await page.locator("#mobileCatalogFilterOpen").click();
-  const sheet = page.getByRole("dialog", { name: "완구 도감 필터" });
+  const sheet = page.getByRole("dialog", { name: "필터", exact: true });
   await expect(sheet.getByRole("button", { name: "4D", exact: true })).toBeHidden();
   await expect(sheet.getByRole("button", { name: "베이직라인", exact: true })).toBeVisible();
   await sheet.getByRole("button", { name: "공격형", exact: true }).click();
   await sheet.getByRole("button", { name: "필터 적용" }).click();
   await expect(page.locator("#catalogCount")).toHaveText("67");
-  await page.getByRole("button", { name: "검색어 “공격형” 제거" }).click();
+  await page.getByRole("button", { name: "필터 “공격형” 제거" }).click();
   await expect(page.locator("#catalogSearchInput")).toHaveValue("");
   await page.locator('[data-query-chip-key="catalog-series"]').click();
   await expect(page.locator("#catalogSeriesFilter")).toHaveAttribute("data-scope", "all");
@@ -83,16 +83,22 @@ test("P1 desktop catalog sidebar updates the existing route and query without ch
   const geometry = await page.evaluate(() => {
     const a = document.querySelector(".catalog-filter-rail").getBoundingClientRect();
     const b = document.querySelector("#catalogGrid").getBoundingClientRect();
-    return { leftRail: a.left, rightRail: a.right, gridLeft: b.left };
+    return { leftRail: a.left, rightRail: a.right, gridLeft: b.left, pageLeft: document.querySelector(".catalog-panel").getBoundingClientRect().left };
   });
+  expect(geometry.leftRail).toBeLessThan(geometry.pageLeft);
+  expect(geometry.leftRail).toBeGreaterThanOrEqual(16);
   expect(geometry.rightRail).toBeLessThan(geometry.gridLeft);
-  await rail.locator('[data-rail-option="type"][data-rail-value="공격형"]').click();
-  await expect.poll(() => page.locator("#catalogSearchInput").inputValue()).toContain("공격형");
-  await expect(rail.locator('[data-rail-option="type"][data-rail-value="공격형"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(rail).toHaveCSS("border-top-width", "1px");
+  await expect(rail).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  const type = rail.locator('[data-rail-group="type"]');
+  await type.getByRole("button", { name: "공격형" }).click();
+  await expect(page).toHaveURL(/type=attack/);
+  await expect(type.getByRole("button", { name: "공격형" })).toHaveAttribute("aria-pressed", "true");
   await rail.locator('[data-rail-option="scope"][data-rail-value="parts"]').click();
   await expect(page.locator("#catalogSearchScope")).toHaveAttribute("data-scope", "parts");
-  await expect(page.locator("#catalogSearchInput")).toHaveValue("공격형");
-  await rail.locator('[data-rail-option="type"][data-rail-value=""]').click();
+  await expect(page).toHaveURL(/type=attack/);
+  await type.getByRole("button", { name: "전체", exact: true }).click();
+  await expect(page).not.toHaveURL(/type=attack/);
   await expect(page.locator("#catalogSearchInput")).toHaveValue("");
 });
 
@@ -124,30 +130,100 @@ test("catalog battle type filters match X types and preserve the name search", a
   };
 
   await applyType("공격형");
-  await expect(input).toHaveValue("공격형");
+  await expect(input).toHaveValue("");
   await expect(grid.locator('[data-id="BEY-X-BX-53-AERO-PEGASUS-3-70A"]')).toBeVisible();
   await expect(grid.locator('[data-id="BEY-X-BX-53-KNIGHT-SHIELD-VERSION-2-0-3-80N"]')).toHaveCount(0);
   await expect(grid.getByText("크로코 트레드 TQ 5-50GN", { exact: true })).toHaveCount(0);
 
-  await input.fill("크로코 트레드 디펜스형");
+  await applyType("방어형");
+  await input.fill("크로코 트레드");
   await expect(grid.getByText("크로코 트레드 TQ 5-50GN", { exact: true })).toHaveCount(3);
   if (mobile) await page.locator("#mobileCatalogFilterOpen").click();
   await expect(group.getByRole("button", { name: "방어형", exact: true })).toHaveAttribute("aria-pressed", "true");
   if (mobile) await controls.locator(".mobile-filter-sheet__close").click();
 
   await applyType("공격형");
-  await expect(input).toHaveValue("크로코 트레드 공격형");
+  await expect(input).toHaveValue("크로코 트레드");
   await expect(page.locator("#catalogCount")).toHaveText("0");
   await applyType("전체");
   await expect(input).toHaveValue("크로코 트레드");
   await expect(grid.getByText("크로코 트레드 TQ 5-50GN", { exact: true })).toHaveCount(3);
 });
 
+test("catalog classifies 4D systems and X lines independently of name search", async ({ page }, testInfo) => {
+  const mobile = testInfo.project.name === "mobile";
+  const controls = page.locator(mobile ? "#mobileCatalogFilters" : ".catalog-filter-rail");
+  const group = id => controls.locator(`[data-catalog-filter-group="${id}"]`);
+  const openFilters = async () => {
+    if (mobile) await page.locator("#mobileCatalogFilterOpen").click();
+  };
+  const applyFilters = async () => {
+    if (mobile) await controls.locator("[data-mobile-filter-apply]").click();
+  };
+  const input = page.locator("#catalogSearchInput");
+  const grid = page.locator("#catalogGrid");
+  const achilles = grid.locator('[data-id="BEY-BURST-B-105-Z-ACHILLES-11-XT"]');
+  const pegasis = grid.locator('[data-id="BEY-METAL-FIGHT-BB-105-BIG-BANG-PEGASIS-FD"]');
+
+  await page.goto("/#toy-catalog?q=제트+아킬레스");
+  await expect(achilles).toBeVisible();
+  await openFilters();
+  await expect(controls.getByRole("heading", { name: "필터", exact: true })).toBeVisible();
+  await expect(group("series").locator("button")).toHaveText(["전체", "탑블레이드", "메탈파이트", "버스트", "X"]);
+  await expect(controls.locator("details")).toHaveCount(0);
+  for (const id of ["system", "line", "type", "spin"]) await expect(group(id)).toBeHidden();
+  await group("scope").getByRole("button", { name: "베이", exact: true }).click();
+  await expect(group("type")).toBeVisible();
+  await expect(group("spin")).toBeVisible();
+  await group("series").getByRole("button", { name: "메탈파이트", exact: true }).click();
+  const system = group("system");
+  await expect(system.locator("h4, legend")).toHaveText("시스템");
+  await expect(group("line")).toBeHidden();
+  await system.getByRole("button", { name: "4D", exact: true }).click();
+  await applyFilters();
+  await expect(page).toHaveURL(/system=4d/);
+  await expect(input).toHaveValue("제트 아킬레스");
+  await expect(page.locator("#catalogCount")).toHaveText("0");
+  await expect(achilles).toHaveCount(0);
+
+  const payload = await (await page.request.get("/data/runtime/series/metal-fight.json")).json();
+  const fourD = new Set(payload.beyItems.filter(item => item.structure === "4d").map(item => item.id));
+  await input.fill("");
+  await expect(page.locator("#catalogCount")).toHaveText(String(fourD.size));
+  const displayedIds = await grid.locator("[data-id]").evaluateAll(cards => cards.map(card => card.dataset.id));
+  expect(displayedIds.length).toBeGreaterThan(0);
+  expect(displayedIds.every(id => fourD.has(id))).toBe(true);
+
+  await input.fill("빅뱅 페가시스");
+  await expect(pegasis).toBeVisible();
+  await page.reload();
+  await expect(pegasis).toBeVisible();
+  await expect(page.locator('[data-query-chip-key="catalog-facet:system"]')).toContainText("4D");
+
+  await openFilters();
+  await group("series").getByRole("button", { name: "X", exact: true }).click();
+  await expect(system).toBeHidden();
+  const line = group("line");
+  await expect(line.locator("h4, legend")).toHaveText("라인");
+  await line.getByRole("button", { name: "유니크라인" }).click();
+  await applyFilters();
+  await expect(page).toHaveURL(/series=x.*line=unique/);
+  await expect(page).not.toHaveURL(/system=4d/);
+  await input.fill("BX-53");
+  await expect(grid.locator('[data-id="BEY-X-BX-53-AERO-PEGASUS-3-70A"]')).toBeVisible();
+
+  await openFilters();
+  await group("scope").getByRole("button", { name: "장비", exact: true }).click();
+  for (const id of ["system", "line", "type", "spin"]) await expect(group(id)).toBeHidden();
+  await applyFilters();
+  await expect(page).not.toHaveURL(/line=unique/);
+});
+
 test("catalog keeps card heights consistent and identifies same-name editions", async ({ page }) => {
   await page.goto("/#toy-catalog?scope=bey&series=x");
   const grid = page.locator("#catalogGrid");
   const picturedCard = grid.locator(".catalog-card").filter({ has: page.locator("img") }).first();
-  const imagelessCard = grid.locator(".catalog-card").first();
+  const imagelessCard = grid.locator(".catalog-card").filter({ hasNot: page.locator("img") }).first();
   await expect(picturedCard).toBeVisible();
   await expect(imagelessCard.locator("img")).toHaveCount(0);
   expect((await imagelessCard.boundingBox()).height).toBeCloseTo((await picturedCard.boundingBox()).height, 1);
@@ -284,16 +360,16 @@ test("Bey, part, product and rare-prize details share the catalog layout", async
   await expect(detail.locator(".modal-inner--compact")).toHaveCSS("height", "380px");
 });
 
-test("P1 catalog rail reflects hash-only query restoration with unchanged series and scope", async ({ page }, testInfo) => {
+test("P1 catalog rail restores filter and search independently from the hash", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "Desktop filter rail state.");
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/#toy-catalog?scope=bey&series=x&q=%EA%B3%B5%EA%B2%A9%ED%98%95");
+  await page.goto("/#toy-catalog?scope=bey&series=x&type=attack");
   const rail = page.locator(".catalog-filter-rail");
-  await expect(rail.locator('[data-rail-option="type"][data-rail-value="공격형"]')).toHaveAttribute("aria-pressed", "true");
-  await page.evaluate(() => { window.location.hash = "#toy-catalog?scope=bey&series=x&q=%EB%B0%A9%EC%96%B4%ED%98%95"; });
-  await expect(page.locator("#catalogSearchInput")).toHaveValue("방어형");
-  await expect(rail.locator('[data-rail-option="type"][data-rail-value="방어형"]')).toHaveAttribute("aria-pressed", "true");
-  await expect(rail.locator('[data-rail-option="type"][data-rail-value="공격형"]')).toHaveAttribute("aria-pressed", "false");
+  await expect(rail.locator('[data-rail-option="type"][data-rail-value="attack"]')).toHaveAttribute("aria-pressed", "true");
+  await page.evaluate(() => { window.location.hash = "#toy-catalog?scope=bey&series=x&type=defense&q=크로코"; });
+  await expect(page.locator("#catalogSearchInput")).toHaveValue("크로코");
+  await expect(rail.locator('[data-rail-option="type"][data-rail-value="defense"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(rail.locator('[data-rail-option="type"][data-rail-value="attack"]')).toHaveAttribute("aria-pressed", "false");
 });
 
 test("P1 compact home has no preview theme control or horizontal overflow", async ({ page }, testInfo) => {

@@ -3,10 +3,11 @@ import { BeystadiumDataStore } from "#app/data-store";
 import { navigateToRoute } from "#app/navigation";
 import { defaultReleaseSeries } from "#app/release-core";
 import { setSortDropdownLabel } from "#app/table-list-view";
-import { catalogBattleTypeQueryValue, catalogSearchQueryTerms } from "./catalog-filter-core.js";
+import { catalogFilterState, selectCatalogFilter, syncCatalogFilterControls } from "./p1-catalog-sidebar.js?v=20261129-catalog-facets";
 import { bindScrollAffordances, clearScrollAffordance, clearScrollAffordances, scheduleScrollAffordances } from "#app/scroll-affordance";
 import {
   activeAppPanelName,
+  catalogSearch,
   clearSearchInputs,
   dropdownSummaryText,
   getNavigationRoots,
@@ -31,9 +32,6 @@ const mobileBottomNav = document.querySelector(".mobile-bottom-nav");
 const mobileSearchButton = document.querySelector("[data-mobile-search-open]");
 const mobileCatalogFilterOpen = document.querySelector("#mobileCatalogFilterOpen");
 const mobileCatalogFilters = document.querySelector("#mobileCatalogFilters");
-const catalogSeriesFilter = document.querySelector("#catalogSeriesFilter");
-const catalogSearchScope = document.querySelector("#catalogSearchScope");
-const catalogSearchInput = document.querySelector("#catalogSearchInput");
 const topbar = document.querySelector(".topbar");
 const topbarSearch = document.querySelector("#topbarSearch");
 const topbarSearchToggle = document.querySelector("#topbarSearchToggle");
@@ -45,6 +43,7 @@ const isMobileDrawerMode = () => mobileDrawerMediaQuery.matches;
 const currentMenuTrigger = () => menuButton;
 let mobileNavigationDepth = 0;
 let mobileFilterTrigger = null;
+let mobileFilterDraft;
 
 const compactTopbarSearchIsOpen = () => topbar?.classList.contains("is-compact-search-open");
 const setCompactTopbarSearchOpen = (open, { restoreFocus = false } = {}) => {
@@ -157,50 +156,10 @@ const focusMobileSearchInput = (attempt = 0) => {
   if (attempt < 40) requestAnimationFrame(() => focusMobileSearchInput(attempt + 1));
 };
 
-const mobileFilterGroupButtons = group =>
-  [...(mobileCatalogFilters?.querySelectorAll(`[data-mobile-filter-group="${group}"] button`) || [])];
-const setMobileFilterButtonActive = (button, active) => {
-  button?.classList.toggle("active", active);
-  button?.setAttribute("aria-pressed", String(Boolean(active)));
-};
-const selectMobileFilterButton = button => {
-  const group = button?.closest?.("[data-mobile-filter-group]");
-  if (!group) return;
-  group.querySelectorAll("button").forEach(option => setMobileFilterButtonActive(option, option === button));
-};
-const selectMobileFilterValue = (group, attribute, value) => {
-  const buttons = mobileFilterGroupButtons(group);
-  const target = buttons.find(button => (button.getAttribute(attribute) || "") === (value || "")) || buttons[0];
-  buttons.forEach(button => setMobileFilterButtonActive(button, button === target));
-};
-const mobileFilterQueryButtons = () =>
-  [...(mobileCatalogFilters?.querySelectorAll("[data-mobile-filter-query]") || [])];
-const mobileFilterKnownQueries = () =>
-  [...new Set(mobileFilterQueryButtons().map(button => button.dataset.mobileFilterQuery).filter(Boolean))];
-const syncMobileFilterSheet = () => {
-  selectMobileFilterValue("series", "data-mobile-filter-series", catalogSeriesFilter?.dataset.scope || "all");
-  selectMobileFilterValue("scope", "data-mobile-filter-scope", catalogSearchScope?.dataset.scope || "all");
-  const terms = catalogSearchQueryTerms(catalogSearchInput?.value).map(catalogBattleTypeQueryValue);
-  ["system", "type", "spin"].forEach(group => {
-    const buttons = mobileFilterGroupButtons(group);
-    const selectedValue = terms.findLast(term => buttons.some(button => button.dataset.mobileFilterQuery === term));
-    const target = buttons.find(button => button.dataset.mobileFilterQuery === selectedValue) || buttons[0];
-    buttons.forEach(button => setMobileFilterButtonActive(button, button === target));
-  });
-};
 const filterSheetMediaQuery = window.matchMedia("(max-width: 63.999rem)");
-const syncFilterSheetSystems = () => {
-  const series = mobileCatalogFilters?.querySelector("[data-mobile-filter-series].active")?.dataset.mobileFilterSeries;
-  const buttons = mobileFilterGroupButtons("system");
-  for (const button of buttons) {
-    const systemSeries = button.dataset.filterSystemSeries;
-    button.hidden = Boolean(systemSeries && series !== "all" && series !== systemSeries);
-  }
-  const group = buttons[0]?.closest("fieldset");
-  if (group) group.hidden = buttons.slice(1).every(button => button.hidden);
-  if (buttons.some(button => button.hidden && button.classList.contains("active"))) {
-    selectMobileFilterValue("system", "data-mobile-filter-query", "");
-  }
+const setMobileFilterDraft = state => {
+  mobileFilterDraft = state;
+  syncCatalogFilterControls(mobileCatalogFilters, state);
 };
 const setMobileFilterSheetOpen = open => {
   if (!mobileCatalogFilters) return;
@@ -209,8 +168,7 @@ const setMobileFilterSheetOpen = open => {
   document.body.classList.toggle("mobile-filters-open", nextOpen);
   if (nextOpen) {
     mobileFilterTrigger = document.activeElement;
-    syncMobileFilterSheet();
-    syncFilterSheetSystems();
+    setMobileFilterDraft(catalogFilterState());
     requestAnimationFrame(() => mobileCatalogFilters.querySelector(".mobile-filter-sheet__close")?.focus());
   } else if (mobileFilterTrigger?.isConnected) {
     mobileFilterTrigger.focus();
@@ -220,27 +178,13 @@ const setMobileFilterSheetOpen = open => {
 filterSheetMediaQuery.addEventListener("change", event => {
   if (!event.matches && mobileCatalogFilters && !mobileCatalogFilters.hidden) setMobileFilterSheetOpen(false);
 });
-const resetMobileFilterSheet = () => {
-  selectMobileFilterValue("series", "data-mobile-filter-series", "all");
-  selectMobileFilterValue("scope", "data-mobile-filter-scope", "all");
-  ["system", "type", "spin"].forEach(group => selectMobileFilterValue(group, "data-mobile-filter-query", ""));
-  syncFilterSheetSystems();
-};
+const resetMobileFilterSheet = () => setMobileFilterDraft({ series: "all", scope: "all", filters: {} });
 const applyMobileFilterSheet = () => {
-  const series = mobileCatalogFilters?.querySelector("[data-mobile-filter-series].active")?.dataset.mobileFilterSeries || "all";
-  const scope = mobileCatalogFilters?.querySelector("[data-mobile-filter-scope].active")?.dataset.mobileFilterScope || "all";
-  const selectedQueries = [...(mobileCatalogFilters?.querySelectorAll("[data-mobile-filter-query].active") || [])]
-    .map(button => button.dataset.mobileFilterQuery)
-    .filter(Boolean);
-  const knownQueries = new Set(mobileFilterKnownQueries());
-  const freeTerms = catalogSearchQueryTerms(catalogSearchInput?.value)
-    .filter(term => !knownQueries.has(catalogBattleTypeQueryValue(term)));
-  const query = [...freeTerms, ...selectedQueries].join(" ");
+  const query = catalogSearch?.value.trim() || "";
   setMobileFilterSheetOpen(false);
   navigateToRoute({
     type: "catalog",
-    series,
-    scope,
+    ...mobileFilterDraft,
     sort: appState.catalog.sort,
     page: 1,
     query
@@ -430,8 +374,7 @@ mobileCatalogFilters?.addEventListener("click", event => {
   const option = event.target.closest("[data-mobile-filter-group] button");
   if (option && mobileCatalogFilters.contains(option)) {
     event.preventDefault();
-    selectMobileFilterButton(option);
-    if (option.hasAttribute("data-mobile-filter-series")) syncFilterSheetSystems();
+    setMobileFilterDraft(selectCatalogFilter(mobileFilterDraft, option));
   }
 });
 menuButton?.addEventListener("click", event => {

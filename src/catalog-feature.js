@@ -9,9 +9,7 @@ import {
 import { renderCatalogItems, scrollCatalogGridIntoView } from "#app/catalog-view";
 import { navigateToRoute } from "#app/navigation";
 import { defaultCatalogSort, normalizeCatalogRouteSort, normalizeRoute } from "#app/route-parser";
-import {
-  normalizeCatalogSeries, releaseSeriesLabels
-} from "#app/release-core";
+import { normalizeCatalogSeries } from "#app/release-core";
 import { sortDropdownMarkup } from "#app/table-list-view";
 import {
   catalogQueryChips,
@@ -39,7 +37,8 @@ import {
   setSearchInputValue
 } from "#app/ui-elements";
 import { queryChipMarkup } from "#app/ui-markup";
-import { initializeP1CatalogSidebar } from "./p1-catalog-sidebar.js?v=20261129-clean-labels-modal-art";
+import { catalogFacetGroups } from "./catalog-facets.js";
+import { catalogSeriesFilterLabel, initializeCatalogFilterControls, syncDesktopCatalogFilters } from "./p1-catalog-sidebar.js?v=20261129-catalog-facets";
 
 const SEARCH_RENDER_DELAY = 100;
 let initialized = false;
@@ -54,6 +53,7 @@ const syncGlobalSearchScopePeers = scope => {
 const refreshCatalogState = () => {
   renderCatalogItems();
   renderCatalogFilterChips();
+  syncDesktopCatalogFilters();
 };
 const cancelCatalogRender = () => {
   if (catalogRenderTimer) clearTimeout(catalogRenderTimer);
@@ -88,6 +88,7 @@ const catalogRouteFromState = (overrides = {}) => normalizeRoute({
   sort: appState.catalog.sort,
   page: appState.catalog.page,
   query: catalogSearchQuery(),
+  filters: appState.catalog.filters,
   ...overrides
 });
 const syncCatalogRouteHash = ({ replace = true, force = false, overrides = {} } = {}) => {
@@ -103,6 +104,7 @@ const applyCatalogRouteState = route => {
   const catalogRoute = normalizeRoute({ type: "catalog", ...route });
   setCatalogSeries(catalogRoute.series, { refresh: false });
   setCatalogScope(catalogRoute.scope, { refresh: false });
+  appState.catalog.filters = catalogRoute.filters || {};
   appState.catalog.sort = catalogRoute.sort;
   setSearchInputValue(catalogSearch, catalogRoute.query);
   appState.catalog.page = catalogRoute.page;
@@ -111,8 +113,8 @@ const applyCatalogRouteState = route => {
   syncGlobalSearchScopePeers(["bey", "tools"].includes(catalogRoute.scope) ? catalogRoute.scope : "all");
   refreshCatalogState();
 };
-const openCategoryCatalog = ({ scope = "all", series = "all", sort = defaultCatalogSort(), page = 1, query = "", updateHash = true, replace = false, preserveSearch = false } = {}) => {
-  const route = normalizeRoute({ type: "catalog", scope, series, sort, page, query });
+const openCategoryCatalog = ({ scope = "all", series = "all", sort = defaultCatalogSort(), page = 1, query = "", filters, updateHash = true, replace = false, preserveSearch = false } = {}) => {
+  const route = normalizeRoute({ type: "catalog", scope, series, sort, page, query, filters });
   if (updateHash && !appState.routing.applying) {
     navigateToRoute(route, { replace });
     return;
@@ -133,7 +135,12 @@ const renderCatalogFilterChips = () => {
   if (root) {
     const series = appState.catalog.series;
     const chips = catalogQueryChips(catalogSearchQuery());
-    if (releaseSeriesLabels[series]) chips.unshift({ key: "catalog-series", label: releaseSeriesLabels[series] });
+    const filterChips = catalogFacetGroups.flatMap(({ id, options }) => {
+      const activeOption = options.find(([value]) => value === appState.catalog.filters[id]);
+      return activeOption ? [{ key: `catalog-facet:${id}`, label: activeOption[1], filter: true }] : [];
+    });
+    if (series !== "all") filterChips.unshift({ key: "catalog-series", label: catalogSeriesFilterLabel(series), filter: true });
+    chips.unshift(...filterChips);
     const markup = queryChipMarkup(chips);
     root.innerHTML = markup;
     root.hidden = !markup;
@@ -170,7 +177,7 @@ const initializeCatalogFeature = () => {
   if (initialized) return;
   initialized = true;
   initializeSearchHelpController();
-  initializeP1CatalogSidebar();
+  initializeCatalogFilterControls();
   bindSearchInput(catalogSearch, ".catalog-search-box", {
     onInput: input => {
       normalizeCatalogSearchInput(input);
@@ -198,6 +205,15 @@ const initializeCatalogFeature = () => {
     if (!chip) return;
     if (chip.dataset.queryChipKey === "catalog-series") {
       navigateToRoute(catalogRouteFromState({ series: "all", page: 1 }), {
+        replace: true, preserveSearch: true, preserveScroll: true
+      });
+      catalogSearch?.focus();
+      return;
+    }
+    if (chip.dataset.queryChipKey.startsWith("catalog-facet:")) {
+      const filters = { ...appState.catalog.filters };
+      delete filters[chip.dataset.queryChipKey.slice("catalog-facet:".length)];
+      navigateToRoute(catalogRouteFromState({ filters, page: 1 }), {
         replace: true, preserveSearch: true, preserveScroll: true
       });
       catalogSearch?.focus();

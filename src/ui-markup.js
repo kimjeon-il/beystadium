@@ -9,11 +9,12 @@ const segmentButtonMarkup = ({ value = "", label = "", active = false, dataAttr 
 const queryChipMarkup = queryOrEntries => {
   const entries = (Array.isArray(queryOrEntries) ? queryOrEntries : [{ label: queryOrEntries }])
     .map(entry => typeof entry === "string" ? { label: entry } : entry || {})
-    .map(entry => ({ key: String(entry.key || ""), label: String(entry.label || "").trim() }))
+    .map(entry => ({ key: String(entry.key || ""), label: String(entry.label || "").trim(), filter: entry.filter }))
     .filter(entry => entry.label);
   return entries.map(entry => {
     const keyAttribute = entry.key ? ` data-query-chip-key="${escapeAttributeValue(entry.key)}"` : "";
-    return `<button type="button" class="ui-chip-button active-query-chip" data-clear-query${keyAttribute} aria-label="${escapeAttributeValue(`검색어 “${entry.label}” 제거`)}">
+    const removeLabel = `${entry.filter ? "필터" : "검색어"} “${entry.label}” 제거`;
+    return `<button type="button" class="ui-chip-button active-query-chip" data-clear-query${keyAttribute} aria-label="${escapeAttributeValue(removeLabel)}">
       <span class="active-query-chip__value">${escapeHtml(entry.label)}</span>
       <span class="active-query-chip__remove" aria-hidden="true">×</span>
     </button>`;

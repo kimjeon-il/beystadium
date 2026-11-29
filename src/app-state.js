@@ -8,6 +8,7 @@ const appState = {
   catalog: {
     kind: "",
     series: "all",
+    filters: {},
     sort: "latest",
     page: 1,
     renderKey: ""

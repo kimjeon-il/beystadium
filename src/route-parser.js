@@ -1,4 +1,5 @@
 import { normalizeSearchScope } from "./search-scopes.js";
+import { catalogFacetGroups, normalizeCatalogFacets } from "./catalog-facets.js";
 
 const catalogRouteScopes = new Set(["all", "bey", "parts", "tools"]);
 const catalogSeries = new Set(["all", "topblade", "metal fight", "burst", "x"]);
@@ -78,20 +79,25 @@ const routeCodecs = {
   },
   catalog: {
     hashId: "toy-catalog",
-    normalize: route => ({
-      type: "catalog",
-      scope: normalizeCatalogRouteScope(route.scope),
-      series: normalizeCatalogSeries(route.series || "all"),
-      sort: normalizeCatalogRouteSort(route.sort),
-      page: normalizeCatalogRoutePage(route.page),
-      query: normalizeCatalogRouteQuery(route.query ?? route.q)
-    }),
+    normalize: route => {
+      const scope = normalizeCatalogRouteScope(route.scope);
+      const series = normalizeCatalogSeries(route.series);
+      const filters = normalizeCatalogFacets(route.filters, series, scope);
+      return {
+        type: "catalog", scope, series,
+        sort: normalizeCatalogRouteSort(route.sort),
+        page: normalizeCatalogRoutePage(route.page),
+        query: normalizeCatalogRouteQuery(route.query ?? route.q),
+        ...(Object.keys(filters).length ? { filters } : {})
+      };
+    },
     parse: params => ({
       scope: params.get("scope"),
       series: params.get("series") || "all",
       sort: params.get("sort"),
       page: params.get("page"),
-      query: params.get("q") || ""
+      query: params.get("q") || "",
+      filters: Object.fromEntries(catalogFacetGroups.map(({ id }) => [id, params.get(id)]))
     }),
     serialize: route => {
       const params = new URLSearchParams();
@@ -100,6 +106,7 @@ const routeCodecs = {
       params.set("sort", route.sort);
       params.set("page", String(route.page));
       if (route.query) params.set("q", route.query);
+      for (const [key, value] of Object.entries(route.filters || {})) params.set(key, value);
       return `#toy-catalog?${params.toString()}`;
     }
   },

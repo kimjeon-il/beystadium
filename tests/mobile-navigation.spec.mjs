@@ -289,9 +289,10 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     }
     await page.keyboard.press("Shift+Tab");
     await expect(sheet.locator("[data-mobile-filter-apply]")).toBeFocused();
-    await sheet.locator('[data-mobile-filter-query="공격형"]').click();
-    await waitForAnimations(sheet.locator('[data-mobile-filter-query="공격형"]'), { subtree: false });
-    const selected = sheet.locator('[data-mobile-filter-query="공격형"]');
+    await sheet.locator('[data-mobile-filter-scope="bey"]').click();
+    const selected = sheet.locator('[data-mobile-filter-query="attack"]');
+    await selected.click();
+    await waitForAnimations(selected, { subtree: false });
     await expect(selected).toHaveAttribute("aria-pressed", "true");
     if (visual) {
       const hit = await selected.evaluate(button => {
@@ -299,13 +300,14 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
         return document.elementFromPoint(x + width / 2, y - 3) === button;
       });
       expect(hit).toBe(true);
-      const unselected = sheet.locator('[data-mobile-filter-query="방어형"]');
+      const unselected = sheet.locator('[data-mobile-filter-query="defense"]');
       const background = await unselected.evaluate(el => getComputedStyle(el).backgroundColor);
       await expect(selected).not.toHaveCSS("background-color", background);
     }
     await sheet.locator("[data-mobile-filter-apply]").click();
     await expect(sheet).toBeHidden();
-    await expect(page.locator("#catalogSearchInput")).toHaveValue(/공격형/);
+    await expect(page).toHaveURL(/type=attack/);
+    await expect(page.locator("#catalogSearchInput")).toHaveValue("");
     expect(errors).toEqual([]);
   });
 

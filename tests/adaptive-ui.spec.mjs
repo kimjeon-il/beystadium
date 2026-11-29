@@ -61,12 +61,13 @@ test("mobile filter application and search stay operable across layout changes",
   await page.locator("#mobileCatalogFilterOpen").click();
   const sheet = page.locator("#mobileCatalogFilters");
   await expect(sheet).toBeVisible();
-  const option = sheet.locator('[data-mobile-filter-query]:not([data-mobile-filter-query=""]):visible').first();
-  const query = await option.getAttribute("data-mobile-filter-query");
+  const group = sheet.locator('[data-mobile-filter-group="line"]');
+  const option = group.locator('[data-mobile-filter-query="basic"]');
   await option.click();
   await sheet.locator("[data-mobile-filter-apply]").click();
   await expect(sheet).toBeHidden();
-  await expect.poll(() => page.locator("#catalogSearchInput").inputValue()).toContain(query);
+  await expect(page).toHaveURL(/line=basic/);
+  await expect(page.locator("#catalogSearchInput")).toHaveValue("");
   await page.locator(".mobile-bottom-nav [data-mobile-search-open]").click();
   await expect(page.locator("#searchResultsSearchInput")).toBeFocused();
 });

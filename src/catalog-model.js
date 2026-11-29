@@ -299,7 +299,22 @@ const catalogSortOptions = [
 ];
 const activeCatalogSortOption = () => catalogSortOptions.find(option => option.value === appState.catalog.sort) || catalogSortOptions[2];
 const catalogItemMatchesSeries = item => appState.catalog.series === "all" || item?.series === appState.catalog.series;
-const catalogUsesDefaultBrowseSet = query => !appState.catalog.kind && query.isEmpty;
+const catalogXLine = item => {
+  if (item.series !== "x") return "";
+  if (item.xLine || item.type !== "bey") return item.xLine || "";
+  for (const id of item.parts || []) {
+    const part = catalogCoreItemsById.get(id);
+    if (part?.type === "blade" && part.xLine) return part.xLine;
+  }
+  return "";
+};
+const catalogItemMatchesFacets = item => {
+  const { system, line, type, spin } = appState.catalog.filters;
+  return (!system || (item.series === "metal fight" && item.structure === system)) &&
+    (!line || catalogXLine(item) === line) &&
+    (!type || item.battleType === type) && (!spin || item.spin === spin);
+};
+const catalogUsesDefaultBrowseSet = query => !appState.catalog.kind && query.isEmpty && !Object.keys(appState.catalog.filters).length;
 const CATALOG_VISIBLE_ITEMS_CACHE_LIMIT = 48;
 const catalogVisibleItemsCache = new Map();
 const invalidateCatalogDerivedCaches = () => {
@@ -339,7 +354,7 @@ const visibleCatalogSubsetItems = ({ bucket, items, includeItem }) =>
     });
     const textQuery = battleTypes.length ? prepareCatalogSearchQuery(textTerms.map(term => term.raw).join(" ")) : query;
     return sortCatalogItems(items.filter(item =>
-      includeItem(item, query) &&
+      includeItem(item, query) && catalogItemMatchesFacets(item) &&
       battleTypes.every(type => item.battleType === type) &&
       (textQuery.isEmpty || catalogListSearchScore(item, textQuery) > 0)
     ));
@@ -375,6 +390,7 @@ const catalogRenderKey = () => [
   appState.catalog.kind || "",
   appState.catalog.series || "all",
   appState.catalog.sort,
+  JSON.stringify(appState.catalog.filters),
   catalogSearchQuery()
 ].join("|");
 
