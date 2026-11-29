@@ -318,8 +318,15 @@ test("character cards open the exact media Bey and restore the selected season",
   await expect(page).toHaveURL(/#anime-character\?season=metal-fight-2/);
   await expect(badge).toBeVisible();
   const unresolved = page.locator('[data-anime-character-card="노와구마"]');
-  await expect(unresolved.getByText("로크 오르소")).toBeVisible();
+  const plainBadge = unresolved.getByText("로크 오르소");
+  await expect(plainBadge).toBeVisible();
   await expect(unresolved.getByRole("link", { name: "로크 오르소" })).toHaveCount(0);
+  const badgeSurface = chip => chip.evaluate(element => {
+    const style = getComputedStyle(element);
+    return [style.backgroundColor, style.border, style.borderRadius, style.color, style.padding, style.textDecorationLine];
+  });
+  await page.mouse.move(0, 0);
+  expect(await badgeSurface(badge)).toEqual(await badgeSurface(plainBadge));
 });
 
 test("P1 media pages share links while preserving the existing content types", async ({ page }, testInfo) => {
