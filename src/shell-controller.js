@@ -43,14 +43,6 @@ const compactTopbarSearchMediaQuery = window.matchMedia("(min-width: 40rem) and 
 const mobileDrawerIsOpen = () => document.body.classList.contains("menu-open");
 const isMobileDrawerMode = () => mobileDrawerMediaQuery.matches;
 const currentMenuTrigger = () => menuButton;
-const mobilePanelTitles = {
-  overview: "홈",
-  all: "검색",
-  catalog: "완구 도감",
-  release: "제품 발매목록",
-  anime: "등장인물",
-  "anime-episodes": "애니메이션 방영목록"
-};
 let mobileNavigationDepth = 0;
 let mobileFilterTrigger = null;
 
@@ -70,7 +62,8 @@ const setCompactTopbarSearchOpen = (open, { restoreFocus = false } = {}) => {
 };
 
 const syncMobileTopbar = section => {
-  if (mobileTopbarTitle) mobileTopbarTitle.textContent = mobilePanelTitles[section] || "홈";
+  const title = document.querySelector(".category-page.active .category-page__title");
+  if (mobileTopbarTitle) mobileTopbarTitle.textContent = title?.textContent.trim() || "홈";
   if (mobileTopbarBack) mobileTopbarBack.hidden = section === "overview";
   const currentSection = normalizeSidebarSection(section);
   mobileBottomNav?.querySelectorAll(sidebarCurrentButtonSelector).forEach(button => {

@@ -13,7 +13,7 @@ const tableListTableMarkup = ({ scrollClass = "", tableClass = "", head = "", bo
 </div>`;
 const tableListSectionMarkup = tableMarkup => `<div class="table-list-section">${tableMarkup}</div>`;
 const tableListPageMarkup = ({ className = "", attrs = "", controlsMarkup = "", metaMarkup = "", tableMarkup = "" } = {}) =>
-  `<div class="${tableListClassName("table-list-page", className)}"${attrs ? ` ${attrs}` : ""}>
+  `<div class="${tableListClassName("table-list-page", "category-flow", className)}"${attrs ? ` ${attrs}` : ""}>
     ${controlsMarkup}
     ${metaMarkup}
     ${tableListSectionMarkup(tableMarkup)}

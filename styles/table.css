@@ -82,31 +82,14 @@
   box-shadow: var(--shadow-rest);
 }
 
-.table-list-page,
-.category-anime-episodes {
-  min-height: 0;
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--modal-flow-gap);
-}
-
 .table-list-page {
+  min-height: 0;
   container-type: inline-size;
 }
 
 .table-list-shell {
-  --modal-body-width: 100%;
-  --modal-flow-gap: 12px;
   --table-list-scrollbar-x-shift: 0px;
-  width: 100%;
-  max-width: var(--catalog-content-max, var(--catalog-grid-max-width, var(--page-max)));
-  min-height: 0;
-  margin: 0 auto;
-  padding: var(--panel-control-top-padding, 8px) 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--modal-flow-gap);
+  min-width: 0;
 }
 
 .table-list-scroll,

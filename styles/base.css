@@ -15,6 +15,7 @@
   color-scheme: light dark;
   --page-gutter: clamp(18px, 5vw, 96px);
   --page-max: 1680px;
+  --category-page-max: 1320px;
   --ui-bg: light-dark(#f0f2f5, #101419);
   --ui-surface: light-dark(#f7f9fc, #151b23);
   --ui-section-bg: light-dark(#e9eef4, #1c2531);
@@ -697,7 +698,7 @@ main {
   top: 0;
   z-index: 110;
   --topbar-side-size: 44px;
-  --topbar-content-inset: max(var(--page-gutter), calc((100% - var(--catalog-content-max, min(var(--page-max), 1320px))) / 2));
+  --topbar-content-inset: max(var(--page-gutter), calc((100% - var(--category-page-max)) / 2));
   box-sizing: border-box;
   width: 100%;
   max-width: none;
@@ -815,11 +816,8 @@ body[data-active-panel="all"] .topbar-search {
 }
 
 .app-shell {
-  --section-heading-align: flex-end;
   --catalog-grid-min-card-width: clamp(148px, 19vw, 244px);
   --catalog-grid-columns: repeat(auto-fill, minmax(min(100%, var(--catalog-grid-min-card-width)), 1fr));
-  --catalog-grid-max-width: min(var(--page-max), 1320px);
-  --catalog-content-max: var(--catalog-grid-max-width);
   --catalog-grid-gap: clamp(8px, 1.1vw, 12px);
   --catalog-card-min-height: clamp(132px, calc(118px + 2.8vw), 176px);
   --catalog-card-padding: clamp(10px, 1.1vw, 16px);
@@ -834,49 +832,37 @@ body[data-active-panel="all"] .topbar-search {
   color: var(--ui-text);
 }
 
-.section-heading {
-  width: var(--section-heading-width, auto);
-  max-width: var(--section-heading-max-width, var(--page-max));
-  min-height: var(--section-heading-min-height, 116px);
-  display: var(--section-heading-display, flex);
-  grid-template-columns: var(--section-heading-columns, none);
-  align-items: var(--section-heading-align, flex-end);
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--section-heading-gap, 20px);
-  margin: var(--section-heading-margin, 0 0 8px);
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0;
-  border: 0;
-  box-shadow: none;
+.category-page {
+  --category-gap: 12px;
+  max-width: var(--category-page-max);
 }
 
-.section-heading > div {
-  display: block;
-  min-width: var(--section-heading-content-min-width, auto);
-  justify-self: var(--section-heading-content-justify-self, auto);
-}
-
-.section-heading > .section-title-group {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  flex-wrap: nowrap;
-  gap: 4px;
+.category-flow,
+.app-panel.category-page.active {
+  display: grid;
   min-width: 0;
-  justify-self: start;
+  gap: var(--category-gap);
 }
 
-.section-heading h2 {
+.category-page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  gap: var(--category-gap);
+}
+
+.category-page__title {
   margin: 0;
   color: var(--ui-text);
   font-size: var(--font-title);
   font-weight: var(--font-weight-title);
-  line-height: var(--section-title-line-height, 1.02);
-  white-space: var(--section-title-white-space, normal);
-  word-break: var(--section-title-word-break, normal);
-  overflow-wrap: var(--section-title-overflow-wrap, normal);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.category-page__count {
+  justify-self: end;
 }
 
 .result-count {
@@ -1058,19 +1044,6 @@ html.route-booting .to-top {
 }
 
 .app-panel[data-app-panel] {
-  --section-heading-width: 100%;
-  --section-heading-min-height: 82px;
-  --section-heading-display: grid;
-  --section-heading-columns: minmax(0, 1fr) auto;
-  --section-heading-align: end;
-  --section-heading-gap: 24px;
-  --section-heading-margin: 0 auto 22px;
-  --section-heading-content-min-width: 0;
-  --section-heading-content-justify-self: start;
-  --section-title-line-height: 1;
-  --section-title-white-space: nowrap;
-  --section-title-word-break: keep-all;
-  --section-title-overflow-wrap: normal;
   --result-count-justify-self: end;
   --result-count-align-self: end;
   --result-count-margin: 0 0 8px;

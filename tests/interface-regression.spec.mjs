@@ -303,7 +303,7 @@ test("search results own live search controls", async ({ page }, testInfo) => {
   const layout = () => page.evaluate(() => {
     const search = document.querySelector(".search-results-search");
     const searchBox = document.querySelector(".search-results-search-box");
-    const heading = document.querySelector(".search-results-heading");
+    const heading = document.querySelector(".search-results-panel .category-page__header");
     const summary = document.querySelector(".search-results-summary");
     const snapshot = element => {
       const rect = element.getBoundingClientRect();

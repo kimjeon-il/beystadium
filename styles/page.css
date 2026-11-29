@@ -1,19 +1,6 @@
 @layer page {
-.app-panel:is(
-  [data-app-panel="catalog"],
-  [data-app-panel="release"],
-  [data-app-panel="anime"],
-  [data-app-panel="anime-episodes"]
-) {
-  --section-heading-width: 100%;
-  --section-heading-max-width: var(--catalog-content-max);
-  --section-heading-min-height: 0;
-  --section-heading-columns: minmax(0, 1fr) auto;
-  --section-heading-align: end;
-  --section-heading-gap: clamp(12px, 1.8vw, 24px);
-  --section-heading-margin: 0 auto clamp(14px, 1.8vw, 18px);
+.category-page {
   --result-count-margin: 0 0 4px;
-  --panel-control-top-padding: 8px;
   --catalog-control-columns: minmax(0, 1fr);
   --catalog-control-justify: stretch;
   --catalog-control-gap: 0;
@@ -21,7 +8,7 @@
   --catalog-toolbar-columns: auto minmax(0, 1fr);
   --catalog-toolbar-align: stretch;
   --catalog-toolbar-justify: stretch;
-  --catalog-control-row-gap: 12px;
+  --catalog-control-row-gap: var(--category-gap);
   --catalog-toolbar-gap: var(--catalog-control-row-gap);
   --catalog-toolbar-margin: 0;
   --catalog-toolbar-margin-left: 0;
@@ -57,8 +44,6 @@
   --catalog-search-box-min-width: 0;
   --catalog-search-box-max-width: 100%;
   --catalog-search-box-flex: 1 1 auto;
-  --catalog-control-stack-gap: var(--catalog-control-row-gap);
-  --catalog-filter-card-gap: var(--catalog-control-row-gap);
   --catalog-pill-radius: 12px;
   --catalog-chip-row-height: 36px;
 }
@@ -125,9 +110,7 @@
   justify-content: var(--catalog-control-justify);
   gap: var(--catalog-control-gap);
   width: 100%;
-  max-width: var(--catalog-content-max, var(--catalog-grid-max-width, var(--page-max)));
-  padding: var(--panel-control-top-padding, 8px) 0 0;
-  margin: 0 auto var(--catalog-control-stack-gap);
+  margin: 0;
   background: var(--ui-bg);
   background-image: none;
   overflow: visible;
@@ -283,34 +266,10 @@
   max-width: 100%;
 }
 
-@media (max-width: 63.999rem) {
-  .app-panel:is(
-    [data-app-panel="catalog"],
-    [data-app-panel="release"],
-    [data-app-panel="anime"],
-    [data-app-panel="anime-episodes"]
-  ) {
-    --section-heading-gap: clamp(10px, 2vw, 18px);
-    --section-heading-margin: 0 auto clamp(12px, 1.8vw, 16px);
-    --result-count-margin: 0 0 3px;
-    --catalog-toolbar-gap: var(--catalog-control-row-gap);
-  }
-}
-
 @media (max-width: 39.999rem) {
-  .app-panel:is(
-    [data-app-panel="catalog"],
-    [data-app-panel="release"],
-    [data-app-panel="anime"],
-    [data-app-panel="anime-episodes"]
-  ) {
-    --section-heading-gap: 8px;
-    --section-heading-margin: 0 auto 12px;
+  .category-page {
     --result-count-margin: 0 0 2px;
     --catalog-control-gap: 10px;
-    --catalog-control-stack-gap: var(--catalog-control-row-gap);
-    --catalog-filter-card-gap: var(--catalog-control-row-gap);
-    --catalog-toolbar-gap: var(--catalog-control-row-gap);
   }
 }
 }

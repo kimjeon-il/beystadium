@@ -209,8 +209,8 @@ const animeLayoutSnapshot = page => page.evaluate(() => {
   };
   return {
     control: snapshot(".anime-control-bar"),
-    collection: snapshot(".anime-combined"),
-    section: snapshot(".anime-subsection"),
+    collection: snapshot(".anime-panel .category-page__body"),
+    section: snapshot(".anime-panel .category-collection__section"),
     query: snapshot(".anime-query-row"),
     grid: snapshot("#animeCharacterGrid"),
     card: snapshot("#animeCharacterGrid .anime-character-card")

@@ -471,7 +471,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
 
     const input = page.locator("#searchResultsSearchInput");
     await expect(page.locator('[data-app-panel="all"].active')).toBeVisible();
-    await expect(page.locator("#mobileTopbarTitle")).toHaveText("검색");
+    await expect(page.locator("#mobileTopbarTitle")).toHaveText("검색결과");
     await expect(page.locator("#mobileTopbarBack")).toBeVisible();
     await expect(input).toBeFocused();
     await expect(page.locator("#searchResultsSearchScope")).toBeVisible();

@@ -12,6 +12,51 @@ const destinations = [
   { name: "detail", route: "#BEY-METAL-FIGHT-BB-28-STORM-PEGASIS-105RF", ready: "#detailModal[open] .modal-inner" }
 ];
 
+test("category screens share one frame and heading alignment", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "Compare category layouts in a single resized browser.");
+  test.setTimeout(120_000);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const categories = destinations.slice(1, 6);
+  for (const width of [320, 390, 640, 768, 1024, 1440, 1680]) {
+    await page.setViewportSize({ width, height: 850 });
+    let reference;
+    for (const { name, route, ready } of categories) {
+      await page.goto(`/${route}`);
+      await expect(page.locator(ready).first()).toBeVisible();
+      const active = page.locator(".category-page.active");
+      const heading = active.locator(":scope > .category-page__header > .category-page__title");
+      const body = active.locator(":scope > .category-page__body");
+      await expect(body).toBeVisible();
+      await expect(active).toHaveCSS("display", "grid");
+      await expect(heading).toHaveAttribute("id", await active.getAttribute("aria-labelledby"));
+      const frame = await active.evaluate(element => {
+        const title = element.querySelector(".category-page__title");
+        const body = element.querySelector(".category-page__body");
+        const headingBox = title.getBoundingClientRect();
+        const bodyBox = body.getBoundingClientRect();
+        return {
+          left: Math.round(bodyBox.left),
+          right: Math.round(bodyBox.right),
+          pageTop: Math.round(element.getBoundingClientRect().top),
+          titleLeft: Math.round(headingBox.left),
+          titleTop: Math.round(headingBox.top),
+          ...(headingBox.height ? { bodyTop: Math.round(bodyBox.top) } : {})
+        };
+      });
+      reference ??= frame;
+      for (const edge of Object.keys(frame)) {
+        expect(Math.abs(frame[edge] - reference[edge]), `${name} at ${width}px: ${edge}`).toBeLessThanOrEqual(1);
+      }
+      if (width < 640) {
+        await expect(heading).toBeHidden();
+        await expect(page.locator("#mobileTopbarTitle")).toHaveText(await heading.textContent());
+      } else {
+        await expect(heading).toBeVisible();
+      }
+    }
+  }
+});
+
 for (const { name, route, ready } of destinations) {
   test(`P1 breakpoint layout: ${name}`, async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop", "Resize Chromium within one project; mobile-touch flows have separate tests.");

@@ -29,11 +29,11 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="./styles/base.css?v=20261129-search-home" data-style-key="base">
-    <link rel="stylesheet" href="./styles/mobile.css?v=20261129-search-home" data-style-key="mobile">
+    <link rel="stylesheet" href="./styles/base.css?v=20261129-category-layout" data-style-key="base">
+    <link rel="stylesheet" href="./styles/mobile.css?v=20261129-category-layout" data-style-key="mobile">
     <link rel="stylesheet" href="./styles/sport-tech-preview.css?v=20261129-search-home" data-style-key="sport-tech-preview">
-    <link rel="stylesheet" href="./styles/p0-shell.css?v=20261129-flat-nav" data-style-key="p0-shell">
-    <link rel="stylesheet" href="./styles/p1-layout.css?v=20261129-search-home-heading" data-style-key="p1-layout">
+    <link rel="stylesheet" href="./styles/p0-shell.css?v=20261129-category-layout" data-style-key="p0-shell">
+    <link rel="stylesheet" href="./styles/p1-layout.css?v=20261129-category-layout" data-style-key="p1-layout">
   </head>
   <body class="is-overview" data-active-panel="overview">
     <div class="data-load-status" id="dataLoadStatus" role="status" aria-live="polite" hidden>
@@ -193,139 +193,131 @@
           </div>
         </div>
 
-        <div class="app-panel search-results-panel" data-app-panel="all">
-          <section class="search-results-page" aria-labelledby="searchResultsTitle">
-            <div class="search-results-heading">
-              <h2 id="searchResultsTitle">검색결과</h2>
-              <p class="search-results-summary"><b id="globalCount">0</b>개 항목</p>
-            </div>
+        <section class="app-panel category-page search-results-panel" data-app-panel="all" aria-labelledby="searchResultsTitle">
+          <header class="category-page__header">
+            <h2 class="category-page__title" id="searchResultsTitle">검색결과</h2>
+          </header>
+          <div class="category-page__body category-flow">
             <div class="unified-search search-results-search" role="search">
               <div class="search-box global-search-box search-results-search-box">
                 <span class="search-icon" aria-hidden="true"></span><input id="searchResultsSearchInput" type="search" placeholder="검색어를 입력해주세요." aria-label="검색어">
               </div>
             </div>
             <div class="search-category-nav" id="searchResultsSearchScope" data-scope="all" role="group" aria-label="검색 결과 분류 바로 선택"></div>
+            <p class="search-results-summary category-page__count"><b id="globalCount">0</b>개 항목</p>
             <div class="search-results-list" id="globalGrid" aria-live="polite"></div>
-          </section>
-        </div>
+          </div>
+        </section>
 
-        <div class="app-panel catalog-panel" data-app-panel="catalog">
-          <div class="section-heading">
-            <div class="section-title-group">
-              <h2>완구 도감</h2>
+        <section class="app-panel category-page catalog-panel" data-app-panel="catalog" aria-labelledby="catalogTitle">
+          <header class="category-page__header">
+            <h2 class="category-page__title" id="catalogTitle">완구 도감</h2>
+          </header>
+          <div class="category-page__body category-flow category-page__body--sidebar">
+            <aside class="catalog-filter-rail" aria-label="완구 도감 필터"></aside>
+
+            <div class="catalog-main category-flow">
+              <div class="catalog-control-bar">
+                <div class="toolbar catalog-toolbar">
+                <details class="catalog-dropdown catalog-series-dropdown" id="catalogSeriesFilter" data-scope="all" aria-label="완구 시리즈">
+                    <summary><b class="catalog-dropdown-value">베이블레이드 X</b></summary>
+                    <div class="catalog-dropdown-menu">
+                      <button type="button" class="ui-dropdown-item active" data-catalog-series="all" data-summary-label="전체 시리즈">전체</button>
+                      <button type="button" class="ui-dropdown-item" data-catalog-series="topblade">탑블레이드</button>
+                      <button type="button" class="ui-dropdown-item" data-catalog-series="metal fight">메탈베이블레이드</button>
+                      <button type="button" class="ui-dropdown-item" data-catalog-series="burst">베이블레이드 버스트</button>
+                      <button type="button" class="ui-dropdown-item" data-catalog-series="x">베이블레이드 X</button>
+                    </div>
+                  </details>
+                  <div class="catalog-search-controls">
+                    <div class="unified-search catalog-local-search">
+                      <div class="search-box global-search-box catalog-search-box">
+                        <details class="search-scope catalog-dropdown" id="catalogSearchScope" data-scope="all" aria-label="완구 검색 범위">
+                          <summary><b class="catalog-dropdown-value">전체</b></summary>
+                          <div class="catalog-dropdown-menu">
+                          <button type="button" class="ui-dropdown-item active" data-catalog-search-scope="all">전체</button>
+                          <button type="button" class="ui-dropdown-item" data-catalog-search-scope="bey">베이</button>
+                          <button type="button" class="ui-dropdown-item" data-catalog-search-scope="parts">부품</button>
+                          <button type="button" class="ui-dropdown-item" data-catalog-search-scope="tools">장비</button>
+                          </div>
+                        </details>
+                        <span class="search-icon" aria-hidden="true"></span>
+                        <input id="catalogSearchInput" type="search" placeholder="완구 도감에서 검색" data-search-placeholder="완구 도감에서 검색" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-autocomplete="none">
+                        <button type="button" class="catalog-search-help-button" id="catalogSearchHelpButton" aria-label="상세검색 도움말" aria-expanded="false" aria-controls="catalogSearchHelpPopover">?</button>
+                      </div>
+                    </div>
+                  </div>
+                  <button class="ui-button mobile-catalog-filter-button" id="mobileCatalogFilterOpen" type="button" aria-haspopup="dialog" aria-controls="mobileCatalogFilters">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span>필터</span>
+                  </button>
+                </div>
+                <div class="catalog-search-help-popover" id="catalogSearchHelpPopover" role="tooltip" hidden>
+                  <strong>상세검색</strong>
+                  <p>띄어쓰기로 여러 조건을 함께 검색할 수 있습니다.</p>
+                  <dl data-help-details>
+                    <dt>부품</dt>
+                    <dd>메탈: 페이스 · 휠 · 트랙 · 버텀<br>버스트: 레이어 · 디스크 · 드라이버<br>X: 블레이드 · 래칫 · 비트</dd>
+                    <dt>타입</dt>
+                    <dd>공격형 · 방어형 · 지구형 · 균형형<br>어택형 · 디펜스형 · 스태미나형 · 밸런스형</dd>
+                    <dt>회전</dt>
+                    <dd>우회전 · 좌회전 · 양회전</dd>
+                    <dt>장비</dt>
+                    <dd>런처 · 그립 · 스타디움 · 기타</dd>
+                  </dl>
+                </div>
+              </div>
+
+              <div class="category-collection__section category-flow">
+                <div class="category-collection__meta-row catalog-query-row">
+                  <div class="catalog-filter-chips catalog-query-chips is-empty" data-catalog-filter-chips="catalog" hidden></div>
+                  <div class="catalog-query-actions">
+                    <p class="result-count catalog-query-count"><b id="catalogCount">0</b>개 항목</p>
+                    <div class="list-sort-control catalog-sort-control" data-catalog-sort-control></div>
+                  </div>
+                </div>
+                <div class="category-collection__grid catalog-grid" id="catalogGrid"></div>
+                <div class="category-collection__pagination catalog-pagination" id="catalogPagination" aria-live="polite"></div>
+              </div>
             </div>
           </div>
+        </section>
 
-          <aside class="catalog-filter-rail" aria-label="완구 도감 필터"></aside>
+        <section class="app-panel category-page release-panel" data-app-panel="release" aria-labelledby="releaseTitle">
+          <header class="category-page__header">
+            <h2 class="category-page__title" id="releaseTitle">제품 발매목록</h2>
+          </header>
+          <div class="category-page__body category-flow">
+            <div class="table-list-shell" data-release-page-content></div>
+          </div>
+        </section>
 
-          <div class="catalog-main">
-          <div class="catalog-control-bar">
-            <div class="toolbar catalog-toolbar">
-            <details class="catalog-dropdown catalog-series-dropdown" id="catalogSeriesFilter" data-scope="all" aria-label="완구 시리즈">
-                <summary><b class="catalog-dropdown-value">베이블레이드 X</b></summary>
-                <div class="catalog-dropdown-menu">
-                  <button type="button" class="ui-dropdown-item active" data-catalog-series="all" data-summary-label="전체 시리즈">전체</button>
-                  <button type="button" class="ui-dropdown-item" data-catalog-series="topblade">탑블레이드</button>
-                  <button type="button" class="ui-dropdown-item" data-catalog-series="metal fight">메탈베이블레이드</button>
-                  <button type="button" class="ui-dropdown-item" data-catalog-series="burst">베이블레이드 버스트</button>
-                  <button type="button" class="ui-dropdown-item" data-catalog-series="x">베이블레이드 X</button>
-                </div>
-              </details>
-              <div class="catalog-search-controls">
-                <div class="unified-search catalog-local-search">
-                  <div class="search-box global-search-box catalog-search-box">
-                    <details class="search-scope catalog-dropdown" id="catalogSearchScope" data-scope="all" aria-label="완구 검색 범위">
-                      <summary><b class="catalog-dropdown-value">전체</b></summary>
-                      <div class="catalog-dropdown-menu">
-                      <button type="button" class="ui-dropdown-item active" data-catalog-search-scope="all">전체</button>
-                      <button type="button" class="ui-dropdown-item" data-catalog-search-scope="bey">베이</button>
-                      <button type="button" class="ui-dropdown-item" data-catalog-search-scope="parts">부품</button>
-                      <button type="button" class="ui-dropdown-item" data-catalog-search-scope="tools">장비</button>
-                      </div>
-                    </details>
+        <section class="app-panel category-page anime-panel" data-app-panel="anime" aria-labelledby="characterTitle">
+          <header class="category-page__header">
+            <h2 class="category-page__title" id="characterTitle">애니메이션 등장인물</h2>
+            <nav class="media-section-tabs" aria-label="미디어 메뉴"><a href="#anime-character" aria-current="page">등장인물</a><a href="#anime-episode">방영목록</a></nav>
+          </header>
+          <div class="category-page__body category-flow">
+            <div class="catalog-control-bar anime-control-bar">
+              <div class="toolbar catalog-toolbar anime-toolbar">
+                <div class="anime-character-season-filter" data-anime-character-season-filter></div>
+                <div class="unified-search catalog-local-search anime-local-search">
+                  <div class="search-box global-search-box catalog-search-box anime-search-box">
                     <span class="search-icon" aria-hidden="true"></span>
-                    <input id="catalogSearchInput" type="search" placeholder="완구 도감에서 검색" data-search-placeholder="완구 도감에서 검색" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-autocomplete="none">
-                    <button type="button" class="catalog-search-help-button" id="catalogSearchHelpButton" aria-label="상세검색 도움말" aria-expanded="false" aria-controls="catalogSearchHelpPopover">?</button>
+                    <input id="animeSearchInput" type="search" placeholder="등장인물에서 검색" data-search-placeholder="등장인물에서 검색" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-autocomplete="none">
+                    <button type="button" class="catalog-search-help-button anime-search-help-button" id="animeSearchHelpButton" aria-label="상세검색 도움말" aria-expanded="false" aria-controls="animeSearchHelpPopover">?</button>
                   </div>
                 </div>
               </div>
-              <button class="ui-button mobile-catalog-filter-button" id="mobileCatalogFilterOpen" type="button" aria-haspopup="dialog" aria-controls="mobileCatalogFilters">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                </svg>
-                <span>필터</span>
-              </button>
-            </div>
-            <div class="catalog-search-help-popover" id="catalogSearchHelpPopover" role="tooltip" hidden>
-              <strong>상세검색</strong>
-              <p>띄어쓰기로 여러 조건을 함께 검색할 수 있습니다.</p>
-              <dl data-help-details>
-                <dt>부품</dt>
-                <dd>메탈: 페이스 · 휠 · 트랙 · 버텀<br>버스트: 레이어 · 디스크 · 드라이버<br>X: 블레이드 · 래칫 · 비트</dd>
-                <dt>타입</dt>
-                <dd>공격형 · 방어형 · 지구형 · 균형형<br>어택형 · 디펜스형 · 스태미나형 · 밸런스형</dd>
-                <dt>회전</dt>
-                <dd>우회전 · 좌회전 · 양회전</dd>
-                <dt>장비</dt>
-                <dd>런처 · 그립 · 스타디움 · 기타</dd>
-              </dl>
-            </div>
-          </div>
-
-          <div class="category-collection catalog-combined">
-            <div class="category-collection__section catalog-subsection">
-              <div class="category-collection__meta-row catalog-query-row">
-                <div class="catalog-filter-chips catalog-query-chips is-empty" data-catalog-filter-chips="catalog" hidden></div>
-                <div class="catalog-query-actions">
-                  <p class="result-count catalog-query-count"><b id="catalogCount">0</b>개 항목</p>
-                  <div class="list-sort-control catalog-sort-control" data-catalog-sort-control></div>
-                </div>
-              </div>
-              <div class="category-collection__grid catalog-grid" id="catalogGrid"></div>
-              <div class="category-collection__pagination catalog-pagination" id="catalogPagination" aria-live="polite"></div>
-            </div>
-          </div>
-          </div>
-        </div>
-
-        <div class="app-panel release-panel" data-app-panel="release">
-          <div class="section-heading">
-            <div class="section-title-group">
-              <h2>제품 발매목록</h2>
-            </div>
-          </div>
-
-          <div class="table-list-shell release-page-shell" data-release-page-content></div>
-        </div>
-
-        <div class="app-panel anime-panel" data-app-panel="anime">
-          <div class="section-heading">
-            <div class="section-title-group">
-              <h2>애니메이션 등장인물</h2>
-            </div>
-          </div>
-
-          <nav class="media-section-tabs" aria-label="미디어 메뉴"><a href="#anime-character" aria-current="page">등장인물</a><a href="#anime-episode">방영목록</a></nav>
-
-          <div class="catalog-control-bar anime-control-bar">
-            <div class="toolbar catalog-toolbar anime-toolbar">
-              <div class="anime-character-season-filter" data-anime-character-season-filter></div>
-              <div class="unified-search catalog-local-search anime-local-search">
-                <div class="search-box global-search-box catalog-search-box anime-search-box">
-                  <span class="search-icon" aria-hidden="true"></span>
-                  <input id="animeSearchInput" type="search" placeholder="등장인물에서 검색" data-search-placeholder="등장인물에서 검색" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-autocomplete="none">
-                  <button type="button" class="catalog-search-help-button anime-search-help-button" id="animeSearchHelpButton" aria-label="상세검색 도움말" aria-expanded="false" aria-controls="animeSearchHelpPopover">?</button>
-                </div>
+              <div class="catalog-search-help-popover anime-search-help-popover" id="animeSearchHelpPopover" role="tooltip" hidden>
+                <strong>등장인물 및 베이 검색</strong>
+                <p>이름이나 관련 베이로 검색할 수 있습니다.</p>
               </div>
             </div>
-            <div class="catalog-search-help-popover anime-search-help-popover" id="animeSearchHelpPopover" role="tooltip" hidden>
-              <strong>등장인물 및 베이 검색</strong>
-              <p>이름이나 관련 베이로 검색할 수 있습니다.</p>
-            </div>
-          </div>
 
-          <div class="category-collection catalog-combined anime-combined">
-            <div class="category-collection__section catalog-subsection anime-subsection">
+            <div class="category-collection__section category-flow">
               <div class="category-collection__meta-row catalog-query-row anime-query-row">
                 <p class="result-count catalog-query-count anime-query-count"><b id="animeCount">0</b>개 항목</p>
               </div>
@@ -333,19 +325,17 @@
               <div class="category-collection__pagination catalog-pagination anime-pagination" id="animePagination" aria-live="polite"></div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div class="app-panel anime-episodes-panel" data-app-panel="anime-episodes">
-          <div class="section-heading">
-            <div class="section-title-group">
-              <h2>애니메이션 방영목록</h2>
-            </div>
+        <section class="app-panel category-page anime-episodes-panel" data-app-panel="anime-episodes" aria-labelledby="episodeListTitle">
+          <header class="category-page__header">
+            <h2 class="category-page__title" id="episodeListTitle">애니메이션 방영목록</h2>
+            <nav class="media-section-tabs" aria-label="미디어 메뉴"><a href="#anime-character">등장인물</a><a href="#anime-episode" aria-current="page">방영목록</a></nav>
+          </header>
+          <div class="category-page__body category-flow">
+            <div class="table-list-shell" data-anime-episodes-page-content></div>
           </div>
-
-          <nav class="media-section-tabs" aria-label="미디어 메뉴"><a href="#anime-character">등장인물</a><a href="#anime-episode" aria-current="page">방영목록</a></nav>
-
-          <div class="table-list-shell anime-episodes-page-shell" data-anime-episodes-page-content></div>
-        </div>
+        </section>
       </div>
 
     </main>
@@ -460,7 +450,7 @@
         "#app/ui-elements": "./src/ui-elements.js?v=20260819-code-structure-cleanup",
         "#app/catalog-metadata": "./src/catalog-metadata.js?v=20261128-catalog",
         "#app/ui-markup": "./src/ui-markup.js?v=20260819-code-structure-cleanup",
-        "#app/table-list-view": "./src/table-list-view.js?v=20260819-code-structure-cleanup",
+        "#app/table-list-view": "./src/table-list-view.js?v=20261129-category-layout",
         "#app/release-core": "./src/release-core.js?v=20261002-compact-relations",
         "#app/scroll-affordance": "./src/scroll-affordance.js?v=20260719-dropdown-shadow-mounted-label",
         "#app/search-core": "./src/search-core.js?v=20261128-catalog",
@@ -482,9 +472,9 @@
         "#app/image-preview": "./src/image-preview.js?v=20260827-burst-b36-official-front",
         "#app/floating-layer": "./src/floating-layer.js?v=20260819-code-structure-cleanup",
         "#app/modal-context": "./src/modal-context.js?v=20261002-compact-relations",
-        "#app/style-loader": "./src/style-loader.js?v=20261129-search-home",
+        "#app/style-loader": "./src/style-loader.js?v=20261129-category-layout",
         "#app/feature-loaders": "./src/feature-loaders.js?v=20260717-dead-code-cleanup",
-        "#app/shell-controller": "./src/shell-controller.js?v=20261129-search-home",
+        "#app/shell-controller": "./src/shell-controller.js?v=20261129-category-layout",
         "#app/catalog-feature": "./src/catalog-feature.js?v=20261129-interface",
         "#app/modal-controller": "./src/modal-controller.js?v=20261129-interface",
         "#app/detail-controller": "./src/detail-controller.js?v=20261129-interface",
