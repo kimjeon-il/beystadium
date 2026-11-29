@@ -45,22 +45,37 @@
     min-width: 0;
   }
   .character-usage-heading {
-    margin: 0 0 16px;
+    margin: 0 0 8px;
     font-size: var(--font-md);
     color: var(--ui-muted);
     font-weight: var(--font-weight-strong);
   }
-  .character-usage-panel > .bey-relation-section {
-    box-sizing: border-box;
-    width: 100%;
+  .character-bey-list {
     margin: 0;
-    padding: 16px 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
+    padding: 0;
+    list-style: none;
   }
-  .character-usage-panel > .bey-relation-section:first-of-type {
-    padding-top: 0;
+  .character-bey-list > li + li {
+    border-top: 1px solid var(--ui-line);
+  }
+  .character-bey-list > li > :is(a, span) {
+    display: block;
+    padding: 14px 0;
+    color: var(--ui-text);
+    font-size: var(--font-md);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  .character-bey-list > li > a:hover {
+    color: var(--ui-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .character-bey-list > li > a:focus-visible {
+    outline: var(--ui-focus-outline);
+    outline-offset: 2px;
+    border-radius: var(--radius-control-sm);
   }
   @media (max-width: 639px) {
     #detailModal[open][data-modal-layout="content"]:has(.modal-inner--character) {

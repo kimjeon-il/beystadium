@@ -1,4 +1,4 @@
-import { characterBeyDisplayName, characterBeyEntries, characterPortraitImage, characterPortraits, characterUsageGroups } from "#app/character-usage";
+import { characterBeyDisplayName, characterBeyEntries, characterPortraitImage, characterPortraits } from "#app/character-usage";
 import { partDetailDisplayName } from "#app/part-name-core";
 import { animeSeasonLabels, isAnimeEpisodeHash } from "#app/anime-core";
 import { appState } from "#app/state";
@@ -210,20 +210,18 @@ const characterPortraitMarkup = character => {
 function openCharacterDetail(id, options = {}) {
   const character = animeInfo.characters.find(entry => entry.id === id);
   if (!character || routeIfNeeded({ type: "detail", id, options })) return;
-  const groups = characterUsageGroups(character);
   const portrait = characterPortraitMarkup(character);
-  const models = groups.map(group => `<section class="modal-section bey-relation-section">
-    <h4 class="mounted-title">${escapeHtml(animeSeasonLabels[group.season] || "추가 사용 베이")}</h4>
-    <div class="bey-relation-list">${characterBeyEntries({ ...group, id }, animeInfo).map(({ label, id: beyId }) => beyId
-      ? `<a class="bey-relation-badge" href="#${escapeAttributeValue(beyId)}">${escapeHtml(label)}</a>`
-      : `<span class="bey-relation-badge">${escapeHtml(label)}</span>`).join("")}</div>
-  </section>`).join("");
+  const models = characterBeyEntries(character, animeInfo).map(({ label, id: beyId }) => `<li>${beyId
+    ? `<a href="#${escapeAttributeValue(beyId)}">${escapeHtml(label)}</a>`
+    : `<span>${escapeHtml(label)}</span>`}</li>`).join("");
   const root = setModalContent(`<div class="modal-inner modal-inner--content modal-inner--character">
     ${detailBackButton(options.backId, options.backProductId, options.backRelease, options.region)}
     <div class="modal-info part-modal-info">${modalScrollArea(`<header class="character-detail-header">${modalTitle(character.name)}
       ${character.role ? `<p class="character-detail-role">${escapeHtml(character.role)}</p>` : ""}</header>
       <div class="modal-body-block character-detail-body${portrait ? " character-detail-body--illustrated" : ""}">${portrait}
-        <div class="character-usage-panel"><h4 class="character-usage-heading">사용 베이</h4>${models}</div>
+        <section class="character-usage-panel" aria-label="사용 베이"><h4 class="character-usage-heading">사용 베이</h4>
+          <ul class="character-bey-list">${models}</ul>
+        </section>
       </div>`)}</div></div>`);
   if (!root) return;
   const portraitImage = root.querySelector("[data-character-portrait]");
