@@ -1,4 +1,4 @@
-import { BeystadiumDataStore } from "#app/data-store";
+import { BeystadiumDataStore, versionAssetUrl } from "#app/data-store";
 
 const lazyInteractionSelector = [
   "button",
@@ -53,6 +53,7 @@ const replayClickAfterLoad = event => {
   if (appLoaded) return;
   const target = appInteractionTarget(event.target);
   if (!target) return;
+  if (target.matches("a[href]") && (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
   event.preventDefault();
   event.stopImmediatePropagation();
   void loadApp().then(async module => {
@@ -73,8 +74,43 @@ const replayInputAfterLoad = event => {
   });
 };
 
+const renderHomeReleases = () => {
+  const releases = BeystadiumDataStore.homeReleases();
+  const section = document.querySelector(".overview-recent");
+  if (!section || !releases.length) return;
+  const list = section.querySelector(".overview-release-list");
+  for (const { id, name, date, image } of releases) {
+    const entry = document.createElement("li");
+    const link = document.createElement("a");
+    link.className = "overview-release-link";
+    link.href = `#${id}`;
+    link.dataset.homeReleaseId = id;
+    if (image) {
+      const thumbnail = document.createElement("img");
+      thumbnail.alt = "";
+      thumbnail.width = 64;
+      thumbnail.height = 64;
+      thumbnail.loading = "lazy";
+      thumbnail.decoding = "async";
+      thumbnail.src = versionAssetUrl(image);
+      link.append(thumbnail);
+    }
+    const label = document.createElement("span");
+    label.textContent = name;
+    const published = document.createElement("time");
+    published.dateTime = date;
+    published.textContent = `${date.replaceAll("-", ".")}.`;
+    label.append(published);
+    link.append(label);
+    entry.append(link);
+    list.append(entry);
+  }
+  section.hidden = false;
+};
+
 try {
   await BeystadiumDataStore.initialize();
+  renderHomeReleases();
   if (window.location.hash) {
     await loadApp();
   } else {

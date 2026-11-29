@@ -7,6 +7,7 @@ import { productItems } from "../data/source/products.mjs";
 import { rareBeyGetItems } from "../data/source/rare-bey-get.mjs";
 import { bookItems, gameItems, toolsItems } from "../data/source/secondary.mjs";
 import { characterUsageGroups } from "../src/character-usage.js";
+import { resolveProductComposition, resolveProductDisplayName, resolveProductRelease } from "../src/product-relations-core.js";
 
 const VERSION = "20261103-topblade-kr-products";
 const X_SERIES_VERSION = "20261129-x-catalog-photos";
@@ -181,9 +182,27 @@ function buildRegistry(chunks, data) {
   return { items };
 }
 
-function buildManifest(chunks) {
+function recentHomeReleases(data) {
+  const imagesById = new Map([...data.beyItems, ...data.toolsItems].map(item => [item.id, item.image]));
+  return data.productItems
+    .filter(item => !item.lineupOnly)
+    .map(item => ({ item, release: resolveProductRelease(item, "kr") }))
+    .filter(({ release }) => release.status !== "unreleased" && /^\d{4}-\d{2}(?:-\d{2})?$/.test(release.releaseDate))
+    .sort((a, b) => b.release.releaseDate.localeCompare(a.release.releaseDate))
+    .slice(0, 3)
+    .map(({ item, release }) => ({
+      id: item.id,
+      name: resolveProductDisplayName(item, "kr"),
+      date: release.releaseDate,
+      image: release.image || item.image || resolveProductComposition(item, "kr", release)
+        .map(part => imagesById.get(part.target)).find(Boolean) || ""
+    }));
+}
+
+function buildManifest(chunks, data) {
   return {
     version: VERSION,
+    homeReleases: recentHomeReleases(data),
     series: SERIES_ORDER.map(series => SERIES_SLUGS[series]),
     chunks: Object.fromEntries(SERIES_ORDER.map(series => {
       const slug = SERIES_SLUGS[series];
@@ -218,7 +237,7 @@ export function buildRuntimeData(data = sourceData) {
         .map(item => [item.id, item.name]))
     },
     chunks,
-    manifest: buildManifest(chunks),
+    manifest: buildManifest(chunks, data),
     registry: buildRegistry(chunks, data),
     searchChunks: buildSearchChunks(chunks, data)
   };

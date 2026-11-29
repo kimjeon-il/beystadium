@@ -330,7 +330,16 @@ document.querySelectorAll("[data-sidebar-home]").forEach(button => button.addEve
   mobileNavigationDepth = 0;
   setMobileDrawerOpen(false);
 }));
-document.querySelector(".overview-panel")?.addEventListener("click", handleCategoryRouteClick);
+document.querySelector(".overview-panel")?.addEventListener("click", event => {
+  const entry = event.target.closest("[data-home-release-id]");
+  if (!entry) {
+    handleCategoryRouteClick(event);
+    return;
+  }
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  navigateToRoute({ type: "detail", id: entry.dataset.homeReleaseId, options: { region: "kr" } });
+});
 document.querySelector(".topbar")?.addEventListener("click", handleCategoryRouteClick);
 mobileDrawer?.addEventListener("click", handleCategoryRouteClick);
 mobileBottomNav?.addEventListener("click", handleCategoryRouteClick);

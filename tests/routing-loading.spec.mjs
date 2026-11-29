@@ -6,6 +6,7 @@ test("detail hashes entered after home resolve unloaded items and preserve unkno
   const errors = consoleErrors(page);
   await page.goto("/");
   await expect(page.locator("html")).not.toHaveClass(/route-booting/);
+  await expect(page.getByRole("region", { name: "최근 국내 발매" }).getByRole("link")).toHaveCount(3);
   await page.evaluate(() => { window.location.hash = "BEY-METAL-FIGHT-BB-56-KILLER-GEMIOS-DF145FS"; });
   const modal = page.locator("#detailModal");
   await expect(modal).toBeVisible();

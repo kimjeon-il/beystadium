@@ -14,7 +14,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
 
     await expect(page.locator(".topbar")).toBeHidden();
     await expect(page.locator(".mobile-bottom-nav > button")).toHaveCount(5);
-    await expect(page.locator(".overview-home > *")).toHaveCount(1);
+    await expect(page.getByRole("region", { name: "최근 국내 발매" }).getByRole("link")).toHaveCount(3);
     const search = page.getByRole("search", { name: "통합검색" });
     await expect(search).toBeVisible();
     await expect(search.getByRole("searchbox", { name: "검색어" })).toBeVisible();
@@ -29,8 +29,8 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     }));
     expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth + 1);
     expect(layout.minimumTarget).toBeGreaterThanOrEqual(44);
-    expect(layout.searchTop).toBeGreaterThanOrEqual(0);
-    expect(layout.searchTop).toBeLessThan(64);
+    expect(layout.searchTop).toBeGreaterThanOrEqual(56);
+    expect(layout.searchTop).toBeLessThanOrEqual(112);
     if (visual) await expect(search).toHaveCSS("height", "54px");
     expect(errors).toEqual([]);
   });

@@ -1,13 +1,22 @@
 import { expect, test } from "@playwright/test";
 
-test("P1 home exposes only search and can be reached from the shared menu", async ({ page }, testInfo) => {
+test("P1 home exposes search and recent releases and can be reached from the shared menu", async ({ page }, testInfo) => {
   const mobile = testInfo.project.name === "mobile";
   const nav = page.locator(mobile ? ".mobile-bottom-nav" : ".topbar-primary-nav");
   const home = nav.locator("[data-sidebar-home]");
   await page.goto("/");
   await expect(home).toHaveAttribute("aria-current", "page");
-  await expect(page.locator(".overview-home > *")).toHaveCount(1);
+  const recent = page.getByRole("region", { name: "최근 국내 발매" });
+  await expect(recent.getByRole("link")).toHaveCount(3);
   await expect(page.locator(".overview-hero, .overview-quick-links, .overview-series, .brand-mark")).toHaveCount(0);
+  const release = recent.getByRole("link").first();
+  const releaseAddress = await release.getAttribute("href");
+  await release.click();
+  await expect(page.locator("#detailModal[open]")).toBeVisible();
+  expect(await page.evaluate(() => window.location.hash)).toBe(releaseAddress);
+  await page.locator("#modalClose").click();
+  await expect(recent).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
 
   const homeSearch = page.getByRole("search", { name: "통합검색" }).getByLabel("검색어", { exact: true });
   await homeSearch.click();
