@@ -206,7 +206,7 @@ test("P1 Bey detail shows available art before related parts on both viewport si
   await expect(modal).toBeVisible();
   const scroll = modal.locator(".modal-inner--content .modal-scroll-area");
   await expect(scroll).toBeVisible();
-  const image = scroll.locator(".bey-detail-visual img");
+  const image = scroll.locator(".catalog-detail-visual img");
   await expect(image).toBeVisible();
   await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   const parts = scroll.locator(".mounted-parts").first();
@@ -214,22 +214,49 @@ test("P1 Bey detail shows available art before related parts on both viewport si
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 });
 
-test("part, Bey and product details share the same dialog size", async ({ page }, testInfo) => {
+test("Bey, part, product and rare-prize details share the catalog layout", async ({ page }, testInfo) => {
   if (testInfo.project.name === "desktop") await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const sizeFor = async id => {
+  const detail = page.locator("#detailModal");
+  const layoutFor = async id => {
     await page.goto("/#" + id);
     const dialog = page.locator(`#detailModal[open][data-detail-id="${id}"]`);
     await expect(dialog.getByRole("button", { name: "상세 닫기" })).toBeVisible();
-    const { width, height } = await dialog.locator(".modal-inner").boundingBox();
-    return { width, height };
+    return dialog.locator(".modal-inner--catalog-detail").evaluate(element => ({
+      width: element.offsetWidth,
+      height: element.offsetHeight,
+      titleStyle: getComputedStyle(element.querySelector(".modal-name")).fontSize,
+      scrollLayout: getComputedStyle(element.querySelector(".modal-scroll-area")).display
+    }));
   };
-  const beySize = await sizeFor("BEY-X-BX-04-KNIGHT-SHIELD-3-80N");
-  expect(await sizeFor("PRODUCT-X-BX-04")).toEqual(beySize);
-  expect(await sizeFor("PART-X-RATCHET-6-70")).toEqual(beySize);
-  await expect(page.locator("#detailModal .part-modal-info")).toContainText("높이");
-  await sizeFor("TOOLS-X-WINDER-LAUNCHER");
-  await expect(page.locator('#detailModal[data-detail-id="TOOLS-X-WINDER-LAUNCHER"] .modal-inner--compact')).toHaveCSS("height", "380px");
+  const beyLayout = await layoutFor("BEY-X-BX-04-KNIGHT-SHIELD-3-80N");
+  expect(await layoutFor("PRODUCT-X-BX-04")).toEqual(beyLayout);
+  await expect(detail.locator(".product-composition-list")).toHaveClass(/bey-relation-list/);
+  expect(await layoutFor("PART-X-RATCHET-6-70")).toEqual(beyLayout);
+  const partImage = detail.locator(".catalog-detail-visual img");
+  await expect(partImage).toHaveAttribute("src", /part-x-ratchet-6-70\.webp/);
+  await expect.poll(() => partImage.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(detail.locator(".stat-block.bey-relation-section")).toContainText("높이");
+  expect((await partImage.boundingBox()).y).toBeLessThan((await detail.locator(".stat-block").boundingBox()).y);
+
+  const prizeId = "PRODUCT-X-BX-00-COBALT-DRAKE-4-60F";
+  expect(await layoutFor(prizeId)).toEqual(beyLayout);
+  await detail.getByRole("button", { name: "역대 레어 베이 겟 상품 보기" }).click();
+  await expect(detail).toHaveAccessibleName("레어 베이 겟 목록");
+  await expect(detail.locator(".rare-bey-get-list-section .bey-relation-list").first()).toBeVisible();
+  await detail.locator(`.rare-bey-get-list-link[data-product-id="${prizeId}"]`).click();
+  await expect(detail).toHaveAttribute("data-detail-id", prizeId);
+  await detail.getByRole("button", { name: "레어 베이 겟 목록으로 돌아가기" }).click();
+  await expect(detail).toHaveAccessibleName("레어 베이 겟 목록");
+  await detail.getByRole("button", { name: "제품으로 돌아가기" }).click();
+  await expect(detail).toHaveAttribute("data-detail-id", prizeId);
+
+  await page.goto("/#rare-bey-get-list?region=jp&series=x");
+  await expect(detail.getByRole("heading", { name: /^현행 경품/ })).toBeVisible();
+  await expect(detail.getByRole("heading", { name: /^종료 경품/ })).toBeVisible();
+
+  await page.goto("/#TOOLS-X-WINDER-LAUNCHER");
+  await expect(detail.locator(".modal-inner--compact")).toHaveCSS("height", "380px");
 });
 
 test("P1 catalog rail reflects hash-only query restoration with unchanged series and scope", async ({ page }, testInfo) => {

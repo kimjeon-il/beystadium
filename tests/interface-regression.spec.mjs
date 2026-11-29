@@ -1086,15 +1086,16 @@ test("scroll affordances appear only while internal content remains below", asyn
   }));
   expect(shortMenuState.scrollHeight).toBeLessThanOrEqual(shortMenuState.clientHeight + 2);
 
+  await page.setViewportSize({ width: 760, height: 425 });
   await page.goto("/#rare-bey-get-list?region=jp&series=x");
   await expect(page.locator("#detailModal")).toBeVisible();
-  const rareList = page.locator("#detailModal .rare-bey-get-list-scroll");
-  const rareListHost = page.locator("#detailModal .rare-bey-get-list");
+  const rareList = page.locator("#detailModal .modal-scroll-area");
+  const rareListHost = page.locator("#detailModal .modal-info");
   await expect(rareList).toHaveClass(/has-scroll-content-below/);
   await expect(rareListHost).toHaveClass(/has-scroll-overlay/);
   await expect.poll(() => rareListHost.evaluate(element => getComputedStyle(element, "::after").opacity)).toBe("1");
   const rareListState = await rareList.evaluate(element => {
-    const host = element.closest(".modal-section");
+    const host = element.closest(".modal-info");
     const hostRect = host.getBoundingClientRect();
     const scrollRect = element.getBoundingClientRect();
     const overlay = getComputedStyle(host, "::after");
@@ -1176,7 +1177,7 @@ test("search help shows only its summary when the full guide does not fit", asyn
 test("mobile detail uses one internal modal scroll without nested section scrollers", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "mobile", "mobile detail scroll coverage");
   const errors = consoleErrors(page);
-  await page.setViewportSize({ width: 393, height: 600 });
+  await page.setViewportSize({ width: 393, height: 330 });
   await page.goto("/#PRODUCT-X-UX-10");
   await expect(page.locator("#detailModal")).toBeVisible();
 

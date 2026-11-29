@@ -86,7 +86,7 @@ test("Burst random booster products open their ordered Bey lineups", async ({ pa
     await page.goto("about:blank");
     await page.goto(`/#${entry.productId}`);
     const lineupTrigger = page.locator("#detailModal .product-lineup-trigger");
-    await expect(lineupTrigger).toHaveText("무작위 베이 1개→");
+    await expect(lineupTrigger).toHaveText("무작위 베이 1개");
     await lineupTrigger.click();
     const lineupLinks = page.locator("#detailModal .product-composition-list .composition-link");
     await expect(lineupLinks).toHaveCount(entry.count);
@@ -96,7 +96,7 @@ test("Burst random booster products open their ordered Bey lineups", async ({ pa
     await expect(page).toHaveURL(new RegExp(`#${entry.firstId}$`));
     await expectModalBackAtShellTopLeft(page.locator("#detailModal .modal-back"));
     await page.locator("#detailModal .modal-back").click();
-    await expect(page.locator("#detailModal .product-lineup-trigger")).toHaveText("무작위 베이 1개→");
+    await expect(page.locator("#detailModal .product-lineup-trigger")).toHaveText("무작위 베이 1개");
   }
   expect(errors).toEqual([]);
 });
@@ -273,9 +273,9 @@ test("September Korean releases keep official spacing across list, detail, and s
   await expect(page.locator("#detailModal .modal-name")).toHaveText("헬즈 네더 덱 세트");
   const compositionLinks = page.locator("#detailModal .product-composition-list .composition-link");
   await expect(compositionLinks).toHaveText([
-    "헬즈 네더 Z 1개→",
-    "실버 울프 9-70R 1개→",
-    "와이번 호버 8-80B 1개→"
+    "헬즈 네더 Z 1개",
+    "실버 울프 9-70R 1개",
+    "와이번 호버 8-80B 1개"
   ]);
 
   await page.goto(`/#toy-catalog?scope=bey&series=x&q=${encodeURIComponent("와이번 호버 8-80B")}`);
@@ -335,7 +335,7 @@ test("X random booster products open their ordered Bey lineups", async ({ page }
     await page.goto("about:blank");
     await page.goto(`/#${entry.productId}`);
     const lineupTrigger = page.locator("#detailModal .product-lineup-trigger");
-    await expect(lineupTrigger).toHaveText("무작위 베이 1개→");
+    await expect(lineupTrigger).toHaveText("무작위 베이 1개");
     await lineupTrigger.click();
     const lineupLinks = page.locator("#detailModal .product-composition-list .composition-link");
     await expect(page.locator("#detailModal .mounted-title")).toHaveText("등장 베이");
@@ -346,7 +346,7 @@ test("X random booster products open their ordered Bey lineups", async ({ page }
     await expect(page).toHaveURL(new RegExp(`#${entry.firstId}$`));
     await expectModalBackAtShellTopLeft(page.locator("#detailModal .modal-back"));
     await page.locator("#detailModal .modal-back").click();
-    await expect(page.locator("#detailModal .product-lineup-trigger")).toHaveText("무작위 베이 1개→");
+    await expect(page.locator("#detailModal .product-lineup-trigger")).toHaveText("무작위 베이 1개");
   }
   expect(errors).toEqual([]);
 });
@@ -369,7 +369,7 @@ test("Burst random layer products open their ordered layer lineups", async ({ pa
     await page.goto("about:blank");
     await page.goto(`/#${entry.productId}`);
     const lineupTrigger = page.locator("#detailModal .product-lineup-trigger");
-    await expect(lineupTrigger).toHaveText("무작위 레이어 1개→");
+    await expect(lineupTrigger).toHaveText("무작위 레이어 1개");
     await lineupTrigger.click();
     const lineupLinks = page.locator("#detailModal .product-composition-list .composition-link");
     await expect(page.locator("#detailModal .mounted-title")).toHaveText("등장 레이어");
@@ -379,7 +379,7 @@ test("Burst random layer products open their ordered layer lineups", async ({ pa
     await expect(page).toHaveURL(new RegExp(`#${entry.firstId}$`));
     await expectModalBackAtShellTopLeft(page.locator("#detailModal .modal-back"));
     await page.locator("#detailModal .modal-back").click();
-    await expect(page.locator("#detailModal .product-lineup-trigger")).toHaveText("무작위 레이어 1개→");
+    await expect(page.locator("#detailModal .product-lineup-trigger")).toHaveText("무작위 레이어 1개");
   }
   expect(errors).toEqual([]);
 });
@@ -445,7 +445,7 @@ test("X tool products open their base equipment without color variants", async (
     await page.goto(`/#${entry.productId}`);
     const compositionLink = page.locator("#detailModal .product-composition-list .composition-link");
     await expect(compositionLink).toHaveCount(1);
-    await expect(compositionLink).toHaveText(`${entry.name} 1개→`);
+    await expect(compositionLink).toHaveText(`${entry.name} 1개`);
     await expect(compositionLink).toHaveAttribute("data-target-id", entry.targetId);
     await compositionLink.click();
     await expect(page).toHaveURL(new RegExp(`#${entry.targetId}$`));
@@ -482,11 +482,11 @@ test("Burst remake products render exact Bey and launcher compositions", async (
   }
 
   await page.goto("/#PRODUCT-BURST-B-00-BAKUTEN-SHOOT-BEYBLADE-2023-V2-SET");
-  await expect(page.locator('#detailModal .composition-link[data-target-id="TOOLS-BURST-LIGHT-LAUNCHER-LR"]')).toHaveText("라이트런처LR 2개→");
-  await expect(page.locator('#detailModal .composition-link[data-target-id="TOOLS-BURST-LAUNCHER-GRIP"]')).toHaveText("런처그립 2개→");
+  await expect(page.locator('#detailModal .composition-link[data-target-id="TOOLS-BURST-LIGHT-LAUNCHER-LR"]')).toHaveText("라이트런처LR 2개");
+  await expect(page.locator('#detailModal .composition-link[data-target-id="TOOLS-BURST-LAUNCHER-GRIP"]')).toHaveText("런처그립 2개");
   await page.goto("/#PRODUCT-BURST-B-00-LEGEND-STAR-BEY-SET");
-  await expect(page.locator('#detailModal .composition-link[data-target-id="TOOLS-BURST-LONG-LIGHT-LAUNCHER-LR"]')).toHaveText("롱라이트런처LR 1개→");
-  await expect(page.locator('#detailModal .composition-link[data-target-id="TOOLS-BURST-LAUNCHER-GRIP"]')).toHaveText("런처그립 1개→");
+  await expect(page.locator('#detailModal .composition-link[data-target-id="TOOLS-BURST-LONG-LIGHT-LAUNCHER-LR"]')).toHaveText("롱라이트런처LR 1개");
+  await expect(page.locator('#detailModal .composition-link[data-target-id="TOOLS-BURST-LAUNCHER-GRIP"]')).toHaveText("런처그립 1개");
   expect(errors).toEqual([]);
 });
 
@@ -600,7 +600,7 @@ test("Accel parts, UX-10 composition, and search use the canonical Korean spelli
 
   await page.goto("/#PRODUCT-X-UX-10");
   const rubberAccelLink = page.locator('#detailModal .composition-link[data-target-id="PART-X-BIT-RA"]');
-  await expect(rubberAccelLink).toHaveText("러버 액셀 1개→");
+  await expect(rubberAccelLink).toHaveText("러버 액셀 1개");
   await rubberAccelLink.click();
   await expect(page).toHaveURL(/#PART-X-BIT-RA$/);
   await expect(page.locator("#detailModal .modal-name")).toHaveText("러버 액셀");
@@ -671,7 +671,7 @@ test("X gold part products link to their base parts", async ({ page }, testInfo)
     await page.goto(`/#${entry.productId}`);
     const links = page.locator("#detailModal .product-composition-list .composition-link");
     await expect(links).toHaveCount(entry.targetIds.length);
-    await expect(links).toHaveText(entry.names.map(name => `${name} 1개→`));
+    await expect(links).toHaveText(entry.names.map(name => `${name} 1개`));
     expect(await links.evaluateAll(elements => elements.map(element => element.getAttribute("data-target-id"))))
       .toEqual(entry.targetIds);
     await links.first().click();
@@ -950,7 +950,7 @@ test("static details use a single-column layout without a photo pane", { tag: "@
   expect(errors).toEqual([]);
 });
 
-test("Bey badges wrap without nested scrolling while product lists retain responsive scrolling", async ({ page }, testInfo) => {
+test("Bey and product relation badges wrap without nested scrolling", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "representative viewport coverage only needs one browser project");
   const errors = consoleErrors(page);
   const viewports = [
@@ -959,75 +959,38 @@ test("Bey badges wrap without nested scrolling while product lists retain respon
     { width: 393, height: 727 },
     { width: 360, height: 640 }
   ];
-
+  const cases = [
+    { route: "#BEY-X-CX-13-BAHAMUT-BLITZ-BK-1-50I", section: ".mounted-parts:not(.bundled-parts)", count: 6 },
+    { route: "#PRODUCT-X-UX-10", section: ".modal-body-block > section", count: 11 }
+  ];
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
-    await page.goto("/#BEY-X-CX-13-BAHAMUT-BLITZ-BK-1-50I");
-    const mountedList = page.locator("#detailModal .mounted-parts:not(.bundled-parts) .bey-relation-list");
-    await expect(mountedList.locator(".mounted-link")).toHaveCount(6);
-    const mountedLayout = await mountedList.evaluate(element => {
-      const listRect = element.getBoundingClientRect();
-      const style = getComputedStyle(element);
-      const badges = Array.from(element.children, badge => {
-        const rect = badge.getBoundingClientRect();
-        return { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+    for (const { route, section, count } of cases) {
+      await page.goto("/" + route);
+      const list = page.locator("#detailModal " + section + " .bey-relation-list");
+      const badges = list.locator(".bey-relation-badge");
+      await expect(badges).toHaveCount(count);
+      await expect(list).toHaveCSS("display", "flex");
+      await expect(list).toHaveCSS("flex-wrap", "wrap");
+      await waitForModalAnimations(page.locator("#detailModal"));
+      const layout = await list.evaluate(element => {
+        const rect = element.getBoundingClientRect();
+        const badges = Array.from(element.children, badge => badge.getBoundingClientRect());
+        return {
+          rowCount: new Set(badges.map(badge => Math.round(badge.top))).size,
+          scrollOverflow: [element.scrollWidth - element.clientWidth, element.scrollHeight - element.clientHeight],
+          withinBounds: badges.every(badge => badge.left >= rect.left - 1 && badge.right <= rect.right + 1),
+          overlaps: badges.some((badge, index) => badges.slice(index + 1).some(peer =>
+            badge.left < peer.right && badge.right > peer.left && badge.top < peer.bottom && badge.bottom > peer.top))
+        };
       });
-      return {
-        display: style.display,
-        flexWrap: style.flexWrap,
-        clientHeight: element.clientHeight,
-        scrollHeight: element.scrollHeight,
-        clientWidth: element.clientWidth,
-        scrollWidth: element.scrollWidth,
-        rowCount: new Set(badges.map(badge => Math.round(badge.top))).size,
-        badgesInsideList: badges.every(badge => badge.left >= listRect.left - 1
-          && badge.right <= listRect.right + 1 && badge.bottom <= listRect.bottom + 1),
-        badgesOverlap: badges.some((badge, index) => badges.slice(index + 1).some(other =>
-          badge.left < other.right && badge.right > other.left
-          && badge.top < other.bottom && badge.bottom > other.top))
-      };
-    });
-    expect(mountedLayout).toMatchObject({
-      display: "flex",
-      flexWrap: "wrap",
-      badgesInsideList: true,
-      badgesOverlap: false
-    });
-    expect(mountedLayout.scrollHeight).toBeLessThanOrEqual(mountedLayout.clientHeight + 1);
-    expect(mountedLayout.scrollWidth).toBeLessThanOrEqual(mountedLayout.clientWidth + 1);
-    expect(mountedLayout.rowCount).toBeLessThan(6);
-    if (viewport.width <= 639) expect(mountedLayout.rowCount).toBeGreaterThan(1);
-
-    await page.goto("/#PRODUCT-X-UX-10");
-    const productList = page.locator("#detailModal .product-composition-list");
-    await expect(productList.locator(".product-composition-item")).toHaveCount(11);
-    const productLayout = await productList.evaluate(element => {
-      const rows = Array.from(element.children);
-      const listRect = element.getBoundingClientRect();
-      const scrollArea = element.closest(".modal-scroll-area");
-      return {
-        clientHeight: element.clientHeight,
-        scrollHeight: element.scrollHeight,
-        outerClientHeight: scrollArea.clientHeight,
-        outerScrollHeight: scrollArea.scrollHeight,
-        seventhVisible: rows[6].getBoundingClientRect().bottom <= listRect.bottom + 1,
-        eighthVisible: rows[7].getBoundingClientRect().bottom <= listRect.bottom + 1,
-        ninthClipped: rows[8].getBoundingClientRect().bottom > listRect.bottom + 1
-      };
-    });
-    if (viewport.width <= 639) {
-      expect(productLayout.clientHeight).toBe(productLayout.scrollHeight);
-      expect(productLayout.clientHeight).toBeGreaterThan(288);
-      expect(productLayout.eighthVisible).toBe(true);
-      expect(productLayout.ninthClipped).toBe(false);
-    } else {
-      expect(productLayout.clientHeight).toBeGreaterThanOrEqual(280);
-      expect(productLayout.clientHeight).toBeLessThanOrEqual(288);
-      expect(productLayout.scrollHeight).toBeGreaterThan(productLayout.clientHeight);
-      expect(productLayout.outerScrollHeight).toBeLessThanOrEqual(productLayout.outerClientHeight + 1);
-      expect(productLayout.seventhVisible).toBe(true);
-      expect(productLayout.eighthVisible).toBe(true);
-      expect(productLayout.ninthClipped).toBe(true);
+      expect(layout.scrollOverflow).toEqual([0, 0]);
+      expect(layout.withinBounds).toBe(true);
+      expect(layout.overlaps).toBe(false);
+      expect(layout.rowCount).toBeLessThan(count);
+      if (viewport.width <= 639) expect(layout.rowCount).toBeGreaterThan(1);
+      await badges.last().scrollIntoViewIfNeeded();
+      await expect(badges.last()).toBeInViewport();
     }
   }
   expect(errors).toEqual([]);
@@ -1053,9 +1016,9 @@ test("hidden 3D model details use the shared content modal while retaining their
   });
   if (visual) expect(layout.columns).toBe(1);
   if (visual && testInfo.project.name === "desktop") {
-    expect(Math.abs(layout.width - 620)).toBeLessThanOrEqual(1);
+    expect(Math.abs(layout.width - 960)).toBeLessThanOrEqual(1);
     const viewportHeight = page.viewportSize()?.height || 720;
-    expect(Math.abs(layout.height - Math.min(380, viewportHeight - 48))).toBeLessThanOrEqual(1);
+    expect(Math.abs(layout.height - Math.min(680, viewportHeight - 48))).toBeLessThanOrEqual(1);
   }
 
   const response = await page.request.get("/data/runtime/series/metal-fight.json");
@@ -1107,6 +1070,9 @@ test("regional product and linked card images appear in rounded previews", { tag
 
   await releaseLink.click();
   await expect(page.locator("#detailModal .modal-inner--content")).toBeVisible();
+  const productArt = page.locator("#detailModal .catalog-detail-visual img");
+  await expectVersionedAsset(productArt, "assets/images/beys/storm-pegasis.png");
+  await expect.poll(() => productArt.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
   const compositionLink = page.locator('#detailModal .composition-link[data-target-id="BEY-METAL-FIGHT-BB-28-STORM-PEGASIS-105RF"]');
   await compositionLink.hover();
   await expect(preview).toBeVisible();
@@ -1255,7 +1221,9 @@ test("X mounted part previews fit portrait bits and use each Bey's official colo
       `#detailModal .composition-link[data-target-id="${beyId}"]`
     );
     await expect(composition).toHaveAttribute("data-image-preview-id", beyId);
+    await page.mouse.move(1, 1);
     await composition.hover();
+    await expect(preview).toBeVisible();
     await expectVersionedAsset(preview.locator("img"), `${image}`);
   }
   expect(errors).toEqual([]);

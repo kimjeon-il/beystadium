@@ -66,6 +66,15 @@ const modalInfoSlot = (description = "", tags = "", className = "") => {
   return `<div class="${classes}"><div class="modal-slot-tags">${tags || ""}</div><div class="modal-description-region"><p class="modal-description">${escapeHtml(description || "")}</p><button class="modal-description-toggle" type="button" aria-label="부품 설명 펼치기" aria-expanded="false" hidden></button></div></div>`;
 };
 const modalScrollArea = content => `<div class="modal-scroll-area">${content}</div>`;
+const modalTitle = (text, className = "") => `<h3 class="${["modal-name", className].filter(Boolean).join(" ")}">${escapeHtml(text)}</h3>`;
+const detailSectionMarkup = (title, content, { className = "", contentClass = "bey-relation-list" } = {}) => content
+  ? `<section class="${["modal-section", "bey-relation-section", className].filter(Boolean).join(" ")}"><h4 class="mounted-title">${escapeHtml(title)}</h4><div class="${contentClass}">${content}</div></section>`
+  : "";
+const detailRelationBadge = (label, className, attributes = {}) => {
+  const tag = attributes.href ? "a" : attributes.type === "button" ? "button" : "span";
+  const attrs = Object.entries(attributes).map(([key, value]) => ` ${key}="${escapeAttributeValue(value)}"`).join("");
+  return `<${tag} class="${["bey-relation-badge", className].filter(Boolean).join(" ")}"${attrs}>${escapeHtml(label)}</${tag}>`;
+};
 function beyModalTags(item) {
   return modalTagGroup(orderedModalTagMarkup([beySystemTag(item), battleTypeTag(item), spinTag(item)]), "bey-modal-tags");
 }
@@ -216,27 +225,23 @@ const beyDetailPartIds = item => {
     .sort((a, b) => a.order - b.order || a.index - b.index)
     .map(entry => entry.partId);
 };
-const beyRelationSection = (title, links, className = "") => links
-  ? `<section class="modal-section bey-relation-section ${className}"><h4 class="mounted-title">${title}</h4><div class="bey-relation-list">${links}</div></section>` : "";
-const beyPartPreviewAttribute = (bey, part) => {
+const beyPartPreviewAttributes = (bey, part) => {
   if (bey?.series !== "x") {
-    return ` data-image-preview-id="${escapeAttributeValue(part.id)}"`;
+    return { "data-image-preview-id": part.id };
   }
   const source = bey.partPreviewImages?.[part.id];
-  return source ? ` data-image-preview-src="${escapeAttributeValue(source)}"` : "";
+  return source ? { "data-image-preview-src": source } : {};
 };
 const beyPartSection = (title, bey, partIds, region, className = "") => {
   const parts = (partIds || []).map(id => catalogCoreItemsById.get(id)).filter(Boolean);
   const names = parts.map(part => partDetailDisplayName(part, region));
   const links = parts.map((part, index) => {
-    const previewAttribute = beyPartPreviewAttribute(bey, part);
     const name = names[index];
     const type = partDetailTypeLabel(part);
     const label = type && names.indexOf(name) !== names.lastIndexOf(name) ? `${name} · ${type}` : name;
-    return `<a class="bey-relation-badge mounted-link" href="#${escapeAttributeValue(part.id)}" data-part-id="${escapeAttributeValue(part.id)}"${previewAttribute}>${escapeHtml(label)}</a>`;
+    return detailRelationBadge(label, "mounted-link", { href: `#${part.id}`, "data-part-id": part.id, ...beyPartPreviewAttributes(bey, part) });
   }).join("");
-  if (!links) return "";
-  return beyRelationSection(title, links, `mounted-parts ${className}`);
+  return detailSectionMarkup(title, links, { className: ["mounted-parts", className].filter(Boolean).join(" ") });
 };
 
 function beyDetailSections(item, region) {
@@ -246,12 +251,21 @@ function beyDetailSections(item, region) {
   const products = relatedBeyProducts(item, productItems, region).map(({ product, region: productRegion, release, isRandom }) => {
     const name = [release.no, resolveProductDisplayName(product, productRegion)].filter(Boolean).join(" ");
     const label = `${name}${isRandom ? " (랜덤)" : ""}`;
-    return `<a class="bey-relation-badge bey-product-link" href="#${escapeAttributeValue(product.id)}" data-product-id="${escapeAttributeValue(product.id)}" data-release-region="${escapeAttributeValue(productRegion)}" aria-label="${escapeAttributeValue(`${name}${isRandom ? " · 무작위 구성 후보" : " · 포함 제품"} 상세 보기`)}">${escapeHtml(label)}</a>`;
+    return detailRelationBadge(label, "bey-product-link", {
+      href: `#${product.id}`,
+      "data-product-id": product.id,
+      "data-release-region": productRegion,
+      "aria-label": `${name}${isRandom ? " · 무작위 구성 후보" : " · 포함 제품"} 상세 보기`
+    });
   }).join("");
   const characters = relatedBeyCharacters(item, animeInfo.characters, catalogCoreItemsById).filter(character => character.id).map(character =>
-    `<a class="bey-relation-badge bey-character-link" href="#${escapeAttributeValue(character.id)}" data-character-id="${escapeAttributeValue(character.id)}" aria-label="${escapeAttributeValue(`${character.name} · 사용 확인된 제품 사용자 상세 보기`)}">${escapeHtml(character.name)}</a>`
+    detailRelationBadge(character.name, "bey-character-link", {
+      href: `#${character.id}`,
+      "data-character-id": character.id,
+      "aria-label": `${character.name} · 사용 확인된 제품 사용자 상세 보기`
+    })
   ).join("");
-  return `${mounted}${bundled}${beyRelationSection("포함 제품", products, "bey-products")}${beyRelationSection("사용자", characters, "bey-users")}`;
+  return `${mounted}${bundled}${detailSectionMarkup("포함 제품", products, { className: "bey-products" })}${detailSectionMarkup("사용자", characters, { className: "bey-users" })}`;
 }
 
 export {
@@ -259,9 +273,12 @@ export {
   beyModalTags,
   bindModalTagPopovers,
   closeModalTagPopover,
+  detailRelationBadge,
+  detailSectionMarkup,
   modalInfoSlot,
   modalScrollArea,
   modalTagGroup,
+  modalTitle,
   partModalTags,
   positionModalTagPopover
 };

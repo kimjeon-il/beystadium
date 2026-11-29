@@ -4,8 +4,8 @@ import { animeSeasonLabels, isAnimeEpisodeHash } from "#app/anime-core";
 import { appState } from "#app/state";
 import { animeInfo, bookItems, bookItemsById, catalogCoreItems, catalogCoreItemsById, gameItems, gameItemsById, productItems, productItemsById, toolsItems, toolsItemsById } from "#app/data-store";
 import { cardVisualMarkup, compareToolsItemsByFirstRelease, partCategory, productLineupIds, productSerialNumber, visibleCatalogCoreItems, visibleToolsItems } from "#app/catalog-model";
-import { itemDisplayDesc, itemDisplayName, modalTitle, productDetailBody, productHeader, productLineup, productMetaSlot, rareBeyGetListMarkup } from "#app/detail-content";
-import { beyDetailSections, beyModalTags, bindModalTagPopovers, closeModalTagPopover, modalInfoSlot, modalScrollArea, modalTagGroup, partModalTags } from "#app/detail-view";
+import { itemDisplayDesc, itemDisplayName, productComposition, productLineup, productMetaSlot, rareBeyGetListMarkup } from "#app/detail-content";
+import { beyDetailSections, beyModalTags, bindModalTagPopovers, closeModalTagPopover, modalInfoSlot, modalScrollArea, modalTagGroup, modalTitle, partModalTags } from "#app/detail-view";
 import { openAnimeEpisodeDetail, openCategoryReleaseDetail } from "#app/feature-loaders";
 import { initializeImageLinkPreviews } from "#app/image-preview";
 import { bindModalDescriptionExpanders, cancelModalViewportSync, clearModalLockStyles, closeModalSession, finishModalOpen, modal, modalBackButtonMarkup, modalController, partStats, queueModalStepDirection, queueModalTransition, routeIfNeeded, scheduleModalDescriptionMeasure, setModalContent } from "#app/modal-controller";
@@ -14,7 +14,8 @@ import { normalizeRoute } from "#app/route-parser";
 import { getModalCloseRoute, navigateToRoute } from "#app/navigation";
 import { registerAppServices } from "#app/services";
 import { escapeAttributeValue, escapeHtml } from "#app/markup-core";
-import { RARE_BEY_GET_BADGE, productDisplayRegion, productReleasedInRegion, releaseHasBadge, releaseRegionLabels, releaseSeriesLabels } from "#app/release-core";
+import { productDisplayName, productDisplayRegion, productRelease, productReleasedInRegion, releaseRegionLabels, releaseSeriesLabels } from "#app/release-core";
+import { scheduleScrollAffordances } from "#app/scroll-affordance";
 
 initializeImageLinkPreviews();
 
@@ -110,13 +111,31 @@ async function openDetailByKind(kind, targetId, options = {}) {
   else if (kind === "game" || targetId.startsWith("GAME-")) openGameDetail(targetId, options);
   else openDetail(targetId, options);
 }
-function detailHeading(item, options = {}) {
+function detailName(item, region) {
   if (item.type === "bey") {
     const combo = partCategory(item);
-    const name = itemDisplayName(item, options.region);
-    return modalTitle(combo ? `${name} ${combo}` : name);
+    const name = itemDisplayName(item, region);
+    return combo ? `${name} ${combo}` : name;
   }
-  return modalTitle(partDetailDisplayName(item, options.region));
+  return partDetailDisplayName(item, region);
+}
+function setCatalogDetailContent({ title, kind, steps = "", back = "", info = "", image = "", body = "" }) {
+  const art = image ? `<div class="catalog-detail-visual">${cardVisualMarkup({ image, name: title })}</div>` : "";
+  const bodyBlock = body ? `<div class="modal-body-block">${body}</div>` : "";
+  const heading = modalTitle(title, kind === "product" ? "product-modal-name" : "");
+  const root = setModalContent(`${steps}<div class="modal-inner modal-inner--content modal-inner--catalog-detail">
+    ${back}
+    <div class="modal-info ${kind}-modal-info">${modalScrollArea(`${heading}${info}${art}${bodyBlock}`)}</div></div>`);
+  const detailImage = root?.querySelector(".catalog-detail-visual img");
+  if (detailImage) {
+    const hideUnavailableImage = () => {
+      detailImage.parentElement?.remove();
+      scheduleScrollAffordances(root);
+    };
+    if (detailImage.complete && !detailImage.naturalWidth) hideUnavailableImage();
+    else detailImage.addEventListener("error", hideUnavailableImage, { once: true });
+  }
+  return root;
 }
 const validReleaseRegion = region => releaseRegionLabels[region] ? region : "";
 function catalogDetailRegion(options = {}) {
@@ -130,25 +149,20 @@ function openDetail(id, options = {}) {
   if (!item) return;
   closeModalTagPopover();
   const description = itemDisplayDesc(item, detailRegion);
-  const slot = item.type === "bey"
-    ? modalInfoSlot(description, beyModalTags(item), "single-line-info-slot")
-    : modalInfoSlot(description, partModalTags(item));
-  const body = item.type === "bey" ? beyDetailSections(item, detailRegion) : partStats(item);
-  const art = item.type === "bey" && item.image ? `<div class="bey-detail-visual">${cardVisualMarkup(item)}</div>` : "";
+  const isBey = item.type === "bey";
+  const tags = isBey ? beyModalTags(item) : partModalTags(item);
   const visibleCoreItems = visibleCatalogCoreItems();
   const stepItems = visibleCoreItems.some(entry => entry.id === item.id) ? visibleCoreItems : catalogCoreItems;
-  const modalContentRoot = setModalContent(`${modalStepButtons(stepItems, item.id, "item")}<div class="modal-inner modal-inner--content ${item.type === "bey" ? "modal-inner--bey" : "modal-inner--part"}">
-    ${detailBackButton(detailOptions.backId, detailOptions.backProductId, detailOptions.backRelease, detailRegion)}
-    <div class="modal-info ${item.type === "bey" ? "bey-modal-info" : "part-modal-info"}">
-    ${modalScrollArea(`${detailHeading(item, detailOptions)}
-    ${slot}${art}${body ? `<div class="modal-body-block">${body}</div>` : ""}`)}</div></div>`);
+  const modalContentRoot = setCatalogDetailContent({
+    title: detailName(item, detailRegion),
+    kind: isBey ? "bey" : "part",
+    steps: modalStepButtons(stepItems, item.id, "item"),
+    back: detailBackButton(detailOptions.backId, detailOptions.backProductId, detailOptions.backRelease, detailRegion),
+    info: tags || (!isBey && description) ? modalInfoSlot(description, tags, isBey || !description ? "single-line-info-slot" : "") : "",
+    image: item.image,
+    body: isBey ? beyDetailSections(item, detailRegion) : partStats(item)
+  });
   if (!modalContentRoot) return;
-  const detailImage = modalContentRoot.querySelector(".bey-detail-visual img");
-  if (detailImage) {
-    const hideUnavailableImage = () => detailImage.parentElement?.remove();
-    if (detailImage.complete && !detailImage.naturalWidth) hideUnavailableImage();
-    else detailImage.addEventListener("error", hideUnavailableImage, { once: true });
-  }
   bindModalStepButtons({ item: detailOptions });
   bindCatalogModalBack(modalContentRoot);
   modalContentRoot.querySelectorAll(".mounted-link").forEach(link => link.addEventListener("click", event => {
@@ -240,13 +254,12 @@ function openRareBeyGetListDetail(options = {}) {
   const backProductId = routeOptions.backProductId || "";
   const backRelease = routeOptions.backRelease === true;
   if (!skipRoute && routeIfNeeded(normalizedRoute)) return;
-  const modalContentRoot = setModalContent(`<div class="modal-inner modal-inner--rare-bey-get-list">
-    ${productBackButton({ backProductId, backRelease, region })}
-    <div class="modal-art product-modal-art"></div>
-    <div class="modal-info product-modal-info">
-    ${modalScrollArea(`${modalTitle("레어 베이 겟 목록", "product-modal-name")}
-    ${productMetaSlot()}
-    <div class="modal-body-block">${rareBeyGetListMarkup({ region, series })}</div>`)}</div></div>`);
+  const modalContentRoot = setCatalogDetailContent({
+    title: "레어 베이 겟 목록",
+    kind: "product",
+    back: productBackButton({ backProductId, backRelease, region }),
+    body: rareBeyGetListMarkup({ region, series })
+  });
   if (!modalContentRoot) return;
   bindCatalogModalBack(modalContentRoot, { fallbackRegion: region });
   bindRareBeyGetListLinks(modalContentRoot, { region, series, backProductId, backRelease });
@@ -261,17 +274,22 @@ function openProductLineupDetail(id, options = {}) {
   const region = productDisplayRegion(item, requestedRegion);
   // A nested product locale must not change the release list behind the modal.
   if (appState.modal.originRoute?.type !== "category-release") appState.release.region = region;
-  const backButton = productModalBackButton(item, detailOptions, region);
-  const modalContentRoot = setModalContent(`<div class="modal-inner modal-inner--content modal-inner--product">
-    ${backButton}
-    <div class="modal-info product-modal-info">
-    ${modalScrollArea(`${productHeader(item, region)}
-    ${productMetaSlot()}
-    <div class="modal-body-block">${productLineup(item, region)}</div>`)}</div></div>`);
+  const modalContentRoot = setProductModalContent(item, region, detailOptions, { body: productLineup(item, region) });
   if (!modalContentRoot) return;
   bindCatalogModalBack(modalContentRoot, { fallbackRegion: region });
   bindProductCompositionLinks(item, modalContentRoot, { ...detailOptions, region });
   finishModalOpen({ contextKind: "product-lineup", contextId: item.id, contextOptions: { ...detailOptions, region }, root: modalContentRoot });
+}
+function setProductModalContent(item, region, options, { steps, info, body }) {
+  return setCatalogDetailContent({
+    title: productDisplayName(item, region),
+    kind: "product",
+    steps,
+    back: productModalBackButton(item, options, region),
+    info,
+    image: productRelease(item, region).image || item.image,
+    body
+  });
 }
 function openProductEntry(id, options = {}) {
   const item = productItemsById.get(id);
@@ -291,16 +309,13 @@ function openProductDetail(id, options = {}) {
   const stepRegion = requestedRegion === "kr" ? "kr" : region;
   // A nested product locale must not change the release list behind the modal.
   if (appState.modal.originRoute?.type !== "category-release") appState.release.region = region;
-  const backButton = productModalBackButton(item, options, region);
   const productStepSource = productItems.filter(entry => !entry.lineupOnly).sort((a, b) => productSerialNumber(a, stepRegion) - productSerialNumber(b, stepRegion));
   const stepItems = productStepSource.filter(entry => productReleasedInRegion(entry, stepRegion));
-  const productInfoClass = releaseHasBadge(item, RARE_BEY_GET_BADGE, region) ? " has-rare-bey-get-chip" : "";
-  const modalContentRoot = setModalContent(`${modalStepButtons(stepItems, item.id, "product")}<div class="modal-inner modal-inner--content modal-inner--product">
-    ${backButton}
-    <div class="modal-info product-modal-info${productInfoClass}">
-    ${modalScrollArea(`${productHeader(item, region)}
-    ${productMetaSlot(item, region)}
-    <div class="modal-body-block">${productDetailBody(item, region)}</div>`)}</div></div>`);
+  const modalContentRoot = setProductModalContent(item, region, options, {
+    steps: modalStepButtons(stepItems, item.id, "product"),
+    info: productMetaSlot(item, region),
+    body: productComposition(item, region)
+  });
   if (!modalContentRoot) return;
   bindModalStepButtons({ product: { ...options, region: stepRegion } });
   bindCatalogModalBack(modalContentRoot, { fallbackRegion: region });

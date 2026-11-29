@@ -21,6 +21,6 @@ test("X Valkyrie-line Korean names use Valkyrion in search and details", async (
   await expect(page.locator("#detailModal .modal-name")).toHaveText("글로리 발키리언LF");
   const compositionLinks = page.locator("#detailModal .product-composition-list .composition-link");
   await expect(compositionLinks).toHaveCount(2);
-  await expect(compositionLinks.nth(0)).toHaveText("글로리발키리언 LF 1개→");
-  await expect(compositionLinks.nth(1)).toHaveText("스트링런처 1개→");
+  await expect(compositionLinks.nth(0)).toHaveText("글로리발키리언 LF 1개");
+  await expect(compositionLinks.nth(1)).toHaveText("스트링런처 1개");
 });

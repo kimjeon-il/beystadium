@@ -1,7 +1,6 @@
 const scrollAffordanceSelector = [
   ".catalog-search-help-popover",
   ".modal-scroll-area",
-  ".modal-section-scroll",
   ".sidebar-root .sidebar-nav"
 ].join(",");
 const scrollAffordanceClass = "has-scroll-content-below";
@@ -25,7 +24,6 @@ const hasScrollContentBelow = element => {
 };
 const scrollAffordanceOverlayHost = element => {
   if (element?.classList?.contains("modal-scroll-area")) return element.closest(".modal-info");
-  if (element?.classList?.contains("modal-section-scroll")) return element.closest(".modal-section");
   return null;
 };
 const syncScrollAffordance = element => {

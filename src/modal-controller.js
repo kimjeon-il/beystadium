@@ -1,7 +1,7 @@
 import { appState } from "#app/state";
 import { partItems } from "#app/data-store";
 import { zeroGBottomStartIndex } from "#app/catalog-model";
-import { closeModalTagPopover, positionModalTagPopover } from "#app/detail-view";
+import { closeModalTagPopover, detailSectionMarkup, positionModalTagPopover } from "#app/detail-view";
 import { hideLinkImagePreview } from "#app/image-preview";
 import { clearActiveDetailModalContext, clearModalContext, currentPageScrollY, rememberModalContext, restorePageScroll, validScrollY } from "#app/modal-context";
 import { clearModalOriginRoute, routeIfNeeded } from "#app/navigation";
@@ -404,8 +404,7 @@ function zeroGStadiumNote(item) {
   return isZeroGStadiumBottom(item) ? `<p class="stat-note">방어력과 지구력은 제로G 스타디움 기준이며, 일반 스타디움에서는 두 값이 서로 바뀝니다.</p>` : "";
 }
 function statBlockMarkup(content) {
-  const body = String(content || "").trim();
-  return body ? `<section class="stat-block"><h4 class="stat-block-title">능력치</h4><div class="stat-block-content">${body}</div></section>` : "";
+  return detailSectionMarkup("능력치", content, { className: "stat-block", contentClass: "stat-block-content" });
 }
 function partStats(item) {
   if (item.type === "track") {

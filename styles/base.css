@@ -318,7 +318,6 @@ a,
 }
 
 .catalog-dropdown-menu::-webkit-scrollbar,
-.modal-section-scroll::-webkit-scrollbar,
 .table-list-scroll::-webkit-scrollbar,
 .release-table-scroll::-webkit-scrollbar,
 dialog[open] .modal-scroll-area::-webkit-scrollbar,
@@ -328,7 +327,6 @@ dialog[open] .modal-scroll-area::-webkit-scrollbar,
 }
 
 .catalog-dropdown-menu::-webkit-scrollbar-button,
-.modal-section-scroll::-webkit-scrollbar-button,
 .table-list-scroll::-webkit-scrollbar-button,
 .release-table-scroll::-webkit-scrollbar-button,
 dialog[open] .modal-scroll-area::-webkit-scrollbar-button,
@@ -340,7 +338,6 @@ dialog[open] .modal-scroll-area::-webkit-scrollbar-button,
 }
 
 .catalog-dropdown-menu::-webkit-scrollbar-track,
-.modal-section-scroll::-webkit-scrollbar-track,
 .table-list-scroll::-webkit-scrollbar-track,
 .release-table-scroll::-webkit-scrollbar-track,
 dialog[open] .modal-scroll-area::-webkit-scrollbar-track,
@@ -349,7 +346,6 @@ dialog[open] .modal-scroll-area::-webkit-scrollbar-track,
 }
 
 .catalog-dropdown-menu::-webkit-scrollbar-thumb,
-.modal-section-scroll::-webkit-scrollbar-thumb,
 .table-list-scroll::-webkit-scrollbar-thumb,
 .release-table-scroll::-webkit-scrollbar-thumb,
 dialog[open] .modal-scroll-area::-webkit-scrollbar-thumb,
@@ -362,7 +358,6 @@ dialog[open] .modal-scroll-area::-webkit-scrollbar-thumb,
 }
 
 .catalog-dropdown-menu::-webkit-scrollbar-thumb:hover,
-.modal-section-scroll::-webkit-scrollbar-thumb:hover,
 .table-list-scroll::-webkit-scrollbar-thumb:hover,
 .release-table-scroll::-webkit-scrollbar-thumb:hover,
 dialog[open] .modal-scroll-area::-webkit-scrollbar-thumb:hover,
@@ -372,7 +367,6 @@ dialog[open] .modal-scroll-area::-webkit-scrollbar-thumb:hover,
 }
 
 .catalog-dropdown-menu::-webkit-scrollbar-corner,
-.modal-section-scroll::-webkit-scrollbar-corner,
 .table-list-scroll::-webkit-scrollbar-corner,
 .release-table-scroll::-webkit-scrollbar-corner,
 dialog[open] .modal-scroll-area::-webkit-scrollbar-corner,

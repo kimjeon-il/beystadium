@@ -616,45 +616,15 @@
     left: var(--modal-scrollbar-center-shift, 0px);
   }
 
-  #detailModal[open] .modal-info,
-  #detailModal[open] .part-modal-info,
-  #detailModal[open] .product-modal-info {
+  #detailModal[open] .modal-info {
     --modal-body-width: 100%;
   }
 
-  #detailModal[open] .modal-scroll-area,
-  #detailModal[open] .product-modal-info .modal-scroll-area {
+  #detailModal[open] .modal-scroll-area {
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-gutter: stable both-edges;
-  }
-
-  #detailModal[open] .modal-section-scroll,
-  #detailModal[open] .product-composition-list,
-  #detailModal[open] .mounted-parts-list,
-  #detailModal[open] .rare-bey-get-list-scroll {
-    width: 100%;
-    max-height: none;
-    margin-right: 0;
-    padding-inline: 0;
-    flex: 0 0 auto;
-    overflow: visible;
-    scrollbar-gutter: auto;
-  }
-
-  #detailModal[open] .modal-section::after {
-    display: none;
-  }
-
-  #detailModal[open] .product-modal-info .modal-body-block {
-    min-height: max-content;
-  }
-
-  #detailModal[open] .product-composition-item,
-  #detailModal[open] .mounted-link,
-  #detailModal[open] .ui-list-link {
-    min-height: 44px;
   }
 
   #detailModal[open] .modal-back,

@@ -220,7 +220,7 @@
   }
 
   :is(.catalog-rail-option, .mobile-filter-options .ui-dropdown-item, .search-category-button,
-      .active-query-chip, .bey-relation-badge, .rare-bey-get-chip) {
+      .active-query-chip, .bey-relation-badge) {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -387,19 +387,36 @@
   #detailModal[open][data-compact-detail]:has(.modal-inner--episode) {
     --modal-h: min(240px, calc(var(--modal-vh) - var(--modal-edge-gap)));
   }
-  #detailModal[open][data-modal-layout="content"] :is(.modal-inner--compact, .modal-inner--product, .modal-inner--bey, .modal-inner--part) .modal-scroll-area {
+  #detailModal[open][data-modal-layout="content"] :is(.modal-inner--compact, .modal-inner--catalog-detail) .modal-scroll-area {
     display: block;
     height: calc(100% - var(--modal-scroll-start) - 28px);
   }
-  #detailModal[open][data-modal-layout="content"] :is(.modal-inner--compact, .modal-inner--product, .modal-inner--bey, .modal-inner--part) .modal-body-block {
+  #detailModal[open][data-modal-layout="content"] .modal-inner--catalog-detail .modal-body-block {
     margin: 14px 0 0;
     width: 100%;
     max-width: min(100%, 720px);
   }
-  .bey-detail-visual {
+  #detailModal[open] .modal-inner--catalog-detail .modal-name {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0 0 var(--modal-flow-gap);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #detailModal[open] .modal-inner--catalog-detail .modal-info-slot {
+    margin-inline: 0;
+  }
+  #detailModal[open] .modal-inner--catalog-detail .modal-info::after {
+    bottom: 28px;
+  }
+  .catalog-detail-visual {
     margin: 14px 0;
   }
-  .bey-detail-visual img {
+  .catalog-detail-visual img {
     display: block;
     width: min(100%, 170px);
     height: auto;
@@ -410,14 +427,11 @@
     color: var(--ui-muted);
     margin: 0;
   }
-  #detailModal[open][data-modal-layout="content"] :is(.modal-inner--product, .modal-inner--episode) .modal-name {
+  #detailModal[open][data-modal-layout="content"] .modal-inner--episode .modal-name {
     width: 100%;
     height: auto;
     max-height: none;
     margin: 0 0 10px;
-  }
-  #detailModal[open] .modal-inner--product .product-empty-info-slot {
-    display: none;
   }
   @media (max-width: 39.999rem) {
     #detailModal[open][data-compact-detail] .modal-overlay {
@@ -430,10 +444,8 @@
     }
   }
 
-  /* Detail: products already have artwork/information columns.
-     Content-only detail types receive information/relations columns. */
   @media (min-width: 68.75rem) {
-    #detailModal[open]:not([data-compact-detail], :has(.modal-inner--rare-bey-get-list)) {
+    #detailModal[open]:not([data-compact-detail]) {
       --modal-w: min(960px, calc(var(--modal-vw) - var(--modal-edge-gap)));
       --modal-h: min(680px, calc(var(--modal-vh) - var(--modal-edge-gap)));
       --modal-inner-columns: minmax(290px, 36%) minmax(0, 1fr);
