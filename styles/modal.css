@@ -1058,18 +1058,8 @@ dialog[open] .modal-art > .bey-image {
 }
 
 .ui-chip-button.rare-bey-get-chip {
-  min-height: 34px;
-  padding: 0 12px;
   gap: 8px;
-  border-color: color-mix(in srgb, var(--ui-line) 86%, transparent);
-  border-radius: 8px;
-  background: var(--ui-surface);
-  color: var(--ui-text);
-  font-size: var(--font-sm);
-  font-weight: var(--font-weight-strong);
-  line-height: 1;
   white-space: nowrap;
-  box-shadow: var(--shadow-rest);
 }
 
 .ui-chip-button.rare-bey-get-chip > b {
@@ -1078,13 +1068,6 @@ dialog[open] .modal-art > .bey-image {
   line-height: 1;
 }
 
-.ui-chip-button.rare-bey-get-chip:focus-visible {
-  background: var(--ui-control-hover);
-  color: var(--ui-text);
-  border-color: color-mix(in srgb, var(--ui-line) 70%, var(--ui-text) 30%);
-  outline: 0;
-  box-shadow: var(--ui-focus-ring);
-}
 
 dialog[open] .modal-info.bey-modal-info .modal-name,
 dialog[open] .modal-info.part-modal-info .modal-name {
@@ -1337,13 +1320,6 @@ dialog[open] .modal-step-next::after {
     transform: none;
   }
 
-  .ui-chip-button.rare-bey-get-chip:hover {
-    background: var(--ui-control-hover);
-    color: var(--ui-text);
-    border-color: color-mix(in srgb, var(--ui-line) 70%, var(--ui-text) 30%);
-    box-shadow: var(--shadow-rest);
-  }
-
   .ui-list-link:hover,
   .product-composition-item:hover,
   .mounted-link:hover {
@@ -1462,30 +1438,6 @@ dialog[open][data-modal-layout="content"] {
   min-width: 0;
 }
 .bey-relation-list > .bey-relation-badge {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  max-width: 100%;
-  min-height: 44px;
-  padding: 10px 16px;
-  border: 0;
-  border-radius: var(--radius-control-sm);
-  background: var(--ui-control);
-  color: var(--ui-text);
-  font-size: var(--font-md);
-  font-weight: var(--font-weight-regular);
-  line-height: 1.4;
-  text-decoration: none;
   overflow-wrap: anywhere;
-  box-sizing: border-box;
-}
-.bey-relation-list > .bey-relation-badge:focus-visible {
-  outline: 2px solid var(--ui-text);
-  outline-offset: 3px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .bey-relation-list > .bey-relation-badge:hover {
-    background: var(--ui-control-hover);
-  }
 }
 .bey-relation-badge::before { display: none; }

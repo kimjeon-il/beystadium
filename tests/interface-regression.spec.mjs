@@ -527,15 +527,32 @@ test("long query chip truncates inside the mobile viewport", async ({ page }, te
   expect(layout.valueScrollWidth).toBeGreaterThan(layout.valueWidth);
 });
 
-test("persistent selections use theme accents and underlines in light and dark themes", { tag: "@visual" }, async ({ page }, testInfo) => {
+test("persistent selections share compact badge styles and preserve navigation underlines in both themes", { tag: "@visual" }, async ({ page }, testInfo) => {
+  const badgeStyle = async locator => {
+    await expect(locator).toBeVisible();
+    return locator.evaluate(element => {
+      const style = getComputedStyle(element);
+      return {
+        height: element.getBoundingClientRect().height,
+        padding: style.padding,
+        border: style.border,
+        radius: style.borderRadius,
+        background: style.backgroundColor,
+        color: style.color,
+        weight: style.fontWeight,
+        size: style.fontSize,
+        decoration: style.textDecorationLine
+      };
+    });
+  };
   for (const colorScheme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     await page.goto(`/#toy-catalog?scope=all&series=all&sort=latest&page=1&q=${encodeURIComponent("공격형")}`);
     await expect(page.locator("#catalogGrid .catalog-card").first()).toBeVisible();
     await expect(page.locator(
       testInfo.project.name === "mobile"
-        ? ".catalog-pagination-nav .pagination-status"
-        : ".catalog-pagination-nav .ui-button.active"
+        ? ".catalog-panel .catalog-pagination-nav .pagination-status"
+        : ".catalog-panel .catalog-pagination-nav .ui-button.active"
     )).toBeVisible();
     await expect(page.locator('[data-catalog-filter-chips="catalog"] .active-query-chip:not([data-query-chip-key="catalog-series"])')).toBeVisible();
     await expectNavigationUnderline(page.locator(testInfo.project.name === "mobile"
@@ -544,42 +561,25 @@ test("persistent selections use theme accents and underlines in light and dark t
     if (testInfo.project.name === "desktop") await page.mouse.move(1, 1);
     const colors = await page.evaluate(() => ({
       ...(() => {
-        const probe = document.createElement("i");
-        probe.style.cssText = "position:fixed;border:1px solid var(--ui-line);background:var(--ui-control);color:var(--ui-text)";
-        document.body.append(probe);
-        const controlBackground = getComputedStyle(probe).backgroundColor;
-        const controlText = getComputedStyle(probe).color;
         const hoverProbe = document.createElement("i");
-        hoverProbe.style.cssText = "position:fixed;background:var(--ui-control-hover);color:var(--ui-control-text-active)";
+        hoverProbe.style.cssText = "position:fixed;background:var(--ui-control-hover)";
         document.body.append(hoverProbe);
         const neutralBackground = getComputedStyle(hoverProbe).backgroundColor;
-        const neutralBorder = getComputedStyle(probe).borderColor;
-        const neutralText = getComputedStyle(hoverProbe).color;
         const activeProbe = document.createElement("i");
         activeProbe.style.cssText = "background:color-mix(in srgb,var(--ui-accent) 12%,var(--ui-surface-raised));color:var(--ui-accent)";
         document.body.append(activeProbe);
         const activeBackground = getComputedStyle(activeProbe).backgroundColor;
         const accentText = getComputedStyle(activeProbe).color;
-        const chipProbe = document.createElement("i");
-        chipProbe.style.cssText = "background:color-mix(in srgb,var(--ui-accent) 9%,var(--ui-surface-raised));border:1px solid color-mix(in srgb,var(--ui-accent) 38%,var(--ui-line))";
-        document.body.append(chipProbe);
-        const expectedChipBackground = getComputedStyle(chipProbe).backgroundColor;
-        const expectedChipBorder = getComputedStyle(chipProbe).borderColor;
         activeProbe.remove();
-        chipProbe.remove();
-        probe.remove();
         hoverProbe.remove();
-        return { controlBackground, controlText, neutralBackground, neutralBorder, neutralText, activeBackground, accentText, expectedChipBackground, expectedChipBorder };
+        return { neutralBackground, activeBackground, accentText };
       })(),
       menuBackground: getComputedStyle(document.querySelector(".topbar-primary-button.active")).backgroundColor,
       menuText: getComputedStyle(document.querySelector(".topbar-primary-button.active")).color,
       dropdownBackground: getComputedStyle(document.querySelector("#catalogSeriesFilter .ui-dropdown-item.active"), "::before").backgroundColor,
       dropdownText: getComputedStyle(document.querySelector("#catalogSeriesFilter .ui-dropdown-item.active")).color,
-      pageBackground: getComputedStyle(document.querySelector(".catalog-pagination-nav .ui-button.active")).backgroundColor,
-      pageText: getComputedStyle(document.querySelector(".catalog-pagination-nav .ui-button.active")).color,
-      chipBackground: getComputedStyle(document.querySelector('[data-catalog-filter-chips="catalog"] .active-query-chip:not([data-query-chip-key="catalog-series"])')).backgroundColor,
-      chipBorder: getComputedStyle(document.querySelector('[data-catalog-filter-chips="catalog"] .active-query-chip:not([data-query-chip-key="catalog-series"])')).borderColor,
-      chipText: getComputedStyle(document.querySelector('[data-catalog-filter-chips="catalog"] .active-query-chip:not([data-query-chip-key="catalog-series"])')).color,
+      pageBackground: getComputedStyle(document.querySelector(".catalog-panel .catalog-pagination-nav .ui-button.active")).backgroundColor,
+      pageText: getComputedStyle(document.querySelector(".catalog-panel .catalog-pagination-nav .ui-button.active")).color,
       sidebarBackground: getComputedStyle(document.querySelector("#mobileDrawer .sidebar-button.active")).backgroundColor,
       sidebarText: getComputedStyle(document.querySelector("#mobileDrawer .sidebar-button.active")).color,
       sidebarAccentToken: getComputedStyle(document.querySelector("#mobileDrawer")).getPropertyValue("--sidebar-accent").trim(),
@@ -606,30 +606,35 @@ test("persistent selections use theme accents and underlines in light and dark t
     expect(colors.dropdownText).toBe(colors.accentText);
     expect(colors.pageBackground).toBe(colors.activeBackground);
     expect(colors.pageText).toBe(colors.accentText);
-    expect(colors.chipBackground).toBe(colors.expectedChipBackground);
-    expect(colors.chipBorder).toBe(colors.expectedChipBorder);
-    expect(colors.chipText).toBe(colors.controlText);
     expect(colors.sidebarBackground).toBe(colors.neutralBackground);
     expect(colors.sidebarText).toBe(colors.accentText);
     expect(colors.sidebarAccentToken).toContain("light-dark(#175cd3, #5aa8ff) 84%");
     expect(colors.sidebarAccentToken).toContain("light-dark(#111827, #f8fafc) 16%");
     expect(colors.sidebarChannels.marker).toEqual(colors.sidebarChannels.icon);
 
-    if (testInfo.project.name === "desktop") {
-      const chip = page.locator('[data-catalog-filter-chips="catalog"] .active-query-chip:not([data-query-chip-key="catalog-series"])');
-      await chip.hover();
-      await expect(chip).toHaveCSS("background-color", colors.chipBackground);
-      await expect(chip).toHaveCSS("color", colors.controlText);
-    }
+    const applied = await badgeStyle(page.locator('[data-catalog-filter-chips="catalog"] .active-query-chip:not([data-query-chip-key="catalog-series"])'));
+    const mobile = testInfo.project.name === "mobile";
+    if (mobile) await page.locator("#mobileCatalogFilterOpen").click();
+    const catalogOptions = page.locator(mobile ? "#mobileCatalogFilters .ui-dropdown-item" : ".catalog-rail-option").filter({ visible: true });
+    const normal = await badgeStyle(catalogOptions.and(page.locator('[aria-pressed="false"]')).first());
+    const selected = await badgeStyle(catalogOptions.and(page.locator('[aria-pressed="true"]')).first());
+    expect(normal.height).toBe(28);
+    expect(selected).toMatchObject({ height: 28, decoration: "none", background: normal.color, color: normal.background });
+    expect(applied).toEqual(selected);
+    if (mobile) await page.locator(".mobile-filter-sheet__close").click();
 
     await page.goto("/#toy-release");
-    await expect(page.locator(".release-region-tabs .ui-tab-button.active")).toBeVisible();
-    const releaseTabColors = await page.locator(".release-region-tabs .ui-tab-button.active").evaluate(element => ({
-      background: getComputedStyle(element).backgroundColor,
-      text: getComputedStyle(element).color
-    }));
-    expect(releaseTabColors.background).toBe(colors.activeBackground);
-    expect(releaseTabColors.text).toBe(colors.accentText);
+    expect(await badgeStyle(page.locator('.release-region-tabs [aria-pressed="false"]'))).toEqual(normal);
+    expect(await badgeStyle(page.locator('.release-region-tabs [aria-pressed="true"]'))).toEqual(selected);
+
+    await page.goto("/#search?q=BX-01&scope=product");
+    expect(await badgeStyle(page.locator('.search-category-button[aria-pressed="false"]').first())).toEqual(normal);
+    expect(await badgeStyle(page.locator('.search-category-button[aria-pressed="true"]'))).toEqual(selected);
+
+    await page.goto("/#anime-character");
+    const mediaTabs = page.locator(".anime-panel .media-section-tabs");
+    expect(await badgeStyle(mediaTabs.locator("a:not([aria-current])"))).toEqual(normal);
+    expect(await badgeStyle(mediaTabs.locator('a[aria-current="page"]'))).toEqual(selected);
   }
 });
 

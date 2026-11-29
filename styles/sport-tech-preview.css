@@ -85,9 +85,7 @@
   }
 
   .ui-button.active,
-  .ui-button[aria-selected="true"],
-  .release-region-tabs button.active,
-  .release-region-tabs button[aria-selected="true"] {
+  .ui-button[aria-selected="true"] {
     background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface-raised));
     color: var(--ui-accent);
   }
@@ -111,13 +109,6 @@
   .catalog-card-badge {
     background: color-mix(in srgb, var(--ui-accent) 13%, var(--ui-surface-raised));
     color: var(--ui-accent);
-  }
-
-  .catalog-filter-chips .active-query-chip,
-  .active-query-chip {
-    background: color-mix(in srgb, var(--ui-accent) 9%, var(--ui-surface-raised));
-    border-color: color-mix(in srgb, var(--ui-accent) 38%, var(--ui-line));
-    color: var(--ui-text);
   }
 
   .modal-info,

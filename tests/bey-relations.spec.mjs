@@ -61,7 +61,7 @@ test("X Bey badges preserve localized product and part navigation without unveri
     };
   }));
   for (const box of boxes) {
-    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(28);
     expect(box.left).toBeGreaterThanOrEqual(box.parentLeft - 1);
     expect(box.right).toBeLessThanOrEqual(box.parentRight + 1);
     expect(box.width).toBeLessThanOrEqual(box.parentWidth + 1);
@@ -88,7 +88,7 @@ test("verified Metal Bey users support keyboard navigation and season-labeled ch
     const parent = node.parentElement.getBoundingClientRect();
     return { height: rect.height, left: rect.left, right: rect.right, parentLeft: parent.left, parentRight: parent.right };
   });
-  expect(userBox.height).toBeGreaterThanOrEqual(44);
+  expect(userBox.height).toBe(28);
   expect(userBox.left).toBeGreaterThanOrEqual(userBox.parentLeft - 1);
   expect(userBox.right).toBeLessThanOrEqual(userBox.parentRight + 1);
   await expect(modal.locator(".bey-users .bey-relation-badge span, .bey-users .bey-relation-badge strong, .bey-users .bey-relation-badge b")).toHaveCount(0);

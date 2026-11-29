@@ -815,33 +815,6 @@
     font-weight: var(--font-weight-strong);
   }
 
-  .mobile-filter-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-
-  .mobile-filter-options .ui-dropdown-item {
-    width: auto;
-    flex: 0 0 auto;
-    padding: 0 12px;
-    border: 0;
-    border-radius: var(--radius-control-sm);
-    background: transparent;
-    font-size: var(--font-md);
-  }
-
-  .mobile-filter-options .ui-dropdown-item[aria-pressed="true"] {
-    background: transparent;
-    color: var(--ui-control-text-active);
-  }
-
-  .mobile-filter-options .ui-dropdown-item[aria-pressed="true"]::before {
-    background: var(--ui-control-hover);
-    opacity: 1;
-    transform: scale(1);
-  }
-
   .mobile-filter-sheet__actions {
     padding-top: 12px;
     display: grid;
