@@ -44,7 +44,7 @@ const mobileDrawerIsOpen = () => document.body.classList.contains("menu-open");
 const isMobileDrawerMode = () => mobileDrawerMediaQuery.matches;
 const currentMenuTrigger = () => menuButton;
 const mobilePanelTitles = {
-  overview: "베이 아카이브",
+  overview: "홈",
   all: "검색",
   catalog: "완구 도감",
   release: "제품 발매목록",
@@ -70,7 +70,7 @@ const setCompactTopbarSearchOpen = (open, { restoreFocus = false } = {}) => {
 };
 
 const syncMobileTopbar = section => {
-  if (mobileTopbarTitle) mobileTopbarTitle.textContent = mobilePanelTitles[section] || "베이 아카이브";
+  if (mobileTopbarTitle) mobileTopbarTitle.textContent = mobilePanelTitles[section] || "홈";
   if (mobileTopbarBack) mobileTopbarBack.hidden = section === "overview";
   const currentSection = normalizeSidebarSection(section);
   mobileBottomNav?.querySelectorAll(sidebarCurrentButtonSelector).forEach(button => {
@@ -386,7 +386,7 @@ const syncNavigationMode = () => {
 };
 const updateToTop = () => toTop?.classList.toggle("show", window.scrollY > 300);
 
-document.querySelectorAll(".topbar > .brand, [data-sidebar-home]").forEach(brand => brand.addEventListener("click", event => {
+document.querySelectorAll("[data-sidebar-home]").forEach(button => button.addEventListener("click", event => {
   event.preventDefault();
   navigateToRoute({ type: "overview" }, { replace: true });
   mobileNavigationDepth = 0;

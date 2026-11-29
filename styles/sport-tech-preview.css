@@ -20,8 +20,6 @@
     --ui-muted: light-dark(#59677a, #a7b5cb);
     --ui-control-text-muted: light-dark(#59677a, #a7b5cb);
     --ui-accent: light-dark(#175cd3, #5aa8ff);
-    --ui-brand-bg: light-dark(#152e53, #1850a0);
-    --ui-brand-text: #ffffff;
     --ui-topbar-bg: light-dark(#ffffff, #101b2d);
     --ui-surface-glass: light-dark(rgb(255 255 255 / 93%), rgb(17 26 43 / 92%));
     --ui-scrim: rgb(4 10 23 / 66%);
@@ -39,25 +37,10 @@
   html[data-sport-theme="dark"] { color-scheme: dark; }
   html { accent-color: var(--ui-accent); }
 
-  /* Preserve page layout. Introduce restrained energy in the overview background. */
-  body.is-overview {
-    background-image: radial-gradient(
-      ellipse at 50% 42%,
-      color-mix(in srgb, var(--ui-accent) 7%, transparent),
-      transparent 64%
-    );
-  }
-
   .topbar {
     background: var(--ui-topbar-bg);
     border-color: var(--ui-stroke-subtle);
     box-shadow: 0 1px 0 var(--ui-stroke-subtle);
-  }
-
-  .brand .brand-mark {
-    background: linear-gradient(145deg, #183963 0%, #175cd3 72%, #159bbf 100%);
-    color: #fff;
-    box-shadow: 0 2px 9px rgb(16 71 152 / 18%);
   }
 
   .topbar-primary-button.active,
@@ -71,18 +54,6 @@
 
   .topbar-primary-button::after {
     background: var(--ui-accent);
-  }
-
-  .overview-hero h1 {
-    letter-spacing: -.048em;
-    background: linear-gradient(100deg, var(--ui-text), color-mix(in srgb, var(--ui-text) 75%, var(--ui-accent)));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .overview-intro {
-    color: var(--ui-muted);
   }
 
   .search-box,
@@ -118,16 +89,6 @@
   .release-region-tabs button.active,
   .release-region-tabs button[aria-selected="true"] {
     background: color-mix(in srgb, var(--ui-accent) 12%, var(--ui-surface-raised));
-    color: var(--ui-accent);
-  }
-
-  .overview-quick-links .ui-card-button {
-    background: var(--ui-surface-raised);
-    border-color: var(--ui-stroke-subtle);
-    box-shadow: var(--shadow-card-rest);
-  }
-
-  .overview-quick-links__icon {
     color: var(--ui-accent);
   }
 
@@ -177,8 +138,7 @@
   @media (hover: hover) and (pointer: fine) {
     .catalog-card:hover,
     .category-card:hover,
-    .product-card:hover,
-    .overview-quick-links .ui-card-button:hover {
+    .product-card:hover {
       border-color: color-mix(in srgb, var(--ui-accent) 37%, var(--ui-stroke-subtle));
       box-shadow: var(--shadow-hover);
       transform: translateY(-2px);
@@ -187,8 +147,7 @@
 
   .catalog-card:focus-within,
   .category-card:focus-within,
-  .product-card:focus-within,
-  .overview-quick-links .ui-card-button:focus-visible {
+  .product-card:focus-within {
     border-color: var(--ui-accent);
     box-shadow: var(--ui-focus-ring);
   }
@@ -196,8 +155,7 @@
   @media (prefers-reduced-motion: reduce) {
     .catalog-card,
     .category-card,
-    .product-card,
-    .overview-quick-links .ui-card-button {
+    .product-card {
       animation: none !important;
       transition: none !important;
       transform: none !important;

@@ -1,18 +1,33 @@
 import { expect, test } from "@playwright/test";
 
-test("P1 home shows task shortcuts and series links that open the requested catalog", async ({ page }) => {
+test("P1 home exposes only search and can be reached from the shared menu", async ({ page }, testInfo) => {
+  const mobile = testInfo.project.name === "mobile";
+  const nav = page.locator(mobile ? ".mobile-bottom-nav" : ".topbar-primary-nav");
+  const home = nav.locator("[data-sidebar-home]");
   await page.goto("/");
-  await expect(page.locator(".overview-quick-links > button")).toHaveCount(4);
-  await expect(page.locator(".overview-quick-links > button").first()).toBeVisible();
-  const links = page.locator(".overview-series-link");
-  await expect(links).toHaveCount(4);
-  await page.getByRole("link", { name: "탑블레이드 국내 발매" }).click();
+  await expect(home).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".overview-home > *")).toHaveCount(1);
+  await expect(page.locator(".overview-hero, .overview-quick-links, .overview-series, .brand-mark")).toHaveCount(0);
+
+  const homeSearch = page.getByRole("search", { name: "통합검색" }).getByLabel("검색어", { exact: true });
+  await homeSearch.click();
+  await homeSearch.fill("BX-53");
+  await expect(page.getByRole("listbox", { name: "검색결과 미리보기" })).toBeVisible();
+  await homeSearch.press("Enter");
+  await expect(page.locator("#searchResultsSearchInput")).toHaveValue("BX-53");
+  await expect(page.locator("#globalGrid .search-result-item").first()).toBeVisible();
+  await home.click();
+  await expect(homeSearch).toBeVisible();
+
+  await nav.locator("[data-category-catalog-open]").click();
+  await expect(page.locator("#catalogGrid .catalog-card").first()).toBeVisible();
+  await home.click();
+  await expect(home).toHaveAttribute("aria-current", "page");
+  await expect(homeSearch).toBeVisible();
+
+  await page.goto("/#toy-release?region=kr&series=topblade&q=");
   await expect(page.locator(".release-product-row")).toHaveCount(68);
   await expect(page.locator(".release-product-row").first()).toHaveAttribute("data-release-region", "kr");
-  await page.goto("/");
-  await links.last().click();
-  await expect(page).toHaveURL(/#toy-catalog\?scope=bey&series=x/);
-  await expect(page.locator("#catalogSeriesFilter")).toHaveAttribute("data-scope", "x");
 });
 
 test("P1 tablet filter hides incompatible lines and applies removable filters", async ({ page }, testInfo) => {
@@ -226,7 +241,7 @@ test("P1 compact home has no preview theme control or horizontal overflow", asyn
   test.skip(testInfo.project.name !== "mobile", "Narrow viewport layout.");
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("/");
-  await expect(page.locator(".overview-series-link")).toHaveCount(4);
+  await expect(page.locator(".overview-search")).toBeVisible();
   await expect(page.locator(".sport-theme-switch, [data-preview-mode]")).toHaveCount(0);
   const overflow = await page.evaluate(() =>
     document.documentElement.scrollWidth - document.documentElement.clientWidth);

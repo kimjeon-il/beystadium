@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 // P1 breakpoint evidence. Screenshots show the viewport-sized composition;
 // behavioral checks below remain required regardless of the review images.
 const destinations = [
-  { name: "home", route: "", ready: ".overview-series-link" },
+  { name: "home", route: "", ready: ".overview-search" },
   { name: "catalog", route: "#toy-catalog?scope=bey&series=x", ready: "#catalogGrid .catalog-card" },
   { name: "release", route: "#toy-release", ready: ".release-product-row" },
   { name: "characters", route: "#anime-character", ready: ".anime-character-card" },

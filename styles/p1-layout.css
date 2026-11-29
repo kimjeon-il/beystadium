@@ -5,128 +5,16 @@
 @layer base, page, collection, table, release, anime, catalog, search, modal, mobile, sport-tech-preview, layout-p0, layout-p1;
 
 @layer layout-p1 {
-  /* Home: search first, task cards second, generation entry points third. */
   body.is-overview .app-shell {
     display: block;
     min-height: calc(100svh - var(--topbar-height));
-    padding: clamp(28px, 5vh, 64px) var(--page-gutter) 80px;
-  }
-  .overview-home {
-    width: min(100%, 1120px);
-    transform: none;
-    align-content: start;
-    gap: 28px;
-  }
-  .overview-hero {
-    width: 100%;
-    grid-template-columns: minmax(0, 1fr);
-    justify-content: stretch;
-    padding: clamp(24px, 4vw, 48px);
-    border: var(--border-subtle);
-    border-radius: 24px;
-    background: var(--ui-surface-raised);
-  }
-  .overview-copy {
-    width: 100%;
-    max-width: none;
-    margin: 0;
-    justify-items: start;
-    text-align: left;
-  }
-  .overview-hero h1 {
-    max-width: 100%;
-    font-size: clamp(2.15rem, 4.5vw, 3.7rem);
-    margin: 0 0 18px;
-    white-space: normal;
-    line-height: 1.12;
-    background: none;
-    -webkit-text-fill-color: currentColor;
+    padding: clamp(32px, 8vh, 72px) var(--page-gutter) 24px;
   }
   .overview-search {
-    width: min(100%, 720px);
+    width: 100%;
     max-width: 100%;
     margin: 0;
-  }
-  .overview-quick-links {
-    width: 100%;
-    margin-top: 30px;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .overview-quick-links > button {
-    appearance: none;
-    min-width: 0;
-    min-height: 72px;
-    padding: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-    border: var(--border-subtle);
-    border-radius: var(--radius-card);
-    background: var(--ui-surface);
-    color: var(--ui-text);
     box-shadow: none;
-    text-align: left;
-    font-size: var(--font-md);
-    font-weight: var(--font-weight-strong);
-    transition: var(--transition-surface);
-  }
-  .overview-quick-links__icon {
-    width: 36px;
-    height: 36px;
-    display: grid;
-    place-items: center;
-    border-radius: var(--radius-control-sm);
-    color: var(--ui-muted);
-  }
-  .overview-quick-links__icon svg {
-    width: 22px;
-    height: 22px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .overview-quick-links > button:focus-visible,
-  .overview-series-link:focus-visible {
-    outline: 0;
-    box-shadow: var(--ui-focus-ring);
-  }
-  .overview-series {
-    display: grid;
-    gap: 14px;
-  }
-  .overview-series h2 {
-    margin: 0;
-    color: var(--ui-text);
-    font-size: var(--font-xl);
-    font-weight: var(--font-weight-strong);
-  }
-  .overview-series-links {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .overview-series-link {
-    min-height: 48px;
-    min-width: 0;
-    padding: 8px 12px;
-    display: flex;
-    align-items: center;
-    color: var(--ui-text);
-    font-size: var(--font-md);
-    font-weight: var(--font-weight-medium);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-color: var(--ui-line);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .overview-quick-links > button:hover,
-    .overview-series-link:hover {
-      background: var(--ui-control-hover);
-    }
   }
 
   /* Catalog: desktop filter rail next to existing search, sort and grid. */
@@ -632,61 +520,13 @@
 
   @media (max-width: 39.999rem) {
     body.is-overview .app-shell {
-      min-height: calc(100svh - var(--mobile-topbar-height) - var(--mobile-nav-height) - var(--mobile-safe-bottom));
-      padding: 16px var(--page-gutter) 28px;
-      display: block;
-    }
-    .overview-home {
-      min-height: 0;
-      gap: 22px;
-      align-content: start;
-    }
-    .overview-hero {
-      padding: 22px 16px;
-      border-radius: 18px;
-    }
-    .overview-copy {
-      justify-items: stretch;
-      text-align: left;
-    }
-    .overview-hero h1 {
-      font-size: clamp(2rem, 8vw, 2.8rem);
-      text-align: left;
+      min-height: calc(100svh - var(--mobile-nav-height) - var(--mobile-safe-bottom));
+      padding: 24px var(--page-gutter);
     }
     .overview-search {
       --primary-search-height: 54px;
-      margin: 0;
     }
-    .overview-quick-links {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 20px;
-    }
-    .overview-quick-links > button {
-      min-height: 54px;
-      padding: 12px;
-      display: grid;
-      grid-template-columns: 30px minmax(0, 1fr);
-      gap: 8px;
-      align-items: center;
-      font-size: var(--font-sm);
-    }
-    .overview-quick-links__icon {
-      width: 30px;
-      height: 30px;
-    }
-    .overview-series {
-      gap: 10px;
-    }
-    .overview-series-links {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-    .overview-series-link {
-      min-height: 44px;
-      padding: 12px;
-      font-size: var(--font-sm);
-    }
+
     .catalog-panel .catalog-card {
       --catalog-card-min-height: 194px;
       --catalog-card-padding: 11px;

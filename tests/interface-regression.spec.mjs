@@ -884,7 +884,7 @@ test("keyboard focus indicators stay visible across interface surfaces", async (
     await page.goto("/#toy-catalog?scope=bey&series=x");
     await expect(page.locator("#catalogGrid .catalog-card").first()).toBeVisible();
 
-    await expectFocusIndicator(page.locator(mobile ? ".mobile-bottom-nav [data-category-catalog-open]" : ".topbar > .brand"));
+    await expectFocusIndicator(page.locator(mobile ? ".mobile-bottom-nav [data-category-catalog-open]" : ".topbar-primary-nav [data-sidebar-home]"));
     const card = page.locator("#catalogGrid .catalog-card").first();
     await expectFocusIndicator(card.locator(".catalog-card-action"), card);
     await expectFocusIndicator(page.locator("#toTop"));

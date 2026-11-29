@@ -32,7 +32,7 @@ test("P2 light/dark text contrast on all seven screens", { tag: "@visual" }, asy
   test.skip(testInfo.project.name !== "desktop", "Both color schemes use the same route data.");
   test.setTimeout(180_000);
   const screens = [
-    ["", ".overview-hero"],
+    ["", ".overview-search"],
     ["#toy-catalog?scope=bey&series=x", "#catalogGrid .catalog-card"],
     ["#toy-release", ".release-product-row"],
     ["#anime-character", ".anime-character-card"],

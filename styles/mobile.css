@@ -2,7 +2,6 @@
 .mobile-topbar,
 .mobile-bottom-nav,
 .mobile-catalog-filter-button,
-.overview-quick-links,
 .mobile-row-meta,
 .release-image-preview-button,
 .mobile-filter-sheet,
@@ -20,14 +19,9 @@
     gap: clamp(4px, 1vw, var(--space-2));
   }
 
-  .topbar > .brand {
-    display: inline-flex;
-    grid-column: 1;
-  }
-
   .topbar-primary-nav {
-    grid-column: 2;
-    justify-self: end;
+    grid-column: 1;
+    justify-self: start;
     display: flex;
     gap: clamp(0px, .8vw, var(--space-2));
   }
@@ -48,11 +42,11 @@
 
 @media (min-width: 40rem) and (max-width: 49.999rem) {
   .topbar {
-    grid-template-columns: auto minmax(0, 1fr) var(--icon-control-size);
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .topbar-search-toggle {
-    grid-column: 3;
+    grid-column: 2;
     justify-self: end;
     display: inline-grid;
   }
@@ -94,7 +88,7 @@
 
 @media (min-width: 50rem) and (max-width: 63.999rem) {
   .topbar {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(160px, 220px);
   }
 
   .topbar-search {
@@ -139,7 +133,6 @@
     display: block;
   }
 
-  .topbar > .brand,
   .topbar-primary-nav,
   .topbar-search,
   .topbar .menu-button,
@@ -189,18 +182,8 @@
     white-space: nowrap;
   }
 
-  body.is-overview .mobile-topbar-title::before {
-    content: "B";
-    width: 40px;
-    height: 40px;
-    flex: 0 0 40px;
-    display: inline-grid;
-    place-items: center;
-    border-radius: var(--radius-control);
-    background: var(--ui-brand-bg);
-    color: var(--ui-brand-text);
-    font-size: var(--font-md);
-    font-weight: var(--font-weight-brand);
+  body.is-overview .topbar {
+    display: none;
   }
 
   .app-shell,
@@ -218,112 +201,6 @@
 
   .app-panel > .section-heading {
     display: none;
-  }
-
-  body.is-overview .app-shell {
-    padding-top: 22px;
-  }
-
-  .overview-home {
-    width: 100%;
-    min-height: calc(100svh - var(--mobile-topbar-height) - var(--mobile-nav-height) - var(--mobile-safe-bottom) - 44px);
-    margin: 0 auto;
-    display: grid;
-    align-content: center;
-    transform: none;
-  }
-
-  .overview-hero {
-    display: grid;
-  }
-
-  .overview-copy {
-    width: 100%;
-    display: grid;
-    justify-items: center;
-    text-align: center;
-  }
-
-  .overview-hero h1 {
-    font-size: var(--font-hero);
-    line-height: 1.02;
-    text-align: center;
-  }
-
-  .overview-intro {
-    margin: 12px auto 0;
-    font-size: 1rem;
-    text-align: center;
-  }
-
-  .overview-search {
-    --primary-search-height: 62px;
-    width: 100%;
-    max-width: 100%;
-    margin: 30px auto 0;
-  }
-
-  .overview-quick-links {
-    margin-top: 16px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .overview-quick-links > button {
-    appearance: none;
-    min-height: 74px;
-    padding: 12px;
-    display: grid;
-    grid-template-columns: 32px minmax(0, 1fr);
-    align-items: center;
-    gap: 10px;
-    border: var(--border-subtle);
-    border-radius: var(--radius-card);
-    background: var(--ui-surface-raised);
-    color: var(--ui-text);
-    box-shadow: var(--shadow-card-rest);
-    font-size: var(--font-md);
-    font-weight: var(--font-weight-strong);
-    text-align: left;
-    transition: var(--transition-surface);
-  }
-
-  .overview-quick-links > button:focus-visible {
-    outline: 0;
-    box-shadow: var(--ui-focus-ring), var(--shadow-hover);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .overview-quick-links > button:hover {
-      border-color: color-mix(in srgb, var(--ui-accent) 22%, var(--ui-stroke-subtle));
-      background: var(--ui-surface-raised);
-      box-shadow: var(--shadow-hover);
-    }
-  }
-
-  .overview-quick-links__icon {
-    width: 32px;
-    height: 32px;
-    display: grid;
-    place-items: center;
-    border-radius: var(--radius-control-sm);
-    background: var(--ui-control);
-    color: var(--ui-control-text-muted);
-  }
-
-  .overview-quick-links__icon svg {
-    width: 20px;
-    height: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .overview-quick-links > button:active {
-    background: var(--ui-control-hover);
   }
 
   .mobile-bottom-nav {

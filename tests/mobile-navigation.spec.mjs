@@ -8,55 +8,30 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     test.skip(testInfo.project.name !== "mobile", "mobile-only responsive behavior");
   });
 
-  test("home exposes five primary destinations and four quick actions", async ({ page }) => {
+  test("home uses the search box and the five shared navigation destinations", async ({ page }) => {
     const errors = consoleErrors(page);
     await page.goto("/");
 
-    await expect(page.locator(".mobile-topbar")).toBeVisible();
+    await expect(page.locator(".topbar")).toBeHidden();
     await expect(page.locator(".mobile-bottom-nav > button")).toHaveCount(5);
-    await expect(page.locator(".overview-quick-links > button")).toHaveCount(4);
-    await expect(page.locator(".overview-quick-links__icon svg")).toHaveCount(4);
-    await expect(page.locator("#mobileTopbarTitle")).toHaveText("베이 아카이브");
-    await expect(page.locator('[data-global-search-scope="parts"]')).toHaveCount(1);
-    await expect(page.locator('[data-global-search-scope="character"]')).toHaveCount(1);
+    await expect(page.locator(".overview-home > *")).toHaveCount(1);
+    const search = page.getByRole("search", { name: "통합검색" });
+    await expect(search).toBeVisible();
+    await expect(search.getByRole("searchbox", { name: "검색어" })).toBeVisible();
+    await expect(search.locator("[data-overview-search-scope]")).toHaveCount(8);
 
-    const layout = await page.evaluate(() => {
-      const probe = document.createElement("i");
-      probe.style.cssText = "position:fixed;border-radius:var(--radius-card);background:var(--ui-surface)";
-      document.body.append(probe);
-      const probeStyle = getComputedStyle(probe);
-      const quickLinkStyle = getComputedStyle(document.querySelector(".overview-quick-links > button"));
-      const result = {
-        documentWidth: document.documentElement.scrollWidth,
-        viewportWidth: document.documentElement.clientWidth,
-        minimumTarget: Math.min(
-          ...[...document.querySelectorAll(".mobile-bottom-nav > button")]
-            .map(element => element.getBoundingClientRect().height)
-        ),
-        heroAlignment: getComputedStyle(document.querySelector(".overview-hero h1")).textAlign,
-        searchHeight: document.querySelector(".overview-search").getBoundingClientRect().height,
-        searchScopeHeight: document.querySelector("#overviewSearchScope > summary").getBoundingClientRect().height,
-        searchRadius: getComputedStyle(document.querySelector(".overview-search")).borderRadius,
-        searchScopeRadius: getComputedStyle(document.querySelector("#overviewSearchScope > summary")).borderRadius,
-        quickLinkRadius: quickLinkStyle.borderRadius,
-        expectedRadius: probeStyle.borderRadius,
-        quickLinkBackground: quickLinkStyle.backgroundColor,
-        expectedBackground: probeStyle.backgroundColor
-      };
-      probe.remove();
-      return result;
-    });
+    const layout = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: document.documentElement.clientWidth,
+      searchTop: document.querySelector(".overview-search").getBoundingClientRect().top,
+      minimumTarget: Math.min(...[...document.querySelectorAll(".mobile-bottom-nav > button")]
+        .map(element => element.getBoundingClientRect().height))
+    }));
     expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth + 1);
     expect(layout.minimumTarget).toBeGreaterThanOrEqual(44);
-    if (visual) {
-      expect(layout.heroAlignment).toBe("left");
-      expect(layout.searchHeight).toBeCloseTo(54, 3);
-      expect(layout.searchScopeHeight).toBeCloseTo(44, 3);
-      expect(layout.searchRadius).toBe("12px");
-      expect(layout.searchScopeRadius).toBe("10px");
-      expect(layout.quickLinkRadius).toBe(layout.expectedRadius);
-      expect(layout.quickLinkBackground).toBe(layout.expectedBackground);
-    }
+    expect(layout.searchTop).toBeGreaterThanOrEqual(0);
+    expect(layout.searchTop).toBeLessThan(64);
+    if (visual) await expect(search).toHaveCSS("height", "54px");
     expect(errors).toEqual([]);
   });
 

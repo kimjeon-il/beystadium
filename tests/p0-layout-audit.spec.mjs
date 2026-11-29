@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 // Screen-by-screen P0 audit captures the actual Chromium renders in both themes
 // and both viewport classes, independently of image snapshot baselines.
 const routes = [
-  { key: "home", hash: "", ready: ".overview-hero" },
+  { key: "home", hash: "", ready: ".overview-search" },
   { key: "search", hash: "#search?q=BX-01&scope=all", ready: "#globalGrid .search-result-item" },
   { key: "catalog", hash: "#toy-catalog?scope=bey&series=x", ready: "#catalogGrid .catalog-card" },
   { key: "release", hash: "#toy-release", ready: ".release-product-row" },

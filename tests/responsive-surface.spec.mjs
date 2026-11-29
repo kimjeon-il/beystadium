@@ -253,7 +253,8 @@ test("topbar stays 72px and keeps search available from 640px", { tag: "@design-
       await expect(topbar).toHaveCSS("height", "72px");
     }
 
-    const brand = page.locator(".topbar > .brand");
+    const home = page.locator(".topbar-primary-nav [data-sidebar-home]");
+    await expect(page.locator(".brand-mark")).toHaveCount(0);
     const primaryNav = page.locator(".topbar-primary-nav");
     const topbarSearch = page.locator(".topbar-search");
     const topbarSearchToggle = page.locator("#topbarSearchToggle");
@@ -261,7 +262,7 @@ test("topbar stays 72px and keeps search available from 640px", { tag: "@design-
 
     if (width < 640) {
       await expect(page.locator(".mobile-topbar")).toBeVisible();
-      await expect(brand).toBeHidden();
+      await expect(home).toBeHidden();
       await expect(primaryNav).toBeHidden();
       await expect(topbarSearch).toBeHidden();
       await expect(topbarSearchToggle).toBeHidden();
@@ -286,9 +287,9 @@ test("topbar stays 72px and keeps search available from 640px", { tag: "@design-
       }
     } else {
       await expect(page.locator(".mobile-topbar")).toBeHidden();
-      await expect(brand).toBeVisible();
+      await expect(home).toBeVisible();
       await expect(primaryNav).toBeVisible();
-      await expect(primaryNav.locator(".topbar-primary-button")).toHaveCount(5);
+      await expect(primaryNav.locator(".topbar-primary-button")).toHaveCount(6);
       await expect(menuButton).toBeHidden();
       await expect(page.locator(".mobile-bottom-nav")).toBeHidden();
 
@@ -302,19 +303,19 @@ test("topbar stays 72px and keeps search available from 640px", { tag: "@design-
 
       const spacing = await page.evaluate(() => {
         const topbarRect = document.querySelector(".topbar").getBoundingClientRect();
-        const brandRect = document.querySelector(".topbar > .brand").getBoundingClientRect();
+        const padding = Number.parseFloat(getComputedStyle(document.querySelector(".topbar")).paddingLeft);
         const navRect = document.querySelector(".topbar-primary-nav").getBoundingClientRect();
         const rightControl = window.innerWidth < 800
           ? document.querySelector("#topbarSearchToggle")
           : document.querySelector(".topbar-search");
         const rightControlRect = rightControl.getBoundingClientRect();
         return {
-          brandNavGap: navRect.left - brandRect.right,
+          navLeftOffset: Math.abs(navRect.left - topbarRect.left - padding),
           navControlGap: rightControlRect.left - navRect.right,
           rightControlOverflow: rightControlRect.right - topbarRect.right
         };
       });
-      expect(spacing.brandNavGap).toBeGreaterThanOrEqual(-1);
+      expect(spacing.navLeftOffset).toBeLessThanOrEqual(1);
       expect(spacing.navControlGap).toBeGreaterThanOrEqual(-1);
       expect(spacing.rightControlOverflow).toBeLessThanOrEqual(1);
     }

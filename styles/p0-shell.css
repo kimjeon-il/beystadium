@@ -51,7 +51,7 @@
 
   @media (min-width: 64rem) {
     .topbar {
-      grid-template-columns: minmax(130px, 1fr) auto minmax(180px, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(180px, 300px);
       gap: clamp(10px, 2vw, 28px);
     }
 
@@ -79,12 +79,12 @@
 
   @media (min-width: 50rem) and (max-width: 63.999rem) {
     .topbar {
-      grid-template-columns: auto minmax(0, 1fr) minmax(160px, 220px);
+      grid-template-columns: minmax(0, 1fr) minmax(160px, 220px);
       gap: clamp(8px, 1vw, 14px);
     }
 
     .topbar-primary-nav {
-      justify-self: center;
+      justify-self: start;
       gap: 0;
     }
 
