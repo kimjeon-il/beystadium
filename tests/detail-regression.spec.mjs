@@ -108,7 +108,7 @@ test("B-181 Dragoon V2 separates its mounted combination from the bundled 6 Armo
   await page.locator("#detailModal .product-lineup-trigger").click();
 
   const dragoonLink = page.locator('#detailModal .composition-link[data-target-id="BEY-BURST-B-181-03-DRAGOON-V2-WH-XC-DASH"]');
-  await expect(dragoonLink.locator("span")).toHaveText("마그마 리저드.Wh.Xc' + 6 아머");
+  await expect(dragoonLink).toHaveText("마그마 리저드.Wh.Xc' + 식스 아머");
   await dragoonLink.click();
   await expect(page).toHaveURL(/#BEY-BURST-B-181-03-DRAGOON-V2-WH-XC-DASH$/);
   await expect(page.locator("#detailModal .modal-name")).toHaveText("마그마 리저드.Wh.Xc'");
@@ -141,7 +141,7 @@ test("B-181 Dragoon V2 separates its mounted combination from the bundled 6 Armo
   await page.locator('.release-product-row[data-product-id="PRODUCT-BURST-B-181"]').click();
   await page.locator("#detailModal .product-lineup-trigger").click();
   const japaneseDragoonLink = page.locator('#detailModal .composition-link[data-target-id="BEY-BURST-B-181-03-DRAGOON-V2-WH-XC-DASH"]');
-  await expect(japaneseDragoonLink.locator("span")).toHaveText("드라군 V2.Wh.Xc' + 6 아머");
+  await expect(japaneseDragoonLink).toHaveText("드라군 V2.Wh.Xc' + 식스 아머");
   await japaneseDragoonLink.click();
   await expect(page.locator("#detailModal .modal-name")).toHaveText("드라군 V2.Wh.Xc'");
   expect(errors).toEqual([]);
@@ -661,7 +661,7 @@ test("X gold part products link to their base parts", async ({ page }, testInfo)
     },
     {
       productId: "PRODUCT-X-BX-00-F-T-B-N-BIT-SET-GOLD-BLACK",
-      names: ["F", "T", "B", "N"],
+      names: ["플랫", "테이퍼", "볼", "니들"],
       targetIds: ["PART-X-BIT-F", "PART-X-BIT-T", "PART-X-BIT-B", "PART-X-BIT-N"]
     }
   ];
@@ -679,6 +679,22 @@ test("X gold part products link to their base parts", async ({ page }, testInfo)
     await expectModalBackAtShellTopLeft(page.locator("#detailModal .modal-back"));
   }
   expect(errors).toEqual([]);
+});
+
+test("product composition badges use full bottom and driver names with their quantities", async ({ page }) => {
+  const modal = page.locator("#detailModal");
+  for (const [id, part, label, title] of [
+    ["PRODUCT-METAL-FIGHT-ATTACK-BALANCE-PARTS-SET", "PART-METAL-FIGHT-BOTTOM-RUBBER-FLAT", "러버플랫 버텀", "러버플랫"],
+    ["PRODUCT-BURST-B-188", "PART-BURST-DRIVER-QUATTRO", "콰트로 드라이버", "콰트로"]
+  ]) {
+    await page.goto("/#" + id);
+    const badge = modal.locator(`.composition-link[data-target-id="${part}"]`);
+    await expect(badge).toHaveText(`${label} 1개`);
+    await badge.click();
+    await expect(modal.locator(".modal-name")).toHaveText(title);
+    await modal.getByRole("button", { name: "제품으로 돌아가기" }).click();
+    await expect(badge).toHaveText(`${label} 1개`);
+  }
 });
 
 test("mounted parts use text-only compact badges with localized names and keyboard navigation", async ({ page }) => {

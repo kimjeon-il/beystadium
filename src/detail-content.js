@@ -4,6 +4,7 @@ import { findCatalogItemById, partCategory, productCompositionItems, productLine
 import { detailRelationBadge, detailSectionMarkup, modalInfoSlot } from "#app/detail-view";
 import { RARE_BEY_GET_BADGE, productDisplayName, productRelease, rareBeyGetEntryProductIds, rareBeyGetEntryRegion, rareBeyGetEntryStartSortValue, releaseDateSortValue, releaseHasBadge, visibleRareBeyGetEntries } from "#app/release-core";
 import { partDisplayTypeLabel, typeLabels } from "#app/catalog-metadata";
+import { partDetailDisplayName, partKoName } from "#app/part-name-core";
 
 function productMetaSlot(item, region = appState.release.region) {
   if (!releaseHasBadge(item, RARE_BEY_GET_BADGE, region)) return "";
@@ -40,6 +41,12 @@ function itemDisplayDesc(item, region = appState.release.region) {
   return region === "jp" && item.jpDesc ? item.jpDesc : item.desc || "";
 }
 const compositionDisplayName = name => (name || "").replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
+const compositionPartFullName = (part, label, region) => {
+  if (!partKoName(part)) return "";
+  const name = partDetailDisplayName(part, region);
+  const type = partDisplayTypeLabel(part);
+  return type && label.endsWith(` ${type}`) ? `${name} ${type}` : name;
+};
 const compositionBadge = (label, targetId) => detailRelationBadge(label, "product-composition-item composition-link", {
   href: `#${targetId}`,
   "data-target-id": targetId,
@@ -58,7 +65,7 @@ function productComposition(item, region = appState.release.region) {
     if (!part.target) return detailRelationBadge(`${name} ${quantity}`, "product-composition-item");
     const target = findCatalogItemById(part.target);
     const targetDisplayName = region === "jp" && target ? itemDisplayName(target, region) : "";
-    const displayName = targetDisplayName || name || compositionDisplayName(target?.name || "");
+    const displayName = compositionPartFullName(target, name, region) || targetDisplayName || name || compositionDisplayName(target?.name || "");
     return compositionBadge(`${displayName} ${quantity}`, part.target);
   }).join("");
   return detailSectionMarkup("구성", badges, { contentClass: "bey-relation-list product-composition-list" });
@@ -66,11 +73,11 @@ function productComposition(item, region = appState.release.region) {
 const productLineupItemName = (item, region = appState.release.region) => {
   if (productItemsById.has(item.id)) return productDisplayName(item, region);
   const combo = item.type === "bey" ? partCategory(item) : "";
-  const name = itemDisplayName(item, region);
+  const name = partKoName(item) ? partDetailDisplayName(item, region) : itemDisplayName(item, region);
   const displayName = combo ? `${name} ${combo}` : name;
   const bundledNames = (item.bundledParts || []).map(partId => {
     const part = findCatalogItemById(partId);
-    return part ? `${itemDisplayName(part, region)} ${partDisplayTypeLabel(part)}` : "";
+    return part ? `${partDetailDisplayName(part, region)} ${partDisplayTypeLabel(part)}` : "";
   }).filter(Boolean);
   return bundledNames.length ? `${displayName} + ${bundledNames.join(" + ")}` : displayName;
 };
