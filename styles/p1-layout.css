@@ -179,31 +179,12 @@
     flex: 0 0 auto;
     min-height: 21px;
   }
-  .catalog-card-identifiers {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 3px 7px;
-    max-width: 100%;
-  }
-  .catalog-card-combination,
   .catalog-card-code {
     min-width: 0;
     overflow-wrap: anywhere;
     color: var(--ui-muted);
     font-size: var(--font-sm);
     font-variant-numeric: tabular-nums;
-  }
-  .catalog-card-combination {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .catalog-card-identifiers:has(.catalog-card-combination) {
-    flex-wrap: nowrap;
-  }
-  .catalog-card-code {
-    flex-shrink: 0;
   }
   .catalog-panel .catalog-card-title {
     flex: 0 0 auto;
@@ -542,15 +523,6 @@
     }
     .catalog-panel .catalog-card-title {
       -webkit-line-clamp: 3;
-    }
-    .catalog-panel .card-name:has(.catalog-card-combination) .catalog-card-title {
-      -webkit-line-clamp: 2;
-    }
-    .catalog-card-combination {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-      white-space: normal;
     }
     .catalog-panel .catalog-card-visual .bey-image {
       max-width: 94%;

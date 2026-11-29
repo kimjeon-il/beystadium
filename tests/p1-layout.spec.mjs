@@ -273,7 +273,7 @@ test("catalog keeps card heights consistent and identifies same-name editions", 
   for (const code of ["CX-19-01", "CX-19-02", "CX-19-03"]) {
     const card = grid.locator(`[data-id="BEY-X-${code}-CROCO-TREAD-TQ-5-50GN"]`);
     await expect(card.locator(".catalog-card-title")).toHaveText("크로코 트레드");
-    await expect(card.locator(".catalog-card-combination")).toHaveText("TQ 5-50GN");
+    await expect(card.locator(".card-name")).toHaveText(`크로코 트레드 ${code}`);
     await expect(card.getByText(code, { exact: true })).toBeVisible();
     await expect(card.getByRole("button", { name: `크로코 트레드 TQ 5-50GN ${code} 상세 보기` })).toBeVisible();
   }

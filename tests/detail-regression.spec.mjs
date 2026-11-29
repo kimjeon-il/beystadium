@@ -251,7 +251,7 @@ test("X bey detail names use Japanese only from an explicit Japanese release con
   const catalogCard = page.locator(`.catalog-card[data-id="${targetId}"]`);
   await expect(catalogCard).toBeVisible();
   await expect(catalogCard.locator(".catalog-card-title")).toHaveText("드랜버스터");
-  await expect(catalogCard.locator(".catalog-card-combination")).toHaveText("1-60A");
+  await expect(catalogCard.locator(".card-name")).toHaveText("드랜버스터 UX-00");
   await domClick(catalogCard.locator(".catalog-card-action"));
   await expect(page.locator("#detailModal .modal-name")).toHaveText(koreanName);
 
@@ -283,7 +283,7 @@ test("September Korean releases keep official spacing across list, detail, and s
   const catalogCard = page.locator('#catalogGrid .catalog-card[data-id="BEY-X-UX-21-WYVERN-HOVER-8-80B"]');
   await expect(catalogCard).toBeVisible();
   await expect(catalogCard.locator(".catalog-card-title")).toHaveText("와이번 호버");
-  await expect(catalogCard.locator(".catalog-card-combination")).toHaveText("8-80B");
+  await expect(catalogCard.locator(".card-name")).toHaveText("와이번 호버 UX-21");
   await domClick(catalogCard.locator(".catalog-card-action"));
   await expect(page.locator("#detailModal .modal-name")).toHaveText("와이번 호버 8-80B");
 
