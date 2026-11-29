@@ -124,7 +124,7 @@ test("season-two roster preserves exact editions and leaves unsupported combinat
   const requiredSeasonTwoNames = [
     "장군", "왕대상", "리치윤", "메이메이", "챠우싱", "알렉세이", "도라", "노와구마",
     "시저", "웨일즈", "소피", "게오르그", "나일", "다무레", "아르고", "아이언",
-    "셀린", "엔조", "파우스트", "제오", "데미안", "잭", "지구라트 박사", "Marcus"
+    "셀린", "엔조", "파우스트", "제오", "데미안", "잭", "지구라트 박사", "마커스"
   ];
   assert.ok(requiredSeasonTwoNames.every(name => all.some(c => c.season === "metal-fight-2" && c.name === name)));
   assert.equal(new Set(all.map(c => c.id)).size, all.length);
@@ -138,6 +138,7 @@ test("season-two roster preserves exact editions and leaves unsupported combinat
   assert.equal(byName.get("지구라트 박사").id, "CHARACTER-METAL-FIGHT-DR-ZIGGURAT");
   assert.equal(byName.get("시저").id, "CHARACTER-METAL-FIGHT-JULIUS-CAESAR");
   assert.equal(byName.get("리치윤").id, "CHARACTER-METAL-FIGHT-LI-CHIYUN");
+  assert.equal(byName.get("마커스").id, "CHARACTER-METAL-FIGHT-MARCUS");
   assert.deepEqual(byName.get("시저").aliases, ["줄리어스 시저"]);
   assert.equal(second.filter(c => c.name === "토비" || c.name === "파우스트").length, 1);
   const toby = all.find(c => c.name === "토비");
@@ -147,7 +148,7 @@ test("season-two roster preserves exact editions and leaves unsupported combinat
   assert.equal(Object.hasOwn(toby, "usages"), false);
   assert.notEqual(toby.id, byName.get("파우스트").id);
   assert.equal(usage.characterForSeason(toby, "metal-fight-2"), null);
-  for (const name of ["챠우싱", "알렉세이", "도라", "노와구마", "게오르그", "셀린", "엔조", "Marcus"]) {
+  for (const name of ["챠우싱", "알렉세이", "도라", "노와구마", "게오르그", "셀린", "엔조", "마커스"]) {
     assert.deepEqual(byName.get(name).beyIds, [], name);
     assert.ok(byName.get(name).beys.length, name);
   }
@@ -171,4 +172,6 @@ test("corrected names and approved alias remain searchable with Toby distinct fr
   assert.deepEqual(found("지구라트 박사"), ["지구라트 박사"]);
   assert.deepEqual(found("줄리어스 시저"), ["시저"]);
   assert.deepEqual(found("리치윤"), ["리치윤"]);
+  assert.deepEqual(found("마커스"), ["마커스"]);
+  assert.deepEqual(found("Marcus"), ["마커스"]);
 });

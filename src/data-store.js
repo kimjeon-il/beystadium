@@ -8,7 +8,7 @@ const bookItems = [];
 const gameItems = [];
 const animeInfo = { title: "", overview: [], characters: [], episodes: [], mediaBeys: [], beyNamesById: {} };
 const searchIndexItems = [];
-const DATA_CACHE_VERSION = "20261129-media-beys";
+const DATA_CACHE_VERSION = "20261129-marcus-ko";
 const X_ASSET_CACHE_VERSION = "20260827-burst-b36-official-front";
 const X_PART_PREVIEW_CACHE_VERSION = "20261129-x-part-previews-source-audit";
 

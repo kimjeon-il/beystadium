@@ -206,7 +206,8 @@ const seasonTwoNewCharacters = [
   },
   {
     "id": "CHARACTER-METAL-FIGHT-MARCUS",
-    "name": "Marcus",
+    "name": "마커스",
+    "aliases": ["Marcus"],
     "beyIds": [],
     "unmappedBeys": [
       "Cyber Aquario 105RF"

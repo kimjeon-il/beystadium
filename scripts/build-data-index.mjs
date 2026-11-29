@@ -198,7 +198,7 @@ function buildManifest(chunks) {
       anime: `./data/runtime/search/anime.json?v=${VERSION}`
     },
     registryChunk: `./data/runtime/registry.json?v=${VERSION}-media-beys`,
-    animeChunk: `./data/runtime/anime.json?v=${VERSION}-media-beys`,
+    animeChunk: `./data/runtime/anime.json?v=${VERSION}-marcus-ko`,
     availableReleaseSeries: Object.fromEntries(["kr", "jp"].map(region => [
       region,
       SERIES_ORDER.filter(series => chunks[series].productItems.some(item => released(item.releases?.[region])))

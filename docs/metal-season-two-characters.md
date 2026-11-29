@@ -27,9 +27,9 @@ These character usages have no verified exact target in this catalog, so they ca
 - 노와구마: red Rock Orso D125B; do not substitute the brown BB-51 edition
 - 게오르그: Grand Capricorne 145D, absent combination
 - 셀린: Ray Cancer 135SF; 엔조: Ray Cancer M145Q, anime-only combinations
-- Marcus: Cyber Aquario 105RF; the catalog currently labels BB-86 as 105F. This task does not silently change that product or link the mismatched combination
+- 마커스: Cyber Aquario 105RF; the catalog currently labels BB-86 as 105F. This task does not silently change that product or link the mismatched combination
 
-English model text is retained for unmapped entries instead of inventing catalog IDs or localized product labels. 다무레 is the common Korean page label, with original-name alias Damoure; precise broadcast spelling remains uncertain (voice-credit spelling differs). Marcus retains the verified original name rather than guessing between inconsistent Korean spellings.
+English model text is retained for unmapped entries instead of inventing catalog IDs or localized product labels. 다무레 is the common Korean page label, with original-name alias Damoure. The exact broadcast spelling remains uncertain because the voice credits use a different spelling. 마커스 uses Marcus as a search alias.
 
 ## Evidence
 
@@ -47,7 +47,7 @@ Secondary character and episode references were cross-checked with existing cata
 
 `data/source/metal-fight-media-beys.mjs` stores six season-two anime appearances with names, known combinations, stable character references, medium/season provenance and evidence URLs. The anime data includes these records and connects each character's badge to its media detail. The toy catalog and release list use their existing retail records.
 
-Three exact combinations are confirmed anime-only: Virgo ED145ES, Ray Cancer 135SF and Ray Cancer M145Q. Poison Virgo ED145ES, Burn Wolf SW145WD and Grand Capricorne 145D have Hasbro releases, so their status is `released-unmapped`, with no claim that an existing catalog edition matches the anime colors. Retail-backed Marcus and unresolved Russian recolors remain outside this adjunct.
+Three exact combinations are confirmed anime-only: Virgo ED145ES, Ray Cancer 135SF and Ray Cancer M145Q. Poison Virgo ED145ES, Burn Wolf SW145WD and Grand Capricorne 145D have Hasbro releases, so their status is `released-unmapped`, with no claim that an existing catalog edition matches the anime colors. Retail-backed 마커스 and unresolved Russian recolors remain outside this adjunct.
 
 Poison Virgo ED145ES and Burn Wolf SW145WD also appear in an [official Hasbro PDF](https://www.hasbro.com/common/assets/image/Printables/d83b87d6e2ab4791a7be48878ece4410/FBB2851619B9F36910D5201B397F8C0A/CE0E59CF5056900B10237924391C9AD2.pdf). Grand Capricorne's retail source is the [Team Excalibur Set](https://beyblade.fandom.com/wiki/Team_Excalibur_Set). Catalog absence alone is never treated as evidence of no retail release.
 
