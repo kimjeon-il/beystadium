@@ -631,6 +631,8 @@ test("persistent selections share badge and segment styles in both themes", { ta
     const releaseSelection = await badgeStyle(regionTabs.locator('[aria-pressed="true"]'));
     const releaseUnselected = await badgeStyle(regionTabs.locator('[aria-pressed="false"]'));
     expect(releaseSelection).toMatchObject({ color: colors.accentText, background: colors.activeBackground });
+    await expect(page.locator(".release-list-page .table-list-dropdown summary b")).toHaveCSS("font-size", releaseSelection.size);
+    await expect(page.locator("#releaseSearchInput")).toHaveCSS("font-size", releaseSelection.size);
 
     await page.goto("/#search?q=BX-01&scope=product");
     expect(await badgeStyle(page.locator('.search-category-button[aria-pressed="false"]').first())).toEqual(normal);
@@ -642,6 +644,8 @@ test("persistent selections share badge and segment styles in both themes", { ta
     expect(await badgeStyle(mediaTabs)).toEqual(releaseGroup);
     expect(await badgeStyle(mediaTabs.locator('a[aria-current="page"]'))).toEqual(releaseSelection);
     expect(await badgeStyle(mediaTabs.locator("a:not([aria-current])"))).toEqual(releaseUnselected);
+    await expect(page.locator(".anime-character-season-filter summary b")).toHaveCSS("font-size", releaseSelection.size);
+    await expect(page.locator("#animeSearchInput")).toHaveCSS("font-size", releaseSelection.size);
   }
 });
 

@@ -1191,7 +1191,7 @@ html.route-booting .to-top {
   background: transparent;
   color: var(--ui-muted);
   font: inherit;
-  font-size: var(--font-sm);
+  font-size: var(--font-md);
   font-weight: var(--font-weight-strong);
   line-height: 1.2;
   overflow-wrap: anywhere;
