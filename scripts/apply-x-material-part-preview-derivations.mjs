@@ -28,6 +28,8 @@ const mappings = xPartPreviewMappings.map(entry => {
     ...entry,
     colorEvidence: source.targetUrl,
     colorEvidenceSha256: source.targetSha256,
+    materialMask: source.materialMask,
+    materialMaskSha256: source.materialMaskSha256,
     outputSha256: source.outputSha256
   };
 });

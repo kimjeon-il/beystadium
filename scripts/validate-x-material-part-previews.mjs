@@ -114,6 +114,13 @@ for (const record of report.derivations) {
     assert.match(record.targetSha256, /^[0-9a-f]{64}$/);
     assert.ok(Array.isArray(record.targetSize) && record.targetSize.length === 2
       && record.targetSize.every(size => Number.isInteger(size) && size >= 128), `${context}: invalid reference size`);
+    for (const [label, color] of Object.entries(record.reviewedColors || {})) {
+      assert.match(label, /^[1-5]$/);
+      assert.match(color, /^#[0-9a-f]{6}$/i);
+    }
+    for (const [label, floor] of Object.entries(record.reviewedShadows || {})) {
+      assert.ok(record.reviewedColors?.[label] && Number.isFinite(floor) && floor >= 0 && floor <= 100);
+    }
     assert.equal(record.alphaPreserved, true, `${context}: alpha preservation flag missing`);
     assert.equal(
       record.outsideMaskRgbPreserved,

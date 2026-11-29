@@ -164,7 +164,7 @@ def material_samples(reference_lab, reference_visible, selection, radial, catego
     return colors
 
 
-def transfer_material(values, reference, category, label):
+def transfer_material(values, reference, category, label, shadow_floor=0):
     source_levels, source_mid, _, _ = palette(values)
     target_levels, target_mid, target_dark, target_bright = palette(reference)
     lightness = values[:, 0]
@@ -173,7 +173,8 @@ def transfer_material(values, reference, category, label):
     target_shadow = np.clip(target_mid[0] - target_levels[0], 0.62 * shadow_range, 1.28 * shadow_range)
     target_highlight = np.clip(target_levels[4] - target_mid[0], 0.70 * highlight_range, 1.35 * highlight_range)
     source_curve = [0, max(0, source_mid[0] - shadow_range), source_mid[0], min(100, source_mid[0] + highlight_range), 100]
-    target_curve = [0, max(0, target_mid[0] - target_shadow), target_mid[0], min(100, target_mid[0] + target_highlight), 100]
+    shadow_floor = min(shadow_floor, target_mid[0])
+    target_curve = [shadow_floor, max(shadow_floor, target_mid[0] - target_shadow), target_mid[0], min(100, target_mid[0] + target_highlight), 100]
 
     output = np.empty_like(values)
     output[:, 0] = np.interp(lightness, source_curve, target_curve)
@@ -203,12 +204,23 @@ def transfer_material(values, reference, category, label):
     return lab_to_srgb(output)
 
 
+def reviewed_palette(color: str) -> np.ndarray:
+    rgb = np.array([[int(color[offset : offset + 2], 16) for offset in (1, 3, 5)]], dtype=np.uint8)
+    middle = srgb_to_lab(rgb)[0]
+    samples = np.repeat(middle[None, :], 9, axis=0)
+    samples[:, 0] = np.clip(middle[0] + np.array([-25, -18, -11, -5, 0, 6, 12, 20, 28]), 0, 99)
+    samples[:, 1:] *= np.array([0.89, 0.95, 1, 1, 1, 1, 0.93, 0.81, 0.64])[:, None]
+    return samples
+
+
 def derive_material_variant(
     source: np.ndarray,
     target: np.ndarray,
     labels: np.ndarray,
     category: str,
     accent_color: str = "",
+    reviewed_colors: dict[str, str] | None = None,
+    reviewed_shadows: dict[str, int] | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     aligned = align_reference(source, target, category)
     source_lab = srgb_to_lab(source[..., :3])
@@ -226,8 +238,12 @@ def derive_material_variant(
         selection = (labels == label) & (source[..., 3] > 12)
         if not np.any(selection):
             continue
-        samples = material_samples(target_lab, target_visible, selection, radial, category, label, accent_color)
-        result[..., :3][selection] = transfer_material(source_lab[selection], samples, category, label)
+        color = (reviewed_colors or {}).get(str(label))
+        samples = reviewed_palette(color) if color else material_samples(
+            target_lab, target_visible, selection, radial, category, label, accent_color
+        )
+        shadow_floor = (reviewed_shadows or {}).get(str(label), 0)
+        result[..., :3][selection] = transfer_material(source_lab[selection], samples, category, label, shadow_floor)
         changed |= selection
     if not np.any(changed):
         raise ValueError("empty material mask")
@@ -293,7 +309,10 @@ def main() -> None:
         )
         if [target.shape[1], target.shape[0]] != record["targetSize"]:
             raise ValueError(f"{record['targetAssetId']}: reference size changed")
-        result, _ = derive_material_variant(source, target, labels, record["targetCategory"], record.get("accentColor", ""))
+        result, _ = derive_material_variant(
+            source, target, labels, record["targetCategory"], record.get("accentColor", ""),
+            record.get("reviewedColors"), record.get("reviewedShadows"),
+        )
         if not np.array_equal(source[..., 3], result[..., 3]):
             raise ValueError(f"{record['beyId']} {record['partId']}: alpha changed")
         if arguments.check:
