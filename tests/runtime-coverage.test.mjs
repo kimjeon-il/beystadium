@@ -8,7 +8,10 @@ import { bookItems, gameItems, toolsItems } from "../data/source/secondary.mjs";
 import { assertCoverage } from "../scripts/validation-contracts.mjs";
 
 test("runtime registry covers every current source identity and episode without historical totals", async () => {
-  const expected = [...beyItems, ...partItems, ...productItems, ...toolsItems, ...bookItems, ...gameItems, ...animeInfo.characters].map(item => item.id);
+  const expected = [
+    ...beyItems, ...partItems, ...productItems, ...toolsItems, ...bookItems, ...gameItems,
+    ...animeInfo.characters, ...animeInfo.mediaBeys
+  ].map(item => item.id);
   const expectedIds = new Set(expected);
   const registry = JSON.parse(await readFile(new URL("../data/runtime/registry.json", import.meta.url), "utf8"));
   const actual = registry.items.map(([id]) => id);
