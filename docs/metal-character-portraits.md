@@ -1,8 +1,8 @@
 # 메탈베이 등장인물 공식 이미지 등록 현황
 
-2026-11-29 기준 기존 메탈베이 등장인물 61명을 개별 조사했다. 31명에 41장의 이미지를 등록했고 30명은 검증 가능한 원본 또는 포장 포즈를 확보하지 못해 이미지 없이 유지했다. 미확보는 공식 그림이 존재하지 않는다는 뜻이 아니다.
+2026-11-29 기준 기존 메탈베이 등장인물 61명을 개별 조사했다. 32명에 42장의 이미지를 등록했고 29명은 검증 가능한 원본 또는 포장 포즈를 확보하지 못해 이미지 없이 유지했다. 미확보는 공식 그림이 존재하지 않는다는 뜻이 아니다.
 
-시즌별 이미지: 1기 16장 · 2기 13장 · 4D 12장 · 제로G 0장.
+시즌별 이미지: 1기 16장 · 2기 14장 · 4D 12장 · 제로G 0장.
 
 ## 표시 방식과 선정 기준
 
@@ -10,7 +10,7 @@
 - 전체 목록은 확보한 이미지 중 최신 시즌을 대표로 사용한다. 시즌 필터는 해당 시즌 그림만 사용하며 다른 시즌 그림으로 대체하지 않는다.
 - 2기 강타는 사용자가 선택한 BB-70 갤럭시 페가시스 박스 포즈다.
 - 같은 시즌에 공식 후보가 여러 장이면 실제 정식 완구 포장과 일치하는 포즈를 선택했다. 모조품 포장은 근거로 사용하지 않았다.
-- 공식 팬클럽·공식 설정 자료·공식 게임 아트의 원본을 확인했다. 팬아트와 방송 장면 캡처, 가려진 신체를 추정한 복원은 사용하지 않았다.
+- 공식 팬클럽·공식 설정 자료·공식 게임 아트와 공식 홍보 그림의 재게시 원본을 확인했다. 팬아트와 방송 장면 캡처는 사용하지 않았다. 게오르그는 사용자의 명시적인 요청에 따라 공식 전신을 AI 리터칭하고 잘린 신발 끝을 복구한 예외이며 원본 목록에 가공 사실을 기록했다.
 - 이미지 시즌은 원화의 시기를 뜻한다. 기존 등장 시즌, 사용 베이, ID와 제품 연결을 추가하거나 변경하지 않았다.
 
 ## 배경 제거와 보존
@@ -22,6 +22,8 @@
 공통 편집 지시: “Remove only the background and decorative frame. Preserve the complete original character, exact pose, facial expression, costume, linework, colors and launcher. Do not redraw, invent missing body parts, add text, shadows or a new background. Use actual alpha transparency around the silhouette and in every gap.”
 
 ## 등록 목록
+
+게오르그 추가: 사용자가 선택한 639×946 전신과 1600×1200 상반신 홍보 그림을 내장 ImageGen의 입력으로 사용했다. 기존 포즈·얼굴·의상을 기준으로 선과 채색을 정리하고 잘린 신발 끝을 복구했다. 최종 1086×1448 RGBA PNG는 양쪽 신발과 실제 투명도를 확인했으며, 공식 원본 그대로가 아닌 AI 리터칭 파생본이다. 전체 프롬프트는 `output/character-retouches/2026-11-29/georg-retouch-prompt.txt`에 보존한다.
 
 | 인물 | 이미지 시즌 | 원본 | 포장 대조 |
 | --- | --- | --- | --- |
@@ -43,6 +45,7 @@
 | 독고충 | 1기 | [1기](https://www.creativeuncut.com/gallery-48/bmmnr-busujima.html) | [1기](https://beystation.com/products/takara-tomy-rock-scorpio-beyblade-r-escolpio-t125jb-bb-65) |
 | 장군 | 2기 | [2기](https://www.beyblade-fc.com/posts/baku-chara/yexajo) | [2기](https://beysandbricks.com/takara-tomy-burst-metal-fight-beyblade-anime-2020-explosion-set-anniversary-wbba-bbg-36-b-00/) |
 | 메이메이 | 2기 | [2기](https://www.creativeuncut.com/gallery-48/bmmnr-mei-mei.html) | 2기 단일 공식 후보 |
+| 게오르그 | 2기 | [전신](https://beyblade.fandom.com/wiki/Klaus) · [상반신 참고](https://onlyhdwallpapers.com/anime-character-klaus) | 사용자가 전신 포즈 선택 및 리터칭·신발 끝 복구 요청 |
 | 시저 | 2기 | [2기](https://www.creativeuncut.com/gallery-48/bmmnr-julian-konzern.html) | [2기](https://beysandbricks.com/takara-tomy-burst-metal-fight-beyblade-anime-2020-explosion-set-anniversary-wbba-bbg-36-b-00/) |
 | 나일 | 2기 | [2기](https://www.beyblade-fc.com/posts/drawn/aehspk) | 2기 단일 공식 후보 |
 | 파우스트 | 2기 | [2기](https://www.beyblade-fc.com/posts/drawn/aehspk) | 2기 단일 공식 후보 |
@@ -74,7 +77,6 @@
 | 노와구마 | 방송 캡처·팬 콘텐츠 외에 공식 전신 원화를 확인하지 못했다. |
 | 웨일즈 | 전신 재게시본은 확보했지만 배경이 이미지에 포함돼 있고, 공식 배틀 카드 173과의 일치를 검증하지 못했다. |
 | 소피 | 전신 재게시본은 확보했지만 공식 배틀 카드 172와의 일치를 검증하지 못했다. |
-| 게오르그 | 전신 재게시본의 CDN 접근이 거부됐고 공식 배틀 카드 171의 원본도 확보하지 못했다. |
 | 다무레 | 국내 BB-86 포장 앞·뒤에는 인물 그림이 없었다. 사용할 공식 전신 원화를 확인하지 못했다. |
 | 아르고 | 국내 BB-91 포장 앞·뒤에는 인물 그림이 없었다. 사용할 공식 전신 원화를 확인하지 못했다. |
 | 아이언 | 개별 이름과 BB-94로 조사했으나 공식 전신 원화를 검증하지 못했다. |

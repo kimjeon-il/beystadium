@@ -61,7 +61,7 @@ test("all 61 identities have researched image status and runtime portraits conta
       assert.ok(portrait.packageSource || portrait.selectionNote, record.name);
       if (portrait.packageSource) assert.match(portrait.packageSource, /^https:\/\//, record.name);
       if (portrait.packageImage) assert.match(portrait.packageImage, /^https:\/\//, record.name);
-      assert.ok(["original-alpha", "imagegen-cutout"].includes(portrait.processing), record.name);
+      assert.ok(["original-alpha", "imagegen-cutout", "imagegen-retouch"].includes(portrait.processing), record.name);
       assert.match(portrait.image, /^assets\/images\/metal-fight\/characters\/[a-z0-9-]+\/metal-fight(?:-2|-4d|-zerog)?\.png$/);
       const bytes = await readFile(new URL(`../${portrait.image}`, import.meta.url));
       assert.equal(createHash("sha256").update(bytes).digest("hex"), portrait.outputSha256, portrait.image);

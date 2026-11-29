@@ -8,8 +8,8 @@ const bookItems = [];
 const gameItems = [];
 const animeInfo = { title: "", overview: [], characters: [], episodes: [], mediaBeys: [], beyNamesById: {} };
 const searchIndexItems = [];
-const DATA_CACHE_VERSION = "20261129-metal-character-portraits";
-const METAL_CHARACTER_ASSET_CACHE_VERSION = "20261129-metal-character-portraits";
+const DATA_CACHE_VERSION = "20261129-georg-portrait-retouch";
+const METAL_CHARACTER_ASSET_CACHE_VERSION = "20261129-georg-portrait-retouch";
 const X_ASSET_CACHE_VERSION = "20260827-burst-b36-official-front";
 const X_PART_PREVIEW_CACHE_VERSION = "20261129-x-part-previews-source-audit";
 

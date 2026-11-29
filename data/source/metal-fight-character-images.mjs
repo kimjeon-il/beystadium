@@ -759,8 +759,20 @@ const metalFightCharacterImages = [
   {
     "id": "CHARACTER-METAL-FIGHT-GEORG",
     "name": "게오르그",
-    "portraits": [],
-    "missingReason": "Klaus_Trans.png official-style full-figure reupload located on Fandom but CDN download returned 403. BCC #171 card reference found but card scan inaccessible; no verified usable local original.",
+    "portraits": [
+      {
+        "season": "metal-fight-2",
+        "image": "assets/images/metal-fight/characters/georg/metal-fight-2.png",
+        "sourcePage": "https://beyblade.fandom.com/wiki/Klaus",
+        "sourceImage": "https://static.wikia.nocookie.net/beyblade/images/f/f5/Klaus_Trans.png/revision/latest?cb=20111020203841",
+        "supportingSourcePage": "https://onlyhdwallpapers.com/anime-character-klaus",
+        "supportingSourceImage": "https://onlyhdwallpapers.com/anime-character-klaus.jpg",
+        "selectionNote": "User explicitly selected this full-body Klaus/Georg pose and requested high-resolution retouch, background removal and restoration of the cropped shoe tip. Branded official upper-body promo corroborates the same pose and costume.",
+        "processing": "imagegen-retouch",
+        "processingNote": "AI-retouched derivative, not an untouched official original. Built-in image_gen used the 639x946 full-body render and 1600x1200 upper-body promo reference. Original stance, face and costume retained as references; cropped shoe tip reconstructed at user request. 1086x1448 RGBA, both shoes visually checked on white composite.",
+        "outputSha256": "104761ffd78904e3ee9873f0ea4b16b7c524deb8bff5362a0b5975d63c315fbf"
+      }
+    ],
     "searchEvidence": [
       "https://www.beyblade-fc.com/posts/baku-chara",
       "https://www.beyblade-fc.com/posts/drawn/aehspk",
