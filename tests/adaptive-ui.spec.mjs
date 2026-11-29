@@ -40,11 +40,10 @@ test("primary navigation remains operable and shows the selected destination", a
   const shell = testInfo.project.name === "mobile" ? ".mobile-bottom-nav" : ".topbar";
   for (const [attribute, hash, ready] of [
     ["data-category-catalog-open", "toy-catalog", "#catalogGrid .catalog-card"],
-    ["data-category-release-open", "toy-release", ".release-product-row"],
-    ["data-category-anime-open", "anime-character", ".anime-character-card"]
+    ["data-category-anime-episodes-open", "anime-episode", ".anime-episode-row"],
+    ["data-category-manga-serials-open", "manga-serial", '[data-app-panel="manga-serials"] .category-page__empty']
   ]) {
-    const mobileMedia = testInfo.project.name === "mobile" && attribute === "data-category-anime-open";
-    const button = page.locator(`${shell} [${mobileMedia ? "data-mobile-media-open" : attribute}]:visible`).first();
+    const button = page.locator(`${shell} [${attribute}]:visible`).first();
     await button.click();
     await expect(page).toHaveURL(new RegExp(`#${hash}`));
     await expect(page.locator(ready).first()).toBeVisible();

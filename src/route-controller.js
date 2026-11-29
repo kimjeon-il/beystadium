@@ -103,6 +103,12 @@ const primaryRouteOpeners = {
   overview: async (_route, { preserveSearch }) => {
     activatePrimarySection("overview", { preserveSearch });
   },
+  "category-manga-characters": (_route, { preserveSearch }) => {
+    activatePrimarySection("manga-characters", { preserveSearch });
+  },
+  "category-manga-serials": (_route, { preserveSearch }) => {
+    activatePrimarySection("manga-serials", { preserveSearch });
+  },
   search: async (route, { originState }) => {
     const search = await loadSearchFeature();
     const scope = originState?.globalScope || route.scope || "all";

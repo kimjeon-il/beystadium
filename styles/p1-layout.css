@@ -295,6 +295,11 @@
   .category-section-tabs {
     width: min(100%, 11rem);
   }
+  .category-page__empty {
+    margin: 0;
+    padding-block: var(--space-3);
+    color: var(--ui-muted);
+  }
   .anime-panel .anime-character-grid {
     --catalog-grid-min-card-width: clamp(15rem, 26%, 17rem);
     --catalog-grid-gap: 14px;

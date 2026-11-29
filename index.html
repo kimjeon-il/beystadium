@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="./styles/mobile.css?v=20261129-category-section-tabs" data-style-key="mobile">
     <link rel="stylesheet" href="./styles/sport-tech-preview.css?v=20261129-local-font-segments" data-style-key="sport-tech-preview">
     <link rel="stylesheet" href="./styles/p0-shell.css?v=20261129-compact-filter-chips" data-style-key="p0-shell">
-    <link rel="stylesheet" href="./styles/p1-layout.css?v=20261129-category-section-tabs" data-style-key="p1-layout">
+    <link rel="stylesheet" href="./styles/p1-layout.css?v=20261129-primary-categories" data-style-key="p1-layout">
   </head>
   <body class="is-overview" data-active-panel="overview">
     <div class="data-load-status" id="dataLoadStatus" role="status" aria-live="polite" hidden>
@@ -52,11 +52,9 @@
       </div>
       <nav class="topbar-primary-nav" aria-label="주 메뉴">
         <button class="topbar-primary-button active" type="button" data-sidebar-home aria-current="page">홈</button>
-        <button class="topbar-primary-button" type="button" data-category-catalog-open>도감</button>
-        <button class="topbar-primary-button" type="button" data-category-release-open>발매목록</button>
-        <button class="topbar-primary-button" type="button" data-category-anime-open>등장인물</button>
-        <button class="topbar-primary-button" type="button" data-category-anime-episodes-open>방영목록</button>
-        <button class="topbar-primary-button disabled" type="button" disabled aria-label="연재목록 (준비 중)">연재목록</button>
+        <button class="topbar-primary-button" type="button" data-primary-category="toy" data-category-catalog-open>완구</button>
+        <button class="topbar-primary-button" type="button" data-primary-category="anime" data-category-anime-episodes-open>애니메이션</button>
+        <button class="topbar-primary-button" type="button" data-primary-category="manga" data-category-manga-serials-open>만화</button>
       </nav>
       <div class="unified-search topbar-search" id="topbarSearch" role="search">
         <div class="search-box global-search-box topbar-search-box">
@@ -136,7 +134,7 @@
         <span class="sidebar-button__icon" aria-hidden="true"></span>
         <span class="sidebar-button__label">도감</span>
       </button>
-      <button class="sidebar-button sidebar-button--child" type="button" data-category-release-open aria-label="제품 발매목록">
+      <button class="sidebar-button sidebar-button--child" type="button" data-category-release-open aria-label="완구 발매목록">
         <span class="sidebar-button__icon" aria-hidden="true"></span>
         <span class="sidebar-button__label">발매목록</span>
       </button>
@@ -149,17 +147,25 @@
             <path d="M9 20h6" stroke-width="1.7" />
           </svg>
         </span>
-        <span>미디어</span>
+        <span>애니메이션</span>
       </div>
-      <button class="sidebar-button sidebar-button--child" type="button" data-category-anime-open aria-label="미디어 등장인물">
+      <button class="sidebar-button sidebar-button--child" type="button" data-category-anime-open aria-label="애니메이션 등장인물">
         <span class="sidebar-button__icon" aria-hidden="true"></span>
         <span class="sidebar-button__label">등장인물</span>
       </button>
-      <button class="sidebar-button sidebar-button--child" type="button" data-category-anime-episodes-open aria-label="미디어 방영목록">
+      <button class="sidebar-button sidebar-button--child" type="button" data-category-anime-episodes-open aria-label="애니메이션 방영목록">
         <span class="sidebar-button__icon" aria-hidden="true"></span>
         <span class="sidebar-button__label">방영목록</span>
       </button>
-      <button class="sidebar-button sidebar-button--child" type="button" disabled aria-label="미디어 연재목록">
+      <div class="sidebar-group-label">
+        <span class="sidebar-button__icon" aria-hidden="true"></span>
+        <span>만화</span>
+      </div>
+      <button class="sidebar-button sidebar-button--child" type="button" data-category-manga-characters-open aria-label="만화 등장인물">
+        <span class="sidebar-button__icon" aria-hidden="true"></span>
+        <span class="sidebar-button__label">등장인물</span>
+      </button>
+      <button class="sidebar-button sidebar-button--child" type="button" data-category-manga-serials-open aria-label="만화 연재목록">
         <span class="sidebar-button__icon" aria-hidden="true"></span>
         <span class="sidebar-button__label">연재목록</span>
       </button>
@@ -291,7 +297,7 @@
 
         <section class="app-panel category-page release-panel" data-app-panel="release" aria-labelledby="releaseTitle">
           <header class="category-page__header">
-            <h2 class="category-page__title" id="releaseTitle">제품 발매목록</h2>
+            <h2 class="category-page__title" id="releaseTitle">완구 발매목록</h2>
             <nav class="category-section-tabs ui-segment-group" aria-label="완구 메뉴">
               <a class="ui-segment" href="#toy-catalog">도감</a>
               <a class="ui-segment" href="#toy-release" aria-current="page">발매목록</a>
@@ -305,7 +311,7 @@
         <section class="app-panel category-page anime-panel" data-app-panel="anime" aria-labelledby="characterTitle">
           <header class="category-page__header">
             <h2 class="category-page__title" id="characterTitle">애니메이션 등장인물</h2>
-            <nav class="category-section-tabs ui-segment-group" aria-label="미디어 메뉴">
+            <nav class="category-section-tabs ui-segment-group" aria-label="애니메이션 메뉴">
               <a class="ui-segment" href="#anime-character" aria-current="page">등장인물</a>
               <a class="ui-segment" href="#anime-episode">방영목록</a>
             </nav>
@@ -341,13 +347,39 @@
         <section class="app-panel category-page anime-episodes-panel" data-app-panel="anime-episodes" aria-labelledby="episodeListTitle">
           <header class="category-page__header">
             <h2 class="category-page__title" id="episodeListTitle">애니메이션 방영목록</h2>
-            <nav class="category-section-tabs ui-segment-group" aria-label="미디어 메뉴">
+            <nav class="category-section-tabs ui-segment-group" aria-label="애니메이션 메뉴">
               <a class="ui-segment" href="#anime-character">등장인물</a>
               <a class="ui-segment" href="#anime-episode" aria-current="page">방영목록</a>
             </nav>
           </header>
           <div class="category-page__body category-flow">
             <div class="table-list-shell" data-anime-episodes-page-content></div>
+          </div>
+        </section>
+
+        <section class="app-panel category-page" data-app-panel="manga-characters" aria-labelledby="mangaCharactersTitle">
+          <header class="category-page__header">
+            <h2 class="category-page__title" id="mangaCharactersTitle">만화 등장인물</h2>
+            <nav class="category-section-tabs ui-segment-group" aria-label="만화 메뉴">
+              <a class="ui-segment" href="#manga-character" aria-current="page">등장인물</a>
+              <a class="ui-segment" href="#manga-serial">연재목록</a>
+            </nav>
+          </header>
+          <div class="category-page__body category-flow">
+            <p class="category-page__empty">준비 중입니다.</p>
+          </div>
+        </section>
+
+        <section class="app-panel category-page" data-app-panel="manga-serials" aria-labelledby="mangaSerialsTitle">
+          <header class="category-page__header">
+            <h2 class="category-page__title" id="mangaSerialsTitle">만화 연재목록</h2>
+            <nav class="category-section-tabs ui-segment-group" aria-label="만화 메뉴">
+              <a class="ui-segment" href="#manga-character">등장인물</a>
+              <a class="ui-segment" href="#manga-serial" aria-current="page">연재목록</a>
+            </nav>
+          </header>
+          <div class="category-page__body category-flow">
+            <p class="category-page__empty">준비 중입니다.</p>
           </div>
         </section>
       </div>
@@ -382,21 +414,21 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 11 12 4.7 19.5 11v8.2h-15zM9.5 19.2v-5h5v5" /></svg>
         <span>홈</span>
       </button>
-      <button class="topbar-primary-button" type="button" data-category-catalog-open>
+      <button class="topbar-primary-button" type="button" data-primary-category="toy" data-category-catalog-open>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h5.5v6H5zM13.5 4.5H19v6h-5.5zM5 13.5h5.5v6H5zM13.5 13.5H19v6h-5.5z" /></svg>
-        <span>도감</span>
+        <span>완구</span>
       </button>
       <button class="topbar-primary-button" type="button" data-mobile-search-open>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8" /><path d="m15 15 4.5 4.5" /></svg>
         <span>검색</span>
       </button>
-      <button class="topbar-primary-button" type="button" data-category-release-open>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8h12v16.4H6zM9 8h6M9 12h6M9 16h4" /></svg>
-        <span>발매</span>
-      </button>
-      <button class="topbar-primary-button" type="button" data-mobile-media-open>
+      <button class="topbar-primary-button" type="button" data-primary-category="anime" data-category-anime-episodes-open>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4zM9.5 9.2l5 2.8-5 2.8z" /></svg>
-        <span>미디어</span>
+        <span>애니메이션</span>
+      </button>
+      <button class="topbar-primary-button" type="button" data-primary-category="manga" data-category-manga-serials-open>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-2.5-1.9-5.1-2.2-8.5-1.4v13.3c3.4-.8 6-.5 8.5 1.4 2.5-1.9 5.1-2.2 8.5-1.4V5.1c-3.4-.8-6-.5-8.5 1.4v13.3" /></svg>
+        <span>만화</span>
       </button>
     </nav>
 
@@ -408,9 +440,9 @@
         "#app/services": "./src/app-services.js?v=20260714-scroll-affordance-overlay",
         "#app/markup-core": "./src/markup-core.js?v=20260714-scroll-affordance-overlay",
         "#app/anime-core": "./src/anime-core.js?v=20260720-burst-airdate-notes",
-        "#app/data-store": "./src/data-store.js?v=20261129-marcus-ko",
+        "#app/data-store": "./src/data-store.js?v=20261129-primary-categories",
         "#app/search-data-decoder": "./src/search-data-decoder.js?v=20261103-topblade-kr-products",
-        "#app/ui-elements": "./src/ui-elements.js?v=20260819-code-structure-cleanup",
+        "#app/ui-elements": "./src/ui-elements.js?v=20261129-primary-categories",
         "#app/catalog-metadata": "./src/catalog-metadata.js?v=20261128-catalog",
         "#app/ui-markup": "./src/ui-markup.js?v=20261129-catalog-facets",
         "#app/table-list-view": "./src/table-list-view.js?v=20261129-category-layout",
@@ -421,7 +453,7 @@
         "#app/catalog-model": "./src/catalog-model.js?v=20261129-catalog-card-names",
         "#app/collection-view": "./src/collection-view.js?v=20261014-season-render-cache",
         "#app/catalog-view": "./src/catalog-view.js?v=20261129-x-catalog-photos",
-        "#app/route-parser": "./src/route-parser.js?v=20261129-burst-filters",
+        "#app/route-parser": "./src/route-parser.js?v=20261129-primary-categories",
         "#app/navigation": "./src/navigation.js?v=20260714-scroll-affordance-overlay",
         "#app/search-feature": "./src/search-feature.js?v=20261129-clean-labels-modal-art",
         "#app/search-state": "./src/search-state.js?v=20260819-code-structure-cleanup",
@@ -437,11 +469,11 @@
         "#app/modal-context": "./src/modal-context.js?v=20261002-compact-relations",
         "#app/style-loader": "./src/style-loader.js?v=20261129-category-section-tabs",
         "#app/feature-loaders": "./src/feature-loaders.js?v=20260717-dead-code-cleanup",
-        "#app/shell-controller": "./src/shell-controller.js?v=20261129-burst-filters",
+        "#app/shell-controller": "./src/shell-controller.js?v=20261129-primary-categories",
         "#app/catalog-feature": "./src/catalog-feature.js?v=20261129-burst-filters",
         "#app/modal-controller": "./src/modal-controller.js?v=20261129-shared-catalog-detail",
         "#app/detail-controller": "./src/detail-controller.js?v=20261129-card-widths-media-beys",
-        "#app/route-controller": "./src/route-controller.js?v=20261129-card-widths-media-beys",
+        "#app/route-controller": "./src/route-controller.js?v=20261129-primary-categories",
         "#app/release-page": "./src/release-page.js?v=20260804-mobile-release-badge-adjacent-stable",
         "#app/character-usage": "./src/character-usage.js?v=20261129-card-widths-media-beys",
         "#app/anime": "./src/anime.js?v=20261129-card-widths-media-beys",
@@ -451,6 +483,6 @@
       }
     }
   </script>
-  <script type="module" src="./src/bootstrap.js?v=20260715-category-preload"></script>
+  <script type="module" src="./src/bootstrap.js?v=20261129-primary-categories"></script>
   </body>
 </html>

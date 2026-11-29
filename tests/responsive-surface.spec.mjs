@@ -439,7 +439,7 @@ test("tablet primary menu keeps desktop active and focus states", { tag: "@desig
       expect(activeColors.color).toBe(activeColors.expectedColor);
     }
 
-    const focusButton = page.locator(".topbar .topbar-primary-button[data-category-release-open]");
+    const focusButton = page.locator(".topbar .topbar-primary-button[data-category-anime-episodes-open]");
     await expectFocusIndicator(focusButton);
     if (visual) {
       expect(await focusButton.evaluate(element => getComputedStyle(element).boxShadow)).not.toBe("none");

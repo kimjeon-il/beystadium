@@ -118,7 +118,8 @@ const sidebarRouteTargets = [
   { attribute: "data-category-release-open", section: "release" },
   { attribute: "data-category-anime-episodes-open", section: "anime-episodes" },
   { attribute: "data-category-anime-open", section: "anime" },
-  { attribute: "data-mobile-media-open", section: "media" },
+  { attribute: "data-category-manga-characters-open", section: "manga-characters" },
+  { attribute: "data-category-manga-serials-open", section: "manga-serials" },
   { attribute: "data-mobile-search-open", section: "all" }
 ];
 const sidebarCurrentButtonSelector = sidebarRouteTargets.map(({ attribute }) => `[${attribute}]`).join(", ");
@@ -130,11 +131,16 @@ const getNavigationRoots = () => [
 const getSidebarButtonSection = button => sidebarRouteTargets.find(({ attribute }) => button.hasAttribute(attribute))?.section || "";
 const normalizeSidebarSection = section => {
   if (["catalog", "bey", "parts", "tools"].includes(section)) return "catalog";
-  return ["overview", "all", "release", "anime", "anime-episodes"].includes(section) ? section : "";
+  return sidebarRouteTargets.some(target => target.section === section) ? section : "";
+};
+const primaryCategorySections = {
+  toy: ["catalog", "release"],
+  anime: ["anime", "anime-episodes"],
+  manga: ["manga-characters", "manga-serials"]
 };
 const isNavigationButtonCurrent = (button, currentSection) => {
-  if (button.hasAttribute("data-mobile-media-open")) return ["anime", "anime-episodes"].includes(currentSection);
-  return getSidebarButtonSection(button) === currentSection;
+  const sections = primaryCategorySections[button.dataset.primaryCategory];
+  return sections ? sections.includes(currentSection) : getSidebarButtonSection(button) === currentSection;
 };
 const setSidebarButtonCurrent = (button, active) => {
   const disabled = button.disabled || button.getAttribute("aria-disabled") === "true";

@@ -156,6 +156,16 @@ const routeCodecs = {
     normalize: route => ({ type: "category-anime-episodes", options: { ...(route.options || {}) } }),
     serialize: () => "#anime-episode"
   },
+  "category-manga-characters": {
+    hashId: "manga-character",
+    normalize: () => ({ type: "category-manga-characters" }),
+    serialize: () => "#manga-character"
+  },
+  "category-manga-serials": {
+    hashId: "manga-serial",
+    normalize: () => ({ type: "category-manga-serials" }),
+    serialize: () => "#manga-serial"
+  },
   "rare-bey-get-list": {
     hashId: "rare-bey-get-list",
     normalize: route => ({
@@ -213,7 +223,9 @@ const isPrimaryRoute = route => [
   "search",
   "category-release",
   "category-anime",
-  "category-anime-episodes"
+  "category-anime-episodes",
+  "category-manga-characters",
+  "category-manga-serials"
 ].includes(route?.type);
 const isDetailRoute = route => route?.type === "detail";
 const routeSnapshot = route => route ? normalizeRoute(route) : null;

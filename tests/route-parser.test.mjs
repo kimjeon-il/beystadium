@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { parseRouteFromHash, serializeRoute } from "../src/route-parser.js";
+import { isPrimaryRoute, parseRouteFromHash, serializeRoute } from "../src/route-parser.js";
 import { searchScopeValues } from "../src/search-scopes.js";
 
 test("every public search scope survives route parsing and serialization", () => {
@@ -13,4 +13,16 @@ test("every public search scope survives route parsing and serialization", () =>
 
 test("unknown search scopes normalize to all", () => {
   assert.equal(parseRouteFromHash("#search?q=드랜&scope=unknown").scope, "all");
+});
+
+test("manga characters and serials are direct primary routes", () => {
+  for (const [hash, type] of [
+    ["#manga-character", "category-manga-characters"],
+    ["#manga-serial", "category-manga-serials"]
+  ]) {
+    const route = parseRouteFromHash(hash);
+    assert.deepEqual(route, { type });
+    assert.equal(isPrimaryRoute(route), true);
+    assert.equal(serializeRoute(route), hash);
+  }
 });

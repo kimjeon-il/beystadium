@@ -168,13 +168,13 @@ test("focus and touch intent preload only their category", async ({ browser }, t
   test.skip(testInfo.project.name !== "desktop", "intent coverage only needs one browser");
   const cases = [
     {
-      selector: "[data-category-release-open]",
+      selector: "[data-category-catalog-open]",
       expectedData: seriesPath("x"),
-      expectedModule: modulePath("#app/release-page"),
+      expectedModule: modulePath("#app/catalog-feature"),
       trigger: locator => locator.focus()
     },
     {
-      selector: "[data-category-anime-open]",
+      selector: "[data-category-anime-episodes-open]",
       expectedData: animeDataPath,
       expectedModule: modulePath("#app/anime"),
       trigger: locator => locator.dispatchEvent("pointerdown", { pointerType: "touch", bubbles: true })

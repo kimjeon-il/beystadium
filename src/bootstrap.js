@@ -15,7 +15,9 @@ const categoryInteractionSelector = [
   "[data-category-catalog-open]",
   "[data-category-release-open]",
   "[data-category-anime-open]",
-  "[data-category-anime-episodes-open]"
+  "[data-category-anime-episodes-open]",
+  "[data-category-manga-characters-open]",
+  "[data-category-manga-serials-open]"
 ].join(",");
 
 let appPromise = null;

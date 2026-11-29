@@ -1,26 +1,34 @@
 import { expect, test } from "@playwright/test";
 
-// P0 presentation contract: keep the existing route parser, search engine,
-// catalog data and detail-modal mechanics while changing the shared shell.
-test("desktop header lists direct destinations and reserves the publication list", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop", "desktop header layout");
-  await page.setViewportSize({ width: 1440, height: 900 });
+test("primary categories open their defaults and stay selected across their subpages", async ({ page }, testInfo) => {
+  const mobile = testInfo.project.name === "mobile";
   await page.goto("/");
-  const nav = page.getByRole("navigation", { name: "주 메뉴", exact: true });
-  await expect(nav.locator(":scope > *")).toHaveText(["홈", "도감", "발매목록", "등장인물", "방영목록", "연재목록"]);
-  await expect(nav.getByRole("button", { name: "연재목록 (준비 중)" })).toBeDisabled();
-  for (const [name, address] of [
-    ["도감", /#toy-catalog/],
-    ["발매목록", /#toy-release/],
-    ["등장인물", /#anime-character/],
-    ["방영목록", /#anime-episode/],
-    ["홈", /\/$/]
+  const nav = page.getByRole("navigation", { name: mobile ? "모바일 주 메뉴" : "주 메뉴", exact: true });
+  await expect(nav.getByRole("button")).toHaveText(mobile
+    ? ["홈", "완구", "검색", "애니메이션", "만화"]
+    : ["홈", "완구", "애니메이션", "만화"]);
+  for (const [name, address, selected, alternate, alternateAddress] of [
+    ["완구", /#toy-catalog/, "도감", "발매목록", /#toy-release$/],
+    ["애니메이션", /#anime-episode$/, "방영목록", "등장인물", /#anime-character$/],
+    ["만화", /#manga-serial$/, "연재목록", "등장인물", /#manga-character$/]
   ]) {
     const destination = nav.getByRole("button", { name, exact: true });
+    const tabs = page.getByRole("navigation", { name: `${name} 메뉴`, exact: true });
     await destination.click();
     await expect(page).toHaveURL(address);
+    await expect(tabs.getByRole("link", { name: selected })).toHaveAttribute("aria-current", "page");
+    await tabs.getByRole("link", { name: alternate }).click();
+    await expect(page).toHaveURL(alternateAddress);
+    await expect(tabs.getByRole("link", { name: alternate })).toHaveAttribute("aria-current", "page");
     await expect(destination).toHaveAttribute("aria-current", "page");
+    if (name === "완구") await expect(page.locator(mobile ? "#mobileTopbarTitle" : "#releaseTitle")).toHaveText("완구 발매목록");
   }
+  await page.reload();
+  await expect(page.getByRole("navigation", { name: "만화 메뉴" }).getByRole("link", { name: "등장인물" }))
+    .toHaveAttribute("aria-current", "page");
+  await expect(page.getByText("준비 중입니다.", { exact: true }).filter({ visible: true })).toBeVisible();
+  await nav.getByRole("button", { name: "홈", exact: true }).click();
+  await expect(page).toHaveURL(/\/$/);
 });
 
 test("unified-search shortcuts retain the query and synchronize the existing scope control", async ({ page }) => {
@@ -47,8 +55,8 @@ test("mobile navigation centers search and returns to a filtered catalog URL", a
   await expect(buttons.nth(0)).toHaveAttribute("data-sidebar-home", "");
   await expect(buttons.nth(1)).toHaveAttribute("data-category-catalog-open", "");
   await expect(buttons.nth(2)).toHaveAttribute("data-mobile-search-open", "");
-  await expect(buttons.nth(3)).toHaveAttribute("data-category-release-open", "");
-  await expect(buttons.nth(4)).toHaveAttribute("data-mobile-media-open", "");
+  await expect(buttons.nth(3)).toHaveAttribute("data-category-anime-episodes-open", "");
+  await expect(buttons.nth(4)).toHaveAttribute("data-category-manga-serials-open", "");
   await buttons.nth(2).click();
   await expect(page).toHaveURL(/#search/);
   await expect(page.locator("#searchResultsSearchInput")).toBeFocused();

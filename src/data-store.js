@@ -39,6 +39,8 @@ const BeystadiumDataStore = (() => {
     "toy-release",
     "anime-character",
     "anime-episode",
+    "manga-character",
+    "manga-serial",
     "search",
     "rare-bey-get-list"
   ]);

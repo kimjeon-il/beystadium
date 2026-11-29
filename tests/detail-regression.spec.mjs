@@ -43,7 +43,7 @@ test("closing a detail modal restores its catalog scroll position", async ({ pag
       .toBeLessThanOrEqual(1);
   }
 
-  await page.locator("[data-category-release-open]").first().evaluate(element => element.click());
+  await page.locator('.catalog-panel .category-section-tabs a[href="#toy-release"]').evaluate(element => element.click());
   await expect(page.locator(".release-product-row").first()).toBeVisible();
   await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(0);
   expect(errors).toEqual([]);

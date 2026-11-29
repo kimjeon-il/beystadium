@@ -123,7 +123,8 @@ const categoryRouteTriggers = [
   { selector: "[data-category-release-open]", route: categoryReleaseMenuRoute },
   { selector: "[data-category-anime-episodes-open]", route: { type: "category-anime-episodes" } },
   { selector: "[data-category-anime-open]", route: { type: "category-anime" } },
-  { selector: "[data-mobile-media-open]", route: { type: "category-anime" } },
+  { selector: "[data-category-manga-characters-open]", route: { type: "category-manga-characters" } },
+  { selector: "[data-category-manga-serials-open]", route: { type: "category-manga-serials" } },
   { selector: "[data-category-catalog-open]", route: trigger => ({
     type: "catalog",
     scope: ["bey", "parts", "tools"].includes(trigger.dataset.catalogScope) ? trigger.dataset.catalogScope : "all"

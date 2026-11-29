@@ -504,7 +504,8 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     await expect(page.locator(".release-product-row").first()).toBeVisible();
     await page.locator(".mobile-bottom-nav [data-mobile-search-open]").click();
     await expect(page.locator('[data-app-panel="all"].active')).toBeVisible();
-    await page.locator(".mobile-bottom-nav [data-category-release-open]").click();
+    await page.locator(".mobile-bottom-nav [data-category-catalog-open]").click();
+    await page.locator(".catalog-panel .category-section-tabs").getByRole("link", { name: "발매목록" }).click();
     const productLink = page.locator(".release-product-link").first();
     await expect(productLink).toBeVisible();
     await productLink.tap();
