@@ -5,6 +5,78 @@
 @layer base, page, collection, table, release, anime, catalog, search, modal, mobile, sport-tech-preview, layout-p0, layout-p1;
 
 @layer layout-p1 {
+  #detailModal[open] .modal-inner--character .character-detail-header {
+    margin-bottom: 24px;
+  }
+  #detailModal[open][data-modal-layout="content"]:has(.modal-inner--character) {
+    --modal-w: min(820px, calc(var(--modal-vw) - var(--modal-edge-gap)));
+    --modal-h: min(560px, calc(var(--modal-vh) - var(--modal-edge-gap)));
+  }
+  #detailModal[open] .modal-inner--character .modal-name {
+    margin-bottom: 0;
+  }
+  .character-detail-role {
+    margin: 8px 0 0;
+    color: var(--ui-muted);
+    line-height: 1.5;
+  }
+  #detailModal[open] .modal-inner--character .character-detail-body {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    display: grid;
+    gap: 28px;
+    align-items: start;
+  }
+  #detailModal[open] .character-detail-body--illustrated {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .character-detail-body .character-portrait-panel {
+    margin: 0;
+    gap: 12px;
+  }
+  .character-detail-body .character-portrait-visual {
+    width: 100%;
+    height: clamp(260px, 42svh, 400px);
+    aspect-ratio: auto;
+  }
+  .character-usage-panel {
+    min-width: 0;
+  }
+  .character-usage-heading {
+    margin: 0 0 16px;
+    font-size: var(--font-md);
+    color: var(--ui-muted);
+    font-weight: var(--font-weight-strong);
+  }
+  .character-usage-panel > .bey-relation-section {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 16px 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .character-usage-panel > .bey-relation-section:first-of-type {
+    padding-top: 0;
+  }
+  @media (max-width: 639px) {
+    #detailModal[open][data-modal-layout="content"]:has(.modal-inner--character) {
+      --modal-h: calc(var(--modal-vh) - var(--modal-edge-gap));
+    }
+    #detailModal[open] .modal-inner--character .character-detail-header {
+      margin-bottom: 16px;
+    }
+    #detailModal[open] .modal-inner--character .character-detail-body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    .character-detail-body .character-portrait-visual {
+      height: min(32svh, 240px);
+    }
+  }
   body.is-overview .app-shell {
     display: block;
     min-height: calc(100svh - var(--topbar-height));

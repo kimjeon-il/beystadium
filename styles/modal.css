@@ -53,13 +53,6 @@
   box-shadow: var(--ui-focus-ring);
 }
 
-.character-portrait-caption {
-  margin: 0;
-  color: var(--ui-muted);
-  font-size: var(--font-sm);
-  text-align: center;
-}
-
 html.is-modal-open {
   overflow-x: hidden;
   overflow-y: scroll;

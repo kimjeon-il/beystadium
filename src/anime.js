@@ -342,7 +342,7 @@ const animeCharacterCardMarkup = character => {
       ${role ? `<span class="anime-character-role">${escapeHtml(role)}</span>` : ""}
     </header>
     ${image ? `<a class="anime-character-card__portrait" href="#${escapeAttributeValue(character.id)}" aria-label="${escapeAttributeValue(`${name} 상세 보기`)}">
-      <img class="anime-character-portrait" src="${escapeAttributeValue(versionAssetUrl(image))}" alt="${escapeAttributeValue(`${name} 공식 일러스트`)}" width="800" height="1000" loading="lazy" decoding="async">
+      <img class="anime-character-portrait" src="${escapeAttributeValue(versionAssetUrl(image))}" alt="${escapeAttributeValue(name)}" width="800" height="1000" loading="lazy" decoding="async">
     </a>` : ""}
     <div class="anime-character-beys">
       <div class="anime-character-bey-list" role="group" aria-label="사용 베이"

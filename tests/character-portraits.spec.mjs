@@ -25,8 +25,9 @@ test("official portraits follow the season filter and remain selectable in chara
   const geometry = await modal.evaluate(root => {
     const frame = root.querySelector(".modal-scroll-area").getBoundingClientRect();
     const image = root.querySelector("[data-character-portrait]").getBoundingClientRect();
+    const panel = root.querySelector(".character-portrait-panel").getBoundingClientRect();
     return { top: image.top - frame.top, bottom: frame.bottom - image.bottom,
-      centerOffset: Math.abs(image.left + image.width / 2 - frame.left - frame.width / 2) };
+      centerOffset: Math.abs(image.left + image.width / 2 - panel.left - panel.width / 2) };
   });
   expect(geometry.top).toBeGreaterThanOrEqual(0);
   expect(geometry.bottom).toBeGreaterThanOrEqual(0);
