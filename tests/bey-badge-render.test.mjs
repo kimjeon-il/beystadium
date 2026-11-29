@@ -40,8 +40,8 @@ test('bey badges render product number, fallback name and explicitly verified ex
   const html = beyDetailSections(bey, 'kr');
   assert.match(html, />포함 제품</);
   assert.match(html, />사용자</);
-  assert.match(html, />BX-99 상품 &lt;이름&gt; \(랜덤\)</);
-  assert.match(html, /무작위 구성 후보/);
+  assert.match(html, />BX-99 상품 &lt;이름&gt;<\/a>/);
+  assert.match(html, /aria-label="BX-99 상품 &lt;이름&gt; 무작위 구성 후보 상세 보기"/);
   assert.match(html, /aria-label="구이수 사용 확인된 제품 사용자 상세 보기"/);
   assert.match(html, /href="#CHARACTER-X-TEST"/);
   assert.doesNotMatch(html, /<strong>|<b>|작품 속 모델 사용자/);

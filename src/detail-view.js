@@ -253,8 +253,7 @@ function beyDetailSections(item, region) {
   const bundled = beyPartSection("동봉 부품", item, item.bundledParts, region, "bundled-parts");
   const products = relatedBeyProducts(item, productItems, region).map(({ product, region: productRegion, release, isRandom }) => {
     const name = [release.no, resolveProductDisplayName(product, productRegion)].filter(Boolean).join(" ");
-    const label = `${name}${isRandom ? " (랜덤)" : ""}`;
-    return detailRelationBadge(label, "bey-product-link", {
+    return detailRelationBadge(name, "bey-product-link", {
       href: `#${product.id}`,
       "data-product-id": product.id,
       "data-release-region": productRegion,
