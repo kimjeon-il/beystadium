@@ -11,7 +11,7 @@ import { resolveProductComposition, resolveProductDisplayName, resolveProductRel
 
 const VERSION = "20261103-topblade-kr-products";
 const X_SERIES_VERSION = "20261129-x-catalog-photos";
-const ANIME_VERSION = "20261129-georg-portrait-retouch";
+const ANIME_VERSION = "20261129-first-season-portrait-retouches";
 const SERIES_SLUGS = {
   topblade: "topblade",
   "metal fight": "metal-fight",

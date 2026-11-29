@@ -376,8 +376,16 @@ const metalFightCharacterImages = [
   {
     "id": "CHARACTER-METAL-FIGHT-CRAB-KING",
     "name": "크랩킹",
-    "portraits": [],
-    "missingReason": "Official full-body illustration not yet verified. Tetsuya search found anime screenshots and DS/PSP game story portrait sheets; no accepted high-resolution full-body promotional illustration yet.",
+    "portraits": [{
+      "season": "metal-fight",
+      "image": "assets/images/metal-fight/characters/crab-king/metal-fight.png",
+      "sourcePage": "https://www.beyblade-fc.com/posts/drawn/hunren",
+      "sourceImage": "https://contents.perfect.ne.jp/media/OH0dAL/5gr3onimnu.jpg",
+      "selectionNote": "User requested anime-style retouch of the official model sheet and explicitly approved adding the completed retouch to the site. Leftmost front full-body figure selected.",
+      "processing": "imagegen-retouch",
+      "processingNote": "AI-retouched derivative of official colored production sheet, not untouched official art. Built-in image_gen isolated the front figure and polished anime linework/cel shading. 1024x1536 transparent RGBA PNG; original cloak, pose and costume used as reference. Prompt preserved in output/character-retouches/2026-11-29/prompts.json.",
+      "outputSha256": "c20b5be0f87e50a3ad71bb38de94bed1ac23374f9a7c20d70837def2036367ec"
+    }],
     "searchEvidence": [
       "https://beyblade.fandom.com/wiki/Tetsuya_Watarigani",
       "https://www.spriters-resource.com/ds_dsi/beyblademetalfusion/asset/268082/",
@@ -388,8 +396,16 @@ const metalFightCharacterImages = [
   {
     "id": "CHARACTER-METAL-FIGHT-PHOENIX",
     "name": "피닉스",
-    "portraits": [],
-    "missingReason": "BB-59 official package confirms masked Phoenix illustration but contains only a cropped upper-body view. No verified full-body masked source located; did not invent legs or use screenshots.",
+    "portraits": [{
+      "season": "metal-fight",
+      "image": "assets/images/metal-fight/characters/phoenix/metal-fight.png",
+      "sourcePage": "https://www.beyblade-fc.com/posts/drawn/hunren",
+      "sourceImage": "https://contents.perfect.ne.jp/media/OH0dAL/palgmx5mii.jpg",
+      "selectionNote": "User requested anime-style retouch of the official model sheet and explicitly approved adding the completed retouch to the site. Center masked front full-body figure selected.",
+      "processing": "imagegen-retouch",
+      "processingNote": "AI-retouched derivative of official colored production sheet, not untouched official art. Built-in image_gen isolated the masked front figure and polished anime linework/cel shading. 1024x1536 transparent RGBA PNG; original mask, pose and costume used as reference. Prompt preserved in output/character-retouches/2026-11-29/prompts.json.",
+      "outputSha256": "8bf0bc6130ce3e5a3fdea9182e35d1fd135ace969df91164d4a766845cd1a562"
+    }],
     "searchEvidence": [
       "https://beyblade.fandom.com/wiki/Ryo_Hagane",
       "https://beystation.com/products/takara-tomy-burn-phoenix-beyblade-bb-59-fireblaze-135ms",
@@ -399,8 +415,16 @@ const metalFightCharacterImages = [
   {
     "id": "CHARACTER-METAL-FIGHT-HANEUL",
     "name": "하늘",
-    "portraits": [],
-    "missingReason": "Official full-body illustration not yet verified. Sora searches returned anime screenshots and DS/PSP character portraits (500x250 sheet); no accepted full-body promotional art.",
+    "portraits": [{
+      "season": "metal-fight",
+      "image": "assets/images/metal-fight/characters/haneul/metal-fight.png",
+      "sourcePage": "https://www.beyblade-fc.com/posts/drawn/hunren",
+      "sourceImage": "https://contents.perfect.ne.jp/media/OH0dAL/bupi5wuj1d.jpg",
+      "selectionNote": "User requested anime-style retouch of the official model sheet and explicitly approved adding the completed retouch to the site. Leftmost front full-body figure selected.",
+      "processing": "imagegen-retouch",
+      "processingNote": "AI-retouched derivative of official colored production sheet, not untouched official art. Built-in image_gen isolated the front figure and polished anime linework/cel shading. 1024x1536 transparent RGBA PNG; original hairstyle, pose and costume used as reference. Prompt preserved in output/character-retouches/2026-11-29/prompts.json.",
+      "outputSha256": "e71a4f4c46a7bdbe3e3001972eff0587c064b5c4085ccab38635f4e4a0246d12"
+    }],
     "searchEvidence": [
       "https://beyblade.fandom.com/wiki/Sora_Akatsuki",
       "https://beybladewiki.com/wiki/characters/sora-akatsuki",

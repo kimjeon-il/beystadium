@@ -1,8 +1,8 @@
 # 메탈베이 등장인물 공식 이미지 등록 현황
 
-2026-11-29 기준 기존 메탈베이 등장인물 61명을 개별 조사했다. 32명에 42장의 이미지를 등록했고 29명은 검증 가능한 원본 또는 포장 포즈를 확보하지 못해 이미지 없이 유지했다. 미확보는 공식 그림이 존재하지 않는다는 뜻이 아니다.
+2026-11-29 기준 기존 메탈베이 등장인물 61명을 개별 조사했다. 35명에 45장의 이미지를 등록했고 26명은 검증 가능한 원본 또는 포장 포즈를 확보하지 못해 이미지 없이 유지했다. 미확보는 공식 그림이 존재하지 않는다는 뜻이 아니다.
 
-시즌별 이미지: 1기 16장 · 2기 14장 · 4D 12장 · 제로G 0장.
+시즌별 이미지: 1기 19장 · 2기 14장 · 4D 12장 · 제로G 0장.
 
 ## 표시 방식과 선정 기준
 
@@ -23,10 +23,15 @@
 
 ## 등록 목록
 
+크랩킹·피닉스·하늘 추가: 공식 팬클럽의 1기 제작 설정화에서 정면 전신을 선택하고 사용자의 요청으로 애니 스타일 리터칭과 배경 제거를 진행했다. 사용자가 사이트 반영을 명시적으로 요청한 1024×1536 투명 PNG 3장을 1기 이미지로 연결했다. 공식 원본 그대로가 아닌 AI 리터칭 파생본이며, 원본 출처·선정 근거·가공 사실·SHA-256은 원본 목록에, 전체 프롬프트는 `output/character-retouches/2026-11-29/prompts.json`에 보존한다.
+
 게오르그 추가: 사용자가 선택한 639×946 전신과 1600×1200 상반신 홍보 그림을 내장 ImageGen의 입력으로 사용했다. 기존 포즈·얼굴·의상을 기준으로 선과 채색을 정리하고 잘린 신발 끝을 복구했다. 최종 1086×1448 RGBA PNG는 양쪽 신발과 실제 투명도를 확인했으며, 공식 원본 그대로가 아닌 AI 리터칭 파생본이다. 전체 프롬프트는 `output/character-retouches/2026-11-29/georg-retouch-prompt.txt`에 보존한다.
 
 | 인물 | 이미지 시즌 | 원본 | 포장 대조 |
 | --- | --- | --- | --- |
+| 크랩킹 | 1기 | [공식 설정화](https://www.beyblade-fc.com/posts/drawn/hunren) | 사용자 요청으로 정면 전신 리터칭본 선택 |
+| 피닉스 | 1기 | [공식 설정화](https://www.beyblade-fc.com/posts/drawn/hunren) | 사용자 요청으로 가면 쓴 정면 전신 리터칭본 선택 |
+| 하늘 | 1기 | [공식 설정화](https://www.beyblade-fc.com/posts/drawn/hunren) | 사용자 요청으로 정면 전신 리터칭본 선택 |
 | 강타 | 1기 · 2기 · 4D | [1기](https://www.beyblade-fc.com/posts/metalfight-chara/yikbue) [2기](https://www.beyblade-fc.com/posts/baku-chara/ahxuwl) [4D](https://www.beyblade-fc.com/posts/4d-chara/llexov) | [1기](https://beystation.com/products/takara-tomy-storm-pegasus-beyblade-bb-28-105rf-metal-fusion) · [2기](https://beystation.com/products/takara-tomy-galaxy-pegasus-beyblade-bb-70-w105r2f) · [4D](https://beystation.com/products/takara-tomy-big-bang-pegasus-beyblade-bb-105-cosmic-pegasus-f-d) |
 | 태사자 | 1기 · 2기 · 4D | [1기](https://www.creativeuncut.com/gallery-48/bmmnr-kyoya-tategami.html) [2기](https://www.creativeuncut.com/gallery-48/bmmnr-kyoya-tategami.html) [4D](https://www.beyblade-fc.com/posts/4d-chara/hiixhm) | [1기](https://beystation.com/products/takara-tomy-rock-leone-beyblade-bb-30-145wb) · [2기](https://beystation.com/products/takara-tomy-rock-leone-beyblade-bb-30-145wb) · [4D](https://beystation.com/products/takara-tomy-fang-leone-beyblade-bb-106-130w2d) |
 | 노아 | 1기 · 4D | [1기](https://www.beyblade-fc.com/posts/metalfight-chara/eckvau) [4D](https://www.beyblade-fc.com/posts/4d-chara/fcmbvw) | [1기](https://beystation.com/products/takara-tomy-flame-sagittario-beyblade-c145s-bb35-metal-fusion) · [4D](https://beystation.com/products/takara-tomy-flash-sagittario-beyblade-bb-126-230wd) |
@@ -66,9 +71,6 @@
 | --- | --- |
 | 반디 | 공식 전신 원화를 확인하지 못했다. 방송 캡처와 저해상도 게임 초상은 제외했다. |
 | 동산도령 | 공식 게임 초상은 있으나 전신 범위를 검증하지 못했다. 팬아트·장면 캡처는 제외했다. |
-| 크랩킹 | DS·PSP 게임 초상과 방송 캡처만 확인돼 사용할 공식 전신 원화를 확보하지 못했다. |
-| 피닉스 | BB-59의 가면 쓴 포즈는 확인했지만 포장에 상반신만 있어 전신 원화가 필요하다. |
-| 하늘 | 게임 초상과 방송 캡처만 확인돼 공식 전신 원화를 확보하지 못했다. |
 | 왕대상 | 공식 액션 원화와 설정 자료의 정면상이 서로 다른 자세다. 실제 포장과 일치하는 포즈를 확정하지 못했다. |
 | 리치윤 | 공식 액션 원화와 설정 자료의 정면상이 서로 다른 자세다. 실제 포장과 일치하는 포즈를 확정하지 못했다. |
 | 챠우싱 | 방송 캡처·얼굴 초상 외에 공식 전신 원화를 확인하지 못했다. |
