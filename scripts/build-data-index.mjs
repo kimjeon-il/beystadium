@@ -10,7 +10,7 @@ import { characterUsageGroups } from "../src/character-usage.js";
 import { resolveProductComposition, resolveProductDisplayName, resolveProductRelease } from "../src/product-relations-core.js";
 
 const VERSION = "20261103-topblade-kr-products";
-const X_SERIES_VERSION = "20261129-x-catalog-photos";
+const X_SERIES_VERSION = "20261130-x-catalog-korean-names";
 const ANIME_VERSION = "20261129-wales-sophie-argo-portraits";
 const SERIES_SLUGS = {
   topblade: "topblade",
@@ -213,7 +213,7 @@ function buildManifest(chunks, data) {
       topblade: './data/runtime/search/topblade.json?v=' + VERSION,
       "metal-fight": `./data/runtime/search/metal-fight.json?v=${VERSION}`,
       burst: `./data/runtime/search/burst.json?v=${VERSION}`,
-      x: `./data/runtime/search/x.json?v=${VERSION}`,
+      x: `./data/runtime/search/x.json?v=${X_SERIES_VERSION}`,
       common: `./data/runtime/search/common.json?v=${VERSION}`,
       anime: `./data/runtime/search/anime.json?v=${VERSION}`
     },
