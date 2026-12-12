@@ -118,6 +118,7 @@ const sidebarRouteTargets = [
   { attribute: "data-category-release-open", section: "release" },
   { attribute: "data-category-anime-episodes-open", section: "anime-episodes" },
   { attribute: "data-category-anime-open", section: "anime" },
+  { attribute: "data-category-manga-volumes-open", section: "manga-volumes" },
   { attribute: "data-category-manga-characters-open", section: "manga-characters" },
   { attribute: "data-category-manga-serials-open", section: "manga-serials" },
   { attribute: "data-mobile-search-open", section: "all" }
@@ -136,7 +137,7 @@ const normalizeSidebarSection = section => {
 const primaryCategorySections = {
   toy: ["catalog", "release"],
   anime: ["anime", "anime-episodes"],
-  manga: ["manga-characters", "manga-serials"]
+  manga: ["manga-volumes", "manga-characters", "manga-serials"]
 };
 const isNavigationButtonCurrent = (button, currentSection) => {
   const sections = primaryCategorySections[button.dataset.primaryCategory];

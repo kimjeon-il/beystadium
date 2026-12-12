@@ -71,9 +71,13 @@ const syncDesktopCatalogFilters = () => syncCatalogFilterControls(rail, catalogF
 const initializeCatalogFilterControls = () => {
   if (mobileBody) mobileBody.innerHTML = groups.map(group => filterGroupMarkup(group, true)).join("");
   if (!rail) return;
-  rail.innerHTML = `<div class="catalog-rail-heading"><h3>필터</h3></div>${groups.map(group => filterGroupMarkup(group, false)).join("")}`;
+  rail.innerHTML = `<div class="catalog-rail-heading"><h3>필터</h3><button type="button" class="rail-reset">초기화</button></div>${groups.map(group => filterGroupMarkup(group, false)).join("")}`;
   syncDesktopCatalogFilters();
   rail.addEventListener("click", event => {
+    if (event.target.closest(".rail-reset")) {
+      void navigateToRoute({ type: "catalog", sort: appState.catalog.sort, query: catalogSearch.value.trim() }, { replace: true, preserveScroll: true });
+      return;
+    }
     const button = event.target.closest("[data-rail-option]");
     if (!button) return;
     const selection = selectCatalogFilter(catalogFilterState(), button);

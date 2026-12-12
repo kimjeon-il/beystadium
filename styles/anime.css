@@ -42,8 +42,8 @@
   text-decoration: none;
 }
 
-.anime-character-card h3 a:hover {
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .anime-character-card h3 a:hover { text-decoration: underline; }
 }
 
 .anime-character-card--illustrated {

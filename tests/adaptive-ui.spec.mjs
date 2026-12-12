@@ -41,7 +41,7 @@ test("primary navigation remains operable and shows the selected destination", a
   for (const [attribute, hash, ready] of [
     ["data-category-catalog-open", "toy-catalog", "#catalogGrid .catalog-card"],
     ["data-category-anime-episodes-open", "anime-episode", ".anime-episode-row"],
-    ["data-category-manga-serials-open", "manga-serial", '[data-app-panel="manga-serials"] .category-page__empty']
+    ["data-category-manga-volumes-open", "manga-volume", '[data-app-panel="manga-volumes"] .volume-list a']
   ]) {
     const button = page.locator(`${shell} [${attribute}]:visible`).first();
     await button.click();

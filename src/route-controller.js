@@ -58,6 +58,8 @@ function detailFallbackOriginRoute(id = "") {
   if (mediaBey) return { type: "category-anime", season: mediaBey.season };
   if (animeInfo.characters.some(character => character.id === id)) return { type: "category-anime" };
   if (isAnimeEpisodeDetailHash(id)) return { type: "category-anime-episodes" };
+  const volume = bookItemsById.get(id)?.volume;
+  if (volume) return { type: "category-manga-volumes", region: volume.region, series: volume.series };
   if (bookItemsById.has(id)) return searchFallbackRouteForItem(bookItemsById.get(id));
   if (gameItemsById.has(id)) return searchFallbackRouteForItem(gameItemsById.get(id));
   return null;
@@ -86,6 +88,7 @@ const detailBackgroundStyleKeys = id => {
   if (productItemsById.has(id)) return routeStyleManifest["category-release"];
   if (id.startsWith("CHARACTER-") || id.startsWith("MEDIA-BEY-")) return routeStyleManifest["category-anime"];
   if (isAnimeEpisodeDetailHash(id)) return routeStyleManifest["category-anime-episodes"];
+  if (bookItemsById.get(id)?.volume) return routeStyleManifest["category-manga-volumes"];
   if (bookItemsById.has(id) || gameItemsById.has(id)) return routeStyleManifest.search;
   if (catalogCoreItemsById.has(id) || toolsItemsById.has(id)) return routeStyleManifest.catalog;
   return [];
@@ -102,6 +105,11 @@ const routeStyleKeys = (route, detailFeature) => {
 const primaryRouteOpeners = {
   overview: async (_route, { preserveSearch }) => {
     activatePrimarySection("overview", { preserveSearch });
+  },
+  "category-manga-volumes": async (route, { preserveSearch }) => {
+    const { renderVolumes } = await import("./volumes.js?v=20261213-catalog");
+    renderVolumes(route);
+    activatePrimarySection("manga-volumes", { preserveSearch });
   },
   "category-manga-characters": (_route, { preserveSearch }) => {
     activatePrimarySection("manga-characters", { preserveSearch });
@@ -205,7 +213,7 @@ const fallbackDetailOriginContext = fallbackOriginRoute => {
 };
 async function restoreDetailFallbackOriginIfNeeded(restoredContext, fallbackOriginRoute, detailFeature) {
   // A nonmodal sheet leaves the origin panel live; replacing its detail must not rebuild it.
-  if (detailFeature.modal?.open && detailFeature.modalController.isSheet) return false;
+  if (detailFeature.modal?.open && (detailFeature.modalController.isSheet || detailFeature.modalController.isPanel)) return false;
   const originContext = restorableStoredOriginContext(restoredContext)
     || explicitModalOriginContext(detailFeature)
     || fallbackDetailOriginContext(fallbackOriginRoute);

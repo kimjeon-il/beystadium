@@ -156,6 +156,18 @@ const routeCodecs = {
     normalize: route => ({ type: "category-anime-episodes", options: { ...(route.options || {}) } }),
     serialize: () => "#anime-episode"
   },
+  "category-manga-volumes": {
+    hashId: "manga-volume",
+    parse: params => ({ region: params.get("region"), series: params.get("series") }),
+    normalize: route => ({ type: "category-manga-volumes", region: route.region === "jp" ? "jp" : "kr",
+      series: releaseSeries.has(route.series) ? route.series : "all" }),
+    serialize: ({ region, series }) => {
+      const params = new URLSearchParams();
+      if (region !== "kr") params.set("region", region);
+      if (series !== "all") params.set("series", series);
+      return "#manga-volume" + (params.size ? "?" + params : "");
+    }
+  },
   "category-manga-characters": {
     hashId: "manga-character",
     normalize: () => ({ type: "category-manga-characters" }),
@@ -224,6 +236,7 @@ const isPrimaryRoute = route => [
   "category-release",
   "category-anime",
   "category-anime-episodes",
+  "category-manga-volumes",
   "category-manga-characters",
   "category-manga-serials"
 ].includes(route?.type);

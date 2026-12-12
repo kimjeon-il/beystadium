@@ -53,7 +53,7 @@ const decodeSearchEntry = values => {
   if (kind === "k" || kind === "g") return {
     kind: kind === "k" ? "book" : "game",
     chunk: "common",
-    item: { id: values[1], name: values[2], en: values[3], category: values[4], desc: values[5], _order: values[6] }
+    item: { id: values[1], name: values[2], en: values[3], category: values[4], desc: values[5], _order: values[6], ...(values[7] ? { volume: values[7] } : {}) }
   };
   return null;
 };

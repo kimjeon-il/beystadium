@@ -757,7 +757,10 @@ const animeInfo = {
     { no: "46화", season: "beyblade-x-2", titles: { kr: "스타배틀 최강전", jp: "" }, airDates: { kr: "2026-02-23", jp: "" }, note: "" },
     { no: "47화", season: "beyblade-x-2", titles: { kr: "절대로 지지 않아", jp: "" }, airDates: { kr: "2026-03-02", jp: "" }, note: "" },
     { no: "48화", season: "beyblade-x-2", titles: { kr: "초신성", jp: "" }, airDates: { kr: "2026-03-09", jp: "" }, note: "" },
-    { no: "49화", season: "beyblade-x-2", titles: { kr: "별을 삼키는 자", jp: "" }, airDates: { kr: "2026-03-16", jp: "" }, note: "" }
+    { no: "49화", season: "beyblade-x-2", titles: { kr: "별을 삼키는 자", jp: "" }, airDates: { kr: "2026-03-16", jp: "" }, note: "" },
+    { no: "28화", season: "beyblade-x-3", titles: { kr: "엑스타워의 수호자", jp: "" }, airDates: { kr: "2026-11-24", jp: "" }, note: "Apple TV 한국 공개일" },
+    { no: "29화", season: "beyblade-x-3", titles: { kr: "타고난 재능", jp: "" }, airDates: { kr: "2026-12-01", jp: "" }, note: "Apple TV 한국 공개일" },
+    { no: "30화", season: "beyblade-x-3", titles: { kr: "네 번째 스테이지다뿡", jp: "" }, airDates: { kr: "2026-12-08", jp: "" }, note: "Apple TV 한국 공개일" }
   ]
 };
 

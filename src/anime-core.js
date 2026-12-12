@@ -64,12 +64,14 @@ const animeEpisodeHashPrefixes = {
   "burst-superking": "BURST-SUPERKING-EPISODE",
   "burst-db": "BURST-DB-EPISODE",
   "beyblade-x": "BEYBLADE-X-EPISODE",
-  "beyblade-x-2": "BEYBLADE-X-2-EPISODE"
+  "beyblade-x-2": "BEYBLADE-X-2-EPISODE",
+  "beyblade-x-3": "BEYBLADE-X-3-EPISODE"
 };
 
 const animeEpisodeSeasonIndex = index => {
   const episode = animeInfo.episodes[index];
   if (!episode?.season) return -1;
+  if (episode.season === "beyblade-x-3") return Number(episode.no.replace(/화$/, ""));
   return animeInfo.episodes
     .slice(0, index + 1)
     .filter(item => item.season === episode.season).length;
@@ -90,6 +92,9 @@ const episodeIndexFromHash = id => {
   if (!entry) return -1;
   const seasonNumber = Number(value.slice(entry[1].length + 1));
   if (!Number.isInteger(seasonNumber) || seasonNumber < 1) return -1;
+  if (entry[0] === "beyblade-x-3") {
+    return animeInfo.episodes.findIndex(episode => episode.season === entry[0] && episode.no === `${seasonNumber}화`);
+  }
   let current = 0;
   return animeInfo.episodes.findIndex(episode => {
     if (episode.season !== entry[0]) return false;

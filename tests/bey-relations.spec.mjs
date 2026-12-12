@@ -1,3 +1,4 @@
+import { dismissDetail } from "./helpers/ui-assertions.mjs";
 import { test, expect } from "@playwright/test";
 import { consoleErrors, expectModalBackAtShellTopLeft, waitForDetail, waitForModalAnimations } from "./helpers/ui-assertions.mjs";
 
@@ -67,12 +68,12 @@ test("X Bey badges preserve localized product and part navigation without unveri
     expect(box.width).toBeLessThanOrEqual(box.parentWidth + 1);
     if (box.isPart) expect(box.width).toBeLessThan(box.parentWidth);
   }
-  await modal.locator("#modalClose").click();
+  await dismissDetail(page);
   await expect(modal).not.toBeVisible();
   expect(errors).toEqual([]);
 });
 
-test("verified Metal Bey users support keyboard navigation and season-labeled character details", async ({ page }) => {
+test("verified Metal Bey users support keyboard navigation and character portraits and usage links", async ({ page }) => {
   const errors = consoleErrors(page);
   const modal = page.locator("#detailModal");
   await page.goto(`/#${storm}`);
@@ -97,11 +98,9 @@ test("verified Metal Bey users support keyboard navigation and season-labeled ch
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(new RegExp(`#${kangTa}$`));
   await expect(modal.locator(".modal-name")).toHaveText("강타");
-  const sections = modal.locator(".bey-relation-section");
-  await expect(sections.locator(".mounted-title")).toHaveText(["메탈베이블레이드", "메탈베이블레이드 2", "사용 베이"]);
-  await expect(sections.nth(0).locator(".bey-relation-badge")).toHaveText(["스톰 페가시스"]);
-  await expect(sections.nth(1).locator(".bey-relation-badge")).toHaveText(["갤럭시 페가시스"]);
-  await expect(sections.nth(2).locator(".bey-relation-badge")).toHaveText(["빅뱅 페가시스"]);
+  const usage = modal.locator(".character-usage-panel");
+  await expect(usage.locator(".character-usage-heading")).toHaveText("사용 베이");
+  await expect(usage.locator(".bey-relation-badge")).toHaveText(["스톰 페가시스", "갤럭시 페가시스", "빅뱅 페가시스"]);
   await expectModalBackAtShellTopLeft(modal.locator(".modal-back"));
   await modal.locator(".modal-back").click();
   await expect(page).toHaveURL(new RegExp(`#${storm}$`));
@@ -203,7 +202,7 @@ for (const reloadDetail of [false, true]) {
     await expect(modal.locator(".modal-back")).toHaveAttribute("data-back-region", "kr");
     await expect(modal.locator(".modal-back")).toHaveAttribute("data-back-product-id", origin.productId);
 
-    await modal.locator("#modalClose").click();
+    await dismissDetail(page);
     await expect(page).toHaveURL(/#toy-release$/);
     await expect(modal).not.toBeVisible();
     await expectKoreanReleaseState(page, origin);
@@ -239,7 +238,7 @@ test("Metal season-one characters, alias search and verified users preserve exis
   const errors = consoleErrors(page);
   await page.goto("/#anime-character?season=metal-fight");
   await expect(page.locator(".anime-character-card")).toHaveCount(21);
-  await expect(page.locator(".anime-character-card img")).toHaveCount(0);
+  await expect(page.locator(".anime-character-card img")).toHaveCount(19);
   await page.goto(`/#anime-character?season=metal-fight&q=${encodeURIComponent("강유성")}`);
   await expect(page.locator(".anime-character-card")).toHaveCount(1);
   await expect(page.locator(".anime-character-card h3")).toHaveText("피닉스");
@@ -250,7 +249,7 @@ test("Metal season-one characters, alias search and verified users preserve exis
   const modal = page.locator("#detailModal");
   await expect(modal.locator(".bey-character-link")).toHaveText(["단", "레이크"]);
   await modal.locator(".bey-character-link").first().click();
-  await expect(modal.locator(".modal-tags")).toHaveText("메탈베이블레이드");
+  await expect(modal.locator(".character-usage-panel")).toBeVisible();
   await expect(modal.locator(".modal-name")).toHaveText("단");
   await page.reload();
   await expect(modal.locator(".modal-name")).toHaveText("단");
@@ -272,7 +271,7 @@ test("media Bey labels are Korean in cards, overflow, details and search while E
     await expect(page.locator('.search-result-item[data-anime-character-query="챠우싱"]')).toBeVisible();
     await page.reload();
     const result = page.locator('.search-result-item[data-anime-character-query="챠우싱"]');
-    await expect(result).toHaveAccessibleName("챠우싱 인물");
+    await expect(result).toHaveAccessibleName("인물 챠우싱");
   }
   const characterId = "CHARACTER-METAL-FIGHT-CHAOXIN";
   await page.goto(`/#${characterId}`);
@@ -341,7 +340,7 @@ test("only exact verified Metal retail variants expose character users", async (
     await expect(modal).toBeVisible();
     await expect(modal.locator(".bey-character-link")).toHaveText(["강타"]);
     await expect(modal.locator(".bey-character-link")).toHaveAttribute("href", `#${kangTa}`);
-    await modal.locator("#modalClose").click();
+    await dismissDetail(page);
     await expect(modal).not.toBeVisible();
   }
   for (const beyId of [
@@ -359,7 +358,7 @@ test("only exact verified Metal retail variants expose character users", async (
     await expect(modal.locator(".bey-products")).toBeVisible();
     await expect(modal.locator(".mounted-link").first()).toBeVisible();
     await expect(modal.locator(".bey-users, .bey-character-link")).toHaveCount(0);
-    await modal.locator("#modalClose").click();
+    await dismissDetail(page);
     await expect(modal).not.toBeVisible();
   }
   expect(errors).toEqual([]);
@@ -371,12 +370,12 @@ test("additional upgraded usage is unscoped and preserves the exact Bey back flo
   const modal = page.locator("#detailModal");
   await expect(modal.locator(".bey-character-link")).toHaveText("강타");
   await modal.locator(".bey-character-link").click();
-  await expect(modal.locator(".modal-tags")).not.toContainText("등장인물");
-  await expect(modal.locator(".modal-tags")).not.toContainText("4D");
-  const additional = modal.locator(".bey-relation-section").filter({ has: page.getByRole("heading", { name: "사용 베이", exact: true }) });
-  await expect(additional.locator(".bey-relation-badge")).toHaveText(["빅뱅 페가시스"]);
+  await expect(modal.locator(".character-detail-header")).not.toContainText("등장인물");
+  await expect(modal.locator(".character-detail-header")).not.toContainText("4D");
+  const additional = modal.locator(".character-usage-panel");
+  await expect(additional.locator(".bey-relation-badge").filter({hasText:"빅뱅 페가시스"})).toHaveText(["빅뱅 페가시스"]);
   await page.reload();
-  await expect(additional.locator(".bey-relation-badge")).toHaveText(["빅뱅 페가시스"]);
+  await expect(additional.locator(".bey-relation-badge").filter({hasText:"빅뱅 페가시스"})).toHaveText(["빅뱅 페가시스"]);
   await modal.locator(".modal-back").click();
   await expect(page).toHaveURL(new RegExp(`#${id}$`));
   await expect(modal.locator(".modal-name")).toContainText("빅뱅 페가시스");
@@ -389,7 +388,7 @@ test("new unscoped characters keep Toby and Faust separate without seasonal tags
   await expect(modal.locator(".bey-character-link")).toHaveText("토비");
   await modal.locator(".bey-character-link").click();
   await expect(modal.locator(".modal-name")).toHaveText("토비");
-  await expect(modal.locator(".mounted-title")).toHaveText("사용 베이");
+  await expect(modal.locator(".character-usage-heading")).toHaveText("사용 베이");
   await expect(modal.locator(".bey-relation-badge")).toHaveText(["스크류 레이라"]);
   await expect(modal).not.toContainText("호로지움");
   await expect(modal.locator(".modal-tags")).toHaveCount(0);

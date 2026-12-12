@@ -1,3 +1,4 @@
+import { dismissDetail } from "./helpers/ui-assertions.mjs";
 import { expect, test } from "@playwright/test";
 import { expectVersionedAsset, consoleErrors, expectContainedInViewport, expectModalBackAtShellTopLeft, injectRegionalProductPreviewImages, waitForModalAnimations } from "./helpers/ui-assertions.mjs";
 
@@ -25,14 +26,15 @@ test("closing a detail modal restores its catalog scroll position", async ({ pag
   const action = card.locator(".catalog-card-action");
   await expect(action).toBeVisible();
 
-  for (const closeMethod of ["button", "escape"]) {
+  for (const closeMethod of page.viewportSize().width < 640 ? ["back", "escape"] : ["button", "escape"]) {
     await card.scrollIntoViewIfNeeded();
     const expectedScrollY = await page.evaluate(() => Math.round(window.scrollY));
     expect(expectedScrollY).toBeGreaterThan(0);
 
     await action.click();
     await expect(page.locator("#detailModal")).toBeVisible();
-    if (closeMethod === "button") await page.locator("#modalClose").click();
+    if (closeMethod === "button") await dismissDetail(page);
+    else if (closeMethod === "back") await page.goBack();
     else await page.keyboard.press("Escape");
 
     await expect(page.locator("#detailModal")).not.toBeVisible();
@@ -180,7 +182,7 @@ test("Metal Fight remake names switch between Korean releases and Japanese origi
     await page.locator(`.release-product-row[data-product-id="PRODUCT-BURST-${entry.productNo}"]`).click();
     await page.locator("#detailModal .product-lineup-trigger").click();
     const link = page.locator(`#detailModal .composition-link[data-target-id="${entry.targetId}"]`);
-    await expect(link.locator("span")).toHaveText(entry[region]);
+    await expect(link).toHaveText(entry[region]);
     await link.click();
     await expect(page.locator("#detailModal .modal-name")).toHaveText(entry[region]);
   };
@@ -966,7 +968,7 @@ test("static details use a single-column layout without a photo pane", { tag: "@
   });
   if (visual) {
     expect(layout.columns).toBe(1);
-    expect(layout.radius).toBe(testInfo.project.name === "mobile" ? "0px" : "24px");
+    expect(layout.radius).toBe(testInfo.project.name === "mobile" ? "16px" : "24px");
     if (testInfo.project.name === "desktop") expect(Math.abs(layout.width - 960)).toBeLessThanOrEqual(1);
   }
   expect(errors).toEqual([]);
@@ -992,8 +994,11 @@ test("Bey and product relation badges wrap without nested scrolling", async ({ p
       const list = page.locator("#detailModal " + section + " .bey-relation-list");
       const badges = list.locator(".bey-relation-badge");
       await expect(badges).toHaveCount(count);
-      await expect(list).toHaveCSS("display", "flex");
-      await expect(list).toHaveCSS("flex-wrap", "wrap");
+      if (viewport.width < 640 && section.startsWith(".mounted")) await expect(list).toHaveCSS("display", "grid");
+      else {
+        await expect(list).toHaveCSS("display", "flex");
+        await expect(list).toHaveCSS("flex-wrap", "wrap");
+      }
       await waitForModalAnimations(page.locator("#detailModal"));
       const layout = await list.evaluate(element => {
         const rect = element.getBoundingClientRect();
@@ -1104,7 +1109,7 @@ test("regional product and linked card images appear in rounded previews", { tag
   await noImageLink.hover();
   await expect(preview).toBeHidden();
 
-  await page.locator("#modalClose").click();
+  await dismissDetail(page);
   await page.locator('[data-release-region="jp"]').click();
   await page.locator("#releaseSearchInput").fill("BB-28");
   const japaneseLink = page.locator('.release-product-row[data-product-id="PRODUCT-METAL-FIGHT-BB-28"] .release-product-link');
@@ -1163,6 +1168,9 @@ test("X mounted part previews fit portrait bits and use each Bey's official colo
     "data-image-preview-src",
     "assets/images/x/beys/bey-x-bx-08-knight-shield-4-80t/parts/part-x-bit-t.webp"
   );
+  await expectVersionedAsset(alternateTaper.locator(".part-thumbnail"), "assets/images/x/beys/bey-x-bx-08-knight-shield-4-80t/parts/part-x-bit-t.webp");
+  await page.mouse.move(0, 0);
+  await waitForModalAnimations(page.locator("#detailModal"));
   await alternateTaper.hover();
   await expectVersionedAsset(preview.locator("img"), `assets/images/x/beys/bey-x-bx-08-knight-shield-4-80t/parts/part-x-bit-t.webp`);
 
@@ -1177,6 +1185,9 @@ test("X mounted part previews fit portrait bits and use each Bey's official colo
     "data-image-preview-src",
     "assets/images/x/beys/bey-x-bx-48-03-mammoth-tusk-7-60s/parts/part-x-bit-s.webp"
   );
+  await expectVersionedAsset(mammothSpike.locator(".part-thumbnail"), "assets/images/x/beys/bey-x-bx-48-03-mammoth-tusk-7-60s/parts/part-x-bit-s.webp");
+  await page.mouse.move(0, 0);
+  await waitForModalAnimations(page.locator("#detailModal"));
   await mammothSpike.hover();
   await expectVersionedAsset(preview.locator("img"), `assets/images/x/beys/bey-x-bx-48-03-mammoth-tusk-7-60s/parts/part-x-bit-s.webp`);
   await mammothSpike.click();

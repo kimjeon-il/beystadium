@@ -38,7 +38,7 @@ import {
 } from "#app/ui-elements";
 import { queryChipMarkup } from "#app/ui-markup";
 import { catalogFacetGroups, catalogFacetOptions } from "./catalog-facets.js?v=20261129-burst-filters";
-import { catalogSeriesFilterLabel, initializeCatalogFilterControls, syncDesktopCatalogFilters } from "./p1-catalog-sidebar.js?v=20261129-burst-filters";
+import { catalogSeriesFilterLabel, initializeCatalogFilterControls, syncDesktopCatalogFilters } from "./p1-catalog-sidebar.js?v=20261213-catalog";
 
 const SEARCH_RENDER_DELAY = 100;
 let initialized = false;

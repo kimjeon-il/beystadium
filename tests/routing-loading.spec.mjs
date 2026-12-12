@@ -1,3 +1,4 @@
+import { dismissDetail } from "./helpers/ui-assertions.mjs";
 import { animeDataPath, homeModulePaths, homeStylePaths, modulePath, registryDataPath, resourcePattern, routeStylePaths, searchPaths, seriesPath, seriesPaths, stylePath } from "./helpers/app-resources.mjs";
 import { expect, test } from "@playwright/test";
 import { animeLayoutSnapshot, consoleErrors } from "./helpers/ui-assertions.mjs";
@@ -6,12 +7,12 @@ test("detail hashes entered after home resolve unloaded items and preserve unkno
   const errors = consoleErrors(page);
   await page.goto("/");
   await expect(page.locator("html")).not.toHaveClass(/route-booting/);
-  await expect(page.getByRole("region", { name: "최근 국내 발매" }).getByRole("link")).toHaveCount(3);
+  await expect(page.getByRole("region", { name: "최근 발매" }).getByRole("link")).toHaveCount(3);
   await page.evaluate(() => { window.location.hash = "BEY-METAL-FIGHT-BB-56-KILLER-GEMIOS-DF145FS"; });
   const modal = page.locator("#detailModal");
   await expect(modal).toBeVisible();
   await expect(modal.locator(".bey-character-link")).toHaveText(["단", "레이크"]);
-  await modal.locator("#modalClose").click();
+  await dismissDetail(page);
   await expect(modal).not.toBeVisible();
   await page.evaluate(() => { window.location.hash = "BEY-NOT-A-REGISTERED-ITEM"; });
   await expect(page).toHaveURL(/\/$/);

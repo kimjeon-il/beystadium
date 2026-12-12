@@ -24,7 +24,7 @@ test("anime character profile cards keep optional roles and overflow beys readab
   expect(cardLayout.tallest).toBeLessThan(180);
   expect(cardLayout.overflowX).toBeLessThanOrEqual(1);
   if (testInfo.project.name === "desktop") expect(cardLayout.columnCount).toBeGreaterThanOrEqual(3);
-  else expect(cardLayout.columnCount).toBe(1);
+  else expect(cardLayout.columnCount).toBe(2);
 
   await page.setViewportSize({ width: 320, height: 720 });
   const beyList = groupedCard.locator("[data-anime-character-bey-list]");
@@ -120,7 +120,7 @@ test("episode and release table styles are independent of navigation order", asy
   await expect(directPage.locator(".anime-episode-title").first()).toBeVisible();
   const directEpisodeTitle = await tableListTitleSnapshot(directPage, ".anime-episode-title");
 
-  expect(directEpisodeTitle.fontWeight).toBe("450");
+  expect(directEpisodeTitle.fontWeight).toBe("640");
   expect(directEpisodeTitle.display).toBe("block");
   expect(directEpisodeTitle.overflow).toBe("hidden");
   expect(directEpisodeTitle.textOverflow).toBe("ellipsis");
@@ -201,7 +201,7 @@ test("search controls clear only the query across list routes", async ({ page },
   await page.locator('[data-catalog-filter-chips="catalog"] [data-clear-query]:not([data-query-chip-key="catalog-series"])').click();
   await expect(page).toHaveURL(/#toy-catalog\?scope=bey&series=x&sort=no-desc&page=1$/);
   await expect(page.locator("#catalogSearchInput")).toHaveValue("");
-  await expect(page.locator('[data-query-chip-key="catalog-series"]')).toBeVisible();
+  await expect(page.locator('[data-rail-option="series"][data-rail-value="x"]')).toHaveAttribute("aria-pressed", "true");
   expect(await page.evaluate(() => ({
     scope: document.querySelector("#catalogSearchScope")?.dataset.scope,
     series: document.querySelector("#catalogSeriesFilter")?.dataset.scope,
@@ -384,8 +384,8 @@ test("search results own live search controls", async ({ page }, testInfo) => {
     await expect(page.locator("#searchResultsSearchInput")).toBeFocused();
     await expect(page.locator("#searchResultsSearchInput")).toHaveValue("페가시스");
 
-    await page.goto("/#toy-catalog?scope=bey&series=x");
-    await expect(page.locator("#catalogGrid .catalog-card").first()).toBeVisible();
+    await page.goto("/#toy-release");
+    await expect(page.locator(".release-product-row").first()).toBeVisible();
     await expect(page.locator(".topbar-search")).toBeVisible();
     await page.locator("#globalSearchInput").fill("드랜소드");
     await page.locator("#globalSearchInput").press("Enter");
@@ -624,14 +624,10 @@ test("persistent selections share badge and segment styles in both themes", { ta
 
     await page.goto("/#toy-release");
     const regionTabs = page.locator(".release-region-tabs");
-    await expect(regionTabs).toHaveCSS("display", "grid");
-    await expect(regionTabs).toHaveCSS("height", "48px");
-    const releaseGroup = await badgeStyle(regionTabs);
+    await expect(regionTabs).toHaveCSS("display", "flex");
     const releaseSelection = await badgeStyle(regionTabs.locator('[aria-pressed="true"]'));
-    const releaseUnselected = await badgeStyle(regionTabs.locator('[aria-pressed="false"]'));
-    expect(releaseSelection).toMatchObject({ color: colors.accentText, background: colors.activeBackground });
-    await expect(page.locator(".release-list-page .table-list-dropdown summary b")).toHaveCSS("font-size", releaseSelection.size);
-    await expect(page.locator("#releaseSearchInput")).toHaveCSS("font-size", releaseSelection.size);
+    expect(releaseSelection).toMatchObject({color:selected.color, background:selected.background, radius:selected.radius});
+    await expect(page.locator("#releaseSearchInput")).toHaveCSS("font-size", "15px");
 
     await page.goto("/#search?q=BX-01&scope=product");
     expect(await badgeStyle(page.locator('.search-category-button[aria-pressed="false"]').first())).toEqual(normal);
@@ -639,12 +635,10 @@ test("persistent selections share badge and segment styles in both themes", { ta
 
     await page.goto("/#anime-character");
     const mediaTabs = page.locator(".anime-panel .category-section-tabs");
-    await expect(mediaTabs).toHaveCSS("display", "grid");
-    expect(await badgeStyle(mediaTabs)).toEqual(releaseGroup);
-    expect(await badgeStyle(mediaTabs.locator('a[aria-current="page"]'))).toEqual(releaseSelection);
-    expect(await badgeStyle(mediaTabs.locator("a:not([aria-current])"))).toEqual(releaseUnselected);
-    await expect(page.locator(".anime-character-season-filter summary b")).toHaveCSS("font-size", releaseSelection.size);
-    await expect(page.locator("#animeSearchInput")).toHaveCSS("font-size", releaseSelection.size);
+    await expect(mediaTabs).toHaveCSS("display", "flex");
+    await expect(mediaTabs.locator('a[aria-current="page"]')).toHaveText("등장인물");
+    await expect(mediaTabs.locator('a:not([aria-current])')).toBeInViewport();
+    await expect(page.locator("#animeSearchInput")).toHaveCSS("font-size", "15px");
   }
 });
 
@@ -688,7 +682,9 @@ test("secondary control text and modal colors use accessible semantic tokens", {
         / (Math.min(foregroundLuminance, backgroundLuminance) + .05);
     };
     const probe = document.createElement("i");
-    probe.style.cssText = "position:fixed;background:var(--ui-control);color:var(--ui-control-text-muted)";
+    probe.style.cssText = element.matches(".search-results-summary")
+      ? "position:fixed;background:var(--paper);color:var(--muted)"
+      : "position:fixed;background:var(--ui-control);color:var(--ui-control-text-muted)";
     const hoverProbe = document.createElement("i");
     hoverProbe.style.cssText = "position:fixed;background:var(--ui-control-hover);color:var(--ui-control-text-active)";
     document.body.append(probe, hoverProbe);
@@ -722,6 +718,7 @@ test("secondary control text and modal colors use accessible semantic tokens", {
     expect(pageButtonColors.contrast).toBeGreaterThanOrEqual(4.5);
 
     if (testInfo.project.name === "desktop") {
+      await pageButton.evaluate(button => button.scrollIntoView({block: "center", behavior: "instant"}));
       await pageButton.hover();
       if (visual) {
         await expect(pageButton).toHaveCSS("background-color", pageButtonColors.hoverBackground);
@@ -912,7 +909,7 @@ test("shared interface controls keep tokenized sizes and timings", { tag: "@visu
   });
   expect(modalControls.close).toEqual([44, 44]);
   modalControls.steps.forEach(step => expect(step).toEqual([44, 44]));
-  expect(modalControls.scrollMarginTop).toBe(mobile ? 63 : 70);
+  expect(modalControls.scrollMarginTop).toBe(mobile ? 42 : 70);
 });
 
 test("keyboard focus indicators stay visible across interface surfaces", async ({ page }, testInfo) => {

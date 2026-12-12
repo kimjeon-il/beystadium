@@ -145,13 +145,13 @@ const productReleaseTableRows = (region = appState.release.region, series = appS
     const releaseDate = release.releaseDate || release.release;
     const productName = productDisplayName(item, region);
     const formattedPrice = priceLabel(release.price, region);
-    const mobileMeta = [release.kind, releaseDateCompactLabel(releaseDate), formattedPrice].filter(Boolean);
+    const mobileMeta = [releaseDateCompactLabel(releaseDate), release.kind, formattedPrice];
     const imagePreviewButton = item.releases?.[region]?.image
       ? `<button class="ui-icon-button release-image-preview-button image-preview-trigger" type="button" data-image-preview-product-id="${item.id}" data-image-preview-region="${region}" aria-label="${escapeAttributeValue(`${productName} 제품 이미지 미리보기`)}">이미지</button>`
       : "";
     return `<tr class="table-list-row release-product-row" data-product-id="${item.id}" data-release-region="${region}">
     <td>${escapeHtml(release.no || "")}</td>
-    <td><span class="release-product-cell"><span class="release-product-heading"><button class="table-list-row-action table-list-primary-text release-product-link" type="button" data-image-preview-product-id="${item.id}" data-image-preview-region="${region}">${escapeHtml(productName)}</button>${releaseBadgesMarkup(item, region)}</span>${imagePreviewButton}<span class="mobile-row-meta">${mobileMeta.map(value => `<span>${escapeHtml(value)}</span>`).join("")}</span></span></td>
+    <td><span class="release-product-cell"><span class="release-product-heading"><button class="table-list-row-action table-list-primary-text release-product-link" type="button" data-image-preview-product-id="${item.id}" data-image-preview-region="${region}">${escapeHtml(productName)}</button>${releaseBadgesMarkup(item, region)}</span>${imagePreviewButton}<span class="mobile-row-meta">${mobileMeta.map((value, i) => value ? `<span${i === 2 ? ' class="mobile-price"' : ""}>${escapeHtml(value)}</span>` : "").join("")}</span></span></td>
     <td>${release.kind || ""}</td>
     <td>${responsiveDateSpans("release-date-full", "release-date-compact", releaseDateLabel(releaseDate), releaseDateCompactLabel(releaseDate))}</td>
     <td>${formattedPrice}</td>

@@ -16,6 +16,7 @@ const categoryInteractionSelector = [
   "[data-category-release-open]",
   "[data-category-anime-open]",
   "[data-category-anime-episodes-open]",
+  "[data-category-manga-volumes-open]",
   "[data-category-manga-characters-open]",
   "[data-category-manga-serials-open]"
 ].join(",");
@@ -74,39 +75,89 @@ const replayInputAfterLoad = event => {
   });
 };
 
-const renderHomeReleases = () => {
-  const releases = BeystadiumDataStore.homeReleases();
-  const section = document.querySelector(".overview-recent");
-  if (!section || !releases.length) return;
-  const list = section.querySelector(".overview-release-list");
-  for (const { id, name, date, image } of releases) {
-    const entry = document.createElement("li");
-    const link = document.createElement("a");
-    link.className = "overview-release-link";
-    link.href = `#${id}`;
-    link.dataset.homeReleaseId = id;
-    if (image) {
-      const thumbnail = document.createElement("img");
-      thumbnail.alt = "";
-      thumbnail.width = 64;
-      thumbnail.height = 64;
-      thumbnail.loading = "lazy";
-      thumbnail.decoding = "async";
-      thumbnail.src = versionAssetUrl(image);
-      link.append(thumbnail);
-    }
-    const label = document.createElement("span");
-    label.textContent = name;
-    const published = document.createElement("time");
-    published.dateTime = date;
-    published.textContent = `${date.replaceAll("-", ".")}.`;
-    label.append(published);
-    link.append(label);
-    entry.append(link);
-    list.append(entry);
-  }
-  section.hidden = false;
+const element = (tag, text = "", className = "") => {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = className;
+  return node;
 };
+const homeLink = ({ id }) => {
+  const link = element("a");
+  link.href = `#${id}`;
+  link.dataset.homeReleaseId = id;
+  return link;
+};
+function releaseTile(release, index) {
+  const entry = element("li");
+  const link = homeLink(release);
+  link.className = "issue-product";
+  const { no, kind, image, name } = release;
+  const text = element("div");
+  const category = element("span", "", "issue-kind");
+  if (no) category.append(element("b", no));
+  if (!index && kind) category.append(kind);
+  const [, title, spec] = name.match(/^(.+?)\s+([0-9A-Z]+-\d{2}[A-Za-z0-9]+)$/) || ["", name];
+  const heading = element("h3", title);
+  if (spec) heading.append(" ", element("em", spec));
+  text.append(category, heading);
+  if (!index) text.append(element("span", "제품 상세", "issue-more"));
+  link.append(text);
+  if (image) {
+    const photo = element("img");
+    photo.alt = "";
+    photo.src = versionAssetUrl(image);
+    photo.addEventListener("error", () => photo.remove(), { once: true });
+    link.append(photo);
+  }
+  entry.append(link);
+  return entry;
+}
+
+function renderHomeReleases() {
+  const { homeNews, homeReleases, homeArchive } = BeystadiumDataStore.home();
+  const news = document.querySelector(".home-news");
+  for (const item of homeNews) {
+    const link = homeLink(item);
+    const time = element("time", item.date.replaceAll("-", "."));
+    time.dateTime = item.date;
+    link.append(element("strong", item.label), element("span", item.name), time);
+    news.append(link);
+  }
+  if (!homeReleases.length) return;
+  const section = document.querySelector(".overview-recent");
+  section.hidden = false;
+  const list = section.querySelector(".overview-release-list");
+  const buttons = section.querySelectorAll("[data-month-step]");
+  const month = section.querySelector(".month-nav span");
+  const pages = [homeReleases];
+  let current = 0;
+  function show(index) {
+    const rows = pages[index];
+    if (!rows) return;
+    current = index;
+    const [year, number] = rows[0].date.split("-");
+    month.textContent = `${year}년 ${Number(number)}월`;
+    list.replaceChildren(...rows.map(releaseTile));
+    buttons[0].disabled = !homeArchive || (pages.length > 1 && index === pages.length - 1);
+    buttons[1].disabled = !index;
+  }
+  buttons.forEach(button => button.addEventListener("click", async () => {
+    if (pages.length === 1 && homeArchive) {
+      button.disabled = true;
+      try {
+        const response = await fetch(homeArchive);
+        if (!response.ok) throw Error(response.status);
+        pages.push(...await response.json());
+      } catch {
+        button.disabled = false;
+        month.textContent = "다시 시도해주세요";
+        return;
+      }
+    }
+    show(current + Number(button.dataset.monthStep));
+  }));
+  show(0);
+}
 
 try {
   await BeystadiumDataStore.initialize();

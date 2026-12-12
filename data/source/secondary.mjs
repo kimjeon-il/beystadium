@@ -147,7 +147,28 @@ applyXImages(toolsItems);
 
 export { toolsItems, bookItems, gameItems };
 
+// Korean print editions (YES24 product IDs), Japanese standard editions (Shogakukan).
+// https://www.shogakukan.co.jp/books/series/1105S3?num=80&page=13&sort=asc
+const volumeEditions = {
+  kr: [
+    ["2024-09-12", 133311180], ["2024-10-16", 135214808], ["2025-01-21", 141710754],
+    ["2025-06-24", 147974062], ["2025-12-04", 167651419], ["2026-02-05", 177128018],
+    ["2026-04-15", 186674591], ["2026-08-13", 195096162]
+  ],
+  jp: [
+    ["2023-09-28"], ["2024-01-26"], ["2024-07-26"], ["2024-10-28"], ["2025-01-28"],
+    ["2025-06-27"], ["2025-10-28"], ["2026-02-27"], ["2026-06-26"], ["2026-10-28"]
+  ]
+};
 const bookItems = [
+  ...Object.entries(volumeEditions).flatMap(([region, dates]) => dates.map(([date, sourceId], i) => ({
+    id: `BOOK-X-${region.toUpperCase()}-${i + 1}`,
+    name: `베이블레이드 X ${i + 1}권${region === "jp" ? " (일본판)" : ""}`,
+    en: `Beyblade X Vol. ${i + 1}`, category: "단행본",
+    desc: `${region === "jp" ? "일본판  小学館" : "한국판  서울미디어코믹스"}  ${date.replaceAll("-", ".")}`,
+    volume: { series: "x", region, number: i + 1, date },
+    sourceId
+  }))),
   { id: "BOOK-BEYBLADE-ZEROG-SERIES-WINNING-GUIDE", name: "베이블레이드 ZEROG 시리즈 필승 가이드", en: "Beyblade Zero-G Series Winning Guide", category: "공략집", desc: "" }
 ];
 

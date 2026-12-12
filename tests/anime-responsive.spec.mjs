@@ -157,12 +157,12 @@ test("episode detail fits its title and air date and preserves contextual back n
   await expect(row).toBeVisible();
   await row.click();
   await expect(page).toHaveURL(/#.*EPISODE-\d+$/);
-  const modal = page.getByRole("dialog", { name: /다시 시작/ });
+  const modal = page.getByRole("dialog", { name: /엑스타워의 수호자/ });
   const episodeShell = modal.locator(".modal-inner--episode");
   const episodeTitle = modal.locator(".modal-name");
   await expect(episodeShell).toBeVisible();
-  await expect(episodeShell.locator(".episode-detail-date")).toHaveText("2025년 4월 4일 방영");
-  expect((await episodeShell.boundingBox()).height).toBeLessThanOrEqual(240);
+  await expect(episodeShell.locator(".episode-detail-date")).toHaveText("2026년 11월 24일 방영");
+  expect((await episodeShell.boundingBox()).height).toBeLessThanOrEqual(await modal.getAttribute("data-presentation") === "sheet" ? 540 : 680);
   const backButton = modal.getByRole("button", { name: "방영목록으로 돌아가기" });
   await expectModalBackAtShellTopLeft(backButton);
 
@@ -287,7 +287,7 @@ test("modal tags use one free horizontal scroll row when space is narrow", async
     const onScroll = () => positions.push(element.scrollLeft);
     element.scrollLeft = 0;
     element.addEventListener("scroll", onScroll);
-    const event = new window.WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: 120 });
+    const event = new window.WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: element.scrollWidth });
     const dispatched = element.dispatchEvent(event);
     const immediate = element.scrollLeft;
     const waitForEndpoint = deadline => {
@@ -357,7 +357,7 @@ test("modal tags use one free horizontal scroll row when space is narrow", async
   await page.emulateMedia({ reducedMotion: "reduce" });
   const reducedMotionWheelBehavior = await slot.evaluate(element => {
     element.scrollLeft = 0;
-    const event = new window.WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: 120 });
+    const event = new window.WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: element.scrollWidth });
     const dispatched = element.dispatchEvent(event);
     return {
       defaultPrevented: event.defaultPrevented,
@@ -376,7 +376,7 @@ test("modal tags use one free horizontal scroll row when space is narrow", async
   const edgeWheelBehavior = await slot.evaluate(element => {
     element.scrollLeft = element.scrollWidth;
     const atEnd = element.scrollLeft;
-    const event = new window.WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: 120 });
+    const event = new window.WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: element.scrollWidth });
     const dispatched = element.dispatchEvent(event);
     return { defaultPrevented: event.defaultPrevented, dispatched, atEnd, afterOutward: element.scrollLeft };
   });
@@ -437,7 +437,7 @@ test("modal tags use one free horizontal scroll row when space is narrow", async
     const tag = document.querySelector("#detailModal .modal-tag-info");
     const popover = document.querySelector(".modal-tag-popover");
     if (!tag || !popover) return Number.POSITIVE_INFINITY;
-    return Math.abs(parseFloat(popover.style.left) - Math.max(14, tag.getBoundingClientRect().left));
+    return Math.abs(parseFloat(popover.style.left) - Math.max(14, Math.min(tag.getBoundingClientRect().left, window.visualViewport.width - 14 - popover.getBoundingClientRect().width)));
   })).toBeLessThanOrEqual(1);
 
   if (testInfo.project.name === "desktop") {
@@ -496,7 +496,7 @@ test("modal tags use one free horizontal scroll row when space is narrow", async
     }));
     expect(wideLayout.scrollWidth).toBeLessThanOrEqual(wideLayout.clientWidth + 1);
     const wideWheelBehavior = await page.locator("#detailModal .modal-slot-tags").evaluate(element => {
-      const event = new window.WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: 120 });
+      const event = new window.WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: element.scrollWidth });
       const dispatched = element.dispatchEvent(event);
       return { defaultPrevented: event.defaultPrevented, dispatched, scrollLeft: element.scrollLeft };
     });
@@ -843,7 +843,7 @@ test("X catalog cards use top-view primary images without adding a detail art pa
   });
   expect(renderedGeometry.width).toBe(renderedGeometry.height);
   expect(renderedGeometry.width).toBeGreaterThan(0);
-  expect(renderedGeometry.width).toBeLessThanOrEqual(112);
+  expect(renderedGeometry.width).toBeLessThanOrEqual(184);
 
   await card.locator(".catalog-card-action").evaluate(button => button.click());
   await expect(page.locator("#detailModal")).toBeVisible();

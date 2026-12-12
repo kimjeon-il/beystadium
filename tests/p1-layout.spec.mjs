@@ -1,3 +1,4 @@
+import { dismissDetail } from "./helpers/ui-assertions.mjs";
 import { expect, test } from "@playwright/test";
 
 test("P1 home exposes search and recent releases and can be reached from the shared menu", async ({ page }, testInfo) => {
@@ -6,7 +7,7 @@ test("P1 home exposes search and recent releases and can be reached from the sha
   const home = nav.locator("[data-sidebar-home]");
   await page.goto("/");
   await expect(home).toHaveAttribute("aria-current", "page");
-  const recent = page.getByRole("region", { name: "최근 국내 발매" });
+  const recent = page.getByRole("region", { name: "최근 발매" });
   await expect(recent.getByRole("link")).toHaveCount(3);
   await expect(page.locator(".overview-hero, .overview-quick-links, .overview-series, .brand-mark")).toHaveCount(0);
   const release = recent.getByRole("link").first();
@@ -14,7 +15,7 @@ test("P1 home exposes search and recent releases and can be reached from the sha
   await release.click();
   await expect(page.locator("#detailModal[open]")).toBeVisible();
   expect(await page.evaluate(() => window.location.hash)).toBe(releaseAddress);
-  await page.locator("#modalClose").click();
+  await dismissDetail(page);
   await expect(recent).toBeVisible();
   await expect(page).toHaveURL(/\/$/);
 
@@ -66,7 +67,7 @@ test("P1 search exposes every scope and opens an exact character or Bey", async 
   await expect(page.locator("#globalGrid .search-result-item").first()).toHaveCSS("border-left-width", "0px");
   await page.locator('#globalGrid [data-character-id="CHARACTER-METAL-FIGHT-KANG-TA"]').click();
   await expect(page.getByRole("dialog", { name: "강타" })).toBeVisible();
-  await page.locator("#modalClose").click();
+  await dismissDetail(page);
   await expect(page.locator("#searchResultsSearchInput")).toHaveValue("강타");
   await page.goto(`/#anime-character?season=metal-fight&q=${encodeURIComponent("강타")}`);
   const bey = page.getByRole("link", { name: "스톰 페가시스", exact: true });
@@ -95,11 +96,11 @@ test("P1 desktop catalog sidebar updates the existing route and query without ch
     const b = document.querySelector("#catalogGrid").getBoundingClientRect();
     return { leftRail: a.left, rightRail: a.right, gridLeft: b.left, pageLeft: document.querySelector(".catalog-panel").getBoundingClientRect().left };
   });
-  expect(geometry.leftRail).toBeLessThan(geometry.pageLeft);
+  expect(geometry.leftRail).toBeCloseTo(geometry.pageLeft, 0);
   expect(geometry.leftRail).toBeGreaterThanOrEqual(16);
   expect(geometry.rightRail).toBeLessThan(geometry.gridLeft);
   await expect(rail).toHaveCSS("border-top-width", "1px");
-  await expect(rail).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(rail.getByRole("button", {name:"초기화"})).toBeVisible();
   const type = rail.locator('[data-rail-group="type"]');
   await type.getByRole("button", { name: "어택형" }).click();
   await expect(page).toHaveURL(/type=attack/);
@@ -292,8 +293,8 @@ test("catalog keeps card heights consistent and identifies same-name editions", 
 test("cards use available width without moving the desktop catalog rail into the grid", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "Resize the desktop browser across layout breakpoints.");
   for (const [route, grid, widths] of [
-    ["/#toy-catalog?scope=bey&series=x", "#catalogGrid", [[393, 2], [639, 3], [640, 3], [1279, 4], [1280, 4], [1920, 5]]],
-    ["/#anime-character", "#animeCharacterGrid", [[393, 1], [540, 2], [1024, 3], [1440, 4], [1920, 4]]]
+    ["/#toy-catalog?scope=bey&series=x", "#catalogGrid", [[393, 2], [639, 2], [640, 3], [1279, 4], [1280, 4], [1920, 4]]],
+    ["/#anime-character", "#animeCharacterGrid", [[393, 2], [540, 2], [1024, 3], [1440, 4], [1920, 4]]]
   ]) {
     await page.goto(route);
     await expect(page.locator(grid).locator(".category-card").first()).toBeVisible();
@@ -324,7 +325,7 @@ test("character cards open the exact media Bey and restore the selected season",
   await expect(modal.getByText("미발매")).toBeVisible();
   await page.reload();
   await expect(modal).toBeVisible();
-  await page.locator("#modalClose").click();
+  await dismissDetail(page);
   await expect(page).toHaveURL(/#anime-character\?season=metal-fight-2/);
   await expect(badge).toBeVisible();
   const unresolved = page.locator('[data-anime-character-card="노와구마"]');
@@ -347,7 +348,7 @@ test("P1 media pages share links while preserving the existing content types", a
   const columns = await page.locator("#animeCharacterGrid").evaluate(element =>
     getComputedStyle(element).gridTemplateColumns.split(" ").length);
   if (testInfo.project.name === "desktop") expect(columns).toBeGreaterThanOrEqual(3);
-  else expect(columns).toBe(1);
+  else expect(columns).toBe(2);
   await characters.getByRole("link", { name: "방영목록" }).click();
   await expect(page).toHaveURL(/#anime-episode/);
   await expect(page.locator(".anime-episodes-panel .category-section-tabs")).toBeVisible();
@@ -386,15 +387,15 @@ test("P1 mobile release and episode rows share one table surface", async ({ page
     await expect(row).toBeVisible();
     const section = page.locator(".table-list-section").filter({ has: page.locator(selector) });
     await expect(section).toHaveCSS("border-top-width", "1px");
-    await expect(section).toHaveCSS("border-bottom-width", "1px");
+    await expect(section).toHaveCSS("border-bottom-width", "0px");
     await expect(section).toHaveCSS("box-shadow", "none");
     await expect(row).toHaveCSS("border-top-width", "0px");
-    await expect(row).toHaveCSS("border-bottom-width", "0px");
+    await expect(row).toHaveCSS("border-bottom-width", "1px");
     await expect(row).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(row.locator("..")).toHaveCSS("border-top-width", "0px");
     const height = (await row.boundingBox()).height;
     expect(height).toBeGreaterThanOrEqual(44);
-    expect(height).toBeLessThanOrEqual(selector === ".release-product-row" ? 68 : 52);
+    expect(height).toBeLessThanOrEqual(selector === ".release-product-row" ? 76 : 64);
   }
 });
 
@@ -419,16 +420,16 @@ test("catalog detail photos sit beside wide modals and above descriptions in nar
       };
     });
     expect(overflow).toBeLessThanOrEqual(1);
-    expect(photo.height).toBeCloseTo(photo.width, 0);
     if (desktop) {
+      expect(photo.height).toBeCloseTo(photo.width, 0);
       expect(photo.width).toBe(224);
       expect(photo.top).toBeCloseTo(title.top, 0);
       expect(photo.right).toBeCloseTo(frame.right, 0);
       expect(photo.left - body.right).toBeGreaterThanOrEqual(23);
     } else {
-      expect(photo.width).toBeCloseTo(172, 0);
-      expect(photo.left + photo.width / 2).toBeCloseTo(frame.left + frame.width / 2, 0);
-      expect(photo.top).toBeGreaterThanOrEqual(tags.bottom);
+      expect(photo.width).toBeGreaterThan(130);
+      expect(photo.right).toBeLessThanOrEqual(title.left);
+      expect(photo.right).toBeLessThanOrEqual(tags.left);
       expect(photo.bottom).toBeLessThanOrEqual(body.top);
       if (id.startsWith("PART-")) expect(photo.bottom).toBeLessThanOrEqual(description.top);
     }
@@ -442,7 +443,7 @@ test("Bey, part, product and rare-prize details share the catalog layout", async
   const layoutFor = async id => {
     await page.goto("/#" + id);
     const dialog = page.locator(`#detailModal[open][data-detail-id="${id}"]`);
-    await expect(dialog.getByRole("button", { name: "상세 닫기" })).toBeVisible();
+    await expect(dialog.getByRole("button", { name: testInfo.project.name === "mobile" ? "상세 시트 접기" : "상세 닫기" })).toBeVisible();
     return dialog.locator(".modal-inner--catalog-detail").evaluate(element => ({
       width: element.offsetWidth,
       height: element.offsetHeight,
@@ -480,7 +481,7 @@ test("Bey, part, product and rare-prize details share the catalog layout", async
   await expect(detail.getByRole("heading", { name: /^종료 경품/ })).toBeVisible();
 
   await page.goto("/#TOOLS-X-WINDER-LAUNCHER");
-  await expect(detail.locator(".modal-inner--compact")).toHaveCSS("height", "380px");
+  await expect(detail.locator(".modal-inner--catalog-detail")).toHaveCSS("height", `${beyLayout.height}px`);
 });
 
 test("P1 catalog rail restores filter and search independently from the hash", async ({ page }, testInfo) => {

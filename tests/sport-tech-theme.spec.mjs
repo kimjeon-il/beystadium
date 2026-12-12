@@ -74,7 +74,7 @@ const paletteContrast = page => page.evaluate(() => {
   return result;
 });
 
-test("system accent hues retain text, focus and meter contrast in both themes", async ({ page }) => {
+test("cobalt accent retains text, focus and meter contrast in both themes", async ({ page }) => {
   await page.goto("/");
   for (const colorScheme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme });
@@ -88,22 +88,14 @@ test("system accent hues retain text, focus and meter contrast in both themes", 
       expect(palette.meter).toBeGreaterThanOrEqual(3);
       expect(palette.native).toBe("auto");
     }
-    expect(accents.size).toBeGreaterThanOrEqual(4);
+    expect(accents.size).toBe(1);
   }
 });
 
-test("unsupported system accent uses the site colors and forced colors keeps selection and focus", async ({ page }) => {
-  await page.route("**/styles/sport-tech-preview.css?*", async route => {
-    const response = await route.fetch();
-    const body = (await response.text()).replace(
-      "@supports (color: oklch(from AccentColor 0.42 min(c, 0.14) h))",
-      "@supports (color: unsupported-system-accent)"
-    );
-    await route.fulfill({ response, body });
-  });
+test("site colors follow the OS and forced colors keep selection and focus", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/#toy-catalog?scope=bey&series=x");
-  expect((await paletteContrast(page)).accent).toBe("rgb(23, 92, 211)");
+  expect((await paletteContrast(page)).accent).toBe("rgb(7, 77, 221)");
   await page.emulateMedia({ colorScheme: "dark" });
   expect((await paletteContrast(page)).accent).toBe("rgb(90, 168, 255)");
 

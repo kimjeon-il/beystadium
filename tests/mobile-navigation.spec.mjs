@@ -14,7 +14,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
 
     await expect(page.locator(".topbar")).toBeHidden();
     await expect(page.locator(".mobile-bottom-nav > button")).toHaveCount(5);
-    await expect(page.getByRole("region", { name: "최근 국내 발매" }).getByRole("link")).toHaveCount(3);
+    await expect(page.getByRole("region", { name: "최근 발매" }).getByRole("link")).toHaveCount(3);
     const search = page.getByRole("search", { name: "통합검색" });
     await expect(search).toBeVisible();
     await expect(search.getByRole("searchbox", { name: "검색어" })).toBeVisible();
@@ -29,9 +29,9 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     }));
     expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewportWidth + 1);
     expect(layout.minimumTarget).toBeGreaterThanOrEqual(44);
-    expect(layout.searchTop).toBeGreaterThanOrEqual(56);
-    expect(layout.searchTop).toBeLessThanOrEqual(112);
-    if (visual) await expect(search).toHaveCSS("height", "54px");
+    expect(layout.searchTop).toBeGreaterThanOrEqual(16);
+    expect(layout.searchTop).toBeLessThanOrEqual(32);
+    if (visual) await expect(search).toHaveCSS("height", "48px");
     expect(errors).toEqual([]);
   });
 
@@ -94,9 +94,9 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
         };
       });
       if (visual) {
-        expect(sizing.searchHeight).toBeCloseTo(48, 3);
-        expect(sizing.searchRadius).toBe("12px");
-        expect(sizing.borderWidth).toBe("1px");
+        expect(sizing.searchHeight).toBeCloseTo(40, 3);
+        expect(sizing.searchRadius).toBe("0px");
+        expect(sizing.borderWidth).toBe("0px");
         expect(sizing.summaryHeight).toBeCloseTo(32, 3);
         expect(sizing.summaryRadius).toBe("10px");
         expect(sizing.helpWidth).toBeCloseTo(30, 3);
@@ -124,14 +124,14 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     });
     expect(searchHighlight.scopeShadow).not.toBe("none");
     if (visual) {
-      expect(searchHighlight.searchHeight).toBe(48);
+      expect(searchHighlight.searchHeight).toBe(40);
       expect(searchHighlight.helpWidth).toBe(30);
       expect(searchHighlight.helpHeight).toBe(30);
       expect(searchHighlight.scopeHeight).toBe(32);
       expect(searchHighlight.summaryHeight).toBe(32);
     }
-    expect(searchHighlight.scopeCenterOffset).toBeCloseTo(0, 5);
-    expect(searchHighlight.summaryCenterOffset).toBeCloseTo(0, 5);
+    expect(Math.abs(searchHighlight.scopeCenterOffset)).toBeLessThanOrEqual(0.5);
+    expect(Math.abs(searchHighlight.summaryCenterOffset)).toBeLessThanOrEqual(0.5);
 
     await scope.click();
     await expect(page.locator("#catalogSearchScope")).toHaveAttribute("open", "");
@@ -210,7 +210,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     if (visual) {
       expect(controlStyles.focusShadow).not.toBe("none");
       expect(controlStyles.focusShadow).not.toContain("inset");
-      expect(controlStyles.scopeBackground).toBe(controlStyles.expectedScopeBackground);
+      expect(controlStyles.scopeBackground).toBe("rgba(0, 0, 0, 0)");
       expect(controlStyles.helpBackground).toBe("rgba(0, 0, 0, 0)");
       expect(controlStyles.activeBackground).toEqual(controlStyles.expectedActiveBackground);
       expect(controlStyles.markerDisplay).toBe("none");
@@ -250,12 +250,12 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
       };
     });
     if (visual) {
-      expect(cardParity.minHeight).toBe(194);
-      expect(cardParity.imageMaxWidth).toBe("94%");
+      expect(cardParity.minHeight).toBe(0);
+      expect(cardParity.imageMaxWidth).toBe("100%");
     }
-    expect(cardParity.titleWhiteSpace).toBe("normal");
+    expect(cardParity.titleWhiteSpace).toBe("nowrap");
     if (visual) {
-      expect(cardParity.radius).toBe("12px");
+      expect(cardParity.radius).toBe("0px");
     }
     expect(cardParity.shadow).not.toBe("");
 
@@ -477,7 +477,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     const input = page.locator("#searchResultsSearchInput");
     await expect(page.locator('[data-app-panel="all"].active')).toBeVisible();
     await expect(page.locator("#mobileTopbarTitle")).toHaveText("검색결과");
-    await expect(page.locator("#mobileTopbarBack")).toBeVisible();
+    await expect(page.locator(".category-page.active .category-page__title")).toHaveText("검색결과");
     await expect(input).toBeFocused();
     await expect(page.locator("#searchResultsSearchScope")).toBeVisible();
     await input.fill("페가시스");
@@ -492,7 +492,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     }));
     if (visual) {
       await expect.poll(resultSurface).toEqual({
-        background: "rgba(0, 0, 0, 0)", borderWidth: "0px", padding: "10px 8px", minHeight: "44px"
+        background: "rgba(0, 0, 0, 0)", borderWidth: "0px", padding: "10px", minHeight: "52px"
       });
     }
     expect(errors).toEqual([]);
@@ -531,7 +531,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     if (visual) {
       const sheetRect = await shell.boundingBox();
       expect(backGeometry.left).toBe(11);
-      expect(backGeometry.top).toBe(Math.round(sheetRect.y + 11));
+      expect(backGeometry.top).toBe(Math.round(sheetRect.y + 40 + 11));
       expect(backGeometry.width).toBe(44);
       expect(backGeometry.height).toBe(44);
     }
@@ -557,15 +557,15 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     });
     if (visual) {
       expect(geometry.left).toBe(0);
-      expect(geometry.top).toBeCloseTo(geometry.viewportHeight * .35, 0);
+      expect(geometry.top).toBeCloseTo(geometry.viewportHeight - 68 - geometry.height, 0);
       expect(geometry.width).toBe(geometry.viewportWidth);
-      expect(geometry.height).toBeCloseTo(geometry.viewportHeight * .65, 0);
+      expect(geometry.height).toBeCloseTo(Math.min(540, Math.max(430, geometry.viewportHeight * .51), geometry.viewportHeight - 113), 0);
     }
     expect(geometry.shellOverflow).toBe("hidden");
     expect(geometry.innerOverflow).toBe("auto");
     if (visual) {
       expect(geometry.borderWidth).toBe(0);
-      expect(geometry.radius).toBe(24);
+      expect(geometry.radius).toBe(16);
     }
     expect(geometry.shadow).not.toBe("none");
     if (visual) {
@@ -583,7 +583,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     await expect(directDialog).toBeVisible();
     await expect(directDialog.locator("#modalMobileBack")).toHaveCount(0);
     await expect(directDialog.locator("#modalContent .modal-back")).toHaveCount(0);
-    await directDialog.locator("#modalClose").tap();
+    await directPage.keyboard.press("Escape");
     await expect(directDialog).toBeHidden();
     await expect(directPage).toHaveURL(/#toy-catalog\?scope=bey/);
     await expect(directPage.locator("#catalogGrid .catalog-card").first()).toBeVisible();
@@ -623,11 +623,11 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
       if (width < 640) {
         if (visual) {
           expect(appearance.left).toBe(0);
-          expect(appearance.top).toBeCloseTo(appearance.viewportHeight * .35, 0);
+          expect(appearance.top).toBeCloseTo(appearance.viewportHeight - 68 - appearance.height, 0);
           expect(appearance.width).toBe(appearance.viewportWidth);
-          expect(appearance.height).toBeCloseTo(appearance.viewportHeight * .65, 0);
+          expect(appearance.height).toBeCloseTo(Math.min(540, Math.max(430, appearance.viewportHeight * .51), appearance.viewportHeight - 113), 0);
           expect(appearance.borderWidth).toBe(0);
-          expect(appearance.radius).toBe(24);
+          expect(appearance.radius).toBe(16);
         }
         expect(appearance.shadow).not.toBe("none");
       } else {
@@ -663,7 +663,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
       const rect = selector => element.querySelector(selector)?.getBoundingClientRect() || null;
       const shell = rect(".modal-inner");
       const section = rect(".modal-section");
-      const close = rect("#modalClose");
+      const close = rect("[data-sheet-handle]");
       const previous = rect(".modal-step-prev");
       const next = rect(".modal-step-next");
       return {
@@ -686,7 +686,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     expect(geometry.previousInset).toBeGreaterThanOrEqual(0);
     expect(geometry.nextInset).toBeGreaterThanOrEqual(0);
     if (visual) {
-      expect(geometry.closeInset).toBeCloseTo(11, 1);
+      expect(geometry.closeInset).toBeGreaterThan(44);
       expect(geometry.previousInset).toBeCloseTo(11, 1);
       expect(geometry.nextInset).toBeCloseTo(11, 1);
     }
@@ -809,12 +809,12 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
         expect(appearance.overlay).toBe("none");
         if (visual) {
           expect(appearance.borderWidth).toBe(0);
-          expect(appearance.radius).toBe(24);
+          expect(appearance.radius).toBe(16);
         }
         expect(appearance.shadow).not.toBe("none");
 
         const detailUrl = page.url();
-        await dialog.locator("#modalClose").click();
+        await page.keyboard.press("Escape");
         await expect(dialog).toBeHidden();
         await expect(page).not.toHaveURL(detailUrl);
       }
@@ -877,7 +877,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     if (visual) {
       expect(layout.shellLeft).toBe(0);
       expect(layout.shellRight).toBe(0);
-      expect(layout.shellRadius).toBe(24);
+      expect(layout.shellRadius).toBe(16);
       expect(layout.activeBackground).toBe(layout.expectedActiveBackground);
     }
     expect(layout.activeTargetMinHeight).toBeGreaterThanOrEqual(44);

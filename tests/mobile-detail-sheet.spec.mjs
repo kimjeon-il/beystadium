@@ -20,6 +20,40 @@ const geometry = page => modal(page).locator(".modal-inner").evaluate(el => {
   return { left: r.left, top: r.top, width: r.width, height: r.height, bottom: r.bottom };
 });
 
+test("mobile handle folds and reopens the sheet by tap and drag without changing the detail route", async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  await page.goto(characterRoute);
+  await settled(page);
+  const handle = modal(page).locator("[data-sheet-handle]");
+  await expect(handle).toBeVisible();
+  await expect(modal(page).locator("#modalClose")).toBeHidden();
+  await handle.click();
+  await expect(handle).toHaveAttribute("aria-expanded", "false");
+  await expect(modal(page).locator("#modalContent")).toHaveAttribute("inert", "");
+  await expect(page).toHaveURL(/#CHARACTER-METAL-FIGHT-KANG-TA$/);
+  await handle.click();
+  await expect(handle).toHaveAttribute("aria-expanded", "true");
+  await settled(page);
+  let r = await handle.boundingBox();
+  await page.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(r.x + r.width / 2, 820, { steps: 12 });
+  await page.mouse.up();
+  await expect(handle).toHaveAttribute("aria-expanded", "false");
+  await settled(page);
+  r = await handle.boundingBox();
+  await page.mouse.move(r.x + r.width / 2, r.y + 16);
+  await page.mouse.down();
+  await page.mouse.move(r.x + r.width / 2, 350, { steps: 12 });
+  await page.mouse.up();
+  await expect(handle).toHaveAttribute("aria-expanded", "true");
+  await expect(modal(page)).toBeVisible();
+  expect(await modal(page).evaluate(el => el.matches(":modal"))).toBe(false);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(handle).toBeHidden();
+  await expect(modal(page).locator("#modalClose")).toBeVisible();
+});
+
 test("mobile sheet permits background input and scroll, replaces details and preserves scroll on close", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 });
   await page.goto("/#anime-character");
@@ -31,7 +65,7 @@ test("mobile sheet permits background input and scroll, replaces details and pre
   const r = await geometry(page);
   expect(r.left).toBeCloseTo(0);
   expect(r.width).toBe(393);
-  expect(r.bottom).toBeCloseTo(852, 0);
+  expect(r.bottom).toBeCloseTo(852 - 68, 0);
   expect(r.top).toBeGreaterThan(200);
   await page.locator("#animeSearchInput").fill("태사자");
   await expect(page.locator("#animeCount")).toHaveText("2");
@@ -47,7 +81,7 @@ test("mobile sheet permits background input and scroll, replaces details and pre
   await page.mouse.wheel(0, 450);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
   const scrollY = await page.evaluate(() => window.scrollY);
-  await modal(page).locator("#modalClose").click();
+  await page.keyboard.press("Escape");
   await expect(modal(page)).toBeHidden();
   await expect.poll(() => page.evaluate(() => Math.abs(window.scrollY - scrollY))).toBeLessThan(3);
 });
@@ -59,9 +93,9 @@ test("sheet layouts share bottom geometry and keep controls inside the sheet", a
     await settled(page);
     const r = await geometry(page);
     expect(r.width).toBe(430);
-    expect(r.height).toBeCloseTo(932 * .65, 0);
-    expect(r.bottom).toBeCloseTo(932, 0);
-    const close = await modal(page).locator("#modalClose").boundingBox();
+    expect(r.height).toBeCloseTo(932 * .51, 0);
+    expect(r.bottom).toBeCloseTo(932 - 68, 0);
+    const close = await modal(page).locator("[data-sheet-handle]").boundingBox();
     expect(close.y).toBeGreaterThanOrEqual(r.top);
     expect(close.y + close.height).toBeLessThanOrEqual(r.bottom);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -117,7 +151,7 @@ test("sheet preserves the changed background query and scroll through reload", a
   await settled(page);
   await expect(page.locator("#animeSearchInput")).toHaveValue("태사자");
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(150);
-  await modal(page).locator("#modalClose").click();
+  await page.keyboard.press("Escape");
   await expect(modal(page)).toBeHidden();
   await expect(page.locator("#animeSearchInput")).toHaveValue("태사자");
 });
@@ -134,7 +168,7 @@ test("sheet retains nonzero background scroll through desktop locking and back",
   await page.setViewportSize({ width: 393, height: 852 });
   await expect.poll(() => modal(page).evaluate(el => el.matches(":modal"))).toBe(false);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(400);
-  await modal(page).locator("#modalClose").click();
+  await page.keyboard.press("Escape");
   await expect(modal(page)).toBeHidden();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(400);
 });

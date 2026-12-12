@@ -1,3 +1,4 @@
+import { dismissDetail } from "./helpers/ui-assertions.mjs";
 import { expect, test } from "@playwright/test";
 import { expectFocusIndicator } from "./helpers/ui-assertions.mjs";
 
@@ -136,7 +137,7 @@ test("P2 catalog and character pagination preserve route and page after reload",
   await expect(cards.first()).toHaveAttribute("data-id", secondId);
   await cards.first().locator(".catalog-card-action").click();
   await expect(page.locator("#detailModal")).toBeVisible();
-  await page.locator("#modalClose").click();
+  await dismissDetail(page);
   await expect(page).toHaveURL(/page=2/);
   await expect(cards.first()).toHaveAttribute("data-id", secondId);
 
@@ -200,7 +201,7 @@ test("P2 reduced-motion mode disables animation and keeps modal navigation opera
       await page.goto("/?theme=" + theme + "#" + detailId);
       await expect(page.locator("#detailModal")).toBeVisible();
       await expect(page.locator("#detailModal .modal-inner")).toHaveCSS("animation-name", "none");
-      await page.locator("#modalClose").click();
+      await dismissDetail(page);
       await expect(page.locator("#detailModal")).toBeHidden();
     }
   }

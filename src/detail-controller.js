@@ -120,14 +120,14 @@ function detailName(item, region) {
   }
   return partDetailDisplayName(item, region);
 }
-function setCatalogDetailContent({ title, kind, steps = "", back = "", tags = "", description = "", image = "", body = "" }) {
+function setCatalogDetailContent({ title, kind, code = "", steps = "", back = "", tags = "", description = "", image = "", body = "" }) {
   const art = image ? `<div class="catalog-detail-visual">${cardVisualMarkup({ image, name: title })}</div>` : "";
   const info = tags || description || art ? modalInfoSlot(description, tags, description ? "" : "single-line-info-slot", art) : "";
   const bodyBlock = body ? `<div class="modal-body-block">${body}</div>` : "";
   const heading = modalTitle(title, kind === "product" ? "product-modal-name" : "");
   const root = setModalContent(`${steps}<div class="modal-inner modal-inner--content modal-inner--catalog-detail">
     ${back}
-    <div class="modal-info ${kind}-modal-info">${modalScrollArea(`<div class="catalog-detail-content">${heading}${info}${bodyBlock}</div>`)}</div></div>`);
+    <div class="modal-info ${kind}-modal-info">${modalScrollArea(`<div class="catalog-detail-content">${code ? `<span class="detail-number">${escapeHtml(code)}</span>` : ""}${heading}${info}${bodyBlock}</div>`)}</div></div>`);
   const detailImage = root?.querySelector(".catalog-detail-visual img");
   if (detailImage) {
     const hideUnavailableImage = () => {
@@ -159,10 +159,11 @@ function openDetail(id, options = {}) {
   const modalContentRoot = setCatalogDetailContent({
     title: detailName(item, detailRegion),
     kind: isBey ? "bey" : "part",
+    code: isBey ? item.productNo || item.no : "",
     steps: modalStepButtons(stepItems, item.id, "item"),
     back: detailBackButton(detailOptions.backId, detailOptions.backProductId, detailOptions.backRelease, detailRegion),
     tags,
-    description: isBey ? "" : description,
+    description,
     image: item.image,
     body: isBey ? beyDetailSections(item, detailRegion) : partStats(item)
   });
@@ -459,7 +460,7 @@ document.querySelector("[data-modal-overlay]")?.addEventListener("click", () => 
   if (!modalController.isSheet) closeDetail();
 });
 document.addEventListener("keydown", event => {
-  if (event.key !== "Escape" || event.defaultPrevented || !modal.open || !modalController.isSheet) return;
+  if (event.key !== "Escape" || event.defaultPrevented || !modal.open || !(modalController.isSheet || modalController.isPanel)) return;
   event.preventDefault();
   if (appState.modal.activeTagButton) closeModalTagPopover();
   else closeDetail();

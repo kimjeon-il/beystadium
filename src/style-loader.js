@@ -1,4 +1,4 @@
-const styleVersion = "20261129-mobile-detail-sheet";
+const styleVersion = "20261213-catalog";
 const styleOrder = ["page", "collection", "table", "release", "anime", "catalog", "search", "modal"];
 const styleLayerOrder = ["base", ...styleOrder, "mobile"];
 const styleFiles = Object.fromEntries(styleOrder.map(key => [key, `./styles/${key}.css?v=${styleVersion}`]));
@@ -6,6 +6,9 @@ const stylePromises = new Map();
 
 const routeStyleManifest = Object.freeze({
   overview: [],
+  "category-manga-volumes": ["page", "table"],
+  "category-manga-characters": ["page"],
+  "category-manga-serials": ["page", "table"],
   search: ["page", "collection", "search"],
   catalog: ["page", "collection", "catalog", "search"],
   "category-release": ["page", "table", "release"],

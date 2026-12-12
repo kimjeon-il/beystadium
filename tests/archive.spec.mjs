@@ -1,0 +1,73 @@
+import { test, expect } from "@playwright/test";
+import { dismissDetail } from "./helpers/ui-assertions.mjs";
+
+test("home browses domestic release months and opens domestic news with a return route", async ({ page }) => {
+  await page.goto("/");
+  const month = page.locator(".month-nav span");
+  await expect(month).toHaveText(/^\d{4}년 \d+월$/);
+  const current = await month.textContent();
+  const older = page.getByRole("button", { name: "이전 발매월" });
+  const newer = page.getByRole("button", { name: "다음 발매월" });
+  await expect(newer).toBeDisabled();
+  await older.click();
+  await expect(newer).toBeEnabled();
+  await expect(month).not.toHaveText(current);
+  await newer.click();
+  await expect(month).toHaveText(current);
+  for (const [label, id] of [["최근 방영", /EPISODE-\d+$/], ["최근 출간", /^#BOOK-X-KR-\d+$/]]) {
+    const link = page.locator(".home-news a").filter({ hasText: label });
+    await expect(link).toHaveAttribute("href", id);
+    const href = await link.getAttribute("href");
+    await link.click();
+    await expect(page.locator("#detailModal")).toBeVisible();
+    expect(new URL(page.url()).hash).toBe(href);
+    await dismissDetail(page);
+    await expect(page).toHaveURL(/\/$/);
+  }
+});
+
+test("manga selectors retain separate Korean and Japanese volumes across reload and detail", async ({ page }) => {
+  await page.goto("/#manga-volume");
+  const links = page.locator(".volume-list a");
+  await expect(links.first()).toHaveAttribute("href", /^#BOOK-X-KR-/);
+  await page.locator(".volume-controls select").selectOption("x");
+  await page.locator(".volume-controls").getByRole("button", { name: "일본" }).click();
+  await expect(links.first()).toHaveAttribute("href", /^#BOOK-X-JP-/);
+  await page.reload();
+  await expect(page.locator(".volume-controls select")).toHaveValue("x");
+  const items = await links.evaluateAll(rows => rows.map(row => [row.hash, row.querySelector("time").dateTime]));
+  expect(items.length).toBeGreaterThanOrEqual(10);
+  expect(items.every(([id, date], i) => id.startsWith("#BOOK-X-JP-") && (!i || items[i - 1][1] >= date))).toBe(true);
+  await links.first().click();
+  await dismissDetail(page);
+  await expect(links.first()).toHaveAttribute("href", items[0][0]);
+  await expect(page.locator(".volume-controls select")).toHaveValue("x");
+});
+
+test("catalog keeps all columns accessible beside a nonmodal detail panel", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "Wide catalog only");
+  for (const width of [1200, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/#toy-catalog?scope=bey&series=x&sort=no-asc");
+    const grid = page.locator("#catalogGrid");
+    const columns = () => grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
+    const cards = grid.locator(".catalog-card");
+    await expect(cards.first()).toBeVisible();
+    expect(await columns()).toBe(4);
+    await cards.first().locator("button").click();
+    const panel = page.locator('#detailModal[open][data-presentation="panel"]');
+    await expect(panel).toBeVisible();
+    expect(await columns()).toBe(3);
+    const stage = await panel.locator(".modal-stage").boundingBox();
+    const third = await cards.nth(2).boundingBox();
+    expect(third.x + third.width).toBeLessThan(stage.x);
+    expect(stage.x + stage.width).toBeLessThanOrEqual(width);
+    await cards.nth(2).locator("button").click();
+    await expect(panel).toHaveAttribute("data-detail-id", await cards.nth(2).getAttribute("data-id"));
+    await page.reload();
+    await expect(panel).toBeVisible();
+    await dismissDetail(page);
+    await expect(panel).toBeHidden();
+    expect(await columns()).toBe(4);
+  }
+});

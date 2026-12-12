@@ -47,6 +47,65 @@ class ModalController {
     this.viewportSyncFrame = 0;
     this.descriptionMeasureFrame = 0;
     this.sheetMedia = window.matchMedia("(max-width: 39.999rem)");
+    this.bindSheetHandle();
+  }
+
+  setSheetExpanded(expanded) {
+    if (!this.modal) return;
+    this.modal.dataset.sheetState = expanded ? "expanded" : "collapsed";
+    const handle = this.modal.querySelector("[data-sheet-handle]");
+    handle?.setAttribute("aria-expanded", String(expanded));
+    handle?.setAttribute("aria-label", expanded ? "상세 시트 접기" : "상세 시트 펼치기");
+    const content = this.contentRoot;
+    if (content) content.inert = this.isSheet && !expanded;
+    this.modal.style.removeProperty("--sheet-drag-offset");
+    this.modal.removeAttribute("data-sheet-dragging");
+  }
+
+  bindSheetHandle() {
+    const handle = this.modal?.querySelector("[data-sheet-handle]");
+    if (!handle) return;
+    let drag = null;
+    let suppressClick = false;
+    handle.addEventListener("click", event => {
+      if (suppressClick) {
+        suppressClick = false;
+        event.preventDefault();
+        return;
+      }
+      if (this.isSheet) this.setSheetExpanded(this.modal.dataset.sheetState === "collapsed");
+    });
+    handle.addEventListener("pointerdown", event => {
+      if (!this.isSheet || !event.isPrimary || event.button !== 0) return;
+      suppressClick = false;
+      const expanded = this.modal.dataset.sheetState !== "collapsed";
+      const travel = Math.max(0, this.stage.offsetHeight - handle.offsetHeight);
+      drag = { id: event.pointerId, start: event.clientY, delta: 0, expanded, travel };
+      this.stage.classList.remove("is-modal-stage-entering");
+      this.modal.setAttribute("data-sheet-dragging", "");
+      handle.setPointerCapture(event.pointerId);
+    });
+    handle.addEventListener("pointermove", event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      drag.delta = event.clientY - drag.start;
+      const offset = Math.max(0, Math.min(drag.travel, (drag.expanded ? 0 : drag.travel) + drag.delta));
+      this.modal.style.setProperty("--sheet-drag-offset", `${offset}px`);
+    });
+    const finish = (event, cancelled = false) => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const { expanded, delta } = drag;
+      drag = null;
+      suppressClick = !cancelled && Math.abs(delta) > 6;
+      this.setSheetExpanded(cancelled || Math.abs(delta) < 40 ? expanded : delta < 0);
+      if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
+    };
+    handle.addEventListener("pointerup", event => finish(event));
+    handle.addEventListener("pointercancel", event => finish(event, true));
+    handle.addEventListener("lostpointercapture", event => finish(event, true));
+  }
+
+  get isPanel() {
+    return this.modal?.dataset.presentation === "panel";
   }
 
   get isSheet() {
@@ -54,19 +113,29 @@ class ModalController {
   }
 
   capturePageScroll() {
-    if (this.modal?.open && this.isSheet) this.scrollY = currentPageScrollY();
+    // The new layout may have clamped scrollY before the resize event runs.
+    if (this.modal?.open && (this.isSheet || this.isPanel) && this.isSheet === this.sheetMedia.matches) {
+      this.scrollY = currentPageScrollY();
+    }
     return validScrollY(this.scrollY);
   }
 
   syncPresentation() {
     const sheet = this.sheetMedia.matches;
-    if (this.modal.open && sheet === this.isSheet) return;
+    const panel = !sheet && window.matchMedia("(min-width: 75rem)").matches
+      && appState.modal.originExplicit && document.body.dataset.activePanel === "catalog";
+    const mode = sheet ? "sheet" : panel ? "panel" : "modal";
+    if (this.modal.open && this.modal.dataset.presentation === mode) return;
     const scrollY = this.capturePageScroll();
-    if (this.modal.open) this.modal.close();
+    if (this.modal.open) {
+      this.stage.classList.remove("is-modal-stage-entering");
+      this.modal.close();
+    }
     this.clearLockStyles();
-    this.modal.dataset.presentation = sheet ? "sheet" : "modal";
-    if (sheet) {
-      document.body.classList.add("is-detail-sheet-open");
+    this.modal.dataset.presentation = mode;
+    this.setSheetExpanded(true);
+    if (sheet || panel) {
+      document.body.classList.add(sheet ? "is-detail-sheet-open" : "is-detail-panel-open");
       this.modal.setAttribute("aria-modal", "false");
       this.modal.show();
       restorePageScroll(scrollY);
@@ -174,7 +243,7 @@ class ModalController {
   }
 
   clearLockStyles() {
-    document.body.classList.remove("is-detail-sheet-open");
+    document.body.classList.remove("is-detail-sheet-open", "is-detail-panel-open");
     document.documentElement.classList.remove("is-modal-open");
     document.body.classList.remove("is-modal-open");
     document.body.style.removeProperty("--modal-lock-left");
@@ -232,6 +301,7 @@ class ModalController {
     if (this.modal?.open) this.modal.close();
     this.cancelViewportSync();
     clearScrollAffordances(this.contentRoot || document);
+    this.highlightItem();
     this.modal?.removeAttribute("data-modal-transition");
     this.modal?.removeAttribute("data-modal-layout");
     restorePageScroll(targetScrollY);
@@ -275,6 +345,7 @@ class ModalController {
     hideLinkImagePreview();
     this.modal?.removeAttribute("data-detail-id");
     root.innerHTML = html;
+    this.setSheetExpanded(true);
     bindScrollAffordances(root);
     const { transition, origin } = takeModalTransition();
     const modalInner = root.querySelector(".modal-inner");
@@ -292,10 +363,17 @@ class ModalController {
     return root;
   }
 
+  highlightItem(id) {
+    for (const card of document.querySelectorAll("#catalogGrid .catalog-card")) {
+      card.classList.toggle("is-selected", Boolean(id) && (card.dataset.id || card.dataset.toolsId) === id);
+    }
+  }
+
   finishOpen({ contextKind, contextId, contextOptions = {}, root = document } = {}) {
     if (contextKind && contextId) rememberModalContext(contextKind, contextId, contextOptions);
     if (this.modal && contextId) this.modal.dataset.detailId = contextId;
     this.open();
+    this.highlightItem(contextId);
     scheduleScrollAffordances(root);
     return root;
   }
@@ -317,7 +395,7 @@ window.visualViewport?.addEventListener("resize", scheduleModalViewportSync, { p
 window.visualViewport?.addEventListener("scroll", scheduleModalViewportSync, { passive: true });
 window.addEventListener("scroll", () => modalController.capturePageScroll(), { passive: true });
 window.addEventListener("pagehide", () => {
-  if (modal?.open && modalController.isSheet) persistModalScroll(modalController.capturePageScroll());
+  if (modal?.open && (modalController.isSheet || modalController.isPanel)) persistModalScroll(modalController.capturePageScroll());
 });
 function closeModal() {
   modalController.close();

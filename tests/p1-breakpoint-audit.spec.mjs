@@ -49,12 +49,8 @@ test("category screens share one frame and heading alignment", async ({ page }, 
       for (const edge of Object.keys(frame)) {
         expect(Math.abs(frame[edge] - reference[edge]), `${name} at ${width}px: ${edge}`).toBeLessThanOrEqual(1);
       }
-      if (width < 640) {
-        await expect(heading).toBeHidden();
-        await expect(page.locator("#mobileTopbarTitle")).toHaveText(await heading.textContent());
-      } else {
-        await expect(heading).toBeVisible();
-      }
+      await expect(heading).toBeVisible();
+      if (width < 640) await expect(page.locator(".topbar")).toBeHidden();
     }
   }
 });

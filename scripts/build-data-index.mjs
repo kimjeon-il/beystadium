@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
@@ -7,11 +8,11 @@ import { productItems } from "../data/source/products.mjs";
 import { rareBeyGetItems } from "../data/source/rare-bey-get.mjs";
 import { bookItems, gameItems, toolsItems } from "../data/source/secondary.mjs";
 import { characterUsageGroups } from "../src/character-usage.js";
-import { resolveProductComposition, resolveProductDisplayName, resolveProductRelease } from "../src/product-relations-core.js";
+import { resolveProductComposition, resolveProductDisplayName } from "../src/product-relations-core.js";
 
-const VERSION = "20261103-topblade-kr-products";
+const VERSION = "20261213-catalog";
 const X_SERIES_VERSION = "20261130-x-catalog-korean-names";
-const ANIME_VERSION = "20261129-wales-sophie-argo-portraits";
+const ANIME_VERSION = VERSION;
 const SERIES_SLUGS = {
   topblade: "topblade",
   "metal fight": "metal-fight",
@@ -35,7 +36,8 @@ const ANIME_EPISODE_PREFIXES = {
   "burst-superking": "BURST-SUPERKING-EPISODE",
   "burst-db": "BURST-DB-EPISODE",
   "beyblade-x": "BEYBLADE-X-EPISODE",
-  "beyblade-x-2": "BEYBLADE-X-2-EPISODE"
+  "beyblade-x-2": "BEYBLADE-X-2-EPISODE",
+  "beyblade-x-3": "BEYBLADE-X-3-EPISODE"
 };
 
 const sourceData = {
@@ -63,7 +65,8 @@ const episodeIds = info => {
     const count = (counts.get(episode.season) || 0) + 1;
     counts.set(episode.season, count);
     const prefix = ANIME_EPISODE_PREFIXES[episode.season];
-    return prefix ? `${prefix}-${count}` : "";
+    const episodeNumber = episode.season === "beyblade-x-3" ? Number(episode.no.replace(/화$/, "")) : count;
+    return prefix && episodeNumber > 0 ? `${prefix}-${episodeNumber}` : "";
   });
 };
 const chunkCode = chunk => CHUNK_CODES[chunk] || chunk;
@@ -150,7 +153,7 @@ function buildSearchChunks(chunks, data) {
   searchChunks.common = {
     search: [
       ...data.bookItems.map((item, order) => [
-        "k", item.id, item.name || "", item.en || "", item.category || "", item.desc || "", order
+        "k", item.id, item.name || "", item.en || "", item.category || "", item.desc || "", order, item.volume || null
       ]),
       ...data.gameItems.map((item, order) => [
         "g", item.id, item.name || "", item.en || "", item.category || "", item.desc || "", order
@@ -183,27 +186,52 @@ function buildRegistry(chunks, data) {
   return { items };
 }
 
-function recentHomeReleases(data) {
-  const imagesById = new Map([...data.beyItems, ...data.toolsItems].map(item => [item.id, item.image]));
-  return data.productItems
-    .filter(item => !item.lineupOnly)
-    .map(item => ({ item, release: resolveProductRelease(item, "kr") }))
-    .filter(({ release }) => release.status !== "unreleased" && /^\d{4}-\d{2}(?:-\d{2})?$/.test(release.releaseDate))
-    .sort((a, b) => b.release.releaseDate.localeCompare(a.release.releaseDate))
-    .slice(0, 3)
-    .map(({ item, release }) => ({
-      id: item.id,
-      name: resolveProductDisplayName(item, "kr"),
-      date: release.releaseDate,
-      image: release.image || item.image || resolveProductComposition(item, "kr", release)
-        .map(part => imagesById.get(part.target)).find(Boolean) || ""
-    }));
+function homeNews(data) {
+  const ids = episodeIds(data.animeInfo);
+  const latest = rows => rows.filter(row => row.id && row.name && /^\d{4}-\d{2}-\d{2}$/.test(row.date))
+    .sort((a, b) => b.date.localeCompare(a.date))[0];
+  return [
+    latest(data.animeInfo.episodes.map((e, i) => ({
+      id: ids[i], name: e.titles.kr && [e.no, e.titles.kr].filter(Boolean).join(" "), date: e.airDates.kr, label: "최근 방영"
+    }))),
+    latest(data.bookItems.filter(item => item.volume?.region === "kr").map(item => ({
+      id: item.id, name: item.name, date: item.volume.date, label: "최근 출간"
+    })))
+  ].filter(Boolean);
 }
 
-function buildManifest(chunks, data) {
+function homeMonths(data) {
+  const imagesById = new Map([...data.beyItems, ...data.toolsItems].map(item => [item.id, item.image]));
+  const months = {};
+  data.productItems
+    .filter(item => !item.lineupOnly && item.releases?.kr)
+    .map(item => ({ item, release: item.releases.kr }))
+    .filter(({ release }) => release.status !== "unreleased" && /^\d{4}-\d{2}(?:-\d{2})?$/.test(release.releaseDate))
+    .sort((a, b) => b.release.releaseDate.localeCompare(a.release.releaseDate))
+    .forEach(({ item, release }) => {
+      const rows = months[release.releaseDate.slice(0, 7)] ||= [];
+      if (rows.length >= 3) return;
+      // Some legacy catalog records still name a file that was never shipped.
+      const image = [release.image, item.image, ...resolveProductComposition(item, "kr", release)
+        .map(part => imagesById.get(part.target))]
+        .find(path => path && existsSync(new URL("../" + path, import.meta.url)));
+      rows.push({
+        no: release.no, kind: release.kind,
+        id: item.id,
+        name: resolveProductDisplayName(item, "kr"),
+        date: release.releaseDate,
+        image: image || ""
+      });
+    });
+  return Object.values(months);
+}
+
+function buildManifest(chunks, data, months) {
   return {
     version: VERSION,
-    homeReleases: recentHomeReleases(data),
+    homeReleases: months[0] || [],
+    homeArchive: months.length > 1 ? "./data/runtime/months.json?v=" + VERSION : "",
+    homeNews: homeNews(data),
     series: SERIES_ORDER.map(series => SERIES_SLUGS[series]),
     chunks: Object.fromEntries(SERIES_ORDER.map(series => {
       const slug = SERIES_SLUGS[series];
@@ -228,6 +256,7 @@ function buildManifest(chunks, data) {
 
 export function buildRuntimeData(data = sourceData) {
   const chunks = buildSeriesChunks(data);
+  const months = homeMonths(data);
   const usedBeyIds = new Set(data.animeInfo.characters.flatMap(character =>
     characterUsageGroups(character).flatMap(group => group.beyIds || [])));
   return {
@@ -238,7 +267,8 @@ export function buildRuntimeData(data = sourceData) {
         .map(item => [item.id, item.name]))
     },
     chunks,
-    manifest: buildManifest(chunks, data),
+    manifest: buildManifest(chunks, data, months),
+    archive: months.slice(1),
     registry: buildRegistry(chunks, data),
     searchChunks: buildSearchChunks(chunks, data)
   };
@@ -247,6 +277,7 @@ export function buildRuntimeData(data = sourceData) {
 function generatedFiles(runtime) {
   const files = new Map([
     ["data/runtime/index.json", runtime.manifest],
+    ["data/runtime/months.json", runtime.archive],
     ["data/runtime/registry.json", runtime.registry],
     ["data/runtime/anime.json", runtime.anime]
   ]);

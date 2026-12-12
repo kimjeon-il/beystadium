@@ -8,7 +8,7 @@ const bookItems = [];
 const gameItems = [];
 const animeInfo = { title: "", overview: [], characters: [], episodes: [], mediaBeys: [], beyNamesById: {} };
 const searchIndexItems = [];
-const DATA_CACHE_VERSION = "20261130-x-catalog-korean-names";
+const DATA_CACHE_VERSION = "20261213-catalog";
 const METAL_CHARACTER_ASSET_CACHE_VERSION = "20261129-wales-sophie-argo-portraits";
 const X_ASSET_CACHE_VERSION = "20260827-burst-b36-official-front";
 const X_PART_PREVIEW_CACHE_VERSION = "20261129-x-part-previews-source-audit";
@@ -42,6 +42,7 @@ const BeystadiumDataStore = (() => {
     "toy-release",
     "anime-character",
     "anime-episode",
+    "manga-volume",
     "manga-character",
     "manga-serial",
     "search",
@@ -322,6 +323,7 @@ const BeystadiumDataStore = (() => {
   const ensureRoute = async (route, options = {}) => {
     if (!route) return true;
     if (route.type === "catalog") return route.series && route.series !== "all" ? ensureSeries(route.series, options) : ensureAllSeries(options);
+    if (route.type === "category-manga-volumes") return ensureSearchChunk("common");
     if (route.type === "search") return ensureSearch(route.scope || "all");
     if (route.type === "category-release") return ensureSeries(route.options?.series || defaultReleaseSeries(route.options?.region || "kr"), options);
     if (route.type === "category-anime" || route.type === "category-anime-episodes") return ensureChunk("anime", options);
@@ -346,7 +348,7 @@ const BeystadiumDataStore = (() => {
 
   return {
     defaultReleaseSeries,
-    homeReleases: () => indexData?.homeReleases || [],
+    home: () => indexData,
     ensureAllSeries,
     ensureItem,
     ensureRegistry,

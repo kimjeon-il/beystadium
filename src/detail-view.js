@@ -1,7 +1,7 @@
 import { partDetailDisplayName } from "#app/part-name-core";
 import { appState } from "#app/state";
 import { appServices } from "#app/services";
-import { animeInfo, productItems, catalogCoreItemsById } from "#app/data-store";
+import { versionAssetUrl, animeInfo, productItems, catalogCoreItemsById } from "#app/data-store";
 import { escapeAttributeValue, escapeHtml } from "#app/markup-core";
 import { resolveProductDisplayName } from "#app/product-relations-core";
 import { relatedBeyProducts, relatedBeyCharacters } from "#app/bey-relations";
@@ -70,13 +70,14 @@ const modalTitle = (text, className = "") => `<h3 class="${["modal-name", classN
 const detailSectionMarkup = (title, content, { className = "", contentClass = "bey-relation-list" } = {}) => content
   ? `<section class="${["modal-section", "bey-relation-section", className].filter(Boolean).join(" ")}"><h4 class="mounted-title">${escapeHtml(title)}</h4><div class="${contentClass}">${content}</div></section>`
   : "";
-const detailRelationBadge = (label, className, attributes = {}, secondaryLabel = "") => {
+const detailRelationBadge = (label, className, attributes = {}, secondaryLabel = "", image = "") => {
   const tag = attributes.href ? "a" : attributes.type === "button" ? "button" : "span";
   const attrs = Object.entries(attributes).map(([key, value]) => ` ${key}="${escapeAttributeValue(value)}"`).join("");
   const content = secondaryLabel
     ? `<span>${escapeHtml(label)}</span> <span class="detail-badge-secondary">${escapeHtml(secondaryLabel)}</span>`
     : escapeHtml(label);
-  return `<${tag} class="${["bey-relation-badge", className].filter(Boolean).join(" ")}"${attrs}>${content}</${tag}>`;
+  const thumb = image ? `<img class="part-thumbnail" alt="" src="${escapeAttributeValue(versionAssetUrl(image))}" loading="lazy">` : "";
+  return `<${tag} class="${["bey-relation-badge", className].filter(Boolean).join(" ")}"${attrs}>${thumb}${content}</${tag}>`;
 };
 function beyModalTags(item) {
   return modalTagGroup(orderedModalTagMarkup([beySystemTag(item), battleTypeTag(item), spinTag(item)]), "bey-modal-tags");
@@ -242,7 +243,7 @@ const beyPartSection = (title, bey, partIds, region, className = "") => {
     const name = names[index];
     const type = partDetailTypeLabel(part);
     const accessibleName = type && names.indexOf(name) !== names.lastIndexOf(name) ? { "aria-label": `${name} ${type} 상세 보기` } : {};
-    return detailRelationBadge(name, "mounted-link", { href: `#${part.id}`, "data-part-id": part.id, ...accessibleName, ...beyPartPreviewAttributes(bey, part) });
+    return detailRelationBadge(name, "mounted-link", { href: `#${part.id}`, "data-part-id": part.id, ...accessibleName, ...beyPartPreviewAttributes(bey, part) }, "", bey.partPreviewImages?.[part.id] || (bey.series !== "x" ? part.image : ""));
   }).join("");
   return detailSectionMarkup(title, links, { className: ["mounted-parts", className].filter(Boolean).join(" ") });
 };

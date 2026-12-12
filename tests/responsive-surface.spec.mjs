@@ -143,7 +143,7 @@ test("touch layouts ignore decorative hover without losing persistent states", {
   expect(await visualState(result)).toEqual(resultRest);
 
   await page.goto("/#BEY-X-BX-02-HELLS-SCYTHE-4-60T");
-  const closeButton = page.locator("#modalClose");
+  const closeButton = page.locator("[data-sheet-handle]");
   await expect(closeButton).toBeVisible();
   await waitForModalAnimations(page.locator("#detailModal"));
   const closeRest = await visualState(closeButton);
@@ -240,7 +240,7 @@ test("mobile table rows use one parent highlight surface", { tag: "@design-flow"
   }
 });
 
-test("topbar stays 72px and keeps search available from 640px", { tag: "@design-flow" }, async ({ page }, testInfo) => {
+test("topbar stays 70px and keeps search available from 640px", { tag: "@design-flow" }, async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "responsive viewport matrix only needs one browser project");
 
   for (const width of [360, 393, 639, 640, 709, 799, 800, 900, 1023, 1024, 1280]) {
@@ -248,20 +248,20 @@ test("topbar stays 72px and keeps search available from 640px", { tag: "@design-
     await page.goto("/#toy-catalog");
 
     const topbar = page.locator(".topbar");
-    await expect(topbar).toBeVisible();
-    if (visual) {
-      await expect(topbar).toHaveCSS("height", "72px");
+    if (width >= 640) await expect(topbar).toBeVisible();
+    if (visual && width >= 640) {
+      await expect(topbar).toHaveCSS("height", "70px");
     }
 
     const home = page.locator(".topbar-primary-nav [data-sidebar-home]");
     await expect(page.locator(".brand-mark")).toHaveCount(0);
     const primaryNav = page.locator(".topbar-primary-nav");
-    const topbarSearch = page.locator(".topbar-search");
+    const topbarSearch = page.locator(width >= 1024 ? ".catalog-panel .catalog-control-bar" : ".topbar-search");
     const topbarSearchToggle = page.locator("#topbarSearchToggle");
     const menuButton = page.locator("#menuButton");
 
     if (width < 640) {
-      await expect(page.locator(".mobile-topbar")).toBeVisible();
+      await expect(topbar).toBeHidden();
       await expect(home).toBeHidden();
       await expect(primaryNav).toBeHidden();
       await expect(topbarSearch).toBeHidden();
@@ -269,27 +269,12 @@ test("topbar stays 72px and keeps search available from 640px", { tag: "@design-
       await expect(menuButton).toBeHidden();
       await expect(page.locator(".mobile-bottom-nav")).toBeVisible();
 
-      const mobileAlignment = await page.evaluate(() => {
-        const bar = document.querySelector(".topbar").getBoundingClientRect();
-        const title = document.querySelector(".mobile-topbar-title").getBoundingClientRect();
-        const back = document.querySelector(".mobile-topbar-back");
-        const backRect = back.hidden ? null : back.getBoundingClientRect();
-        return {
-          titleCenterOffset: Math.abs((title.top + title.height / 2) - (bar.top + bar.height / 2)),
-          backCenterOffset: backRect
-            ? Math.abs((backRect.top + backRect.height / 2) - (bar.top + bar.height / 2))
-            : 0
-        };
-      });
-      if (visual) {
-        expect(mobileAlignment.titleCenterOffset).toBeLessThanOrEqual(1);
-        expect(mobileAlignment.backCenterOffset).toBeLessThanOrEqual(1);
-      }
+      await expect(page.locator(".category-page.active .category-page__title")).toBeVisible();
     } else {
       await expect(page.locator(".mobile-topbar")).toBeHidden();
       await expect(home).toBeVisible();
       await expect(primaryNav).toBeVisible();
-      await expect(primaryNav.locator(".topbar-primary-button")).toHaveCount(6);
+      await expect(primaryNav.locator(".topbar-primary-button")).toHaveCount(4);
       await expect(menuButton).toBeHidden();
       await expect(page.locator(".mobile-bottom-nav")).toBeHidden();
 
@@ -307,7 +292,7 @@ test("topbar stays 72px and keeps search available from 640px", { tag: "@design-
         const navRect = document.querySelector(".topbar-primary-nav").getBoundingClientRect();
         const rightControl = window.innerWidth < 800
           ? document.querySelector("#topbarSearchToggle")
-          : document.querySelector(".topbar-search");
+          : document.querySelector(window.innerWidth >= 1024 ? ".catalog-control-bar" : ".topbar-search");
         const rightControlRect = rightControl.getBoundingClientRect();
         return {
           navLeftOffset: Math.abs(navRect.left - topbarRect.left - padding),
@@ -352,7 +337,7 @@ test("compact tablet search opens below the topbar and follows keyboard dismissa
     };
   });
   if (visual) {
-    expect(openLayout.topbarHeight).toBe(72);
+    expect(openLayout.topbarHeight).toBe(70);
     expect(openLayout.searchGap).toBeGreaterThanOrEqual(7);
   }
   expect(openLayout.searchRightOverflow).toBeLessThanOrEqual(0);
@@ -384,7 +369,7 @@ test("topbar uses one opaque surface across responsive widths", { tag: "@design-
       await page.goto("/#toy-catalog");
       const surface = await page.locator(".topbar").evaluate(element => {
         const probe = document.createElement("i");
-        probe.style.cssText = "position:fixed;background:var(--ui-topbar-bg)";
+        probe.style.cssText = "position:fixed;background:var(--paper)";
         document.body.append(probe);
         const actual = getComputedStyle(element);
         const expectedBackground = getComputedStyle(probe).backgroundColor;
@@ -442,7 +427,7 @@ test("tablet primary menu keeps desktop active and focus states", { tag: "@desig
     const focusButton = page.locator(".topbar .topbar-primary-button[data-category-anime-episodes-open]");
     await expectFocusIndicator(focusButton);
     if (visual) {
-      expect(await focusButton.evaluate(element => getComputedStyle(element).boxShadow)).not.toBe("none");
+      await expect(focusButton).toHaveCSS("outline-style", "solid");
     }
   }
 });

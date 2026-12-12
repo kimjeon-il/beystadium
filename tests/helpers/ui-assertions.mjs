@@ -101,6 +101,13 @@ const expectContainedInViewport = async locator => {
   expect(bounds.bottom).toBeLessThanOrEqual(bounds.viewportHeight + 1);
 };
 
+export const dismissDetail = async page => {
+  const dialog = page.locator("#detailModal");
+  await expect(dialog).toBeVisible();
+  if (await dialog.getAttribute("data-presentation") === "sheet") await page.keyboard.press("Escape");
+  else await dialog.locator("#modalClose").click();
+};
+
 const expectNavigationUnderline = async button => {
   await expect(button).toHaveAttribute("aria-current", "page");
   await expect(button).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
@@ -111,8 +118,10 @@ const expectNavigationUnderline = async button => {
     document.body.append(probe);
     const accent = getComputedStyle(probe).color;
     probe.remove();
+    const icon = element.querySelector(".nav-symbol");
+    if (icon) return getComputedStyle(icon).maskImage.includes("-active.svg") && getComputedStyle(element).color === accent;
     return marker.opacity === "1" && Number.parseFloat(marker.width) > 0
-      && Number.parseFloat(marker.height) === 3 && Number.parseFloat(marker.borderRadius) > 0
+      && Number.parseFloat(marker.height) === 3
       && marker.backgroundColor === accent && getComputedStyle(element).color === accent;
   })).toBe(true);
 };

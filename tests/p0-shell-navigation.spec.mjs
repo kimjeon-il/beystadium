@@ -1,3 +1,4 @@
+import { dismissDetail } from "./helpers/ui-assertions.mjs";
 import { expect, test } from "@playwright/test";
 
 test("primary categories open their defaults and stay selected across their subpages", async ({ page }, testInfo) => {
@@ -10,7 +11,7 @@ test("primary categories open their defaults and stay selected across their subp
   for (const [name, address, selected, alternate, alternateAddress] of [
     ["완구", /#toy-catalog/, "도감", "발매목록", /#toy-release$/],
     ["애니메이션", /#anime-episode$/, "방영목록", "등장인물", /#anime-character$/],
-    ["만화", /#manga-serial$/, "연재목록", "등장인물", /#manga-character$/]
+    ["만화", /#manga-volume$/, "단행본 목록", "등장인물", /#manga-character$/]
   ]) {
     const destination = nav.getByRole("button", { name, exact: true });
     const tabs = page.getByRole("navigation", { name: `${name} 메뉴`, exact: true });
@@ -56,11 +57,11 @@ test("mobile navigation centers search and returns to a filtered catalog URL", a
   await expect(buttons.nth(1)).toHaveAttribute("data-category-catalog-open", "");
   await expect(buttons.nth(2)).toHaveAttribute("data-mobile-search-open", "");
   await expect(buttons.nth(3)).toHaveAttribute("data-category-anime-episodes-open", "");
-  await expect(buttons.nth(4)).toHaveAttribute("data-category-manga-serials-open", "");
+  await expect(buttons.nth(4)).toHaveAttribute("data-category-manga-volumes-open", "");
   await buttons.nth(2).click();
   await expect(page).toHaveURL(/#search/);
   await expect(page.locator("#searchResultsSearchInput")).toBeFocused();
-  await page.locator("#mobileTopbarBack").click();
+  await page.goBack();
   await expect(page).toHaveURL(/#toy-catalog\?scope=bey&series=x/);
   await expect(page.locator("#catalogSearchInput")).toHaveValue("드랜");
   await expect(page.locator("#catalogSearchScope")).toHaveAttribute("data-scope", "bey");
@@ -73,7 +74,7 @@ test("closing a detail returns to its existing catalog route and filter state", 
   await expect(action).toBeVisible();
   await action.click();
   await expect(page.locator("#detailModal")).toBeVisible();
-  await page.locator("#modalClose").click();
+  await dismissDetail(page);
   await expect(page.locator("#detailModal")).toBeHidden();
   await expect(page).toHaveURL(/#toy-catalog\?scope=bey&series=x/);
   await expect(page.locator("#catalogSearchInput")).toHaveValue("드랜");
