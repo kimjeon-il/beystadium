@@ -30,18 +30,23 @@ test("manga selectors retain separate Korean and Japanese volumes across reload 
   await page.goto("/#manga-volume");
   const links = page.locator(".volume-list a");
   await expect(links.first()).toHaveAttribute("href", /^#BOOK-X-KR-/);
-  await page.locator(".volume-controls select").selectOption("x");
+  const series = page.locator(".volume-controls .table-list-dropdown");
+  await series.locator("summary").click();
+  await series.locator('[data-volume-series="x"]').click();
+  await expect(series.locator("summary")).toHaveText("베이블레이드 X");
   await page.locator(".volume-controls").getByRole("button", { name: "일본" }).click();
   await expect(links.first()).toHaveAttribute("href", /^#BOOK-X-JP-/);
   await page.reload();
-  await expect(page.locator(".volume-controls select")).toHaveValue("x");
+  await expect(series.locator("summary")).toHaveText("베이블레이드 X");
+  await expect(series.locator(".active")).toHaveAttribute("data-volume-series", "x");
   const items = await links.evaluateAll(rows => rows.map(row => [row.hash, row.querySelector("time").dateTime]));
   expect(items.length).toBeGreaterThanOrEqual(10);
   expect(items.every(([id, date], i) => id.startsWith("#BOOK-X-JP-") && (!i || items[i - 1][1] >= date))).toBe(true);
   await links.first().click();
   await dismissDetail(page);
   await expect(links.first()).toHaveAttribute("href", items[0][0]);
-  await expect(page.locator(".volume-controls select")).toHaveValue("x");
+  await expect(series.locator("summary")).toHaveText("베이블레이드 X");
+  await expect(series.locator(".active")).toHaveAttribute("data-volume-series", "x");
 });
 
 test("catalog keeps all columns accessible beside a nonmodal detail panel", async ({ page }, info) => {
@@ -129,5 +134,60 @@ test("series and search fields align across collection views", { tag: "@visual" 
     expect(series.height).toBeCloseTo(40, 1);
     expect(Math.abs(series.y - search.y - (mobile ? 48 : 0))).toBeLessThanOrEqual(1);
     if (mobile) expect(Math.abs(search.x + search.width - series.x - series.width)).toBeLessThanOrEqual(1);
+  }
+});
+
+test("region switches share an inset selection in both list views", { tag: "@visual" }, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [route, selector] of [["toy-release", ".release-panel"], ["manga-volume", ".volume-controls"]]) {
+    await page.goto("/#" + route);
+    const tabs = page.locator(selector + " .release-region-tabs");
+    for (const region of ["한국", "일본"]) {
+      const selected = tabs.getByRole("button", { name: region });
+      if (region === "일본") await selected.click();
+      await expect(selected).toHaveAttribute("aria-pressed", "true");
+      const bounds = await selected.evaluate(button => {
+        const rect = button.getBoundingClientRect();
+        const group = button.parentElement.getBoundingClientRect();
+        return [group.height, rect.height, rect.top - group.top, group.bottom - rect.bottom,
+          Math.min(rect.left - group.left, group.right - rect.right)].map(Math.round);
+      });
+      expect(bounds).toEqual([36, 28, 4, 4, 4]);
+    }
+  }
+});
+
+test("dropdowns distinguish pointer and keyboard focus and stay on screen", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [route, selector] of [
+    ["", "#overviewSearchScope"],
+    ["toy-catalog", "#catalogSearchScope"],
+    ["toy-catalog", ".catalog-sort-dropdown"],
+    ["toy-release", ".release-panel .table-list-dropdown"],
+    ["anime-character", ".anime-panel .table-list-dropdown"],
+    ["anime-episode", ".anime-episodes-panel .table-list-dropdown"],
+    ["manga-volume", ".volume-controls .table-list-dropdown"]
+  ]) {
+    await page.goto("/#" + route);
+    const dropdown = page.locator(selector);
+    const trigger = dropdown.locator("summary");
+    const menu = dropdown.locator(".catalog-dropdown-menu");
+    await trigger.click();
+    await expect(menu).toBeVisible();
+    await expect(trigger).toHaveCSS("box-shadow", "none");
+    await expect(trigger).toHaveCSS("outline-style", "none");
+    await expect(menu.locator(".active")).toHaveCount(1);
+    expect(await menu.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.left >= 0 && rect.right <= document.documentElement.clientWidth + 1;
+    })).toBe(true);
+    await page.keyboard.press("ArrowDown");
+    await expect(menu.getByRole("button").first()).toBeFocused();
+    await page.keyboard.press("End");
+    await expect(menu.getByRole("button").last()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await expect(trigger).toHaveCSS("outline-style", "solid");
   }
 });

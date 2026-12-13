@@ -82,13 +82,6 @@
     box-shadow: var(--shadow-card-rest);
   }
 
-  .search-box:focus-within,
-  .overview-search:focus-within {
-    border-color: var(--ui-accent);
-    box-shadow: var(--ui-focus-ring), var(--shadow-hover);
-  }
-
-  .catalog-dropdown-menu,
   .search-preview,
   .catalog-search-help-popover,
   .mobile-drawer {

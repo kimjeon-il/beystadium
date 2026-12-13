@@ -88,7 +88,7 @@ const sortDropdownLabelParts = label => {
 };
 const sortDropdownLabelMarkup = label => {
   const { text, direction } = sortDropdownLabelParts(label);
-  return `<span class="sort-dropdown-label"><span class="sort-dropdown-label-spacer" aria-hidden="true"></span><span class="sort-dropdown-label-text">${escapeHtml(text)}</span><span class="sort-dropdown-label-direction"${direction ? "" : " aria-hidden=\"true\""}>${escapeHtml(direction)}</span></span>`;
+  return `<span class="sort-dropdown-label"><span class="sort-dropdown-label-text">${escapeHtml(text)}</span><span class="sort-dropdown-label-direction"${direction ? "" : " aria-hidden=\"true\""}>${escapeHtml(direction)}</span></span>`;
 };
 const setSortDropdownLabel = (element, label) => {
   if (element) element.innerHTML = sortDropdownLabelMarkup(label);

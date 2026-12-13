@@ -1,3 +1,4 @@
+import { tableListDropdownMarkup } from "#app/table-list-view";
 import { regionTabsMarkup } from "#app/ui-markup";
 import { bookItems } from "#app/data-store";
 import { navigateToRoute } from "#app/navigation";
@@ -11,17 +12,26 @@ function renderVolumes(route) {
   const rows = volumes.filter(({ volume }) => route.series === "all" || volume.series === route.series)
     .sort((a, b) => b.volume.date.localeCompare(a.volume.date));
   const regions = regionTabsMarkup(route.region, "data-volume-region", "출간 지역");
-  const choices = Object.entries(labels).filter(([key]) =>
-    key === "all" || key === route.series || volumes.some(({ volume }) => volume.series === key))
-    .map(([key, name]) => `<option value="${key}"${route.series === key ? " selected" : ""}>${name}</option>`).join("");
-  root.innerHTML = `<div class="volume-controls">${regions}<select aria-label="만화 시리즈">${choices}</select></div>
+  const seriesMenu = tableListDropdownMarkup({
+    label: labels[route.series],
+    entries: Object.entries(labels).filter(([key]) =>
+      key === "all" || key === route.series || volumes.some(({ volume }) => volume.series === key)),
+    activeValue: route.series,
+    dataAttr: "data-volume-series"
+  });
+  root.innerHTML = `<div class="volume-controls" role="group" aria-label="만화 시리즈">${regions}${seriesMenu}</div>
     <div class="volume-list">${rows.map(({ id, name, volume }) =>
       `<a href="#${id}" data-book-id="${id}"><strong>${escapeHtml(name)}</strong><time datetime="${volume.date}">${volume.date.replaceAll("-", ".")}</time></a>`
     ).join("") || '<p class="category-page__empty">등록된 단행본이 없습니다.</p>'}</div>`;
-  root.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
+  root.querySelectorAll("[data-volume-region]").forEach(button => button.addEventListener("click", () => {
     if (route.region !== button.dataset.volumeRegion) navigateToRoute({ ...route, region: button.dataset.volumeRegion });
   }));
-  root.querySelector("select").addEventListener("change", event => navigateToRoute({ ...route, series: event.target.value }));
+  root.querySelectorAll("[data-volume-series]").forEach(button => button.addEventListener("click", async event => {
+    const series = button.dataset.volumeSeries;
+    button.closest("details").open = false;
+    if (series !== route.series) await navigateToRoute({ ...route, series });
+    if (event.detail === 0) root.querySelector("summary")?.focus({ preventScroll: true });
+  }));
   root.querySelector(".volume-list").addEventListener("click", event => {
     const link = event.target.closest("[data-book-id]");
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

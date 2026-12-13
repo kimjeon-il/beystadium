@@ -91,8 +91,6 @@
   --primary-search-scope-min-width: clamp(64px, 18vw, 70px);
   --primary-search-scope-max-width: clamp(72px, 20vw, 86px);
   --primary-search-scope-padding: 0 clamp(20px, 5vw, 24px) 0 clamp(9px, 2.6vw, 12px);
-  --primary-search-scope-bg: var(--ui-control);
-  --primary-search-scope-bg-hover: var(--ui-control-hover);
 }
 
 .has-scroll-content-below,.has-scroll-overlay{--scroll-below-shadow:inset 0 -18px 14px -16px color-mix(in srgb,var(--ui-text) 28%,transparent)}
@@ -177,6 +175,7 @@ a,
 }
 
 .catalog-dropdown {
+  --dropdown-menu-inset: var(--space-2);
   position: relative;
   width: 100%;
   min-width: 0;
@@ -199,9 +198,9 @@ a,
   gap: 0;
   position: relative;
   list-style: none;
-  border: var(--border-subtle);
+  border: 0;
   border-radius: var(--radius-control);
-  background: var(--ui-surface-raised);
+  background: transparent;
   color: var(--ui-control-text-active);
   background-clip: padding-box;
   outline: 0;
@@ -250,23 +249,20 @@ a,
   transform: translateY(-50%) rotate(180deg);
 }
 
-.catalog-dropdown summary:focus,
-.catalog-dropdown summary:focus-visible,
-.catalog-dropdown summary:active,
-.catalog-dropdown[open] summary {
-  border-radius: var(--radius-control);
-  background: var(--ui-surface-raised);
-  background-clip: padding-box;
-  outline: 0;
-  box-shadow: var(--shadow-hover);
+.table-list-dropdown > summary {
+  padding-inline: calc(var(--dropdown-menu-inset) + 11px) 36px;
+}
+.table-list-dropdown > summary b {
+  padding: 0;
+  text-align: left;
 }
 
-.catalog-dropdown summary:focus-visible {
-  box-shadow: var(--ui-focus-ring), var(--shadow-hover);
+.catalog-dropdown[open] summary {
+  background: var(--ui-surface);
 }
 
 .catalog-dropdown-menu {
-  --dropdown-menu-padding: var(--space-3);
+  --dropdown-menu-padding: var(--dropdown-menu-inset);
   --dropdown-scrollbar-width: 8px;
   --dropdown-scrollbar-compensation: 0px;
   position: absolute;
@@ -284,7 +280,7 @@ a,
   border: var(--border-subtle);
   border-radius: var(--radius-floating);
   background: var(--ui-surface-raised);
-  box-shadow: var(--shadow-floating);
+  box-shadow: var(--ui-elevation-1);
   scrollbar-width: thin;
   scrollbar-color: var(--ui-line) transparent;
   transform-origin: top center;
@@ -373,12 +369,6 @@ dialog[open] .modal-scroll-area::-webkit-scrollbar-corner,
   color: var(--ui-control-text-active);
   overflow: visible;
   transition: var(--transition-control);
-}
-
-.search-box:focus-within,
-.overview-search:focus-within {
-  border-color: color-mix(in srgb, var(--ui-accent) 42%, var(--ui-stroke-subtle));
-  box-shadow: var(--ui-focus-ring), var(--shadow-hover);
 }
 
 .search-box input,
@@ -544,24 +534,6 @@ dialog[open] .modal-scroll-area::-webkit-scrollbar-corner,
   min-height: var(--search-scope-summary-height, var(--search-scope-height, 32px));
   max-height: var(--search-scope-summary-height, var(--search-scope-height, 32px));
   padding: var(--search-scope-summary-padding, 0 26px 0 12px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-  position: relative;
-  list-style: none;
-  border: 0;
-  border-radius: var(--radius-control-sm);
-  background: var(--search-scope-summary-bg, var(--ui-control));
-  color: var(--ui-control-text-active);
-  background-clip: padding-box;
-  outline: 0;
-  overflow: hidden;
-  cursor: pointer;
-  user-select: none;
-  appearance: none;
-  -webkit-appearance: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .search-scope.catalog-dropdown summary b {
@@ -583,30 +555,23 @@ dialog[open] .modal-scroll-area::-webkit-scrollbar-corner,
   right: var(--search-scope-arrow-right, 11px);
 }
 
-.search-scope.catalog-dropdown summary:focus-visible,
-.search-scope.catalog-dropdown[open] summary {
-  background: var(--search-scope-summary-hover-bg, var(--search-scope-summary-bg, var(--ui-control)));
-}
-
 .search-scope.catalog-dropdown .catalog-dropdown-menu {
-  --popover-enter-x: -50%;
-  top: calc(100% + var(--search-scope-menu-offset, var(--floating-layer-gap)));
-  left: 50%;
-  width: 96px;
-  min-width: 96px;
-  max-width: 96px;
-  max-height: none;
-  padding: 8px;
-  overflow-y: visible;
-  transform: translateX(-50%);
+  top: calc(100% + var(--floating-layer-gap));
+  left: 0;
+  width: 112px;
+  min-width: 100%;
   z-index: var(--search-scope-menu-z, 50);
 }
 
-.search-scope.catalog-dropdown .catalog-dropdown-menu button {
-  min-height: var(--control-height-compact);
-  padding: 0 10px;
-  font-size: var(--search-scope-font-size, var(--font-md));
-  font-weight: var(--font-weight-regular);
+.catalog-dropdown-menu button.active::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  width: 10px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
 }
 
 .global-search-box {
@@ -637,8 +602,6 @@ body[data-active-panel="all"] .app-shell > .unified-search {
   --search-scope-height: var(--primary-search-scope-height);
   --search-scope-summary-height: var(--primary-search-scope-height);
   --search-scope-summary-padding: var(--primary-search-scope-padding);
-  --search-scope-summary-bg: var(--primary-search-scope-bg);
-  --search-scope-summary-hover-bg: var(--primary-search-scope-bg-hover);
 }
 
 main {
@@ -1024,22 +987,12 @@ html.route-booting .to-top {
 .table-list-dropdown,
 .catalog-series-dropdown {
   --catalog-dropdown-menu-z: 45;
-  --dropdown-item-justify: center;
-  --dropdown-item-padding: 0;
-  --dropdown-item-text-align: center;
   width: 100%;
   min-width: 0;
   max-width: 100%;
   flex: 0 0 auto;
 }
 
-.anime-episode-controls .table-list-dropdown {
-  --dropdown-item-min-width: 0;
-  --dropdown-item-padding: 0 12px;
-  --dropdown-item-overflow: hidden;
-  --dropdown-item-text-overflow: ellipsis;
-  --dropdown-item-white-space: nowrap;
-}
 
 .mode-title {
   margin: 0 0 8px;
@@ -1191,23 +1144,22 @@ html.route-booting .to-top {
   position: relative;
   isolation: isolate;
   width: 100%;
-  min-width: var(--dropdown-item-min-width, auto);
+  min-width: 0;
   min-height: var(--control-height-default);
-  padding: var(--dropdown-item-padding, 0 12px);
+  padding: 0 32px 0 10px;
   display: flex;
   align-items: center;
-  justify-content: var(--dropdown-item-justify, center);
+  justify-content: flex-start;
   border: 0;
   border-radius: var(--radius-control-sm);
   background: transparent;
   color: var(--ui-muted);
   font: inherit;
-  font-size: var(--font-md);
+  font-size: var(--font-control);
   font-weight: var(--font-weight-medium);
-  text-align: var(--dropdown-item-text-align, center);
-  overflow: var(--dropdown-item-overflow, visible);
-  text-overflow: var(--dropdown-item-text-overflow, clip);
-  white-space: var(--dropdown-item-white-space, nowrap);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: color var(--motion-standard) var(--ease-standard), transform var(--motion-fast) var(--ease-standard);
 }
@@ -1290,10 +1242,7 @@ body.is-overview .app-shell {
   --search-scope-height: var(--primary-search-scope-height);
   --search-scope-summary-height: var(--primary-search-scope-height);
   --search-scope-summary-padding: var(--primary-search-scope-padding);
-  --search-scope-summary-bg: var(--primary-search-scope-bg);
-  --search-scope-summary-hover-bg: var(--primary-search-scope-bg-hover);
   --search-scope-arrow-right: 12px;
-  --search-scope-menu-offset: calc((var(--primary-search-height) - var(--primary-search-scope-height)) / 2);
   --search-scope-menu-z: 80;
   position: relative;
   width: min(var(--primary-search-width), 100%);
@@ -1328,7 +1277,6 @@ body.is-overview .app-shell {
   --search-scope-summary-padding: var(--compact-search-scope-padding);
   --search-scope-font-size: var(--compact-search-scope-font-size);
   --search-scope-arrow-right: var(--compact-search-scope-arrow-right);
-  --search-scope-menu-offset: calc((var(--compact-search-height) - var(--compact-search-scope-height)) / 2);
 }
 
 .menu-button {
@@ -1726,11 +1674,7 @@ body.is-overview .app-shell {
 
 @media (hover: hover) and (pointer: fine) {
   .catalog-dropdown summary:hover {
-    border-radius: var(--radius-control);
-    background: var(--ui-surface-raised);
-    background-clip: padding-box;
-    outline: 0;
-    box-shadow: var(--shadow-hover);
+    background: var(--ui-surface);
   }
 
   .search-clear:hover,
@@ -1741,7 +1685,6 @@ body.is-overview .app-shell {
     transform: translateY(var(--hover-lift-y));
   }
 
-  .search-scope.catalog-dropdown summary:hover{background:var(--search-scope-summary-hover-bg,var(--search-scope-summary-bg,var(--ui-control)))}
 
   .topbar-menu-button:hover {
     background: var(--ui-control-hover);

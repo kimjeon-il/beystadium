@@ -437,6 +437,30 @@ document.addEventListener("keydown", event => {
       return;
     }
   }
+  const menu = event.target.closest?.(".catalog-dropdown");
+  if (menu && ["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
+    event.preventDefault();
+    openCatalogDropdown(menu);
+    const options = [...menu.querySelectorAll(".catalog-dropdown-menu button:enabled:not([hidden])")];
+    const current = options.indexOf(event.target);
+    const last = options.length - 1;
+    const index = {
+      Home: 0, End: last,
+      ArrowDown: current === last ? 0 : current + 1,
+      ArrowUp: current <= 0 ? last : current - 1
+    }[event.key];
+    options[index]?.focus();
+    return;
+  }
+  if (event.key === "Escape") {
+    const dropdown = document.querySelector(".catalog-dropdown[open]");
+    if (dropdown) {
+      event.preventDefault();
+      closeCatalogDropdown(dropdown);
+      dropdown.querySelector("summary").focus({ preventScroll: true });
+      return;
+    }
+  }
   if (event.key === "Escape" && compactTopbarSearchIsOpen()) {
     event.preventDefault();
     setCompactTopbarSearchOpen(false, { restoreFocus: true });
@@ -445,10 +469,14 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && document.body.classList.contains("menu-open")) setMobileDrawerOpen(false);
   if (event.key === "Escape" && !mobileCatalogFilters?.hidden) setMobileFilterSheetOpen(false);
 });
+document.addEventListener("focusin", event => {
+  closeOpenCatalogDropdowns(event.target.closest(".catalog-dropdown"));
+});
 document.addEventListener("toggle", event => {
   const dropdown = event.target.closest?.(".catalog-dropdown");
   if (!dropdown) return;
   if (!dropdown.open) {
+    dropdown.querySelector("summary")?.setAttribute("aria-expanded", "false");
     dropdown.classList.remove("is-dropdown-entering");
     clearCatalogDropdownScrollbarCompensation(dropdown);
     return;

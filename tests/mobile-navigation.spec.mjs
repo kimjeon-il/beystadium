@@ -74,7 +74,8 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
 
     await expect(page.locator("#catalogGrid .catalog-card").first()).toBeVisible();
     const scope = page.locator("#catalogSearchScope > summary");
-    await scope.focus();
+    await page.locator("#catalogSearchInput").focus();
+    await page.keyboard.press("Shift+Tab");
     await expect(scope).toBeFocused();
 
     for (const width of [352, 393, 430, 442]) {
@@ -111,6 +112,8 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
       const scopeControl = element.closest(".search-scope");
       return {
         scopeShadow: scopeStyle.boxShadow,
+        scopeOutline: scopeStyle.outlineStyle,
+        scopeOutlineWidth: scopeStyle.outlineWidth,
         searchHeight: searchBox.getBoundingClientRect().height,
         helpWidth: help.getBoundingClientRect().width,
         helpHeight: help.getBoundingClientRect().height,
@@ -122,7 +125,9 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
           - (searchBox.getBoundingClientRect().top + searchBox.getBoundingClientRect().height / 2)
       };
     });
-    expect(searchHighlight.scopeShadow).not.toBe("none");
+    expect(searchHighlight.scopeShadow).toBe("none");
+    expect(searchHighlight.scopeOutline).toBe("solid");
+    expect(searchHighlight.scopeOutlineWidth).toBe("2px");
     if (visual) {
       expect(searchHighlight.searchHeight).toBe(40);
       expect(searchHighlight.helpWidth).toBe(44);
