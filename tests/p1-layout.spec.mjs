@@ -63,7 +63,7 @@ test("P1 search exposes every scope and opens an exact character or Bey", async 
   const scopes = page.locator("#searchResultsSearchScope");
   await expect(scopes.getByRole("button", { name: "만화 / 도서" })).toBeInViewport();
   await expect(scopes.getByRole("button", { name: "방영" })).toBeInViewport();
-  await expect(page.locator("#globalGrid")).toHaveCSS("border-top-width", "1px");
+  await expect(page.locator("#globalGrid")).toHaveCSS("border-top-width", "0px");
   await expect(page.locator("#globalGrid .search-result-item").first()).toHaveCSS("border-left-width", "0px");
   await page.locator('#globalGrid [data-character-id="CHARACTER-METAL-FIGHT-KANG-TA"]').click();
   await expect(page.getByRole("dialog", { name: "강타" })).toBeVisible();
@@ -386,11 +386,12 @@ test("P1 mobile release and episode rows share one table surface", async ({ page
     const row = page.locator(selector).first();
     await expect(row).toBeVisible();
     const section = page.locator(".table-list-section").filter({ has: page.locator(selector) });
-    await expect(section).toHaveCSS("border-top-width", "1px");
+    await expect(section).toHaveCSS("border-top-width", "0px");
     await expect(section).toHaveCSS("border-bottom-width", "0px");
     await expect(section).toHaveCSS("box-shadow", "none");
     await expect(row).toHaveCSS("border-top-width", "0px");
     await expect(row).toHaveCSS("border-bottom-width", "1px");
+    await expect(section.locator(selector).last()).toHaveCSS("border-bottom-width", "0px");
     await expect(row).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(row.locator("..")).toHaveCSS("border-top-width", "0px");
     const height = (await row.boundingBox()).height;
