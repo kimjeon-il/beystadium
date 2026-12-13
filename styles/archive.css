@@ -126,7 +126,7 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
   .icon-search {--normal:url(../assets/ui/search.svg);--selected:url(../assets/ui/search-active.svg)}
   .icon-tv {--normal:url(../assets/ui/tv.svg);--selected:url(../assets/ui/tv-active.svg)}
   .icon-book {--normal:url(../assets/ui/book.svg);--selected:url(../assets/ui/book-active.svg)}
-  .overview-search {margin:0;width:100%;height:var(--field-height);border-bottom-width:2px}
+  .overview-search {margin:0;width:100%;height:var(--field-height)}
   .overview-home {padding-top:18px}
   .overview-search .search-icon {order:5}
   .overview-recent h2 {font-size:23px;height:72px}
