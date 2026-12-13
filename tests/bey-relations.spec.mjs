@@ -120,7 +120,11 @@ test("verified Metal Bey users support keyboard navigation and character portrai
   await expect.poll(() => portrait.locator("img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   const square = await portrait.boundingBox();
   expect(square.width).toBe(square.height);
-  await expect(portrait.locator("img")).toHaveCSS("height", `${square.height * 2}px`);
+  await expect(portrait).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  const image = portrait.locator("img");
+  await expect(image).toHaveCSS("height", `${square.height}px`);
+  await expect(image).toHaveCSS("object-position", "50% 0%");
+  await expect(image).toHaveCSS("mask-image", /linear-gradient.*65%/);
   await expect(user.locator(".bey-relation-badge")).toHaveCSS("height", "28px");
   expect(userBox.height).toBeGreaterThan(square.height);
   expect(userBox.left).toBeGreaterThanOrEqual(userBox.parentLeft - 1);

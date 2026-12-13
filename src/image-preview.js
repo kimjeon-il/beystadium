@@ -75,10 +75,13 @@ function positionLinkImagePreview() {
     return;
   }
   const previewRect = previewElement.getBoundingClientRect();
-  const availableRight = viewport.right - anchorRect.right - previewGap;
+  // Keep a transparent portrait preview clear of neighboring users.
+  const users = activeAnchor.closest(".bey-users .bey-relation-list");
+  const right = users ? Math.max(...Array.from(users.children, link => link.getBoundingClientRect().right)) : anchorRect.right;
+  const availableRight = viewport.right - right - previewGap;
   const availableLeft = anchorRect.left - viewport.left - previewGap;
   const preferredLeft = availableRight >= previewRect.width || availableRight >= availableLeft
-    ? anchorRect.right + previewGap
+    ? right + previewGap
     : anchorRect.left - previewRect.width - previewGap;
   const left = clamp(
     preferredLeft,
