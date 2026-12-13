@@ -49,7 +49,7 @@ test("X Bey badges preserve localized product and part navigation without unveri
   await waitForModalAnimations(modal);
   const boxes = await modal.locator(".bey-relation-badge").evaluateAll(nodes => nodes.map(node => {
     const rect = node.getBoundingClientRect();
-    const parent = node.parentElement.getBoundingClientRect();
+    const parent = node.closest(".bey-relation-list").getBoundingClientRect();
     return {
       height: rect.height,
       left: rect.left,
@@ -58,7 +58,7 @@ test("X Bey badges preserve localized product and part navigation without unveri
       parentRight: parent.right,
       width: rect.width,
       parentWidth: parent.width,
-      isPart: node.classList.contains("mounted-link")
+      isPart: Boolean(node.closest(".mounted-link"))
     };
   }));
   for (const box of boxes) {
@@ -71,6 +71,31 @@ test("X Bey badges preserve localized product and part navigation without unveri
   await dismissDetail(page);
   await expect(modal).not.toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test("part names share the user and composition badge treatment with or without thumbnails", async ({ page }) => {
+  const modal = page.locator("#detailModal");
+  const badgeStyle = async selector => modal.locator(selector).first().evaluate(node => {
+    const style = getComputedStyle(node);
+    return [style.padding, style.minHeight, style.fontSize, style.fontWeight, style.border,
+      style.borderRadius, style.backgroundColor, style.textDecorationLine];
+  });
+
+  await page.goto(`/#${storm}`);
+  await expect(modal.locator(".bey-character-link").first()).toBeVisible();
+  const userStyle = await badgeStyle(".bey-character-link");
+  await expect(modal.locator(".mounted-link img")).toHaveCount(0);
+  expect(await badgeStyle(".mounted-link")).toEqual(userStyle);
+  await expect(modal.locator(".bey-users")).toHaveCSS("border-top-width", "0px");
+
+  await page.goto(`/#${sword}`);
+  await expect(modal.locator(".mounted-link .part-thumbnail").first()).toBeVisible();
+  expect(await badgeStyle(".mounted-link .bey-relation-badge")).toEqual(userStyle);
+  await expect(modal.locator(".mounted-link").first()).toHaveCSS("text-decoration-line", "none");
+
+  await page.goto("/#PRODUCT-X-UX-10");
+  await expect(modal.locator(".composition-link").first()).toBeVisible();
+  expect(await badgeStyle(".composition-link")).toEqual(userStyle);
 });
 
 test("verified Metal Bey users support keyboard navigation and character portraits and usage links", async ({ page }) => {

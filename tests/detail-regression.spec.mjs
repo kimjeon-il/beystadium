@@ -764,9 +764,12 @@ test("X part badges omit role columns and match localized part detail names", as
   for (const entry of cases) {
     await page.goto(`/#${entry.id}`);
     await expect(page.locator("#detailModal")).toBeVisible();
-    const links = page.locator("#detailModal .mounted-parts:not(.bundled-parts) .bey-relation-badge");
+    const parts = page.locator("#detailModal .mounted-parts:not(.bundled-parts)");
+    const links = parts.locator(".mounted-link");
+    const badges = parts.locator(".bey-relation-badge");
     await expect(links).toHaveText(entry.names);
-    await expect(links.locator("span, strong, b, wbr")).toHaveCount(0);
+    await expect(badges).toHaveText(entry.names);
+    await expect(badges.locator("span, strong, b, wbr")).toHaveCount(0);
     for (const [index, name] of entry.names.entries()) {
       await expect(links.nth(index)).toHaveAccessibleName(name);
     }

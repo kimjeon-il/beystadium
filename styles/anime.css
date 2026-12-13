@@ -34,7 +34,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .anime-character-card h3 a:hover { text-decoration: underline; }
+  .anime-character-card h3 a:hover { color: var(--ui-accent); }
 }
 
 .anime-character-card--illustrated {
@@ -42,6 +42,7 @@
 }
 
 .anime-character-card__portrait {
+  text-decoration: none;
   grid-row: 2;
   display: block;
   width: 100%;

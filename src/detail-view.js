@@ -76,8 +76,10 @@ const detailRelationBadge = (label, className, attributes = {}, secondaryLabel =
   const content = secondaryLabel
     ? `<span>${escapeHtml(label)}</span> <span class="detail-badge-secondary">${escapeHtml(secondaryLabel)}</span>`
     : escapeHtml(label);
+  const style = image ? "illustrated-part" : "bey-relation-badge";
+  const badge = image ? `<span class="bey-relation-badge">${content}</span>` : content;
   const thumb = image ? `<img class="part-thumbnail" alt="" src="${escapeAttributeValue(versionAssetUrl(image))}" loading="lazy">` : "";
-  return `<${tag} class="${["bey-relation-badge", className].filter(Boolean).join(" ")}"${attrs}>${thumb}${content}</${tag}>`;
+  return `<${tag} class="${[style, className].filter(Boolean).join(" ")}"${attrs}>${thumb}${badge}</${tag}>`;
 };
 function beyModalTags(item) {
   return modalTagGroup(orderedModalTagMarkup([beySystemTag(item), battleTypeTag(item), spinTag(item)]), "bey-modal-tags");

@@ -96,7 +96,7 @@ li:first-child .issue-kind b {background:#101115;color:white;padding:5px 10px;tr
 li:first-child>.issue-product h3 {font-size:clamp(30px,8.95cqw,77px);font-weight:890;line-height:1.1;letter-spacing:-.065em;transform:skewX(-8deg);margin:24px 0 0}
 li:first-child>.issue-product h3:has(em) {word-break:keep-all}
 li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue);font-family:Bahnschrift,"Arial Narrow","Pretendard Variable",sans-serif;font-weight:770;font-size:.71em;letter-spacing:-.035em}
-.issue-more {display:flex;align-items:center;gap:18px;width:max-content;margin-top:54px;padding-bottom:5px;font-size:16px;font-weight:660;color:var(--blue);border-bottom:1px solid currentColor}
+.issue-more {display:flex;align-items:center;gap:18px;width:max-content;margin-top:54px;font-size:16px;font-weight:660;color:var(--blue)}
 .home-news {display:grid;grid-template-columns:1fr 1fr;gap:5%;border-top:1px solid var(--ink);margin-top:46px}
 .home-news a {min-height:82px;gap:clamp(10px,1.75vw,25px);font-size:17px;font-weight:530;letter-spacing:-.035em}
 .home-news strong {font-size:21px;flex:none;font-weight:745}
@@ -145,7 +145,7 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
   li:first-child>.issue-product h3 {font-size:9.65cqw;margin-top:13px}
   li:first-child>.issue-product em {margin-top:9px;font-size:26px}
   li:first-child>.issue-product img {right:-3%;width:62%}
-  .issue-more {font-size:13px;gap:11px;margin-top:26px;padding-bottom:3px}
+  .issue-more {font-size:13px;gap:11px;margin-top:26px}
   .issue-more::after {width:17px}
   .home-news {margin-top:20px}
   .home-news a {min-height:55px;font-size:13.5px;gap:8px}
@@ -226,10 +226,12 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
   .catalog-rail-option[aria-pressed="false"]:hover,.rail-reset:hover {background:var(--mat);color:var(--ink)}
 }
 .volume-controls {display:grid;grid-template-columns:8rem 14.5rem;align-items:center;gap:12px;margin-bottom:12px}
-.volume-list a {min-height:65px;gap:18px;border-bottom:1px solid var(--ui-line);font-size:17px}
-.volume-list,.table-list-section {border:0;border-top:1px solid var(--ink);border-radius:0;box-shadow:none;background:none}
+.volume-list a {min-height:65px;gap:18px;font-size:17px}
+.volume-list a:not(:last-child) {border-bottom:1px solid var(--ui-line)}
+.volume-list,.table-list-section {border:0;border-radius:0;box-shadow:none;background:none}
 .table-list-scroll,.table-list-table,.table-list-row {box-shadow:none;border:0;border-radius:0;background:transparent}
 .table-list-row td {font-size:16px;border-bottom:1px solid var(--ui-line);color:var(--muted);font-variant-numeric:tabular-nums}
+.table-list-row:last-child td {border-bottom:0}
 .table-list-row .table-list-primary-text {font-size:17px;font-weight:640;letter-spacing:-.035em;color:var(--ink)}
 .release-product-row td:first-child {font-weight:650;color:var(--blue)}
 /* Keep the region switch separate from the small filter chips. */
@@ -262,7 +264,8 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
   .release-list-page .table-list-search-box {grid-row:1;grid-column:1/-1}
   .release-list-page .release-region-tabs {grid-row:2;grid-column:1}
   .release-list-page .table-list-dropdown {grid-row:2;grid-column:2}
-  .table-list-table .table-list-row {border-bottom:1px solid var(--ui-line);padding:12px 0;border-radius:0;gap:6px;min-height:62px}
+  .table-list-table .table-list-row:not(:last-child) {border-bottom:1px solid var(--ui-line)}
+  .table-list-table .table-list-row {padding:12px 0;border-radius:0;gap:6px;min-height:62px}
   .table-list-table tr td {font-size:13.5px;height:auto;border:none;padding:0}
   .release-product-row .mobile-row-meta {width:100%;display:flex;gap:9px;align-items:baseline;font-size:13px}
   .release-product-row .mobile-price {margin-left:auto;color:var(--ink);font-weight:560}
@@ -274,8 +277,13 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
 /* All detail modes share the same relation links and title. */
 .detail-number {display:none}
 .part-thumbnail {width:46px;height:46px;object-fit:contain}
-.bey-relation-list:has(.part-thumbnail) .mounted-link {flex-direction:column;gap:3px;max-width:100%;text-align:center;background:none;border:0;box-shadow:none;color:var(--ink)}
-.bey-relation-list:has(.part-thumbnail) {align-items:end}
+.illustrated-part {
+  display:inline-flex;flex-direction:column;align-items:center;gap:4px;min-width:0;max-width:100%;
+  border-radius:var(--radius-control);text-decoration:none
+}
+.illustrated-part > .bey-relation-badge {text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+.bey-relation-list:has(.part-thumbnail) {align-items:start;justify-items:center}
+.bey-relation-list:has(.part-thumbnail) > .bey-relation-badge {align-self:end;text-align:center}
 
 #detailModal:is([data-presentation="panel"],[data-presentation="sheet"]) {pointer-events:none}
 @media(min-width:75rem){
@@ -293,6 +301,7 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
   #detailModal[data-presentation="panel"] .modal-overlay {display:none}
   #detailModal[data-presentation="panel"] .modal-stage {
     position:absolute;inset:162px var(--edge) auto auto;width:var(--modal-w);height:var(--modal-h);
+    --relation-bg:color-mix(in srgb,var(--ui-section-bg) 92%,var(--ui-text));
     background:var(--ui-section-bg);animation:none
   }
   #detailModal[data-presentation="panel"] :is(#modalContent,.modal-inner,.modal-info) {
@@ -333,9 +342,6 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
 }
 #detailModal:is([data-presentation="panel"],[data-presentation="sheet"]) .mounted-parts .bey-relation-list:has(img) {
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px
-}
-#detailModal:is([data-presentation="panel"],[data-presentation="sheet"]) .mounted-link {
-  padding:0;justify-content:center;min-width:0;font-size:14px;overflow-wrap:anywhere
 }
 #detailModal:is([data-presentation="panel"],[data-presentation="sheet"]) .part-thumbnail {width:76px;height:76px}
 #detailModal:is([data-presentation="panel"],[data-presentation="sheet"]) .bey-product-link {
@@ -378,8 +384,6 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
   #detailModal[data-presentation="sheet"] .detail-number {display:block;color:var(--blue);font-weight:700;font-size:13px;grid-column:2;grid-row:1;align-self:end}
   #detailModal[data-presentation="sheet"] .catalog-detail-content:has(.catalog-detail-visual) .modal-slot-tags {grid-column:2;grid-row:3;align-self:start}
   #detailModal[data-presentation="sheet"] .catalog-detail-content :is(.modal-body-block,.modal-description-region) {grid-column:1/-1;width:100%;margin:0;gap:12px}
-  #detailModal[data-presentation="sheet"] .bey-relation-section {padding-top:12px}
-  #detailModal[data-presentation="sheet"] .mounted-title {margin-bottom:8px}
   #detailModal[data-presentation="sheet"] .part-thumbnail {width:62px;height:62px}
   #detailModal[data-presentation="sheet"] .bey-products {display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
   #detailModal[data-presentation="sheet"] .bey-products .bey-relation-list {min-width:0}
@@ -393,7 +397,7 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
 .search-results-summary {background:var(--paper);color:var(--muted)}
 .anime-character-card {border-radius:4px;box-shadow:none;padding:12px}
 .search-category-nav {display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
-.search-results-panel #globalGrid {border:none;border-top:1px solid var(--ink);border-radius:0;box-shadow:none;padding:0;background:none}
+.search-results-panel #globalGrid {border:none;border-radius:0;box-shadow:none;padding:0;background:none}
 .search-results-panel .search-result-item {min-height:52px}
 :is(.search-empty,.panel-empty-state,.category-page__empty),.table-list-table .table-list-empty-row td {
   grid-column:1/-1;margin:0;height:auto;padding:32px var(--space-4);
@@ -420,13 +424,15 @@ body :is(button, a, summary, select):focus-visible, .catalog-card:has(.catalog-c
   font-size:12px; font-weight:610; line-height:1.25; letter-spacing:-.025em; flex:none;
 }
 #detailModal .modal-tags > * {font-size:13px; font-weight:610; padding:3px 8px; border:0; min-height:var(--chip-height)}
-:is(.anime-character-bey-chip, .anime-character-bey-popover__chip, .anime-character-bey-more, .bey-relation-badge):not(.mounted-link,.bey-product-link) {
+:is(.anime-character-bey-chip, .anime-character-bey-popover__chip, .anime-character-bey-more, .bey-relation-badge):not(.bey-product-link) {
   box-sizing:border-box; border:0; border-radius:var(--radius-control); box-shadow:none;
   padding:3px 8px; min-height:var(--chip-height); line-height:1.45; font-size:13px; font-weight:520;
-  color:var(--ui-text);background:light-dark(color-mix(in srgb,var(--ui-control) 76%,var(--ui-bg)),color-mix(in srgb,var(--ui-surface-raised) 89%,var(--ui-text)));text-decoration:none;
+  color:var(--ui-text);text-decoration:none;
+  background:var(--relation-bg,light-dark(color-mix(in srgb,var(--ui-control) 76%,var(--ui-bg)),color-mix(in srgb,var(--ui-surface-raised) 89%,var(--ui-text))));
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(button,a):is(.anime-character-bey-chip, .anime-character-bey-popover__chip,.anime-character-bey-more, .bey-relation-badge):not(.mounted-link,.bey-product-link):hover {
+  :is(button,a):is(.anime-character-bey-chip, .anime-character-bey-popover__chip,.anime-character-bey-more, .bey-relation-badge):not(.bey-product-link):hover,
+  .illustrated-part:hover > .bey-relation-badge {
     color:var(--ui-accent);background:var(--ui-selected-bg);
   }
 }

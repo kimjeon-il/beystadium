@@ -401,6 +401,7 @@
   }
   a.anime-character-bey-chip:focus-visible,
   a.bey-relation-badge:focus-visible,
+  a.illustrated-part:focus-visible,
   a.anime-character-bey-popover__chip:focus-visible {
     outline: var(--ui-focus-outline);
     outline-offset: -2px;
@@ -413,8 +414,7 @@
     }
   }
   .mobile-filter-sheet__header,
-  .mobile-filter-sheet__actions,
-  #detailModal[open] .bey-relation-section + .bey-relation-section {
+  .mobile-filter-sheet__actions {
     border: 0;
   }
 

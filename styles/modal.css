@@ -990,17 +990,14 @@ dialog[open][data-modal-layout="content"] {
 
 /* Content-width relations keep the Bey detail readable without row columns. */
 .modal-body-block > .bey-relation-section {
-  padding: 20px 0;
+  padding: 8px 0 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   overflow: visible;
 }
-.bey-relation-section + .bey-relation-section {
-  border-top: 1px solid var(--ui-line);
-}
 .bey-relation-section > .mounted-title {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   padding: 0;
   border: 0;
 }
