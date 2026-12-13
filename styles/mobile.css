@@ -277,7 +277,7 @@
     grid-row: 2;
   }
 
-  .catalog-control-bar > .catalog-toolbar {
+  .catalog-panel .catalog-control-bar > .catalog-toolbar {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--catalog-control-row-gap, var(--space-3));
   }

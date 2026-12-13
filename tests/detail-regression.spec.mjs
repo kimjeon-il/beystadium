@@ -860,12 +860,12 @@ test("long part descriptions use an accessible chevron expander", { tag: "@desig
     expect(collapsedGeometry.borderStyle).toBe("none");
     expect(collapsedGeometry.borderWidth).toBe("0px");
     expect(collapsedGeometry.buttonWidth).toBeCloseTo(44, 1);
-    expect(collapsedGeometry.buttonHeight).toBeCloseTo(32, 1);
+    expect(collapsedGeometry.buttonHeight).toBeCloseTo(44, 1);
     expect(collapsedGeometry.hoverSurfaceBackgroundColor).toBe("rgba(0, 0, 0, 0)");
     expect(collapsedGeometry.hoverSurfaceWidth).toBeCloseTo(28, 1);
     expect(collapsedGeometry.hoverSurfaceHeight).toBeCloseTo(24, 1);
     expect(collapsedGeometry.hoverSurfaceLeft).toBeCloseTo(8, 1);
-    expect(collapsedGeometry.hoverSurfaceTop).toBeCloseTo(4, 1);
+    expect(collapsedGeometry.hoverSurfaceTop).toBeCloseTo(10, 1);
   }
 
   await toggle.hover();
@@ -968,7 +968,7 @@ test("static details use a single-column layout without a photo pane", { tag: "@
   });
   if (visual) {
     expect(layout.columns).toBe(1);
-    expect(layout.radius).toBe(testInfo.project.name === "mobile" ? "16px" : "24px");
+    expect(layout.radius).toBe("16px");
     if (testInfo.project.name === "desktop") expect(Math.abs(layout.width - 960)).toBeLessThanOrEqual(1);
   }
   expect(errors).toEqual([]);
@@ -1092,7 +1092,7 @@ test("regional product and linked card images appear in rounded previews", { tag
   if (visual) {
     expect(Math.abs(previewLayout.width - 184)).toBeLessThanOrEqual(1);
     expect(Math.abs(previewLayout.height - 184)).toBeLessThanOrEqual(1);
-    expect(previewLayout).toMatchObject({ radius: "12px", imageRadius: "12px" });
+    expect(previewLayout).toMatchObject({ radius: "8px", imageRadius: "8px" });
   }
 
   await releaseLink.click();
@@ -1335,8 +1335,8 @@ test("touch release rows separate image previews from one-tap detail navigation"
   expect(previewLayout.previewWidth).toBeGreaterThanOrEqual(24);
   expect(previewLayout.previewHeight).toBeGreaterThanOrEqual(24);
   if (visual) {
-    expect(previewLayout.previewWidth).toBeCloseTo(30, 3);
-    expect(previewLayout.previewHeight).toBeCloseTo(30, 3);
+    expect(previewLayout.previewWidth).toBeCloseTo(44, 3);
+    expect(previewLayout.previewHeight).toBeCloseTo(44, 3);
   }
   expect(previewLayout.titleRight).toBeLessThanOrEqual(previewLayout.previewLeft + 1);
   expect(previewLayout.metaTop).toBeGreaterThanOrEqual(previewLayout.contentBottom - 1);

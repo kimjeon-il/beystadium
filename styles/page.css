@@ -44,7 +44,7 @@
   --catalog-search-box-min-width: 0;
   --catalog-search-box-max-width: 100%;
   --catalog-search-box-flex: 1 1 auto;
-  --catalog-pill-radius: 12px;
+  --catalog-pill-radius: var(--radius-control);
   --catalog-chip-row-height: 36px;
 }
 

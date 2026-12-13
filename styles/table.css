@@ -177,16 +177,6 @@
   border-radius: 0 var(--ui-radius) var(--ui-radius) 0;
 }
 
-.table-list-empty-row td {
-  height: 120px;
-  padding: 11px 12px;
-  border-radius: 0;
-  background: transparent;
-  color: var(--ui-muted);
-  text-align: center;
-  cursor: default;
-}
-
 .table-list-primary-text {
   color: var(--ui-text);
   text-align: left;
@@ -340,8 +330,8 @@
 .table-list-controls[data-anime-controls] {
     --table-list-grid-columns: 1fr;
     --table-list-grid-areas:
-      "series"
-      "search";
+      "search"
+      "series";
   }
 }
 }

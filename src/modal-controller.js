@@ -551,7 +551,7 @@ const modalBackButtonMarkup = ({ backId = "", backProductId = "", backRelease = 
   const backIdAttr = backId ? ` data-back-id="${escapeAttributeValue(backId)}"` : "";
   const productAttr = backProductId ? ` data-back-product-id="${escapeAttributeValue(backProductId)}"` : "";
   const animeBackAttr = animeEpisodes ? " data-back-anime-episodes" : "";
-  return `<button class="ui-icon-button modal-back icon-back-button" type="button"${backIdAttr}${productAttr}${releaseBackAttr}${rareBeyGetListAttr}${regionBackAttr}${seriesBackAttr}${animeBackAttr} aria-label="${escapeAttributeValue(label)}">←</button>`;
+  return `<button class="ui-icon-button modal-back icon-back-button" type="button"${backIdAttr}${productAttr}${releaseBackAttr}${rareBeyGetListAttr}${regionBackAttr}${seriesBackAttr}${animeBackAttr} aria-label="${escapeAttributeValue(label)}"></button>`;
 };
 
 export {

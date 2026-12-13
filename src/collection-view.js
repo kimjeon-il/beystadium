@@ -1,3 +1,4 @@
+import { paginationButtons } from "#app/ui-markup";
 import { appServices } from "#app/services";
 
 const openCatalogCard = card => {
@@ -58,24 +59,6 @@ const renderCategoryCollection = config => {
   return visible;
 };
 
-const paginationButtons = ({ currentPage, totalPages, dataAttr, buttonClass, stepClass, navClass = "", label }) => {
-  if (totalPages <= 1) return "";
-  const pages = [];
-  const start = Math.max(1, currentPage - 2);
-  const end = Math.min(totalPages, currentPage + 2);
-  for (let page = start; page <= end; page += 1) pages.push(page);
-  const navClassName = `catalog-pagination-nav${navClass ? ` ${navClass}` : ""}`;
-  const pageButtons = pages.map(page => `
-    <button class="ui-button ${buttonClass}${page === currentPage ? " active" : ""}" type="button" ${dataAttr}="${page}"${page === currentPage ? " aria-current=\"page\"" : ""}>${page}</button>`).join("");
-  return `<nav class="${navClassName}" aria-label="${label}">
-    <button class="ui-button ${stepClass}" type="button" ${dataAttr}="${currentPage - 1}" ${currentPage <= 1 ? "disabled" : ""}>이전</button>
-    ${start > 1 ? `<button class="ui-button ${buttonClass}" type="button" ${dataAttr}="1">1</button>${start > 2 ? `<span class="catalog-page-gap">…</span>` : ""}` : ""}
-    ${pageButtons}
-    ${end < totalPages ? `${end < totalPages - 1 ? `<span class="catalog-page-gap">…</span>` : ""}<button class="ui-button ${buttonClass}" type="button" ${dataAttr}="${totalPages}">${totalPages}</button>` : ""}
-    <span class="pagination-status" role="status" aria-label="${currentPage}/${totalPages} 페이지">${currentPage}/${totalPages}</span>
-    <button class="ui-button ${stepClass}" type="button" ${dataAttr}="${currentPage + 1}" ${currentPage >= totalPages ? "disabled" : ""}>다음</button>
-  </nav>`;
-};
 const renderPagination = ({ rootSelector, totalPages, currentPage, ...buttonOptions }) => {
   const root = document.querySelector(rootSelector);
   if (!root) return;

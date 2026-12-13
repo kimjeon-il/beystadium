@@ -71,3 +71,63 @@ test("catalog keeps all columns accessible beside a nonmodal detail panel", asyn
     expect(await columns()).toBe(4);
   }
 });
+
+test("device accent adapts to both schemes without recoloring emphasis badges", { tag: "@visual" }, async ({ page }) => {
+  await page.goto("/#search?q=BX-01&scope=all");
+  const badge = page.locator(".search-result-kind").first();
+  await expect(badge).toBeVisible();
+  for (const scheme of ["light", "dark"]) {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+    const colors = await badge.evaluate((element, dark) => {
+      const root = document.documentElement;
+      const sample = color => {
+        const swatch = document.createElement("span");
+        swatch.style.color = color;
+        element.append(swatch);
+        const result = getComputedStyle(swatch).color;
+        swatch.remove();
+        return result;
+      };
+      const native = sample("AccentColor");
+      const exposed = root.hasAttribute("data-device-accent");
+      const background = () => getComputedStyle(element).backgroundColor;
+      const initial = background();
+      const accent = () => sample("var(--ui-accent)");
+      const current = accent();
+      root.removeAttribute("data-device-accent");
+      const fallback = accent();
+      root.setAttribute("data-device-accent", "");
+      root.style.setProperty("--device-accent", dark ? "oklch(.2 .08 145)" : "oklch(.9 .08 145)");
+      const custom = accent();
+      const emphasis = background();
+      root.style.removeProperty("--device-accent");
+      root.toggleAttribute("data-device-accent", exposed);
+      return { native, exposed, initial, current, fallback, custom, emphasis };
+    }, scheme === "dark");
+    expect(colors.fallback).toBe(scheme === "light" ? "rgb(7, 77, 221)" : "rgb(90, 168, 255)");
+    if (colors.native === "rgb(0, 117, 255)") expect(colors.exposed).toBe(false);
+    if (!colors.exposed) expect(colors.current).toBe(colors.fallback);
+    expect(colors.emphasis).toBe(colors.initial);
+    expect(colors.custom).toBe(scheme === "light" ? "oklch(0.48 0.08 145)" : "oklch(0.78 0.08 145)");
+  }
+});
+
+test("series and search fields align across collection views", { tag: "@visual" }, async ({ page }, testInfo) => {
+  const mobile = testInfo.project.name === "mobile";
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [route, panel] of [["toy-release", "release"], ["anime-episode", "anime-episodes"], ["anime-character", "anime"]]) {
+    await page.goto("/#" + route);
+    const toolbar = page.locator(`[data-app-panel="${panel}"].active :is(.table-list-controls,.anime-toolbar)`);
+    await expect(toolbar.locator(".search-box")).toBeVisible();
+    await expect(toolbar.locator(".catalog-dropdown summary")).toBeVisible();
+    const [search, series] = await toolbar.evaluate(el =>
+      [".search-box", ".catalog-dropdown summary"].map(selector =>
+        el.querySelector(selector).getBoundingClientRect().toJSON()
+      )
+    );
+    expect(search.height).toBeCloseTo(40, 1);
+    expect(series.height).toBeCloseTo(40, 1);
+    expect(Math.abs(series.y - search.y - (mobile ? 48 : 0))).toBeLessThanOrEqual(1);
+    if (mobile) expect(Math.abs(search.x + search.width - series.x - series.width)).toBeLessThanOrEqual(1);
+  }
+});

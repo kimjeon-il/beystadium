@@ -1,3 +1,4 @@
+import { regionTabsMarkup } from "#app/ui-markup";
 import { bookItems } from "#app/data-store";
 import { navigateToRoute } from "#app/navigation";
 import { escapeHtml } from "#app/markup-core";
@@ -9,8 +10,7 @@ function renderVolumes(route) {
   const volumes = bookItems.filter(book => book.volume?.region === route.region);
   const rows = volumes.filter(({ volume }) => route.series === "all" || volume.series === route.series)
     .sort((a, b) => b.volume.date.localeCompare(a.volume.date));
-  const regions = [["kr", "한국"], ["jp", "일본"]].map(([region, name]) =>
-    `<button type="button" value="${region}" aria-pressed="${region === route.region}">${name}</button>`).join("");
+  const regions = regionTabsMarkup(route.region, "data-volume-region", "출간 지역");
   const choices = Object.entries(labels).filter(([key]) =>
     key === "all" || key === route.series || volumes.some(({ volume }) => volume.series === key))
     .map(([key, name]) => `<option value="${key}"${route.series === key ? " selected" : ""}>${name}</option>`).join("");
@@ -19,7 +19,7 @@ function renderVolumes(route) {
       `<a href="#${id}" data-book-id="${id}"><strong>${escapeHtml(name)}</strong><time datetime="${volume.date}">${volume.date.replaceAll("-", ".")}</time></a>`
     ).join("") || '<p class="category-page__empty">등록된 단행본이 없습니다.</p>'}</div>`;
   root.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
-    if (route.region !== button.value) navigateToRoute({ ...route, region: button.value });
+    if (route.region !== button.dataset.volumeRegion) navigateToRoute({ ...route, region: button.dataset.volumeRegion });
   }));
   root.querySelector("select").addEventListener("change", event => navigateToRoute({ ...route, series: event.target.value }));
   root.querySelector(".volume-list").addEventListener("click", event => {

@@ -303,8 +303,8 @@
 .anime-toolbar {
     --catalog-toolbar-columns: 1fr;
     grid-template-areas:
-      "series"
-      "search";
+      "search"
+      "series";
   }
 
 .anime-character-card {

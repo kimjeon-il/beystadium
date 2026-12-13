@@ -45,6 +45,16 @@
   html[data-sport-theme="dark"] { color-scheme: dark; }
   /* AccentColor resolves from the native accent when accent-color is auto. */
   html { accent-color: auto; }
+  @media (forced-colors: none) {
+    html[data-device-accent] {
+      --device-accent: AccentColor;
+      /* Keep the device hue legible on both the page and tinted selections. */
+      --ui-accent: light-dark(
+        oklch(from var(--device-accent) min(l, .48) c h),
+        oklch(from var(--device-accent) max(l, .78) c h)
+      );
+    }
+  }
 
   .topbar {
     background: var(--ui-topbar-bg);

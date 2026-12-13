@@ -1,3 +1,4 @@
+import { paginationButtons } from "#app/ui-markup";
 import { animeDisplayRegion, animeEpisodeTitle, animeSeasonLabels, episodeHashId } from "#app/anime-core";
 import { characterBeyNames } from "#app/character-usage";
 import { appState } from "#app/state";
@@ -287,23 +288,11 @@ const searchResultButtonMarkupSlice = (renderKey, items, start, end) => {
   }
   return markup.slice(safeStart, safeEnd);
 };
-const searchResultPageButtons = (currentPage, totalPages) => {
-  if (totalPages <= 1) return "";
-  const pages = [];
-  const start = Math.max(1, currentPage - 2);
-  const end = Math.min(totalPages, currentPage + 2);
-  for (let page = start; page <= end; page += 1) pages.push(page);
-  const pageButtons = pages.map(page => `
-    <button class="ui-button search-results-page-button${page === currentPage ? " active" : ""}" type="button" data-search-results-page="${page}"${page === currentPage ? " aria-current=\"page\"" : ""}>${page}</button>`).join("");
-  return `<nav class="search-results-pagination" aria-label="검색결과 페이지">
-    <button class="ui-button search-results-page-step" type="button" data-search-results-page="${currentPage - 1}" ${currentPage <= 1 ? "disabled" : ""}>이전</button>
-    ${start > 1 ? `<button class="ui-button search-results-page-button" type="button" data-search-results-page="1">1</button>${start > 2 ? `<span class="search-results-page-gap">…</span>` : ""}` : ""}
-    ${pageButtons}
-    ${end < totalPages ? `${end < totalPages - 1 ? `<span class="search-results-page-gap">…</span>` : ""}<button class="ui-button search-results-page-button" type="button" data-search-results-page="${totalPages}">${totalPages}</button>` : ""}
-    <span class="pagination-status" role="status" aria-label="${currentPage}/${totalPages} 페이지">${currentPage}/${totalPages}</span>
-    <button class="ui-button search-results-page-step" type="button" data-search-results-page="${currentPage + 1}" ${currentPage >= totalPages ? "disabled" : ""}>다음</button>
-  </nav>`;
-};
+const searchResultPageButtons = (currentPage, totalPages) => paginationButtons({
+  currentPage, totalPages, label: "검색결과 페이지",
+  dataAttr: "data-search-results-page", navClass: "search-results-pagination",
+  gapClass: "search-results-page-gap", buttonClass: "search-results-page-button", stepClass: "search-results-page-step"
+});
 let currentSearchResultPage = 1;
 let currentSearchResultKey = "";
 const resetCurrentSearchResultPage = key => {

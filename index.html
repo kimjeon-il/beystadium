@@ -11,6 +11,22 @@
         if (hash.length > 1) {
           document.documentElement.classList.add("route-booting");
         }
+        // Some browsers mask the device accent with a constant blue.
+        // Use the native CSS keyword only when a distinct color is exposed.
+        if (CSS.supports("color", "oklch(from AccentColor l c h)")) {
+          const root = document.documentElement;
+          const probe = document.createElement("span");
+          probe.style.color = "AccentColor";
+          const syncAccent = () => {
+            root.append(probe);
+            const color = getComputedStyle(probe).color;
+            probe.remove();
+            root.toggleAttribute("data-device-accent", !!color && color !== "rgb(0, 117, 255)");
+          };
+          syncAccent();
+          window.addEventListener("focus", syncAccent);
+          matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncAccent);
+        }
       })();
     </script>
     <link
@@ -29,12 +45,12 @@
         }
       })();
     </script>
-    <link rel="stylesheet" href="./styles/base.css?v=20261213-catalog" data-style-key="base">
-    <link rel="stylesheet" href="./styles/mobile.css?v=20261213-catalog" data-style-key="mobile">
-    <link rel="stylesheet" href="./styles/sport-tech-preview.css?v=20261213-catalog" data-style-key="sport-tech-preview">
-    <link rel="stylesheet" href="./styles/p0-shell.css?v=20261213-catalog" data-style-key="p0-shell">
-    <link rel="stylesheet" href="./styles/p1-layout.css?v=20261213-catalog" data-style-key="p1-layout">
-    <link rel="stylesheet" href="./styles/archive.css?v=20261213-catalog" data-style-key="archive">
+    <link rel="stylesheet" href="./styles/base.css?v=20261213-polish" data-style-key="base">
+    <link rel="stylesheet" href="./styles/mobile.css?v=20261213-polish" data-style-key="mobile">
+    <link rel="stylesheet" href="./styles/sport-tech-preview.css?v=20261213-polish" data-style-key="sport-tech-preview">
+    <link rel="stylesheet" href="./styles/p0-shell.css?v=20261213-polish" data-style-key="p0-shell">
+    <link rel="stylesheet" href="./styles/p1-layout.css?v=20261213-polish" data-style-key="p1-layout">
+    <link rel="stylesheet" href="./styles/archive.css?v=20261213-polish" data-style-key="archive">
   </head>
   <body class="is-overview" data-active-panel="overview">
     <div class="data-load-status" id="dataLoadStatus" role="status" aria-live="polite" hidden>
@@ -417,7 +433,7 @@
       <div class="modal-overlay" data-modal-overlay></div>
       <div class="modal-stage">
         <button class="detail-sheet-handle" type="button" data-sheet-handle aria-label="상세 시트 접기" aria-expanded="true" aria-controls="modalContent"><span aria-hidden="true"></span></button>
-        <button class="ui-icon-button modal-close" id="modalClose" aria-label="상세 닫기">×</button>
+        <button class="ui-icon-button modal-close" id="modalClose" aria-label="상세 닫기"></button>
         <div id="modalContent"></div>
       </div>
     </dialog>
@@ -427,7 +443,7 @@
       <div class="mobile-filter-sheet__panel">
     <header class="mobile-filter-sheet__header">
       <h2 id="mobileCatalogFiltersTitle">필터</h2>
-      <button class="ui-icon-button mobile-filter-sheet__close" type="button" data-mobile-filter-close aria-label="필터 닫기">×</button>
+      <button class="ui-icon-button mobile-filter-sheet__close" type="button" data-mobile-filter-close aria-label="필터 닫기"></button>
     </header>
     <div class="mobile-filter-sheet__body"></div>
     <footer class="mobile-filter-sheet__actions">
@@ -460,57 +476,57 @@
       </button>
     </nav>
 
-    <button class="to-top" id="toTop" type="button" aria-label="맨 위로 이동">↑</button>
+    <button class="to-top" id="toTop" type="button" aria-label="맨 위로 이동"></button>
   <script type="importmap">
     {
       "imports": {
-        "#app/state": "./src/app-state.js?v=20261213-catalog",
-        "#app/services": "./src/app-services.js?v=20261213-catalog",
-        "#app/markup-core": "./src/markup-core.js?v=20261213-catalog",
-        "#app/anime-core": "./src/anime-core.js?v=20261213-catalog",
-        "#app/data-store": "./src/data-store.js?v=20261213-catalog",
-        "#app/search-data-decoder": "./src/search-data-decoder.js?v=20261213-catalog",
-        "#app/ui-elements": "./src/ui-elements.js?v=20261213-catalog",
-        "#app/catalog-metadata": "./src/catalog-metadata.js?v=20261213-catalog",
-        "#app/ui-markup": "./src/ui-markup.js?v=20261213-catalog",
-        "#app/table-list-view": "./src/table-list-view.js?v=20261213-catalog",
-        "#app/release-core": "./src/release-core.js?v=20261213-catalog",
-        "#app/scroll-affordance": "./src/scroll-affordance.js?v=20261213-catalog",
-        "#app/search-core": "./src/search-core.js?v=20261213-catalog",
-        "#app/search-engine": "./src/search-engine.js?v=20261213-catalog",
-        "#app/catalog-model": "./src/catalog-model.js?v=20261213-catalog",
-        "#app/collection-view": "./src/collection-view.js?v=20261213-catalog",
-        "#app/catalog-view": "./src/catalog-view.js?v=20261213-catalog",
-        "#app/route-parser": "./src/route-parser.js?v=20261213-catalog",
-        "#app/navigation": "./src/navigation.js?v=20261213-catalog",
-        "#app/search-feature": "./src/search-feature.js?v=20261213-catalog",
-        "#app/search-state": "./src/search-state.js?v=20261213-catalog",
-        "#app/search-controller": "./src/search-controller.js?v=20261213-catalog",
-        "#app/search-help-controller": "./src/search-help-controller.js?v=20261213-catalog",
-        "#app/bey-relations": "./src/bey-relations.js?v=20261213-catalog",
-        "#app/product-relations-core": "./src/product-relations-core.js?v=20261213-catalog",
-        "#app/part-name-core": "./src/part-name-core.js?v=20261213-catalog",
-        "#app/detail-view": "./src/detail-view.js?v=20261213-catalog",
-        "#app/detail-content": "./src/detail-content.js?v=20261213-catalog",
-        "#app/image-preview": "./src/image-preview.js?v=20261213-catalog",
-        "#app/floating-layer": "./src/floating-layer.js?v=20261213-catalog",
-        "#app/modal-context": "./src/modal-context.js?v=20261213-catalog",
-        "#app/style-loader": "./src/style-loader.js?v=20261213-catalog",
-        "#app/feature-loaders": "./src/feature-loaders.js?v=20261213-catalog",
-        "#app/shell-controller": "./src/shell-controller.js?v=20261213-catalog",
-        "#app/catalog-feature": "./src/catalog-feature.js?v=20261213-catalog",
-        "#app/modal-controller": "./src/modal-controller.js?v=20261213-catalog",
-        "#app/detail-controller": "./src/detail-controller.js?v=20261213-catalog",
-        "#app/route-controller": "./src/route-controller.js?v=20261213-catalog",
-        "#app/release-page": "./src/release-page.js?v=20261213-catalog",
-        "#app/character-usage": "./src/character-usage.js?v=20261213-catalog",
-        "#app/anime": "./src/anime.js?v=20261213-catalog",
-        "#app/anime-detail": "./src/anime-detail.js?v=20261213-catalog",
-        "#app/router": "./src/router.js?v=20261213-catalog",
-        "#app/entry": "./src/app-entry.js?v=20261213-catalog"
+        "#app/state": "./src/app-state.js?v=20261213-polish",
+        "#app/services": "./src/app-services.js?v=20261213-polish",
+        "#app/markup-core": "./src/markup-core.js?v=20261213-polish",
+        "#app/anime-core": "./src/anime-core.js?v=20261213-polish",
+        "#app/data-store": "./src/data-store.js?v=20261213-polish",
+        "#app/search-data-decoder": "./src/search-data-decoder.js?v=20261213-polish",
+        "#app/ui-elements": "./src/ui-elements.js?v=20261213-polish",
+        "#app/catalog-metadata": "./src/catalog-metadata.js?v=20261213-polish",
+        "#app/ui-markup": "./src/ui-markup.js?v=20261213-polish",
+        "#app/table-list-view": "./src/table-list-view.js?v=20261213-polish",
+        "#app/release-core": "./src/release-core.js?v=20261213-polish",
+        "#app/scroll-affordance": "./src/scroll-affordance.js?v=20261213-polish",
+        "#app/search-core": "./src/search-core.js?v=20261213-polish",
+        "#app/search-engine": "./src/search-engine.js?v=20261213-polish",
+        "#app/catalog-model": "./src/catalog-model.js?v=20261213-polish",
+        "#app/collection-view": "./src/collection-view.js?v=20261213-polish",
+        "#app/catalog-view": "./src/catalog-view.js?v=20261213-polish",
+        "#app/route-parser": "./src/route-parser.js?v=20261213-polish",
+        "#app/navigation": "./src/navigation.js?v=20261213-polish",
+        "#app/search-feature": "./src/search-feature.js?v=20261213-polish",
+        "#app/search-state": "./src/search-state.js?v=20261213-polish",
+        "#app/search-controller": "./src/search-controller.js?v=20261213-polish",
+        "#app/search-help-controller": "./src/search-help-controller.js?v=20261213-polish",
+        "#app/bey-relations": "./src/bey-relations.js?v=20261213-polish",
+        "#app/product-relations-core": "./src/product-relations-core.js?v=20261213-polish",
+        "#app/part-name-core": "./src/part-name-core.js?v=20261213-polish",
+        "#app/detail-view": "./src/detail-view.js?v=20261213-polish",
+        "#app/detail-content": "./src/detail-content.js?v=20261213-polish",
+        "#app/image-preview": "./src/image-preview.js?v=20261213-polish",
+        "#app/floating-layer": "./src/floating-layer.js?v=20261213-polish",
+        "#app/modal-context": "./src/modal-context.js?v=20261213-polish",
+        "#app/style-loader": "./src/style-loader.js?v=20261213-polish",
+        "#app/feature-loaders": "./src/feature-loaders.js?v=20261213-polish",
+        "#app/shell-controller": "./src/shell-controller.js?v=20261213-polish",
+        "#app/catalog-feature": "./src/catalog-feature.js?v=20261213-polish",
+        "#app/modal-controller": "./src/modal-controller.js?v=20261213-polish",
+        "#app/detail-controller": "./src/detail-controller.js?v=20261213-polish",
+        "#app/route-controller": "./src/route-controller.js?v=20261213-polish",
+        "#app/release-page": "./src/release-page.js?v=20261213-polish",
+        "#app/character-usage": "./src/character-usage.js?v=20261213-polish",
+        "#app/anime": "./src/anime.js?v=20261213-polish",
+        "#app/anime-detail": "./src/anime-detail.js?v=20261213-polish",
+        "#app/router": "./src/router.js?v=20261213-polish",
+        "#app/entry": "./src/app-entry.js?v=20261213-polish"
       }
     }
   </script>
-  <script type="module" src="./src/bootstrap.js?v=20261213-catalog"></script>
+  <script type="module" src="./src/bootstrap.js?v=20261213-polish"></script>
   </body>
 </html>

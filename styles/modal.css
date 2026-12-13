@@ -577,11 +577,9 @@ dialog[open] .product-modal-name {
   position: absolute;
   z-index: 1;
   left: 50%;
-  bottom: -8px;
-  width: 44px;
-  min-width: 44px;
-  height: 32px;
-  min-height: 32px;
+  bottom: calc((var(--modal-description-padding-y) - var(--touch-target-min)) / 2);
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
   display: none;
   align-items: center;
   justify-content: center;
@@ -600,18 +598,17 @@ dialog[open] .product-modal-name {
   content: "";
   position: relative;
   z-index: 1;
-  width: 8px;
-  height: 8px;
-  border-right: 1.8px solid currentColor;
-  border-bottom: 1.8px solid currentColor;
-  transform: translateY(-25%) rotate(45deg);
+  width: var(--icon-size);
+  height: var(--icon-size);
+  background: currentColor;
+  mask: url(../assets/ui/down.svg) center/contain no-repeat;
   transition: transform var(--motion-fast) var(--ease-standard);
 }
 
 .modal-description-toggle::after {
   content: "";
   position: absolute;
-  inset: 4px 8px;
+  inset: 10px 8px;
   z-index: 0;
   border-radius: var(--radius-control-sm);
   background: transparent;
@@ -620,7 +617,7 @@ dialog[open] .product-modal-name {
 }
 
 .modal-description-toggle[aria-expanded="true"]::before {
-  transform: translateY(25%) rotate(225deg);
+  transform: rotate(180deg);
 }
 
 .modal-info-slot.is-expandable .modal-description-toggle {
@@ -755,16 +752,15 @@ dialog[open] .modal-art > .bey-image {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: var(--border-subtle);
-  border-radius: var(--radius-pill);
-  background: var(--ui-surface-raised);
-  box-shadow: var(--shadow-card-rest);
-  font-size: var(--font-sm);
+  border: 0;
+  background: none;
+  box-shadow: none;
+  font-size: var(--font-control);
   font-weight: var(--font-weight-strong);
   text-align: center;
   white-space: nowrap;
   color: var(--ui-accent);
-  font-variant-numeric: var(--stat-value-font-variant, normal);
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-track {
@@ -772,7 +768,7 @@ dialog[open] .modal-art > .bey-image {
   display: block;
   width: 100%;
   min-width: var(--stat-track-min-width, auto);
-  height: 8px;
+  height: 6px;
   overflow: hidden;
   background: var(--stat-track-bg);
   border-radius: 4px;
@@ -875,7 +871,6 @@ dialog[open] .modal-info.part-modal-info .modal-name {
   --stat-track-min-width: 0;
   --stat-value-width: var(--stat-value-column);
   --stat-value-min-width: var(--stat-value-column);
-  --stat-value-font-variant: tabular-nums;
 }
 
 dialog[open] .modal-step {
@@ -898,37 +893,6 @@ dialog[open] .modal-step-prev {
 dialog[open] .modal-step-next {
   left: auto;
   right: calc((var(--modal-vw, 100vw) - var(--modal-w, min(720px, calc(100vw - 48px)))) / 2 + var(--modal-step-end-offset));
-}
-
-dialog[open] .modal-step::before,
-dialog[open] .modal-step::after {
-  content: "";
-  display: block;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 12px;
-  height: 2px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: currentColor;
-  transform-origin: center;
-}
-
-dialog[open] .modal-step-prev::before {
-  transform: translate(-50%, -50%) translateY(-4px) rotate(-45deg);
-}
-
-dialog[open] .modal-step-prev::after {
-  transform: translate(-50%, -50%) translateY(4px) rotate(45deg);
-}
-
-dialog[open] .modal-step-next::before {
-  transform: translate(-50%, -50%) translateY(-4px) rotate(45deg);
-}
-
-dialog[open] .modal-step-next::after {
-  transform: translate(-50%, -50%) translateY(4px) rotate(-45deg);
 }
 
 @media (hover: hover) and (pointer: fine) {

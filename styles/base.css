@@ -35,13 +35,13 @@
   --font-weight-strong: 560;
   --font-weight-selected: 650;
   --font-weight-title: 700;
-  --ui-radius: 12px;
+  --ui-radius: 4px;
   --radius-control: var(--ui-radius);
-  --radius-control-sm: 10px;
+  --radius-control-sm: var(--radius-control);
   --radius-card: var(--ui-radius);
   --radius-section: var(--ui-radius);
-  --radius-floating: var(--ui-radius);
-  --radius-modal: 24px;
+  --radius-floating: 8px;
+  --radius-modal: 16px;
   --radius-pill: 999px;
   --space-1: 4px;
   --space-2: 8px;
@@ -51,9 +51,14 @@
   --space-6: 24px;
   --touch-target-min: 44px;
   --topbar-height: 72px;
-  --inline-icon-control-size: 30px;
-  --control-height-compact: 32px;
-  --control-height-default: 38px;
+  --inline-icon-control-size: 36px;
+  --icon-size: 18px;
+  --font-control: .875rem;
+  --badge-height: 21px;
+  --chip-height: 28px;
+  --field-height: 40px;
+  --control-height-compact: 36px;
+  --control-height-default: 36px;
   --icon-control-size: var(--touch-target-min);
   --border-subtle: 1px solid var(--ui-stroke-subtle);
   --border-line: 1px solid var(--ui-line);
@@ -66,12 +71,12 @@
   --motion-preset-popover-enter: fluent-popover-enter var(--motion-enter) var(--ease-emphasized) both;
   --motion-preset-fade-in: fluent-fade-in var(--motion-standard) var(--ease-standard) both;
   --ui-panel-radius: var(--radius-floating);
-  --filter-dropdown-height: 48px;
+  --filter-dropdown-height: var(--field-height);
   --filter-dropdown-gap: var(--space-3);
-  --search-box-height: 48px;
+  --search-box-height: var(--field-height);
   --floating-layer-gap: var(--space-2);
   --floating-layer-edge: var(--space-3);
-  --compact-search-height: 48px;
+  --compact-search-height: var(--field-height);
   --compact-search-padding: 0 12px 0 8px;
   --compact-search-gap: 8px;
   --compact-search-scope-height: var(--control-height-compact);
@@ -230,22 +235,19 @@ a,
 
 .catalog-dropdown summary::after {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: var(--icon-size);
+  height: var(--icon-size);
   position: absolute;
   top: 50%;
-  right: 14px;
-  flex: none;
-  margin-left: 0;
-  border-right: 1.8px solid currentColor;
-  border-bottom: 1.8px solid currentColor;
-  color: var(--ui-muted);
-  transform: translateY(-60%) rotate(45deg);
+  right: 12px;
+  background: var(--ui-muted);
+  mask: url(../assets/ui/down.svg) center/contain no-repeat;
+  transform: translateY(-50%);
   transition: transform var(--motion-compact) ease, color var(--motion-compact) ease;
 }
 
 .catalog-dropdown[open] summary::after {
-  transform: translateY(-40%) rotate(225deg);
+  transform: translateY(-50%) rotate(180deg);
 }
 
 .catalog-dropdown summary:focus,
@@ -494,27 +496,6 @@ dialog[open] .modal-scroll-area::-webkit-scrollbar-corner,
 
 .search-clear[hidden] {
   display: none;
-}
-
-.search-clear::before,
-.search-clear::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 12px;
-  height: 1.8px;
-  border-radius: var(--radius-pill);
-  background: currentColor;
-  transform-origin: center;
-}
-
-.search-clear::before {
-  transform: translate(-50%, -50%) rotate(45deg);
-}
-
-.search-clear::after {
-  transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 .search-clear:focus-visible,
@@ -973,6 +954,8 @@ html.route-booting .to-top {
 }
 
 .data-load-status {
+  width: max-content;
+  max-width: calc(100% - 2 * var(--page-gutter));
   position: fixed;
   left: 50%;
   bottom: var(--space-5);
@@ -983,7 +966,7 @@ html.route-booting .to-top {
   align-items: center;
   gap: var(--space-2);
   border: var(--border-subtle);
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-floating);
   background: var(--ui-surface-raised);
   color: var(--ui-text);
   box-shadow: var(--shadow-floating);
@@ -1012,8 +995,18 @@ html.route-booting .to-top {
 }
 
 .data-load-status button {
-  min-height: 32px;
+  min-height: var(--control-height-default);
+  flex: none;
+  font-size: var(--font-control);
+  background: var(--ui-badge-emphasis-bg);
+  color: var(--ui-badge-emphasis-text);
+  border: 0;
+  border-radius: var(--radius-control);
   padding: var(--space-1) var(--space-3);
+}
+
+@media (max-width: 39.999rem) {
+  .data-load-status { bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + var(--space-3)); }
 }
 
 @keyframes data-load-spin {

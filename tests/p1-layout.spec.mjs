@@ -427,6 +427,7 @@ test("catalog detail photos sit beside wide modals and above descriptions in nar
       expect(photo.right).toBeCloseTo(frame.right, 0);
       expect(photo.left - body.right).toBeGreaterThanOrEqual(23);
     } else {
+      expect(Math.abs(frame.left - (page.viewportSize().width - frame.right))).toBeLessThanOrEqual(1);
       expect(photo.width).toBeGreaterThan(130);
       expect(photo.right).toBeLessThanOrEqual(title.left);
       expect(photo.right).toBeLessThanOrEqual(tags.left);

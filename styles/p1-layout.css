@@ -360,11 +360,6 @@
   .category-section-tabs {
     width: min(100%, 11rem);
   }
-  .category-page__empty {
-    margin: 0;
-    padding-block: var(--space-3);
-    color: var(--ui-muted);
-  }
   .anime-panel .anime-character-grid {
     --catalog-grid-min-card-width: clamp(15rem, 26%, 17rem);
     --catalog-grid-gap: 14px;
@@ -726,7 +721,7 @@
       height: var(--modal-h);
       place-items: stretch;
       background: var(--ui-surface-raised);
-      border-radius: 24px 24px 0 0;
+      border-radius: var(--radius-modal) var(--radius-modal) 0 0;
       box-shadow: 0 -8px 32px rgb(0 0 0 / .18);
       transform: translateY(var(--sheet-drag-offset, var(--sheet-rest-offset, 0px)));
       transition: transform var(--motion-enter) var(--ease-emphasized);
@@ -742,7 +737,7 @@
       padding: 0 0 env(safe-area-inset-bottom, 0px);
       box-sizing: border-box;
       border: 0;
-      border-radius: 24px 24px 0 0;
+      border-radius: var(--radius-modal) var(--radius-modal) 0 0;
       background: transparent;
       color: var(--ui-muted);
       z-index: 400;
@@ -783,7 +778,7 @@
       max-width: var(--modal-w);
       max-height: var(--modal-h);
       border: 0;
-      border-radius: 24px 24px 0 0;
+      border-radius: var(--radius-modal) var(--radius-modal) 0 0;
       box-shadow: 0 -8px 32px rgb(0 0 0 / .18);
     }
     #detailModal[open][data-presentation="sheet"] .modal-close {

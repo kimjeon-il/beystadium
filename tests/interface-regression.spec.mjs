@@ -456,8 +456,9 @@ test("catalog query chips split designated attributes and keep sort alignment st
 
   await searchInput.fill(query);
   await expect(queryChips).toHaveCount(2);
-  await expect(queryChips.nth(0)).toHaveText(/스톰 페가시스\s*×/);
-  await expect(queryChips.nth(1)).toHaveText(/공격형\s*×/);
+  await expect(queryChips.nth(0)).toHaveText(/스톰 페가시스/);
+  await expect(queryChips.nth(1)).toHaveText(/공격형/);
+  await expect(queryChips.first().locator(".active-query-chip__remove")).toHaveCSS("mask-image", /close\.svg/);
   await expect(queryChips.nth(0)).toHaveAttribute("aria-label", "검색어 “스톰 페가시스” 제거");
   await expect(queryChips.nth(1)).toHaveAttribute("aria-label", "검색어 “공격형” 제거");
   await expect.poll(async () => (await routeState()).query).toBe(query);
@@ -630,8 +631,8 @@ test("persistent selections share badge and segment styles in both themes", { ta
     await expect(page.locator("#releaseSearchInput")).toHaveCSS("font-size", "15px");
 
     await page.goto("/#search?q=BX-01&scope=product");
-    expect(await badgeStyle(page.locator('.search-category-button[aria-pressed="false"]').first())).toEqual(normal);
-    expect(await badgeStyle(page.locator('.search-category-button[aria-pressed="true"]'))).toEqual(selected);
+    expect(await badgeStyle(page.locator('.search-category-button[aria-pressed="false"]').first())).toEqual(testInfo.project.name === "mobile" ? { ...normal, padding: "3px 5px" } : normal);
+    expect(await badgeStyle(page.locator('.search-category-button[aria-pressed="true"]'))).toEqual(testInfo.project.name === "mobile" ? { ...selected, padding: "3px 5px" } : selected);
 
     await page.goto("/#anime-character");
     const mediaTabs = page.locator(".anime-panel .category-section-tabs");
@@ -869,15 +870,15 @@ test("shared interface controls keep tokenized sizes and timings", { tag: "@visu
   }, mobile);
 
   expect(catalogControls.tokens).toEqual({
-    inline: "30px",
-    compact: "32px",
-    default: "38px",
+    inline: mobile ? "44px" : "36px",
+    compact: "36px",
+    default: "36px",
     icon: "44px",
     compactMotion: "160ms",
     standardMotion: "180ms"
   });
-  expect(catalogControls.help).toEqual([30, 30]);
-  expect(catalogControls.searchScope[1]).toBe(32);
+  expect(catalogControls.help).toEqual(mobile ? [44, 44] : [36, 36]);
+  expect(catalogControls.searchScope[1]).toBe(36);
   expect(catalogControls.dropdownItem[1]).toBe(28);
   expect(catalogControls.toTop).toEqual([44, 44]);
   expect(catalogControls.drawerClose).toEqual(mobile ? [0, 0] : [44, 44]);
@@ -909,7 +910,7 @@ test("shared interface controls keep tokenized sizes and timings", { tag: "@visu
   });
   expect(modalControls.close).toEqual([44, 44]);
   modalControls.steps.forEach(step => expect(step).toEqual([44, 44]));
-  expect(modalControls.scrollMarginTop).toBe(mobile ? 42 : 70);
+  expect(modalControls.scrollMarginTop).toBe(mobile ? 44 : 70);
 });
 
 test("keyboard focus indicators stay visible across interface surfaces", async ({ page }, testInfo) => {

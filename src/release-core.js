@@ -2,12 +2,8 @@ import { productDisplayFallbackRegions, resolveProductDisplayName, resolveProduc
 import { appState } from "#app/state";
 import { BeystadiumDataStore, productItems, productItemsById, rareBeyGetItems } from "#app/data-store";
 import { tableListControlsMarkup } from "#app/table-list-view";
-import { segmentButtonMarkup } from "#app/ui-markup";
+import { regionTabsMarkup, regionLabels as releaseRegionLabels } from "#app/ui-markup";
 
-const releaseRegionLabels = {
-  kr: "한국",
-  jp: "일본"
-};
 const releaseSeriesLabels = {
   topblade: "탑블레이드",
   "metal fight": "메탈베이블레이드",
@@ -161,9 +157,7 @@ const releaseKindSortValue = kind => {
   if (value.includes("게임")) return 3;
   return 4;
 };
-const releaseRegionTabs = () => `<div class="release-region-tabs ui-segment-group" role="group" aria-label="출시 지역">
-  ${Object.entries(releaseRegionLabels).map(([value, label]) => segmentButtonMarkup({ value, label, active: appState.release.region === value, dataAttr: "data-release-region" })).join("")}
-</div>`;
+const releaseRegionTabs = () => regionTabsMarkup(appState.release.region, "data-release-region", "출시 지역");
 const releaseControls = () => tableListControlsMarkup({
   label: "발매목록 필터",
   before: releaseRegionTabs(),

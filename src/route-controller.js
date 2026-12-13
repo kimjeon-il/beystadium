@@ -107,7 +107,7 @@ const primaryRouteOpeners = {
     activatePrimarySection("overview", { preserveSearch });
   },
   "category-manga-volumes": async (route, { preserveSearch }) => {
-    const { renderVolumes } = await import("./volumes.js?v=20261213-catalog");
+    const { renderVolumes } = await import("./volumes.js?v=20261213-polish");
     renderVolumes(route);
     activatePrimarySection("manga-volumes", { preserveSearch });
   },

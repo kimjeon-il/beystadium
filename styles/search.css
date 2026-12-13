@@ -75,7 +75,7 @@
   grid-template-areas: "kind title";
   align-items: center;
   gap: 4px 8px;
-  padding: 10px;
+  padding: var(--space-3) 0;
   border: 0;
   border-radius: var(--radius-control-sm);
   background: transparent;
@@ -180,7 +180,7 @@
   left: 0;
   right: 0;
   z-index: 65;
-  padding: var(--space-2);
+  padding: var(--space-2) var(--space-3);
   display: grid;
   gap: var(--space-2);
   overflow-x: hidden;
@@ -211,7 +211,7 @@
 
 .search-preview-all {
   min-height: var(--control-height-default);
-  padding: 0 11px;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -246,17 +246,6 @@
   color: var(--ui-muted);
   font-size: var(--font-sm);
   font-weight: var(--font-weight-regular);
-}
-
-.search-empty {
-  justify-self: center;
-  margin: 0;
-  padding: 34px 0;
-  color: var(--ui-muted);
-  font-size: var(--font-md);
-  font-weight: var(--font-weight-regular);
-  line-height: 1.5;
-  text-align: center;
 }
 
 .search-results-summary {

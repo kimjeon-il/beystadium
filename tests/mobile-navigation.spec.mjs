@@ -31,7 +31,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     expect(layout.minimumTarget).toBeGreaterThanOrEqual(44);
     expect(layout.searchTop).toBeGreaterThanOrEqual(16);
     expect(layout.searchTop).toBeLessThanOrEqual(32);
-    if (visual) await expect(search).toHaveCSS("height", "48px");
+    if (visual) await expect(search).toHaveCSS("height", "40px");
     expect(errors).toEqual([]);
   });
 
@@ -97,10 +97,10 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
         expect(sizing.searchHeight).toBeCloseTo(40, 3);
         expect(sizing.searchRadius).toBe("0px");
         expect(sizing.borderWidth).toBe("0px");
-        expect(sizing.summaryHeight).toBeCloseTo(32, 3);
-        expect(sizing.summaryRadius).toBe("10px");
-        expect(sizing.helpWidth).toBeCloseTo(30, 3);
-        expect(sizing.helpHeight).toBeCloseTo(30, 3);
+        expect(sizing.summaryHeight).toBeCloseTo(36, 3);
+        expect(sizing.summaryRadius).toBe("4px");
+        expect(sizing.helpWidth).toBeCloseTo(44, 3);
+        expect(sizing.helpHeight).toBeCloseTo(44, 3);
       }
     }
 
@@ -125,10 +125,10 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     expect(searchHighlight.scopeShadow).not.toBe("none");
     if (visual) {
       expect(searchHighlight.searchHeight).toBe(40);
-      expect(searchHighlight.helpWidth).toBe(30);
-      expect(searchHighlight.helpHeight).toBe(30);
-      expect(searchHighlight.scopeHeight).toBe(32);
-      expect(searchHighlight.summaryHeight).toBe(32);
+      expect(searchHighlight.helpWidth).toBe(44);
+      expect(searchHighlight.helpHeight).toBe(44);
+      expect(searchHighlight.scopeHeight).toBe(36);
+      expect(searchHighlight.summaryHeight).toBe(36);
     }
     expect(Math.abs(searchHighlight.scopeCenterOffset)).toBeLessThanOrEqual(0.5);
     expect(Math.abs(searchHighlight.summaryCenterOffset)).toBeLessThanOrEqual(0.5);
@@ -153,9 +153,9 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
       expect(menuSpacing.gap).toBe(4);
       expect(menuSpacing.paddingTop).toBe(8);
       expect(menuSpacing.paddingBottom).toBe(8);
-      expect(menuSpacing.itemHeights.every(height => Math.abs(height - 32) < .01)).toBe(true);
+      expect(menuSpacing.itemHeights.every(height => Math.abs(height - 36) < .01)).toBe(true);
     }
-    if (visual) expect(menuSpacing.centerSteps.every(step => Math.abs(step - 36) < .01)).toBe(true);
+    if (visual) expect(menuSpacing.centerSteps.every(step => Math.abs(step - 40) < .01)).toBe(true);
     expect(menuSpacing.centerSteps.every((step, index) => step >= (menuSpacing.itemHeights[index] + menuSpacing.itemHeights[index + 1]) / 2 - 1)).toBe(true);
 
     await page.keyboard.press("Escape");
@@ -167,7 +167,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
       return [rect.width, rect.height];
     });
     expect(clearSize.every(size => size >= 24)).toBe(true);
-    if (visual) expect(clearSize).toEqual([30, 30]);
+    if (visual) expect(clearSize).toEqual([44, 44]);
   });
 
   test("catalog uses two columns and applies the filter sheet", async ({ page }) => {
@@ -234,7 +234,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     expect(paginationSize.width).toBeGreaterThanOrEqual(24);
     expect(paginationSize.height).toBeGreaterThanOrEqual(24);
     if (visual) {
-      expect(paginationSize.height).toBeCloseTo(34, 3);
+      expect(paginationSize.height).toBeCloseTo(36, 3);
     }
 
     const cardParity = await firstCard.evaluate(element => {
@@ -283,7 +283,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     expect(sheetControls.closeSize[1]).toBeGreaterThanOrEqual(44);
     if (visual) {
       expect(sheetControls.optionHeight).toBeCloseTo(28, 3);
-      expect(sheetControls.actionHeight).toBeCloseTo(38, 3);
+      expect(sheetControls.actionHeight).toBeCloseTo(36, 3);
       expect(sheetControls.closeSize[0]).toBeCloseTo(44, 3);
       expect(sheetControls.closeSize[1]).toBeCloseTo(44, 3);
     }
@@ -492,7 +492,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     }));
     if (visual) {
       await expect.poll(resultSurface).toEqual({
-        background: "rgba(0, 0, 0, 0)", borderWidth: "0px", padding: "10px", minHeight: "52px"
+        background: "rgba(0, 0, 0, 0)", borderWidth: "0px", padding: "12px 0px", minHeight: "52px"
       });
     }
     expect(errors).toEqual([]);
@@ -531,7 +531,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
     if (visual) {
       const sheetRect = await shell.boundingBox();
       expect(backGeometry.left).toBe(11);
-      expect(backGeometry.top).toBe(Math.round(sheetRect.y + 40 + 11));
+      expect(backGeometry.top).toBe(Math.round(sheetRect.y + 44 + 11));
       expect(backGeometry.width).toBe(44);
       expect(backGeometry.height).toBe(44);
     }
@@ -639,7 +639,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
           expect(appearance.left).toBe(Math.round((appearance.viewportWidth - expectedWidth) / 2));
           expect(appearance.top).toBe(Math.round((appearance.viewportHeight - expectedHeight) / 2));
           expect(appearance.borderWidth).toBeGreaterThan(0);
-          expect(appearance.radius).toBe(24);
+          expect(appearance.radius).toBe(16);
         }
         expect(appearance.shadow).not.toBe("none");
       }
@@ -839,7 +839,7 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
       if (visual) {
         expect(desktopAppearance.overlay).toBe(desktopAppearance.scrim);
         expect(desktopAppearance.borderWidth).toBeGreaterThan(0);
-        expect(desktopAppearance.radius).toBe(24);
+        expect(desktopAppearance.radius).toBe(16);
         expect(desktopAppearance.shadow).not.toBe("none");
       }
     }
