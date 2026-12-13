@@ -401,7 +401,7 @@
   }
   a.anime-character-bey-chip:focus-visible,
   a.bey-relation-badge:focus-visible,
-  a.illustrated-part:focus-visible,
+  a.illustrated-relation:focus-visible,
   a.anime-character-bey-popover__chip:focus-visible {
     outline: var(--ui-focus-outline);
     outline-offset: -2px;

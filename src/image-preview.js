@@ -138,6 +138,7 @@ function hideLinkImagePreview() {
 function revealLinkImagePreview(anchor, source, token) {
   if (token !== requestToken || anchor !== activeAnchor || source !== activeSource) return;
   const preview = ensurePreviewElement(anchor);
+  preview.classList.toggle("user-portrait-preview", anchor.classList.contains("bey-character-link"));
   previewImage.src = source;
   preview.hidden = false;
   preview.classList.remove("is-visible");

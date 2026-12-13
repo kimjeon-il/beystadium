@@ -83,7 +83,7 @@ test("part names share the user and composition badge treatment with or without 
 
   await page.goto(`/#${storm}`);
   await expect(modal.locator(".bey-character-link").first()).toBeVisible();
-  const userStyle = await badgeStyle(".bey-character-link");
+  const userStyle = await badgeStyle(".bey-users .bey-relation-badge");
   await expect(modal.locator(".mounted-link img")).toHaveCount(0);
   expect(await badgeStyle(".mounted-link")).toEqual(userStyle);
   await expect(modal.locator(".bey-users")).toHaveCSS("border-top-width", "0px");
@@ -114,7 +114,15 @@ test("verified Metal Bey users support keyboard navigation and character portrai
     const parent = node.parentElement.getBoundingClientRect();
     return { height: rect.height, left: rect.left, right: rect.right, parentLeft: parent.left, parentRight: parent.right };
   });
-  expect(userBox.height).toBe(28);
+  const portrait = user.locator(".user-portrait");
+  await portrait.scrollIntoViewIfNeeded();
+  await expect(portrait.locator("img")).toHaveAttribute("src", /kang-ta\/metal-fight\.png/);
+  await expect.poll(() => portrait.locator("img").evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  const square = await portrait.boundingBox();
+  expect(square.width).toBe(square.height);
+  await expect(portrait.locator("img")).toHaveCSS("height", `${square.height * 2}px`);
+  await expect(user.locator(".bey-relation-badge")).toHaveCSS("height", "28px");
+  expect(userBox.height).toBeGreaterThan(square.height);
   expect(userBox.left).toBeGreaterThanOrEqual(userBox.parentLeft - 1);
   expect(userBox.right).toBeLessThanOrEqual(userBox.parentRight + 1);
   await expect(modal.locator(".bey-users .bey-relation-badge span, .bey-users .bey-relation-badge strong, .bey-users .bey-relation-badge b")).toHaveCount(0);

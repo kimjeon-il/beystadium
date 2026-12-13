@@ -4,6 +4,7 @@ import { appServices } from "#app/services";
 import { versionAssetUrl, animeInfo, productItems, catalogCoreItemsById } from "#app/data-store";
 import { escapeAttributeValue, escapeHtml } from "#app/markup-core";
 import { resolveProductDisplayName } from "#app/product-relations-core";
+import { characterPortraitImage, characterUsageGroups } from "#app/character-usage";
 import { relatedBeyProducts, relatedBeyCharacters } from "#app/bey-relations";
 import { anchoredLayerPosition } from "#app/floating-layer";
 import {
@@ -70,16 +71,15 @@ const modalTitle = (text, className = "") => `<h3 class="${["modal-name", classN
 const detailSectionMarkup = (title, content, { className = "", contentClass = "bey-relation-list" } = {}) => content
   ? `<section class="${["modal-section", "bey-relation-section", className].filter(Boolean).join(" ")}"><h4 class="mounted-title">${escapeHtml(title)}</h4><div class="${contentClass}">${content}</div></section>`
   : "";
-const detailRelationBadge = (label, className, attributes = {}, secondaryLabel = "", image = "") => {
+const detailRelationBadge = (label, className, attributes = {}, secondaryLabel = "", thumbnail = "") => {
   const tag = attributes.href ? "a" : attributes.type === "button" ? "button" : "span";
   const attrs = Object.entries(attributes).map(([key, value]) => ` ${key}="${escapeAttributeValue(value)}"`).join("");
   const content = secondaryLabel
     ? `<span>${escapeHtml(label)}</span> <span class="detail-badge-secondary">${escapeHtml(secondaryLabel)}</span>`
     : escapeHtml(label);
-  const style = image ? "illustrated-part" : "bey-relation-badge";
-  const badge = image ? `<span class="bey-relation-badge">${content}</span>` : content;
-  const thumb = image ? `<img class="part-thumbnail" alt="" src="${escapeAttributeValue(versionAssetUrl(image))}" loading="lazy">` : "";
-  return `<${tag} class="${[style, className].filter(Boolean).join(" ")}"${attrs}>${thumb}${badge}</${tag}>`;
+  const style = thumbnail ? "illustrated-relation" : "bey-relation-badge";
+  const badge = thumbnail ? `<span class="bey-relation-badge">${content}</span>` : content;
+  return `<${tag} class="${[style, className].filter(Boolean).join(" ")}"${attrs}>${thumbnail}${badge}</${tag}>`;
 };
 function beyModalTags(item) {
   return modalTagGroup(orderedModalTagMarkup([beySystemTag(item), battleTypeTag(item), spinTag(item)]), "bey-modal-tags");
@@ -245,7 +245,9 @@ const beyPartSection = (title, bey, partIds, region, className = "") => {
     const name = names[index];
     const type = partDetailTypeLabel(part);
     const accessibleName = type && names.indexOf(name) !== names.lastIndexOf(name) ? { "aria-label": `${name} ${type} 상세 보기` } : {};
-    return detailRelationBadge(name, "mounted-link", { href: `#${part.id}`, "data-part-id": part.id, ...accessibleName, ...beyPartPreviewAttributes(bey, part) }, "", bey.partPreviewImages?.[part.id] || (bey.series !== "x" ? part.image : ""));
+    const image = bey.partPreviewImages?.[part.id] || (bey.series !== "x" ? part.image : "");
+    const thumbnail = image ? `<img class="part-thumbnail" alt="" src="${escapeAttributeValue(versionAssetUrl(image))}" loading="lazy">` : "";
+    return detailRelationBadge(name, "mounted-link", { href: `#${part.id}`, "data-part-id": part.id, ...accessibleName, ...beyPartPreviewAttributes(bey, part) }, "", thumbnail);
   }).join("");
   return detailSectionMarkup(title, links, { className: ["mounted-parts", className].filter(Boolean).join(" ") });
 };
@@ -263,13 +265,19 @@ function beyDetailSections(item, region) {
       "aria-label": `${name} ${isRandom ? "무작위 구성 후보" : "포함 제품"} 상세 보기`
     });
   }).join("");
-  const characters = relatedBeyCharacters(item, animeInfo.characters, catalogCoreItemsById).filter(character => character.id).map(character =>
-    detailRelationBadge(character.name, "bey-character-link", {
+  const characters = relatedBeyCharacters(item, animeInfo.characters, catalogCoreItemsById).map(character => {
+    const usage = characterUsageGroups(character).find(group => group.season && group.beyIds?.includes(item.id));
+    const image = characterPortraitImage(character, usage?.season) || characterPortraitImage(character);
+    const thumbnail = image
+      ? `<span class="user-portrait"><img alt="" src="${escapeAttributeValue(versionAssetUrl(image))}" loading="lazy" decoding="async"></span>`
+      : "";
+    return detailRelationBadge(character.name, "bey-character-link", {
       href: `#${character.id}`,
       "data-character-id": character.id,
+      ...(image ? { "data-image-preview-src": image } : {}),
       "aria-label": `${character.name} 사용 확인된 제품 사용자 상세 보기`
-    })
-  ).join("");
+    }, "", thumbnail);
+  }).join("");
   return `${mounted}${bundled}${detailSectionMarkup("포함 제품", products, { className: "bey-products" })}${detailSectionMarkup("사용자", characters, { className: "bey-users" })}`;
 }
 

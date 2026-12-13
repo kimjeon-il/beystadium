@@ -170,6 +170,14 @@ function openDetail(id, options = {}) {
   if (!modalContentRoot) return;
   bindModalStepButtons({ item: detailOptions });
   bindCatalogModalBack(modalContentRoot);
+  modalContentRoot.querySelectorAll(".user-portrait img").forEach(image => {
+    const removePortrait = () => {
+      image.closest(".bey-character-link")?.removeAttribute("data-image-preview-src");
+      image.parentElement?.remove();
+    };
+    if (image.complete && !image.naturalWidth) removePortrait();
+    else image.addEventListener("error", removePortrait, { once: true });
+  });
   modalContentRoot.querySelectorAll(".mounted-link").forEach(link => link.addEventListener("click", event => {
     event.preventDefault();
     if (!link.dataset.partId) return;

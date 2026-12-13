@@ -277,11 +277,21 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
 /* All detail modes share the same relation links and title. */
 .detail-number {display:none}
 .part-thumbnail {width:46px;height:46px;object-fit:contain}
-.illustrated-part {
+.bey-users .bey-relation-list {align-items:flex-end;column-gap:12px}
+.user-portrait {
+  display:block;position:relative;width:64px;aspect-ratio:1;overflow:hidden;
+  background:var(--ui-control);border-radius:var(--radius-control)
+}
+/* Show the upper half of the original illustration in both square views. */
+:is(.user-portrait,.user-portrait-preview) > img {
+  position:absolute;inset:0 auto auto 0;width:100%;height:200%;
+  max-width:none;max-height:none;object-fit:cover;border-radius:0
+}
+.illustrated-relation {
   display:inline-flex;flex-direction:column;align-items:center;gap:4px;min-width:0;max-width:100%;
   border-radius:var(--radius-control);text-decoration:none
 }
-.illustrated-part > .bey-relation-badge {text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+.illustrated-relation > .bey-relation-badge {text-align:center;word-break:keep-all;overflow-wrap:anywhere}
 .bey-relation-list:has(.part-thumbnail) {align-items:start;justify-items:center}
 .bey-relation-list:has(.part-thumbnail) > .bey-relation-badge {align-self:end;text-align:center}
 
@@ -488,7 +498,7 @@ body :is(button, a, summary, select):focus-visible, .catalog-card:has(.catalog-c
 }
 @media (hover: hover) and (pointer: fine) {
   :is(button,a):is(.anime-character-bey-chip, .anime-character-bey-popover__chip,.anime-character-bey-more, .bey-relation-badge):not(.bey-product-link):hover,
-  .illustrated-part:hover > .bey-relation-badge {
+  .illustrated-relation:hover > .bey-relation-badge {
     color:var(--ui-accent);background:var(--ui-selected-bg);
   }
 }
