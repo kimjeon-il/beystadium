@@ -107,7 +107,10 @@ test("desktop dialog geometry and modality survive switching to a sheet and back
   await page.goto(characterRoute);
   await settled(page);
   const before = await geometry(page);
-  expect(before).toEqual({ left: 240, top: 110, width: 960, height: 680, bottom: 790 });
+  expect(before).toMatchObject({ left: 240, width: 960 });
+  expect(before.height).toBeGreaterThan(260);
+  expect(before.height).toBeLessThanOrEqual(680);
+  expect(before.top + before.bottom).toBeCloseTo(900, 0);
   expect(await modal(page).evaluate(el => el.matches(":modal"))).toBe(true);
   await expect(page.locator("body")).toHaveClass(/is-modal-open/);
   await page.setViewportSize({ width: 393, height: 852 });

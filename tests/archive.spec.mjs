@@ -137,6 +137,50 @@ test("series and search fields align across collection views", { tag: "@visual" 
   }
 });
 
+test("search focus recolors the original rule without a second line", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const [route, id] of [["", "overview"], ["toy-catalog", "catalog"], ["toy-release", "release"],
+    ["anime-character", "anime"], ["anime-episode", "animeEpisode"], ["search?q=x", "searchResults"]]) {
+    await page.goto("/#" + route);
+    const input = page.locator("#" + id + "SearchInput");
+    await expect(input).toBeVisible();
+    await input.blur();
+    const bar = input.locator("..");
+    const measure = () => bar.evaluate(node => {
+      const style = getComputedStyle(node);
+      return [node.getBoundingClientRect().bottom, style.borderBottomWidth, style.borderBottomColor];
+    });
+    const [bottom, width, color] = await measure();
+    await input.focus();
+    await expect(bar).not.toHaveCSS("border-bottom-color", color);
+    await expect(bar).toHaveCSS("box-shadow", "none");
+    expect((await measure()).slice(0, 2)).toEqual([bottom, width]);
+  }
+});
+
+test("included products keep the arrow centered in the text row", async ({ page }) => {
+  await page.goto("/#BEY-METAL-FIGHT-BB-28-STORM-PEGASIS-105RF");
+  const links = page.locator(".bey-products .bey-product-link");
+  await expect(links.first()).toBeVisible();
+  const rows = await links.evaluateAll(nodes => nodes.map(node => {
+    const box = node.getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const text = range.getBoundingClientRect();
+    return {
+      position: getComputedStyle(node, "::after").position,
+      alignment: getComputedStyle(node).alignItems,
+      offset: Math.abs(text.top + text.height / 2 - box.top - box.height / 2)
+    };
+  }));
+  expect(rows.length).toBeGreaterThan(1);
+  for (const row of rows) {
+    expect(row.position).toBe("static");
+    expect(row.alignment).toBe("center");
+    expect(row.offset).toBeLessThanOrEqual(1);
+  }
+});
+
 test("region switches share an inset selection in both list views", { tag: "@visual" }, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const [route, selector] of [["toy-release", ".release-panel"], ["manga-volume", ".volume-controls"]]) {
@@ -153,6 +197,8 @@ test("region switches share an inset selection in both list views", { tag: "@vis
           Math.min(rect.left - group.left, group.right - rect.right)].map(Math.round);
       });
       expect(bounds).toEqual([36, 28, 4, 4, 4]);
+      await expect(tabs).toHaveCSS("border-radius", "4px");
+      await expect(selected).toHaveCSS("border-radius", "4px");
     }
   }
 });

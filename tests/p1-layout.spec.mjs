@@ -446,9 +446,12 @@ test("Bey, part, product and rare-prize details share the catalog layout", async
     await page.goto("/#" + id);
     const dialog = page.locator(`#detailModal[open][data-detail-id="${id}"]`);
     await expect(dialog.getByRole("button", { name: testInfo.project.name === "mobile" ? "상세 시트 접기" : "상세 닫기" })).toBeVisible();
-    return dialog.locator(".modal-inner--catalog-detail").evaluate(element => ({
+    const shell = dialog.locator(".modal-inner--catalog-detail");
+    const { height } = await shell.boundingBox();
+    expect(height).toBeGreaterThan(120);
+    expect(height).toBeLessThanOrEqual(680);
+    return shell.evaluate(element => ({
       width: element.offsetWidth,
-      height: element.offsetHeight,
       titleStyle: getComputedStyle(element.querySelector(".modal-name")).fontSize,
       scrollLayout: getComputedStyle(element.querySelector(".modal-scroll-area")).display
     }));
@@ -482,8 +485,7 @@ test("Bey, part, product and rare-prize details share the catalog layout", async
   await expect(detail.getByRole("heading", { name: /^현행 경품/ })).toBeVisible();
   await expect(detail.getByRole("heading", { name: /^종료 경품/ })).toBeVisible();
 
-  await page.goto("/#TOOLS-X-WINDER-LAUNCHER");
-  await expect(detail.locator(".modal-inner--catalog-detail")).toHaveCSS("height", `${beyLayout.height}px`);
+  expect(await layoutFor("TOOLS-X-WINDER-LAUNCHER")).toEqual(beyLayout);
 });
 
 test("P1 catalog rail restores filter and search independently from the hash", async ({ page }, testInfo) => {

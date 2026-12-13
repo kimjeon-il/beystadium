@@ -634,15 +634,17 @@ test.describe("mobile visual layout contracts", { tag: "@design-flow" }, () => {
           expect(appearance.borderWidth).toBe(0);
           expect(appearance.radius).toBe(16);
         }
-        expect(appearance.shadow).not.toBe("none");
+        expect(appearance.shadow).toBe("none");
+        await expect(dialog.locator(".modal-stage")).not.toHaveCSS("box-shadow", "none");
       } else {
         const expectedWidth = Math.min(960, appearance.viewportWidth - 48);
         const expectedHeight = Math.min(680, appearance.viewportHeight - 48);
         if (visual) {
           expect(appearance.width).toBe(expectedWidth);
-          expect(appearance.height).toBe(expectedHeight);
+          expect(appearance.height).toBeGreaterThan(200);
+          expect(appearance.height).toBeLessThanOrEqual(expectedHeight);
           expect(appearance.left).toBe(Math.round((appearance.viewportWidth - expectedWidth) / 2));
-          expect(appearance.top).toBe(Math.round((appearance.viewportHeight - expectedHeight) / 2));
+          expect(Math.abs(appearance.top - (appearance.viewportHeight - appearance.height) / 2)).toBeLessThanOrEqual(1);
           expect(appearance.borderWidth).toBeGreaterThan(0);
           expect(appearance.radius).toBe(16);
         }

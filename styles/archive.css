@@ -22,7 +22,7 @@ body .app-panel.category-page, .overview-home {
   --category-gap: 0px;
 }
 .app-panel:is(.overview-panel,.catalog-panel).active {animation:none}
-body :is(.search-box,.overview-search):has(> input:focus) {box-shadow:0 2px var(--blue)}
+body :is(.search-box,.overview-search):has(> input:focus) {border-bottom-color:var(--blue);box-shadow:none}
 .modal-tag-popover {animation:var(--motion-preset-fade-in)}
 body.is-overview .app-shell {align-items:start}
 .topbar { box-shadow:none; border:0; background:var(--paper); }
@@ -238,7 +238,7 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
 .release-region-tabs {
   display:flex;align-items:center;width:max-content;flex:none;gap:var(--space-1);
   min-height:var(--control-height-default);padding:var(--space-1);
-  background:var(--ui-control);border:0;border-radius:var(--radius-floating);box-shadow:none
+  background:var(--ui-control);border:0;border-radius:var(--radius-control);box-shadow:none
 }
 .release-region-tabs .ui-segment {
   position:relative;min-height:var(--chip-height);min-width:48px;padding:0 var(--space-3);
@@ -285,7 +285,48 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
 .bey-relation-list:has(.part-thumbnail) {align-items:start;justify-items:center}
 .bey-relation-list:has(.part-thumbnail) > .bey-relation-badge {align-self:end;text-align:center}
 
+#detailModal {
+  --detail-stack:20px;
+  --detail-gap:8px;
+  --detail-action:44px;
+}
+#detailModal :is(.modal-step,.modal-back,.modal-close) {
+  width:var(--detail-action);height:var(--detail-action);padding:0
+}
+#detailModal .modal-body-block {gap:var(--detail-stack)}
+#detailModal .bey-relation-section {padding:0}
+#detailModal .modal-inner--catalog-detail .modal-name {margin-bottom:var(--detail-gap)}
+#detailModal .catalog-detail-content .modal-body-block {margin-top:var(--detail-stack)}
+#detailModal .character-detail-header {margin-bottom:var(--detail-stack)}
+#detailModal .character-detail-body {gap:var(--detail-stack)}
+#detailModal .character-usage-heading {margin-bottom:var(--detail-gap)}
 #detailModal:is([data-presentation="panel"],[data-presentation="sheet"]) {pointer-events:none}
+
+/* Center the actual content box. Only the scroll area is capped. */
+#detailModal[data-presentation="modal"] {
+  --modal-close-offset:12px;
+  --modal-scroll-start:60px;
+  --detail-end:32px
+}
+#detailModal[data-presentation="modal"]:has(.modal-step) {--detail-end:60px}
+#detailModal[data-presentation="modal"] .modal-stage {
+  grid-template: auto / var(--modal-w);place-content:center
+}
+#detailModal[data-presentation="modal"] .modal-inner {
+  height:auto;grid-template-rows:auto;grid-template-columns:minmax(0,1fr)
+}
+#detailModal[data-presentation="modal"] .modal-info {height:auto;padding-bottom:var(--detail-end)}
+#detailModal[data-presentation="modal"] .modal-info::after {bottom:var(--detail-end)}
+#detailModal[data-presentation="modal"] .modal-scroll-area {
+  height:auto;max-height:calc(var(--modal-h) - var(--modal-scroll-start) - var(--detail-end) - 2px)
+}
+#detailModal[data-presentation="modal"] .modal-close {
+  grid-area:1/1/2/2;inset:var(--modal-close-offset) var(--modal-close-offset) auto auto
+}
+#detailModal[data-presentation="modal"] .modal-back {inset:var(--modal-close-offset) auto auto var(--modal-close-offset)}
+#detailModal[data-presentation="modal"] .modal-step {position:absolute;bottom:var(--modal-close-offset)}
+#detailModal[data-presentation="modal"] .modal-step-prev {left:var(--modal-close-offset)}
+#detailModal[data-presentation="modal"] .modal-step-next {right:var(--modal-close-offset)}
 @media(min-width:75rem){
   body.is-detail-panel-open {--panel-width:clamp(335px,27.5vw,395px)}
   .is-detail-panel-open .catalog-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:25px 15px;width:calc(100% - var(--panel-width) - 35px);margin-inline:0 auto;justify-self:start}
@@ -312,29 +353,27 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
   #detailModal[data-presentation="panel"] .modal-close {inset:6px 8px auto auto}
   #detailModal[data-presentation="panel"] :is(.modal-back,.icon-back-button) {inset:6px auto auto 8px}
   #detailModal[data-presentation="panel"] .modal-scroll-area {
-    display:block;box-sizing:border-box;margin:0;width:100%;max-width:none;height:100%;
-    padding:53px 24px 22px;overflow:auto;scrollbar-width:thin
+    display:block;box-sizing:border-box;margin:52px 0 0;width:100%;max-width:none;height:calc(100% - 52px);
+    padding:0 24px 22px;overflow:auto;scrollbar-width:thin
   }
-  #detailModal[data-presentation="panel"] .modal-step {position:absolute;top:calc(50% - 22px);bottom:auto}
-  #detailModal[data-presentation="panel"]:has(.catalog-detail-visual) .modal-step {top:min(160px,22vh)}
-  #detailModal[data-presentation="panel"] .modal-step-prev {left:0}
-  #detailModal[data-presentation="panel"] .modal-step-next {right:0}
+  #detailModal[data-presentation="panel"] .modal-step {position:absolute;top:6px;bottom:auto}
+  #detailModal[data-presentation="panel"] .modal-step-prev {left:calc(50% - 48px)}
+  #detailModal[data-presentation="panel"] .modal-step-next {right:calc(50% - 48px)}
   #detailModal[data-presentation="panel"] .catalog-detail-content {
-    display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--detail-gap);
     margin:0;padding:0;width:100%;max-width:none;min-height:0
   }
   #detailModal[data-presentation="panel"] .catalog-detail-content .modal-info-slot {display:contents}
   #detailModal[data-presentation="panel"] .catalog-detail-visual {
-    position:static;order:-1;width:100%;height:min(30dvh,271px);margin:-12px 0 0
+    position:static;order:-1;width:100%;height:min(30dvh,271px);margin:0
   }
   #detailModal[data-presentation="panel"] .catalog-detail-content .modal-name {
     width:100%;margin:0;font-size:clamp(23px,2vw,30px);letter-spacing:-.045em;text-align:center
   }
   #detailModal[data-presentation="panel"] .catalog-detail-content .modal-slot-tags {justify-content:center}
   #detailModal[data-presentation="panel"] .modal-tags {justify-content:center}
-  #detailModal[data-presentation="panel"] .modal-body-block {text-align:left;width:100%;max-width:none;gap:16px;margin:8px 0 0}
-  #detailModal[data-presentation="panel"] .detail-number {display:block;position:absolute;top:-35px;left:0;color:var(--blue);font-weight:720}
-  #detailModal[data-presentation="panel"]:has(.modal-back) .detail-number {left:36px}
+  #detailModal[data-presentation="panel"] .modal-body-block {text-align:left;width:100%;max-width:none;margin:12px 0 0}
+  #detailModal[data-presentation="panel"] .detail-number {display:block;color:var(--blue);font-weight:720;font-size:13px}
 }
 #detailModal:is([data-presentation="panel"],[data-presentation="sheet"]) .catalog-detail-visual img {width:100%;height:100%;max-height:100%;max-width:100%;object-fit:contain}
 #detailModal:is([data-presentation="panel"],[data-presentation="sheet"]) .modal-tag-info {
@@ -344,10 +383,17 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px
 }
 #detailModal:is([data-presentation="panel"],[data-presentation="sheet"]) .part-thumbnail {width:76px;height:76px}
-#detailModal:is([data-presentation="panel"],[data-presentation="sheet"]) .bey-product-link {
-  width:100%;font-weight:575;font-size:14px;color:var(--ink);padding:0;background:none;box-shadow:none;border:0
+.bey-products .bey-relation-list {display:grid;gap:0}
+.bey-products .bey-product-link {
+  display:grid;grid-template-columns:minmax(0,1fr) 16px;align-items:center;gap:12px;
+  width:100%;min-height:36px;font-weight:575;font-size:14px;color:var(--ink);
+  padding:4px 0;background:none;box-shadow:none;border:0;word-break:keep-all;overflow-wrap:anywhere
 }
-.bey-products .bey-product-link::after {margin-left:auto;color:var(--blue)}
+.bey-products .bey-product-link::after {color:var(--blue)}
+@media (pointer:coarse) {.bey-products .bey-product-link {min-height:44px}}
+@media (hover: hover) and (pointer: fine) {
+  .bey-products .bey-product-link:hover {color:var(--blue)}
+}
 @media(max-width:39.999rem){
   body.is-detail-sheet-open {--nav-bottom:calc(68px + env(safe-area-inset-bottom));padding-bottom:calc(51dvh + var(--nav-bottom))}
   .is-detail-sheet-open .mobile-bottom-nav {z-index:1410}
@@ -360,33 +406,43 @@ li:first-child>.issue-product em {display:block;margin-top:16px;color:var(--blue
     top:calc(var(--modal-viewport-top,0px) + var(--modal-vh) - var(--nav-bottom) - var(--modal-h));
     border-radius:var(--radius-modal) var(--radius-modal) 0 0;overflow:visible;box-shadow:0 -4px 20px #101b311c;background:var(--ui-surface-raised)
   }
-  #detailModal[data-presentation="sheet"] .modal-inner {border:0;border-radius:var(--radius-modal) var(--radius-modal) 0 0;box-shadow:0 -4px 20px #101b311c}
+  #detailModal[data-presentation="sheet"] .modal-inner {border:0;border-radius:var(--radius-modal) var(--radius-modal) 0 0;box-shadow:none}
   #detailModal[data-presentation="sheet"] .detail-sheet-handle {height:var(--touch-target-min)}
-  #detailModal[data-presentation="sheet"] .modal-inner--catalog-detail .modal-info {padding:0;margin:0;max-width:none;width:100%}
-  #detailModal[data-presentation="sheet"] .modal-inner--catalog-detail .modal-info::after {bottom:0}
-  #detailModal[data-presentation="sheet"] .modal-inner--catalog-detail .modal-scroll-area {
-    height:calc(100% - var(--modal-scroll-start));width:100%;padding:0 var(--space-4) 32px;margin:var(--modal-scroll-start) 0 0;overflow:auto
+  #detailModal[data-presentation="sheet"] .modal-info {padding:0;margin:0;max-width:none;width:100%}
+  #detailModal[data-presentation="sheet"] .modal-info::after {bottom:0}
+  #detailModal[data-presentation="sheet"] .modal-scroll-area {
+    scrollbar-gutter:auto;height:calc(100% - var(--modal-scroll-start));width:100%;padding:0 var(--space-4) 32px;margin:var(--modal-scroll-start) 0 0;overflow:auto
   }
-  #detailModal[data-presentation="sheet"]:has(.modal-inner--catalog-detail) .modal-step {bottom:auto;top:0;z-index:10}
-  #detailModal[data-presentation="sheet"]:has(.modal-inner--catalog-detail) .detail-sheet-handle {width:58%;margin:auto;inset:0 0 auto}
+  #detailModal[data-presentation="sheet"] .modal-step {bottom:auto;top:0;z-index:10}
+  #detailModal[data-presentation="sheet"] .modal-step-prev {left:8px}
+  #detailModal[data-presentation="sheet"] .modal-step-next {right:8px}
+  #detailModal[data-presentation="sheet"] .modal-back {top:0;left:8px}
+  #detailModal[data-presentation="sheet"]:has(.modal-back) .modal-step-prev {left:52px}
+  #detailModal[data-presentation="sheet"]:has(.modal-step,.modal-back) .detail-sheet-handle {width:calc(100% - 112px);margin:auto;inset:0 0 auto}
+  #detailModal[data-presentation="sheet"]:has(.modal-step):has(.modal-back) .detail-sheet-handle {width:calc(100% - 200px)}
+  #detailModal[data-presentation="sheet"][data-sheet-state="collapsed"] .detail-sheet-handle {width:100%}
   #detailModal[data-presentation="sheet"] .catalog-detail-content:has(.catalog-detail-visual) {
-    display:grid;grid-template-columns:50% minmax(0,1fr);column-gap:12px;row-gap:8px;
-    grid-template-rows:auto auto auto;align-items:center;align-content:start;padding:0;margin:0;width:100%;max-width:none;
+    display:grid;grid-template-columns:42% minmax(0,1fr);column-gap:12px;row-gap:8px;
+    grid-template-rows:minmax(48px,1fr) auto minmax(48px,1fr);align-items:center;align-content:start;padding:0;margin:0;width:100%;max-width:none;
   }
   #detailModal[data-presentation="sheet"] .catalog-detail-content:has(.catalog-detail-visual) .modal-info-slot {display:contents}
   #detailModal[data-presentation="sheet"] .catalog-detail-visual {
-    position:static;grid-column:1;grid-row:1/4;width:100%;height:clamp(136px,42vw,180px);margin:0
+    position:static;grid-column:1;grid-row:1/4;width:100%;height:100%;min-height:0;max-height:180px;aspect-ratio:auto;contain:size;margin:0
   }
-  #detailModal[data-presentation="sheet"] .catalog-detail-content .modal-name {font-size:23px}
+  #detailModal[data-presentation="sheet"] .catalog-detail-content .modal-name {font-size:23px;line-height:1.22;word-break:keep-all;overflow-wrap:anywhere}
+  #detailModal[data-presentation="sheet"] .detail-number {display:block;color:var(--blue);font-weight:700;font-size:13px;margin-bottom:var(--detail-gap)}
+  #detailModal[data-presentation="sheet"] .catalog-detail-content:has(.catalog-detail-visual) .detail-number {grid-column:2;grid-row:1;align-self:end;margin:0}
   #detailModal[data-presentation="sheet"] .catalog-detail-content:has(.catalog-detail-visual) .modal-name {
     grid-column:2;grid-row:2;text-align:left;min-width:0;font-size:23px;letter-spacing:-.04em;line-height:1.22;word-break:keep-all;overflow-wrap:anywhere;margin:0
   }
-  #detailModal[data-presentation="sheet"] .detail-number {display:block;color:var(--blue);font-weight:700;font-size:13px;grid-column:2;grid-row:1;align-self:end}
-  #detailModal[data-presentation="sheet"] .catalog-detail-content:has(.catalog-detail-visual) .modal-slot-tags {grid-column:2;grid-row:3;align-self:start}
-  #detailModal[data-presentation="sheet"] .catalog-detail-content :is(.modal-body-block,.modal-description-region) {grid-column:1/-1;width:100%;margin:0;gap:12px}
+  #detailModal[data-presentation="sheet"] .catalog-detail-content:has(.catalog-detail-visual) .modal-slot-tags {grid-column:2;grid-row:3;align-self:start;height:auto;min-height:0}
+  #detailModal[data-presentation="sheet"] .catalog-detail-content :is(.modal-body-block,.modal-description-region) {grid-column:1/-1;width:100%}
+  #detailModal[data-presentation="sheet"] .catalog-detail-content:has(.catalog-detail-visual) .modal-body-block {margin-top:12px}
   #detailModal[data-presentation="sheet"] .part-thumbnail {width:62px;height:62px}
-  #detailModal[data-presentation="sheet"] .bey-products {display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
-  #detailModal[data-presentation="sheet"] .bey-products .bey-relation-list {min-width:0}
+  .mobile-filter-sheet__header {min-height:56px}
+  .mobile-filter-sheet__body {gap:20px;padding:8px 0 16px}
+  .mobile-filter-group legend {margin-bottom:8px}
+  .mobile-filter-sheet__actions {padding-top:8px}
 }
 
 /* Keep headings and controls legible without enclosing every row. */

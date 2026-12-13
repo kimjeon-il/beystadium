@@ -329,7 +329,7 @@
     }
 
     @media (pointer: coarse) {
-      &:is(button, a)::after {
+      &:is(button, a):not(.bey-product-link)::after {
         content: "";
         position: absolute;
         inset: -4px 0;
